@@ -1,6 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:artdrift/models/artwork.dart';
 import 'package:artdrift/services/art_museum_diversity.dart';
+import 'package:artdrift/services/catalog_service.dart';
+import 'package:artdrift/museums/museum_catalog.dart';
 
 Artwork painting(String source, String museum, int id) {
   const previewHosts = {
@@ -26,6 +28,26 @@ Artwork painting(String source, String museum, int id) {
 }
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  test('real bundled thumbnails represent at least seven museums', () async {
+    final catalog = CatalogService();
+    addTearDown(catalog.close);
+    final original = await catalog.bundled();
+    final international = await const MuseumCatalog().bundled();
+    final selected = ArtMuseumDiversity.select(
+        [...original, ...international], maxPerMuseum: 50);
+    final byMuseum = <String, int>{};
+    for (final work in selected) {
+      expect(work.hasBundledPreview, isTrue);
+      byMuseum.update(work.displayedMuseum, (v) => v + 1,
+          ifAbsent: () => 1);
+    }
+    expect(byMuseum.length, greaterThanOrEqualTo(7));
+    expect(byMuseum.values.every((v) => v <= 50), isTrue);
+    expect(selected.map((a) => a.catalogKey).toSet().length,
+        selected.length);
+  });
   test('balances museums without reproducing the oversized source', () {
     final catalogue = [
       for (var i = 0; i < 80; i++) painting('cleveland', 'Cleveland', i + 1),
