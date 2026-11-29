@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../canvas/infinite_gallery.dart';
 import '../models/artwork.dart';
 import '../services/palette_index.dart';
+import '../services/art_joyful_palette.dart';
 import '../ui/localization.dart';
 
 class PaletteCanvasScreen extends StatefulWidget {
@@ -182,9 +183,13 @@ class _PaletteCanvasScreenState extends State<PaletteCanvasScreen> {
     if(artworks!=null && artworks.isNotEmpty) {
       // Changing swatches must not restore a camera whose world mapping
       // belongs to a different artwork playlist.
+      final orderedArtworkIdentity = ArtJoyfulPalette.fingerprint(
+        artworks.map((a) => a.catalogKey).toList(growable: false));
       final paletteIdentity = [
-        _mode.name, (_tolerance * 100).round().toString(),
+        _mode.name, _tolerance.toStringAsFixed(5),
         ..._colors.map((c) => c.toRadixString(16).padLeft(6, '0')),
+        artworks.length.toString(),
+        orderedArtworkIdentity.toRadixString(16),
       ].join('-');
       final cameraKey = 'artdrift.palette.$paletteIdentity.camera';
       return Scaffold(body:Stack(fit:StackFit.expand,children:[
