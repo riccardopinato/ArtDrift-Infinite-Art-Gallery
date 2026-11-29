@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:artdrift/models/artwork.dart';
 import 'package:artdrift/ui/tile_origin_flight.dart';
+import 'package:artdrift/ui/museum_wood_frame.dart';
 
 void main() {
   const original = Artwork(
@@ -19,7 +20,8 @@ void main() {
         const Offset(-95.5, -135));
     final target = TileOriginFlight.targetFrameRect(
       screen, EdgeInsets.zero, TileOriginFlight.frameAspectFor(original));
-    expect(target.width / target.height, closeTo(.5, .001));
+    expect((target.width - MuseumWoodFrame.totalInlay) /
+        (target.height - MuseumWoodFrame.totalInlay), closeTo(.5, .001));
     expect(target.center.dx, closeTo(200, .001));
     expect(target.top, greaterThan(0));
     expect(target.bottom, lessThan(screen.height));

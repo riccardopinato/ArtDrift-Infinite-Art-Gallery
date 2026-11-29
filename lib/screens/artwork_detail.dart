@@ -7,6 +7,7 @@ import '../models/artwork.dart';
 import '../ui/art_remote_image.dart';
 import '../ui/artwork_preview_image.dart';
 import '../services/wallpaper.dart';
+import '../services/artwork_aspect_index.dart';
 import '../ui/museum_wood_frame.dart';
 
 /// Full-screen viewer inspired by the reference interaction, with our own UI,
@@ -36,15 +37,10 @@ class _ArtworkDetailState extends State<ArtworkDetail> {
     _index = widget.initialIndex;
   }
 
-  // Keep the frame geometry stable when changing paintings; the content
-  // itself is always contained and never cropped.
-  double get _museumFrameAspect {
-    final initial = widget.artworks[widget.initialIndex];
-    final w = initial.imageWidth;
-    final h = initial.imageHeight;
-    if (w == null || h == null || w <= 0 || h <= 0) return 1.0;
-    return (w / h).clamp(0.45, 1.8).toDouble();
-  }
+  // Frame proportions follow the currently displayed artwork. The old
+  // opening-artwork ratio left large empty areas on next/previous paintings.
+  double get _museumFrameAspect =>
+      ArtworkAspectIndex.instance.forArtwork(art);
 
   Artwork get art => widget.artworks[_index];
   void _next(int direction) {
@@ -136,22 +132,27 @@ class _ArtworkDetailState extends State<ArtworkDetail> {
           behavior: HitTestBehavior.translucent,
           onTap: () => setState(() => _contemplation = !_contemplation),
           child: InteractiveViewer(
-          key: ValueKey('detail-${current.id}'),
-          minScale: 0.9, maxScale: 5,
-          child: Center(child: ArtRemoteImage(
-            artwork: current,
-            width: 843,
-            fit: BoxFit.contain,
-            fallback: ArtworkPreviewImage(
+          key: ValueKey('detail-${current.catalogKey}'),
+          minScale: 1.0, maxScale: 5,
+          child: LayoutBuilder(builder: (context, imageBounds) => SizedBox(
+            width: imageBounds.maxWidth,
+            height: imageBounds.maxHeight,
+            child: ArtRemoteImage(
               artwork: current,
+              width: 1686,
               fit: BoxFit.contain,
-              cacheWidth: 240,
-            ),
-            // Same-art packaged WebP appears immediately during HD loading.
-            loading: ArtworkPreviewImage(
-              artwork: current,
-              fit: BoxFit.contain,
-              cacheWidth: 240,
+              fallback: ArtworkPreviewImage(
+                artwork: current,
+                fit: BoxFit.contain,
+                cacheWidth: 480,
+              ),
+              // A source-bound preview fills the full painting viewport
+              // until the original museum's higher-detail image is decoded.
+              loading: ArtworkPreviewImage(
+                artwork: current,
+                fit: BoxFit.contain,
+                cacheWidth: 480,
+              ),
             ),
           )),
         ));
@@ -162,10 +163,15 @@ class _ArtworkDetailState extends State<ArtworkDetail> {
           final maxW = math.max(1.0, bounds.maxWidth - 18);
           final maxH = math.max(1.0, bounds.maxHeight - 18);
           final ratio = _museumFrameAspect;
-          final width = math.min(maxW, maxH * ratio);
+          // Reserve the fixed wood inlay: fit the visible original painting
+          // instead of fitting the outer frame and leaving blank interior.
+          const inlay = MuseumWoodFrame.totalInlay;
+          final imageH = math.max(1.0, math.min(maxH - inlay, (maxW - inlay) / ratio));
+          final frameH = imageH + inlay;
+          final frameW = imageH * ratio + inlay;
           return Center(child: SizedBox(
-            width: width,
-            height: width / ratio,
+            width: frameW,
+            height: frameH,
             child: MuseumWoodFrame(child: AnimatedSwitcher(
               key: const Key('artdrift-detail-museum-switcher'),
               duration: MediaQuery.disableAnimationsOf(context)

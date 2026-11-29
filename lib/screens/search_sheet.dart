@@ -14,6 +14,7 @@ Future<Artwork?> showArtSearchSheet(BuildContext context,
     List<Artwork> catalog, {
       void Function(ArtCollection)? onOpenCollection,
       VoidCallback? onOpenDoppleganger,
+      VoidCallback? onOpenPalette,
       List<Artwork>? collectionCatalog,
     }) =>
     showModalBottomSheet<Artwork>(
@@ -24,6 +25,7 @@ Future<Artwork?> showArtSearchSheet(BuildContext context,
         collectionCatalog: collectionCatalog ?? catalog,
         onOpenCollection: onOpenCollection,
         onOpenDoppleganger: onOpenDoppleganger,
+        onOpenPalette: onOpenPalette,
       ),
     );
 
@@ -33,11 +35,13 @@ class _SearchSheet extends StatefulWidget {
     required this.collectionCatalog,
     this.onOpenCollection,
     this.onOpenDoppleganger,
+    this.onOpenPalette,
   });
   final List<Artwork> artworks;
   final List<Artwork> collectionCatalog;
   final void Function(ArtCollection)? onOpenCollection;
   final VoidCallback? onOpenDoppleganger;
+  final VoidCallback? onOpenPalette;
   @override
   State<_SearchSheet> createState() => _SearchSheetState();
 }
@@ -175,6 +179,8 @@ class _SearchSheetState extends State<_SearchSheet> {
           const SizedBox(height: 8),
           Expanded(child: ListView(children: [
             if (_text.text.trim().isEmpty) ...[
+              if (widget.onOpenPalette != null)
+                _paletteRow(),
               if (widget.onOpenDoppleganger != null)
                 _dopplegangerRow(),
               if (_collections.isNotEmpty) ...[
@@ -260,6 +266,38 @@ class _SearchSheetState extends State<_SearchSheet> {
           Center(child: Text(t('offline'),
             style: const TextStyle(color: Color(0xFF80684B),fontSize:10))),
         ])),
+      ),
+    );
+  }
+
+  Widget _paletteRow() {
+    const descriptions = {
+      'it':'Crea un canvas infinito con una palette a scelta.',
+      'en':'Explore infinite art through your chosen colors.',
+      'fr':'Explorez une galerie infinie avec vos couleurs.',
+      'es':'Explora una galería infinita con tus colores.',
+      'de':'Entdecke unendliche Kunst in deinen Farben.',
+      'pt':'Explora uma galeria infinita com as tuas cores.',
+    };
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: OrnateFrame(shadow: false, padding: EdgeInsets.zero,
+        child: ListTile(
+          key: const Key('artdrift-palette-entry'),
+          leading: const Icon(Icons.palette_outlined, color: ArtPaper.gold),
+          title: const Text('Palette Canvas', style: TextStyle(
+            color: ArtPaper.ink, fontFamily: 'serif',
+            fontSize: 17, fontWeight: FontWeight.w600)),
+          subtitle: Text(descriptions[ArtDriftLocale.current.value] ??
+              descriptions['en']!, style: const TextStyle(
+                color: Color(0xFF785C3C), fontSize: 11)),
+          trailing: const Icon(Icons.open_in_new_rounded,
+              color: ArtPaper.gold, size: 18),
+          onTap: () {
+            Navigator.of(context).pop();
+            widget.onOpenPalette?.call();
+          },
+        ),
       ),
     );
   }

@@ -4,6 +4,8 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
 import '../models/artwork.dart';
+import '../services/artwork_aspect_index.dart';
+import 'museum_wood_frame.dart';
 import 'artwork_preview_image.dart';
 
 /// Museum painting flight: animate ONLY the selected artwork preview from
@@ -42,13 +44,9 @@ class TileOriginFlight extends StatelessWidget {
   static Offset originDelta(Size screen, Rect anchor) =>
       anchor.center - Offset(screen.width / 2, screen.height / 2);
 
-  /// Same fixed ratio used by ArtworkDetail's walnut frame.
-  static double frameAspectFor(Artwork artwork) {
-    final known = artwork.imageWidth != null &&
-        artwork.imageHeight != null &&
-        artwork.imageWidth! > 0 && artwork.imageHeight! > 0;
-    return known ? artwork.naturalAspectRatio.clamp(.45, 1.8).toDouble() : 1.0;
-  }
+  /// Exactly the same measured source-pixel geometry as ArtworkDetail.
+  static double frameAspectFor(Artwork artwork) =>
+      ArtworkAspectIndex.instance.forArtwork(artwork);
 
   /// Pixel-space destination on the *top artwork area* (not the entire page).
   /// The frame's dimensions remain locked to the first viewed artwork.
@@ -65,13 +63,17 @@ class TileOriginFlight extends StatelessWidget {
         : math.max(1.0, available - height * .31);
     final maxW = math.max(1.0, areaWidth - 18.0);
     final maxH = math.max(1.0, areaHeight - 18.0);
-    final width = math.min(maxW, maxH * aspect);
+    const edge = MuseumWoodFrame.totalInlay;
+    final imageHeight = math.max(1.0, math.min(
+        maxH - edge, (maxW - edge) / aspect));
+    final frameWidth = imageHeight * aspect + edge;
+    final frameHeight = imageHeight + edge;
     final center = Offset(
       wide ? 290 + (screen.width - 290) / 2 : screen.width / 2,
       safe.top + 56 + areaHeight / 2 + (wide ? 14 : 0),
     );
-    return Rect.fromCenter(center: center, width: width,
-      height: width / aspect);
+    return Rect.fromCenter(center: center,
+        width: frameWidth, height: frameHeight);
   }
 
   @override

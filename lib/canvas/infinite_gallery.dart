@@ -1,10 +1,12 @@
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:drift_core/drift_core.dart';
 
 import '../models/artwork.dart';
 import '../services/art_thumbnail_prefetch.dart';
+import '../services/artwork_aspect_index.dart';
 import '../services/art_offline_thumbnail_index.dart';
 import '../ui/art_remote_image.dart';
 import '../ui/localization.dart';
@@ -13,6 +15,14 @@ import '../ui/parchment.dart';
 /// Art-only museum interaction adapter.
 /// Artwork/source identity and camera remain owned by canonical Drift Core.
 class InfiniteGallery extends StatefulWidget {
+  /// At desktop widths around 1760dp this yields about six paintings across,
+  /// instead of eight to ten. Phones retain the existing 208dp geometry.
+  @visibleForTesting
+  static double masonryTileWidth(double viewportWidth) =>
+      viewportWidth >= 1024
+          ? 288.0
+          : AspectMasonryWorld.columnWidth;
+
   const InfiniteGallery({
     super.key,
     required this.artworks,
@@ -34,6 +44,21 @@ class InfiniteGallery extends StatefulWidget {
 }
 
 class _InfiniteGalleryState extends State<InfiniteGallery> {
+  late List<double> _itemAspects;
+  @override
+  void initState() {
+    super.initState();
+    _itemAspects = ArtworkAspectIndex.instance.forCatalog(widget.artworks);
+  }
+
+  @override
+  void didUpdateWidget(covariant InfiniteGallery oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!identical(oldWidget.artworks, widget.artworks)) {
+      _itemAspects = ArtworkAspectIndex.instance.forCatalog(widget.artworks);
+    }
+  }
+
   Artwork? _inspectedArtwork;
   Rect? _inspectedTile;
 
@@ -70,11 +95,28 @@ class _InfiniteGalleryState extends State<InfiniteGallery> {
     if (localAsset != null) {
       return Image.asset(
         localAsset,
-        fit: BoxFit.cover,
-        filterQuality: FilterQuality.low,
+        fit: BoxFit.contain,
+        filterQuality: FilterQuality.medium,
         cacheWidth: 240,
         gaplessPlayback: true,
         errorBuilder: (_, error, stack) => const ColoredBox(
+          color: Color(0xFF24232A),
+          child: Center(child: Icon(Icons.image_not_supported_outlined,
+              color: Colors.white30, size: 22)),
+        ),
+      );
+    }
+    // Reconciled museum WebPs are hosted on the app's own origin. Render
+    // these first, avoiding cross-origin HTML images for normal canvas zoom.
+    final sameOriginPreview = ArtOfflineThumbnailIndex.instance.urlFor(art);
+    if (kIsWeb && sameOriginPreview != null) {
+      return Image.network(
+        sameOriginPreview,
+        fit: BoxFit.contain,
+        filterQuality: FilterQuality.medium,
+        gaplessPlayback: true,
+        webHtmlElementStrategy: WebHtmlElementStrategy.never,
+        errorBuilder: (_, __, ___) => const ColoredBox(
           color: Color(0xFF24232A),
           child: Center(child: Icon(Icons.image_not_supported_outlined,
               color: Colors.white30, size: 22)),
@@ -109,13 +151,14 @@ class _InfiniteGalleryState extends State<InfiniteGallery> {
     // Real bundled WebP previews show on the very first frame even offline.
     // Zooming in opts into a higher-detail remote IIIF rendition only then.
     if (zoom <= 1.65 && (art.hasBundledPreview ||
-        ArtOfflineThumbnailIndex.instance.assetFor(art) != null)) {
+        ArtOfflineThumbnailIndex.instance.assetFor(art) != null ||
+        (kIsWeb && ArtOfflineThumbnailIndex.instance.urlFor(art) != null))) {
       return _preview(art);
     }
     return ArtRemoteImage(
       artwork: art,
-      width: 400,
-      fit: BoxFit.cover,
+      width: zoom > 1.65 ? 1200 : 800,
+      fit: BoxFit.contain,
       fallback: _preview(art),
       loading: _preview(art),
     );
@@ -130,6 +173,17 @@ class _InfiniteGalleryState extends State<InfiniteGallery> {
       final tile = _inspectedTile;
       final maxW = constraints.maxWidth;
       final maxH = constraints.maxHeight;
+      final tileWidth = InfiniteGallery.masonryTileWidth(maxW);
+      final isDesktopLayout =
+          tileWidth > AspectMasonryWorld.columnWidth;
+      // Changing the physical width of a masonry column changes world
+      // coordinates. Never restore an old desktop camera into mobile or
+      // vice versa. Preserve existing mobile home/palette camera history.
+      final cameraKey = isDesktopLayout
+          ? '${widget.cameraKey}.desktop-288.v1'
+          : widget.cameraKey.startsWith('artdrift.collection.')
+              ? '${widget.cameraKey}.mobile-masonry.v1'
+              : widget.cameraKey;
       final plaqueWidth = math.max(140.0, math.min(286.0, maxW - 24.0));
       final x = tile == null ? 12.0 : (tile.center.dx - plaqueWidth / 2)
           .clamp(12.0, math.max(12.0, maxW - plaqueWidth - 12.0))
@@ -143,7 +197,10 @@ class _InfiniteGalleryState extends State<InfiniteGallery> {
 
       return Stack(fit: StackFit.expand, children: [
         DriftCanvas<Artwork>(
+          key: ValueKey(cameraKey),
           items: widget.artworks,
+          itemAspects: _itemAspects,
+          masonryColumnWidth: tileWidth,
           onOpen: widget.onOpen,
           onOpenAtRect: (art, localRect) {
             _hidePlaque();
@@ -164,7 +221,7 @@ class _InfiniteGalleryState extends State<InfiniteGallery> {
           initialWorldCenter: widget.initialWorldCenter,
           tileBuilder: (context, art, zoom) => _tileImage(art, zoom),
           prefetchItem: ArtThumbnailPrefetch.instance.warm,
-          cameraKey: widget.cameraKey,
+          cameraKey: cameraKey,
           compactBrand: 'A∞',
           fullBrand: 'artdrift  ∞',
           hintText: 'Trascina per esplorare  ·  Tocca un’opera',
