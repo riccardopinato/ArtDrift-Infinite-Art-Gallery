@@ -55,6 +55,18 @@ LANES = (
     ("paintings_500", "", 500), ("paintings_1000", "", 1000),
     ("paintings_1500", "", 1500), ("paintings_2000", "", 2000),
     ("paintings_2500", "", 2500), ("paintings_3000", "", 3000),
+    # Gap-filling and deeper pages: no synthetic record, no repeated ID.
+    ("paintings_250", "", 250), ("paintings_750", "", 750),
+    ("paintings_1250", "", 1250), ("paintings_1750", "", 1750),
+    ("paintings_2250", "", 2250), ("paintings_2750", "", 2750),
+    ("paintings_3250", "", 3250), ("paintings_3500", "", 3500),
+    ("paintings_3750", "", 3750), ("paintings_4000", "", 4000),
+    ("paintings_4250", "", 4250), ("paintings_4500", "", 4500),
+    ("paintings_4750", "", 4750), ("paintings_5000", "", 5000),
+    ("paintings_5250", "", 5250), ("paintings_5500", "", 5500),
+    ("paintings_5750", "", 5750), ("paintings_6000", "", 6000),
+    ("paintings_6500", "", 6500), ("paintings_7000", "", 7000),
+    ("paintings_7500", "", 7500), ("paintings_8000", "", 8000),
 )
 
 PACK_FILES = tuple(
@@ -311,6 +323,8 @@ def select(lane_outputs, previously_present, target=TARGET):
         "artist_count": len(artists),
         "wave_counts": [len(x) for x in output],
     }
+    print("FASTTRACK_ELIGIBLE_BREAKDOWN", json.dumps(stats, sort_keys=True),
+          flush=True)
     if len(chosen) != target:
         raise ValueError("Insufficient independent CC0 paintings: %s/%s" %
                          (len(chosen), target))
