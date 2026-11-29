@@ -1,3 +1,4 @@
+import 'support/fasttrack_counts.dart';
 import 'dart:convert';
 import 'package:artdrift/models/artwork.dart';
 import 'package:artdrift/services/art_visual_color_selection.dart';
@@ -54,7 +55,7 @@ void main(){
     final catalog=CatalogService();
     addTearDown(catalog.close);
     final all=await catalog.load();
-    expect(all.length,4500);
+    expect(all.length,4500+fastTrackClevelandCount);
     final chosen=await ArtVisualColorSelection.select(all);
     expect(chosen.length,2400);
     expect(chosen.every((a)=>a.hasBundledPreview ||
