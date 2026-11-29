@@ -36,8 +36,8 @@ void main() {
         priorityViewport: view);
     expect(a, isNotEmpty);
     expect(a.length, lessThanOrEqualTo(100));
-    expect(b.map((t) => [t.key, t.artworkIndex, t.rect]),
-        orderedEquals(a.map((t) => [t.key, t.artworkIndex, t.rect])));
+    expect(b.map((t) => (t.key, t.artworkIndex, t.rect)),
+        orderedEquals(a.map((t) => (t.key, t.artworkIndex, t.rect))));
   });
 
   test('legacy layout stays identical when masonry is not opted in', () {
@@ -45,7 +45,7 @@ void main() {
     final rect = const Rect.fromLTWH(-420, -350, 960, 870);
     final a = world.visible(rect, 7);
     final b = world.visible(rect, 7);
-    expect(a.map((t) => [t.key, t.artworkIndex, t.rect]),
-        orderedEquals(b.map((t) => [t.key, t.artworkIndex, t.rect])));
+    expect(a.map((t) => (t.key, t.artworkIndex, t.rect)),
+        orderedEquals(b.map((t) => (t.key, t.artworkIndex, t.rect))));
   });
 }
