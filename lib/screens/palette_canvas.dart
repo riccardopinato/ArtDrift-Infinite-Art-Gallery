@@ -10,13 +10,18 @@ import '../ui/localization.dart';
 
 class PaletteCanvasScreen extends StatefulWidget {
   const PaletteCanvasScreen({super.key, required this.artworks,
-    required this.onOpen, required this.onOpenAtRect, this.initialIndex});
+    required this.onOpen, required this.onOpenAtRect,
+    this.initialIndex, this.indexLoader});
   final List<Artwork> artworks;
   final void Function(Artwork, List<Artwork>) onOpen;
   final void Function(Artwork, Rect, List<Artwork>) onOpenAtRect;
   /// Test-only injection; production builds always load the source-pixel index.
   @visibleForTesting
   final PaletteIndex? initialIndex;
+  /// Allows deterministic widget tests of pending first-visit indexing.
+  @visibleForTesting
+  final Future<PaletteIndex> Function(
+      List<Artwork>, void Function(int, int))? indexLoader;
   @override
   State<PaletteCanvasScreen> createState() => _PaletteCanvasScreenState();
 }
@@ -120,13 +125,16 @@ class _PaletteCanvasScreenState extends State<PaletteCanvasScreen> {
       _total = 0;
     });
     try {
-      final index = await PaletteIndex.build(widget.artworks,
-        onProgress: (done,total) {
-          if (!mounted) return;
-          if (done == total || done % 50 == 0) {
-            setState(() { _done=done; _total=total; });
-          }
-        });
+      void reportProgress(int done, int total) {
+        if (!mounted) return;
+        if (done == total || done % 50 == 0) {
+          setState(() { _done=done; _total=total; });
+        }
+      }
+      final index = widget.indexLoader == null
+          ? await PaletteIndex.build(widget.artworks,
+              onProgress: reportProgress)
+          : await widget.indexLoader!(widget.artworks, reportProgress);
       if (!mounted) return;
       final applyRequested = _pendingApply;
       setState(() {
@@ -158,6 +166,11 @@ class _PaletteCanvasScreenState extends State<PaletteCanvasScreen> {
   }
 
   void _apply() {
+    if (_error != null && !_loading) {
+      setState(() => _pendingApply = true);
+      _loadIndex();
+      return;
+    }
     if (_loading || _index == null) {
       setState(() => _pendingApply = true);
       return;
@@ -292,11 +305,13 @@ class _PaletteCanvasScreenState extends State<PaletteCanvasScreen> {
         const SizedBox(height:23),
         Text(t(14).toUpperCase(),style:const TextStyle(color:Color(0xFFE4BF91))),
         const SizedBox(height:9),
-        for(final palette in _presets) Padding(
+        for(var i=0;i<_presets.length;i++) Padding(
           padding:const EdgeInsets.only(bottom:7),
-          child:InkWell(onTap:()=>_selectPalette(palette),
+          child:InkWell(
+            key: ValueKey('artdrift-palette-preset-$i'),
+            onTap:()=>_selectPalette(_presets[i]),
             child:Row(children:[
-              for(final c in palette)
+              for(final c in _presets[i])
                 Expanded(child:Container(height:30,color:Color(0xFF000000|c))),
               const SizedBox(width:10),
               const Icon(Icons.chevron_right,color:Colors.white54),
@@ -321,11 +336,12 @@ class _PaletteCanvasScreenState extends State<PaletteCanvasScreen> {
           Text(t(12),style:const TextStyle(color:Color(0xFFE4BF91))),
           const SizedBox(height:9),
           SizedBox(height:50,child:ListView(scrollDirection:Axis.horizontal,children:[
-            for(final palette in _saved) InkWell(
-              onTap:()=>_selectPalette(palette),
+            for(var i=0;i<_saved.length;i++) InkWell(
+              key: ValueKey('artdrift-palette-saved-$i'),
+              onTap:()=>_selectPalette(_saved[i]),
               child:Padding(padding:const EdgeInsets.only(right:10),
                 child:Row(children:[
-                  for(final c in palette)
+                  for(final c in _saved[i])
                     Container(width:18,height:36,color:Color(0xFF000000|c)),
                 ]))),
           ])),
