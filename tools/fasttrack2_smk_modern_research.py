@@ -5,6 +5,7 @@ SMK offers public_domain and per-item rights URI. Require both; an image
 presence flag alone does not grant rights. Keep unknown schemas in HOLD.
 """
 import json
+import re
 from pathlib import Path
 from urllib.parse import urlencode, urlsplit
 from urllib.request import Request, urlopen
@@ -13,9 +14,17 @@ OUT = Path("data/research/fasttrack2/smk_modern_candidates_20261129.json")
 BASE = "https://api.smk.dk/api/v1/art/search/"
 LEGAL = {"https://creativecommons.org/publicdomain/mark/1.0/",
          "https://creativecommons.org/publicdomain/zero/1.0/"}
-TERMS = ("modern", "landscape", "colour", "abstract", "portrait", "flower",
-         "nature", "city", "Copenhagen", "painting")
-MAX_RETURN = 100
+OFFSETS = tuple(range(0, 3600, 200))
+MAX_RETURN = 200
+MIN_YEAR = 1850
+def period(row):
+    # Source may encode the date as a scalar or a structured start/end.
+    for field in ("production_date", "production_year", "date", "dating"):
+        value = row.get(field)
+        raw = json.dumps(value, ensure_ascii=False) if isinstance(value, (dict,list)) else str(value or "")
+        years = [int(y) for y in re.findall(r"(?<!\d)(1[5-9]\d\d|20[0-2]\d)(?!\d)", raw)]
+        if years: return min(years)
+    return 0
 
 def recognized_rights(row):
     return (row.get("public_domain") is True and
@@ -32,11 +41,11 @@ def valid_image(url):
 def collect():
     records = {}
     lanes = []
-    for term in TERMS:
+    example = None
+    for offset in OFFSETS:
         url = BASE + "?" + urlencode({
-            "keys": "*", "offset": "0", "rows": str(MAX_RETURN),
-            "q": term,
-            "filters": "[public_domain:true]",
+            "keys": "*", "offset": str(offset), "rows": str(MAX_RETURN),
+            "filters": "[public_domain:true],[has_image:true]",
         })
         try:
             with urlopen(Request(url, headers={
@@ -49,7 +58,12 @@ def collect():
             if not isinstance(found,list): raise ValueError("Unexpected SMK schema")
             eligible=0
             for row in found:
-                if not isinstance(row,dict) or not recognized_rights(row):
+                if not isinstance(row,dict): continue
+                if example is None:
+                    example = {"keys": sorted(row.keys()),
+                               "date_fields": {key:row.get(key) for key in
+                                              ("production_date","production_year","date","dating")}}
+                if not recognized_rights(row) or period(row) < MIN_YEAR:
                     continue
                 image = row.get("image_native") or row.get("image_iiif") or row.get("image_thumbnail")
                 if not valid_image(image): continue
@@ -62,15 +76,17 @@ def collect():
                     "source_rights_uri":row["rights"],
                     "public_domain":True,
                     "image_source_url":image,
+                    "date_estimate":period(row),
                     "publication_status":"RESEARCH_ONLY"}
                 eligible+=1
-            lanes.append({"q":term,"fetched":len(found),"eligible":eligible})
+            lanes.append({"offset":offset,"fetched":len(found),"eligible":eligible})
         except Exception as error:
-            lanes.append({"q":term,"error":str(error)[:160]})
+            lanes.append({"offset":offset,"error":str(error)[:160]})
     payload={"schema_version":1,"museum":"SMK National Gallery of Denmark",
              "policy":"https://www.smk.dk/article/smk-api/",
              "status":"RESEARCH_ONLY","source_lanes":lanes,
-             "candidate_count":len(records),"records":list(records.values())}
+             "candidate_count":len(records),"records":list(records.values()),
+             "sample_schema":example}
     OUT.parent.mkdir(parents=True,exist_ok=True)
     OUT.write_text(json.dumps(payload,indent=2)+"\n")
     print("SMK_MODERN_SOURCE_PROBE",json.dumps({
