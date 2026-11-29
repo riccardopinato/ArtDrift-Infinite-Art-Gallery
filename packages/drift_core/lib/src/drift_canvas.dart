@@ -600,7 +600,10 @@ class _DriftCanvasState<T> extends State<DriftCanvas<T>>
                       child: ClipRect(
                         child: AnimatedScale(
                           key: ValueKey('drift-motion-${tile.key}'),
-                          scale: !reducedMotion && _focusedTileKey == tile.key
+                          // Preserve every edge of source-proportioned art.
+                          // Legacy photo canvas retains its original hover zoom.
+                          scale: widget.itemAspects == null &&
+                              !reducedMotion && _focusedTileKey == tile.key
                               ? 1.12 : 1.0,
                           duration: reducedMotion ? Duration.zero :
                               const Duration(milliseconds: 220),
