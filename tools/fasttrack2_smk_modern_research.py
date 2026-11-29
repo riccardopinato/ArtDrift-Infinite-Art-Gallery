@@ -89,6 +89,9 @@ def collect():
              "sample_schema":example}
     OUT.parent.mkdir(parents=True,exist_ok=True)
     OUT.write_text(json.dumps(payload,indent=2)+"\n")
+    packed=json.dumps(payload,separators=(",",":"),ensure_ascii=True)
+    for index,start in enumerate(range(0,len(packed),8000)):
+        print(f"ARTDRIFT_SMK_RESEARCH_CHUNK:{index:05}:{packed[start:start+8000]}",flush=True)
     print("SMK_MODERN_SOURCE_PROBE",json.dumps({
         "candidates":len(records),"lanes":lanes}),flush=True)
 if __name__=="__main__":collect()
