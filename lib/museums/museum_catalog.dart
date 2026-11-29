@@ -20,6 +20,8 @@ class MuseumCatalog {
       'assets/museums/catalog_fasttrack_cleveland_20261129_001.json',
       'assets/museums/catalog_fasttrack_cleveland_20261129_002.json',
       'assets/museums/catalog_fasttrack_cleveland_20261129_003.json',
+      // Fast Track 2.0 wave 4, rights-gated AIC public-domain IIIF paintings.
+      'assets/museums/catalog_fasttrack_aic_20261129_004.json',
       // Intentionally empty until per-image provenance and rights approval.
       'assets/museums/catalog_curated_commons.json',
       // Official NGA image records: only visible with explicit release flag.
