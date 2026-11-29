@@ -1,0 +1,32 @@
+name: Art Drift MoMA rights-first candidate gate
+on:
+  pull_request:
+    paths:
+      - 'data/moma/**'
+      - 'tools/test_moma_wave1_rights.py'
+      - 'docs/ARTDRIFT_MOMA_RESUME_RIGHTS_WAVE1_20261129.md'
+      - '.github/workflows/art-moma-rights-wave1.yml'
+permissions:
+  contents: read
+jobs:
+  rights-candidate-gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate source-only MoMA shortlist and hold boundary
+        run: python3 -m unittest tools/test_moma_wave1_rights.py -v
+      - name: Assert no published MoMA files or remote side effects
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          file = Path('data/moma/rights_wave1_20261129.json')
+          d = json.loads(file.read_text(encoding='utf-8'))
+          assert d['publication_default'] == 'HOLD'
+          assert d['status_summary']['new_images_published'] == 0
+          assert all(r['publication_status'] == 'HOLD' and
+                     not r['image_bytes_published']
+                     for r in d['candidates'])
+          print('MOMA_RIGHTS_STAGE_ONLY_PASS', len(d['candidates']))
+          PY
