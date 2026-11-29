@@ -1,13 +1,13 @@
-name: Art Drift Fast Track 2.0 — Cleveland next 100 CC0
+name: Art Drift Fast Track 2.0 — Chicago next 100 public domain
 on:
   pull_request:
     branches:
       - feat/artdrift-fasttrack2-cleveland-300-20261129
       - main
     paths:
-      - 'tools/artdrift_fasttrack2_cleveland_wave4.py'
-      - 'assets/museums/catalog_fasttrack_cleveland_20261129_004.json'
-      - 'data/fasttrack2/cleveland_20261129_wave4_manifest.json'
+      - 'tools/artdrift_fasttrack2_artic_wave4.py'
+      - 'assets/museums/catalog_fasttrack_aic_20261129_004.json'
+      - 'data/fasttrack2/aic_20261129_wave4_manifest.json'
       - '.github/workflows/artdrift-fasttrack-wave4.yml'
   workflow_dispatch:
 permissions:
@@ -22,10 +22,10 @@ jobs:
         run: |
           python3 -m unittest tools/test_artdrift_fasttrack2_cleveland.py -v
           python3 tools/artdrift_fasttrack2_cleveland.py --verify
-      - name: Discover next 100 distinct paintings or verify committed wave
+      - name: Discover 100 distinct Chicago public-domain paintings or verify committed wave
         run: |
-          if [ -f assets/museums/catalog_fasttrack_cleveland_20261129_004.json ]; then
-            python3 tools/artdrift_fasttrack2_cleveland_wave4.py --verify
+          if [ -f assets/museums/catalog_fasttrack_aic_20261129_004.json ]; then
+            python3 tools/artdrift_fasttrack2_artic_wave4.py --verify
           else
-            python3 tools/artdrift_fasttrack2_cleveland_wave4.py --collect --emit
+            python3 tools/artdrift_fasttrack2_artic_wave4.py --collect --emit
           fi
