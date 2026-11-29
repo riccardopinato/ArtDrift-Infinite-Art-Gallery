@@ -15,6 +15,14 @@ import '../ui/parchment.dart';
 /// Art-only museum interaction adapter.
 /// Artwork/source identity and camera remain owned by canonical Drift Core.
 class InfiniteGallery extends StatefulWidget {
+  /// At desktop widths around 1760dp this yields about six paintings across,
+  /// instead of eight to ten. Phones retain the existing 208dp geometry.
+  @visibleForTesting
+  static double masonryTileWidth(double viewportWidth) =>
+      viewportWidth >= 1024
+          ? 288.0
+          : AspectMasonryWorld.columnWidth;
+
   const InfiniteGallery({
     super.key,
     required this.artworks,
@@ -165,6 +173,17 @@ class _InfiniteGalleryState extends State<InfiniteGallery> {
       final tile = _inspectedTile;
       final maxW = constraints.maxWidth;
       final maxH = constraints.maxHeight;
+      final tileWidth = InfiniteGallery.masonryTileWidth(maxW);
+      final isDesktopLayout =
+          tileWidth > AspectMasonryWorld.columnWidth;
+      // Changing the physical width of a masonry column changes world
+      // coordinates. Never restore an old desktop camera into mobile or
+      // vice versa. Preserve existing mobile home/palette camera history.
+      final cameraKey = isDesktopLayout
+          ? '${widget.cameraKey}.desktop-288.v1'
+          : widget.cameraKey.startsWith('artdrift.collection.')
+              ? '${widget.cameraKey}.mobile-masonry.v1'
+              : widget.cameraKey;
       final plaqueWidth = math.max(140.0, math.min(286.0, maxW - 24.0));
       final x = tile == null ? 12.0 : (tile.center.dx - plaqueWidth / 2)
           .clamp(12.0, math.max(12.0, maxW - plaqueWidth - 12.0))
@@ -178,8 +197,10 @@ class _InfiniteGalleryState extends State<InfiniteGallery> {
 
       return Stack(fit: StackFit.expand, children: [
         DriftCanvas<Artwork>(
+          key: ValueKey(cameraKey),
           items: widget.artworks,
           itemAspects: _itemAspects,
+          masonryColumnWidth: tileWidth,
           onOpen: widget.onOpen,
           onOpenAtRect: (art, localRect) {
             _hidePlaque();
@@ -200,7 +221,7 @@ class _InfiniteGalleryState extends State<InfiniteGallery> {
           initialWorldCenter: widget.initialWorldCenter,
           tileBuilder: (context, art, zoom) => _tileImage(art, zoom),
           prefetchItem: ArtThumbnailPrefetch.instance.warm,
-          cameraKey: widget.cameraKey,
+          cameraKey: cameraKey,
           compactBrand: 'A∞',
           fullBrand: 'artdrift  ∞',
           hintText: 'Trascina per esplorare  ·  Tocca un’opera',
