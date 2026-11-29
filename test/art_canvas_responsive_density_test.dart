@@ -1,3 +1,4 @@
+import 'dart:ui' show Rect;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:drift_core/drift_core.dart';
 import 'package:artdrift/canvas/infinite_gallery.dart';
