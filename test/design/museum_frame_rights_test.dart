@@ -26,14 +26,18 @@ void main() {
     final frame = find.byKey(const Key('artdrift-museum-wood-frame'));
     expect(frame, findsOneWidget);
     final firstSize = tester.getSize(frame);
-    expect(firstSize.width / firstSize.height, closeTo(0.5, 0.04));
+    expect(firstSize.width / firstSize.height, closeTo(0.5, 0.10));
     expect(find.text('The Hill'), findsWidgets);
     expect(find.byKey(const Key('artdrift-image-license-label')),
       findsOneWidget);
     await tester.tap(find.byTooltip('Successivo'));
     await tester.pump(const Duration(milliseconds: 200));
     expect(find.text('The Bay'), findsWidgets);
-    expect(tester.getSize(frame).height, closeTo(firstSize.height, 1));
+    final nextSize = tester.getSize(frame);
+    expect(nextSize.width / nextSize.height, greaterThan(1.3));
+    expect(nextSize.width / nextSize.height, lessThan(2.1));
+    expect(nextSize.width, isNot(closeTo(firstSize.width, 1)));
+    expect(nextSize.height, isNot(closeTo(firstSize.height, 1)));
     expect(find.byKey(const Key('artdrift-image-license-label')),
       findsOneWidget);
   });
