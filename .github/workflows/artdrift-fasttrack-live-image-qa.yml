@@ -1,0 +1,18 @@
+name: Art Drift Fast Track — live CC0 image endpoint QA
+on:
+  pull_request:
+    paths:
+      - 'assets/museums/catalog_fasttrack_cleveland_20261129_*.json'
+      - 'tools/fasttrack_cleveland_live_image_qa.py'
+      - '.github/workflows/artdrift-fasttrack-live-image-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify-cma-cdn:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify genuine CDN web and print JPEG response bytes
+        run: python3 tools/fasttrack_cleveland_live_image_qa.py
