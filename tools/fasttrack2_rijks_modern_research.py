@@ -16,7 +16,7 @@ def collect():
     lanes=[]
     for query in QUERIES:
         url=BASE+"?"+urlencode({"type":"painting","imageAvailable":"true",
-                                 "q":query,"pageSize":"100"})
+                                 "description":query, "creationDate":"19??"})
         try:
             with urlopen(Request(url,headers={
                 "User-Agent":"ArtDriftMuseumResearch/2.0",
