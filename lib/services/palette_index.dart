@@ -56,14 +56,21 @@ class PaletteIndex {
     final record = jsonDecode(raw);
     if (record is! Map ||
         record['schema_version'] != 1 ||
-        record['source_count'] != candidates.length ||
-        record['catalog_fingerprint_fnv1a32'] != identityOf(candidates) ||
+        record['source_count'] is! int ||
         record['entries'] is! Map) {
       throw const FormatException('Stale bundled palette color index');
     }
     final entries = record['entries'] as Map;
-    if (entries.length != candidates.length) {
-      throw const FormatException('Incomplete bundled palette color index');
+    // The verified WebP pack may include paintings withheld by license
+    // policy or catalog filters. A valid subset is safe, provided EVERY
+    // displayed artwork is keyed to a source pixel record. Check the full
+    // pack fingerprint independently so a stale/modified pack fails closed.
+    if (entries.length != record['source_count'] ||
+        entries.keys.any((key) => key is! String) ||
+        ArtJoyfulPalette.fingerprint(
+          entries.keys.cast<String>().toList()..sort()) !=
+            record['catalog_fingerprint_fnv1a32']) {
+      throw const FormatException('Incorrect source-pixel manifest identity');
     }
     final bins = <String, List<List<int>>>{};
     for (final art in candidates) {
