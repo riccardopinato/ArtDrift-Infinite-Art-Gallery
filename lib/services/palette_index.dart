@@ -30,7 +30,8 @@ class PaletteIndex {
   final Map<String, List<List<int>>> _bins;
 
   static const _cacheKey = 'artdrift.palette.pixel-index.v1';
-  static const _schema = 1;
+  static const _schema = 2;
+  static const _pixelCountMarker = 32768;
 
   static List<Artwork> indexedCandidates(List<Artwork> catalog) =>
       catalog.where((a) => a.displayable &&
@@ -62,7 +63,7 @@ class PaletteIndex {
           if (packed is List && packed.every((x) =>
               x is List && x.length == 2 &&
               x[0] is int && x[1] is int &&
-              x[0] >= 0 && x[0] < 32768 && x[1] >= 0)) {
+              x[0] >= 0 && x[0] <= _pixelCountMarker && x[1] >= 0)) {
             bins[art.catalogKey] = packed.map((x) =>
                 <int>[x[0] as int, x[1] as int]).toList(growable: false);
           }
@@ -138,7 +139,11 @@ class PaletteIndex {
         final top = hist.entries.toList()
           ..sort((a, b) => b.value != a.value
               ? b.value.compareTo(a.value) : a.key.compareTo(b.key));
-        return top.take(20).map((e) => [e.key, e.value]).toList(growable: false);
+        final sampledPixels = hist.values.fold<int>(0, (a, b) => a + b);
+        return <List<int>>[
+          [_pixelCountMarker, sampledPixels],
+          ...top.take(20).map((e) => <int>[e.key, e.value]),
+        ];
       } finally {
         frame.image.dispose();
       }
@@ -165,11 +170,16 @@ class PaletteIndex {
     for (final art in source) {
       final histogram = _bins[art.catalogKey];
       if (histogram == null || histogram.isEmpty) continue;
-      final total = histogram.fold<int>(0, (v, e) => v + e[1]);
+      // A sentinel stores the number of ALL sampled opaque pixels. Without
+      // it, a top-20-only denominator would exaggerate minority colors.
+      final total = histogram.first[0] == _pixelCountMarker
+          ? histogram.first[1]
+          : histogram.fold<int>(0, (v, e) => v + e[1]);
       if (total == 0) continue;
       final shares = List<double>.filled(targets.length, 0);
       for (final bin in histogram) {
         final id = bin[0];
+        if (id == _pixelCountMarker) continue;
         final sample = _oklab(
           (((id >> 10) & 31) << 3) + 4,
           (((id >> 5) & 31) << 3) + 4,
