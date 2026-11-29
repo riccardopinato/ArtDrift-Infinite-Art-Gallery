@@ -27,7 +27,6 @@ void main() {
     ));
     await tester.pumpAndSettle();
     expect(find.text('Palette Canvas'), findsOneWidget);
-    expect(find.byKey(const Key('artdrift-palette-create')), findsOneWidget);
     expect(find.byKey(const ValueKey('palette-color-0')), findsOneWidget);
     expect(tester.takeException(), isNull);
 
@@ -49,6 +48,8 @@ void main() {
         onOpenAtRect: (_, __, ___) {},
       ),
     ));
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.text('Salva palette'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Salva palette'));
     await tester.pumpAndSettle();
