@@ -1,3 +1,4 @@
+import 'support/fasttrack_counts.dart';
 import 'dart:convert';
 import 'package:artdrift/services/art_joyful_palette.dart';
 import 'package:artdrift/services/art_offline_thumbnail_index.dart';
@@ -12,7 +13,7 @@ void main() {
     await ArtOfflineThumbnailIndex.instance.initialize();
     final source = CatalogService(); addTearDown(source.close);
     final catalog = await source.load();
-    expect(catalog.length, 4500);
+    expect(catalog.length, 4500+fastTrackClevelandCount);
     final scores = await ArtJoyfulPalette.load(catalog);
     expect(scores.length, 4500);
     expect(scores.containsKey(catalog.first.catalogKey), true);
