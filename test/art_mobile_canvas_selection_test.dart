@@ -76,4 +76,32 @@ void main() {
     expect(prefs.getDouble('artdrift.camera.y'), -417.0);
   });
 
+  test('old camera without ID playlist ignores new remote CC0 museum wave',
+      () async {
+    SharedPreferences.setMockInitialValues({
+      'artdrift.camera.x': 1930.0,
+      'artdrift.camera.y': -525.0,
+    });
+    final old = List.generate(400, (i) => _painting(i + 1));
+    final newlyAcquired = List.generate(300, (i) => Artwork(
+      id: 20500000 + i, title: 'Official painting', artist: 'Museum',
+      date: '', imageId: '', publicDomain: true,
+      artworkType: 'Painting', museumSource: 'cleveland',
+      sourceIdentity: 'cleveland:${500000 + i}',
+      rightsLicense: 'CC0',
+      remotePreviewUrl:
+          'https://openaccess-cdn.clevelandart.org/image.jpg',
+    ));
+    final selection = await ArtMobileCanvasSelection.select([
+      ...old, ...newlyAcquired,
+    ], initialColorPlaylist: old.reversed.take(320).toList());
+    expect(selection.map((w) => w.catalogKey).toList(),
+      old.map((w) => w.catalogKey).toList());
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getStringList(ArtMobileCanvasSelection.preferenceKey),
+      old.map((w) => w.catalogKey).toList());
+    expect(prefs.getDouble('artdrift.camera.x'), 1930.0);
+    expect(prefs.getDouble('artdrift.camera.y'), -525.0);
+  });
+
 }
