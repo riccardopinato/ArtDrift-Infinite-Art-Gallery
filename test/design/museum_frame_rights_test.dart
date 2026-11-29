@@ -47,8 +47,9 @@ void main() {
       (tester) async {
     await ArtworkAspectIndex.instance.initialize();
     const wrongMuseumMetadata = Artwork(
-      id: 100191, title: 'Source-accurate picture',
-      artist: 'Museum', date: '', imageId: '', publicDomain: true,
+      id: 10010068, title: 'Source-accurate picture',
+      artist: 'Museum', date: '', imageId: '', museumSource: 'met',
+      publicDomain: true,
       imageWidth: 200, imageHeight: 800, // Intentionally wrong.
     );
     await tester.pumpWidget(MaterialApp(
@@ -62,7 +63,7 @@ void main() {
         find.byKey(const Key('artdrift-museum-wood-frame')));
     final interiorRatio = (frame.width - MuseumWoodFrame.totalInlay) /
         (frame.height - MuseumWoodFrame.totalInlay);
-    expect(interiorRatio, closeTo(200 / 139, .002));
+    expect(interiorRatio, closeTo(202 / 256, .002));
     expect(interiorRatio, isNot(closeTo(.25, .02)));
   });
 
