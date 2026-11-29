@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:drift_core/drift_core.dart';
 
@@ -97,6 +98,23 @@ class _InfiniteGalleryState extends State<InfiniteGallery> {
         ),
       );
     }
+    // Reconciled museum WebPs are hosted on the app's own origin. Render
+    // these first, avoiding cross-origin HTML images for normal canvas zoom.
+    final sameOriginPreview = ArtOfflineThumbnailIndex.instance.urlFor(art);
+    if (kIsWeb && sameOriginPreview != null) {
+      return Image.network(
+        sameOriginPreview,
+        fit: BoxFit.contain,
+        filterQuality: FilterQuality.medium,
+        gaplessPlayback: true,
+        webHtmlElementStrategy: WebHtmlElementStrategy.never,
+        errorBuilder: (_, __, ___) => const ColoredBox(
+          color: Color(0xFF24232A),
+          child: Center(child: Icon(Icons.image_not_supported_outlined,
+              color: Colors.white30, size: 22)),
+        ),
+      );
+    }
     // Do not substitute another painting when a museum refuses an image.
     return ColoredBox(
       color: const Color(0xFF24232A),
@@ -125,7 +143,8 @@ class _InfiniteGalleryState extends State<InfiniteGallery> {
     // Real bundled WebP previews show on the very first frame even offline.
     // Zooming in opts into a higher-detail remote IIIF rendition only then.
     if (zoom <= 1.65 && (art.hasBundledPreview ||
-        ArtOfflineThumbnailIndex.instance.assetFor(art) != null)) {
+        ArtOfflineThumbnailIndex.instance.assetFor(art) != null ||
+        (kIsWeb && ArtOfflineThumbnailIndex.instance.urlFor(art) != null))) {
       return _preview(art);
     }
     return ArtRemoteImage(
