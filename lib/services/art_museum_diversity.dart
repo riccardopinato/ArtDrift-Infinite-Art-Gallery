@@ -19,8 +19,9 @@ abstract final class ArtMuseumDiversity {
     final pools = <String, List<Artwork>>{};
     final seen = <String>{};
     for (final art in catalog) {
-      if (!art.displayable || !seen.add(art.catalogKey)) continue;
-      if (!(hasPreview?.call(art) ?? art.hasBundledPreview)) continue;
+      if (!art.displayable ||
+          !(hasPreview?.call(art) ?? art.hasBundledPreview) ||
+          !seen.add(art.catalogKey)) continue;
       final museum = art.displayedMuseum.trim();
       if (museum.isEmpty) continue;
       final pool = pools.putIfAbsent(museum, () => <Artwork>[]);
