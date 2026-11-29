@@ -45,6 +45,9 @@ def collect():
             "identifiers":sorted(found)}
     OUT.parent.mkdir(parents=True,exist_ok=True)
     OUT.write_text(json.dumps(result,indent=2)+"\n")
+    packed=json.dumps(result,separators=(",",":"),ensure_ascii=True)
+    for index,start in enumerate(range(0,len(packed),8000)):
+        print(f"ARTDRIFT_RIJKS_RESEARCH_CHUNK:{index:05}:{packed[start:start+8000]}",flush=True)
     print("RIJKS_LINKED_ART_SOURCE_PROBE",json.dumps({
         "source_ids":len(found),"lanes":lanes}),flush=True)
 if __name__=="__main__":collect()
