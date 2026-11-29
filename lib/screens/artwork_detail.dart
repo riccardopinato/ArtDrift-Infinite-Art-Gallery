@@ -7,6 +7,7 @@ import '../models/artwork.dart';
 import '../ui/art_remote_image.dart';
 import '../ui/artwork_preview_image.dart';
 import '../services/wallpaper.dart';
+import '../services/artwork_aspect_index.dart';
 import '../ui/museum_wood_frame.dart';
 
 /// Full-screen viewer inspired by the reference interaction, with our own UI,
@@ -38,7 +39,8 @@ class _ArtworkDetailState extends State<ArtworkDetail> {
 
   // Frame proportions follow the currently displayed artwork. The old
   // opening-artwork ratio left large empty areas on next/previous paintings.
-  double get _museumFrameAspect => art.naturalAspectRatio;
+  double get _museumFrameAspect =>
+      ArtworkAspectIndex.instance.forArtwork(art);
 
   Artwork get art => widget.artworks[_index];
   void _next(int direction) {
@@ -163,7 +165,7 @@ class _ArtworkDetailState extends State<ArtworkDetail> {
           final ratio = _museumFrameAspect;
           // Reserve the fixed wood inlay: fit the visible original painting
           // instead of fitting the outer frame and leaving blank interior.
-          const inlay = 36.0;
+          const inlay = MuseumWoodFrame.totalInlay;
           final imageH = math.max(1.0, math.min(maxH - inlay, (maxW - inlay) / ratio));
           final frameH = imageH + inlay;
           final frameW = imageH * ratio + inlay;
