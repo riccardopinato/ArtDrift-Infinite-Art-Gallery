@@ -73,15 +73,19 @@ class PaletteIndex {
       // Invalid or stale caches must never yield a misidentified painting.
     }
     var processed = bins.length;
+    var consecutiveFailures = 0;
     onProgress?.call(processed, candidates.length);
     for (final art in candidates) {
       if (bins.containsKey(art.catalogKey)) continue;
       try {
         final bytes = await _imageBytes(art);
         bins[art.catalogKey] = await _sample(bytes);
+        consecutiveFailures = 0;
       } catch (_) {
-        // Images failing to decode remain absent from matching results.
-        bins[art.catalogKey] = const [];
+        // Do not permanently cache missing thumbnails: a later online
+        // visit may recover an existing, licensed same-origin preview.
+        consecutiveFailures++;
+        if (kIsWeb && consecutiveFailures >= 12) break;
       }
       processed++;
       if (processed % 50 == 0) {
@@ -90,6 +94,9 @@ class PaletteIndex {
       onProgress?.call(processed, candidates.length);
     }
     await _save(prefs, identity, candidates.length, bins);
+    if (bins.isEmpty && candidates.isNotEmpty) {
+      throw const FormatException('No local image previews could be indexed');
+    }
     return PaletteIndex._(identity, Map.unmodifiable(bins));
   }
 
