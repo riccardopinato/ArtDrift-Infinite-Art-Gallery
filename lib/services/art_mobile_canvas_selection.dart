@@ -49,8 +49,12 @@ class ArtMobileCanvasSelection {
       // acquired 300 Cleveland remote paintings must never enter the legacy
       // modulo-based world map, or almost every saved tile is remapped.
       final legacyWorks = catalog.where((art) =>
-          !(art.museumSource == 'cleveland' &&
-              art.sourceIdentity.startsWith('cleveland:')))
+          !((art.museumSource == 'cleveland' &&
+              art.sourceIdentity.startsWith('cleveland:')) ||
+              (art.museumSource == 'aic' &&
+              art.sourceIdentity.startsWith('aic:') &&
+              art.rightsEvidenceUrl.startsWith(
+                  'https://api.artic.edu/api/v1/artworks/'))))
           .toList(growable: false);
       await prefs.setStringList(preferenceKey,
           legacyWorks.map((art) => art.catalogKey).toList(growable: false));

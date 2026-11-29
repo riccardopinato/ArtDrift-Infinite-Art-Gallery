@@ -29,6 +29,23 @@ class FastTrackCanvasScreen extends StatelessWidget {
     'pt': 'Novidades · 300 pinturas',
   };
 
+  static const _aicTitles = <String, String>{
+    'it': 'Novità · 100 dipinti', 'en': 'New · 100 paintings',
+    'fr': 'Nouveautés · 100 peintures',
+    'es': 'Novedades · 100 pinturas',
+    'de': 'Neu · 100 Gemälde',
+    'pt': 'Novidades · 100 pinturas',
+  };
+
+  static const _aicSubtitles = <String, String>{
+    'it': 'Art Institute of Chicago · Pubblico dominio',
+    'en': 'Art Institute of Chicago · Public-domain images',
+    'fr': 'Art Institute of Chicago · Images du domaine public',
+    'es': 'Art Institute of Chicago · Dominio público',
+    'de': 'Art Institute of Chicago · Gemeinfrei',
+    'pt': 'Art Institute of Chicago · Domínio público',
+  };
+
   static const _subtitles = <String, String>{
     'it': 'Cleveland Museum of Art · Immagini CC0',
     'en': 'Cleveland Museum of Art · CC0 images',
@@ -41,11 +58,18 @@ class FastTrackCanvasScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final language = ArtDriftLocale.current.value;
+    final aicCollection = artworks.isNotEmpty &&
+        artworks.every((art) => art.museumSource == 'aic' &&
+            art.sourceIdentity.startsWith('aic:') &&
+            art.rightsEvidenceUrl.startsWith(
+                'https://api.artic.edu/api/v1/artworks/'));
     return Scaffold(
       body: Stack(fit: StackFit.expand, children: [
         InfiniteGallery(
           artworks: artworks,
-          cameraKey: 'artdrift.fasttrack2.cleveland.20261129.camera',
+          cameraKey: aicCollection
+              ? 'artdrift.fasttrack2.aic.wave4.20261129.camera'
+              : 'artdrift.fasttrack2.cleveland.20261129.camera',
           onOpen: (art) => onOpen(art, artworks),
           onOpenAtRect: onOpenAtRect == null ? null
               : (art, rect) => onOpenAtRect!(art, rect, artworks),
@@ -66,7 +90,9 @@ class FastTrackCanvasScreen extends StatelessWidget {
                     color: const Color(0xE51B1B22),
                     borderRadius: BorderRadius.circular(12),
                     child: IconButton(
-                      key: const Key('artdrift-fasttrack-300-back'),
+                      key: Key(aicCollection
+                          ? 'artdrift-fasttrack-100-back'
+                          : 'artdrift-fasttrack-300-back'),
                       tooltip: MaterialLocalizations.of(context)
                           .backButtonTooltip,
                       onPressed: () => Navigator.pop(context),
@@ -86,14 +112,16 @@ class FastTrackCanvasScreen extends StatelessWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(_titles[language] ?? _titles['en']!,
+                          Text((aicCollection ? _aicTitles : _titles)[language] ??
+                              (aicCollection ? _aicTitles : _titles)['en']!,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
                               color: Colors.white, fontSize: 14,
                               fontWeight: FontWeight.w600)),
                           const SizedBox(height: 3),
-                          Text(_subtitles[language] ?? _subtitles['en']!,
+                          Text((aicCollection ? _aicSubtitles : _subtitles)[language] ??
+                              (aicCollection ? _aicSubtitles : _subtitles)['en']!,
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(

@@ -15,6 +15,7 @@ Future<Artwork?> showArtSearchSheet(BuildContext context,
       void Function(ArtCollection)? onOpenCollection,
       VoidCallback? onOpenDoppleganger,
       VoidCallback? onOpenFastTrack,
+      VoidCallback? onOpenFastTrackAic,
       List<Artwork>? collectionCatalog,
     }) =>
     showModalBottomSheet<Artwork>(
@@ -26,6 +27,7 @@ Future<Artwork?> showArtSearchSheet(BuildContext context,
         onOpenCollection: onOpenCollection,
         onOpenDoppleganger: onOpenDoppleganger,
         onOpenFastTrack: onOpenFastTrack,
+        onOpenFastTrackAic: onOpenFastTrackAic,
       ),
     );
 
@@ -36,12 +38,14 @@ class _SearchSheet extends StatefulWidget {
     this.onOpenCollection,
     this.onOpenDoppleganger,
     this.onOpenFastTrack,
+    this.onOpenFastTrackAic,
   });
   final List<Artwork> artworks;
   final List<Artwork> collectionCatalog;
   final void Function(ArtCollection)? onOpenCollection;
   final VoidCallback? onOpenDoppleganger;
   final VoidCallback? onOpenFastTrack;
+  final VoidCallback? onOpenFastTrackAic;
   @override
   State<_SearchSheet> createState() => _SearchSheetState();
 }
@@ -183,6 +187,8 @@ class _SearchSheetState extends State<_SearchSheet> {
                 _dopplegangerRow(),
               if (widget.onOpenFastTrack != null)
                 _fastTrackRow(),
+              if (widget.onOpenFastTrackAic != null)
+                _fastTrackAicRow(),
               if (_collections.isNotEmpty) ...[
                 _section(_collectionHeader()),
                 for (final collection in _collections)
@@ -305,6 +311,47 @@ class _SearchSheetState extends State<_SearchSheet> {
           onTap: () {
             Navigator.of(context).pop();
             widget.onOpenFastTrack?.call();
+          },
+        ),
+      ),
+    );
+  }
+
+  Widget _fastTrackAicRow() {
+    const titles = <String,String>{
+      'it':'Novità · 100 dipinti', 'en':'New · 100 paintings',
+      'fr':'Nouveautés · 100 peintures',
+      'es':'Novedades · 100 pinturas',
+      'de':'Neu · 100 Gemälde',
+      'pt':'Novidades · 100 pinturas',
+    };
+    const subtitles = <String,String>{
+      'it':'Art Institute of Chicago · opere di pubblico dominio',
+      'en':'Art Institute of Chicago · public-domain paintings',
+      'fr':'Art Institute of Chicago · peintures du domaine public',
+      'es':'Art Institute of Chicago · pinturas de dominio público',
+      'de':'Art Institute of Chicago · gemeinfreie Gemälde',
+      'pt':'Art Institute of Chicago · pinturas de domínio público',
+    };
+    final language = ArtDriftLocale.current.value;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: OrnateFrame(shadow: false, padding: EdgeInsets.zero,
+        child: ListTile(
+          key: const Key('artdrift-fasttrack-100-aic-entry'),
+          leading: const Icon(Icons.palette_outlined, color: ArtPaper.gold),
+          title: Text(titles[language] ?? titles['en']!,
+            style: const TextStyle(
+              color: ArtPaper.ink, fontFamily: 'serif', fontSize: 17,
+              fontWeight: FontWeight.w600)),
+          subtitle: Text(subtitles[language] ?? subtitles['en']!,
+            style: const TextStyle(
+                color: Color(0xFF785C3C), fontSize: 11)),
+          trailing: const Icon(Icons.open_in_new_rounded,
+              color: ArtPaper.gold, size: 18),
+          onTap: () {
+            Navigator.of(context).pop();
+            widget.onOpenFastTrackAic?.call();
           },
         ),
       ),

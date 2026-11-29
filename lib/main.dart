@@ -137,6 +137,26 @@ class _GalleryHomeState extends State<GalleryHome> {
     ));
   }
 
+  void _openFastTrackAic() {
+    if (!mounted) return;
+    final paintings = _artworks.where((art) =>
+      art.museumSource == 'aic' &&
+      art.sourceIdentity.startsWith('aic:') &&
+      art.rightsEvidenceUrl.startsWith(
+        'https://api.artic.edu/api/v1/artworks/') &&
+      art.publicDomain && art.artworkType == 'Painting')
+      .toList(growable:false);
+    if (paintings.length != 100) return;
+    Navigator.of(context).push(MaterialPageRoute<void>(
+      builder: (_) => FastTrackCanvasScreen(
+        artworks: paintings,
+        onOpen: _openArtworkInGroup,
+        onOpenAtRect: (art, rect, group) =>
+          _openArtworkInGroup(art, group, tileRect: rect),
+      ),
+    ));
+  }
+
   Future<void> _openSearch() async {
     final collectionArtworks = _artworks.where((art) =>
       art.hasBundledPreview || ArtOfflineThumbnailIndex.instance.has(art))
@@ -148,7 +168,14 @@ class _GalleryHomeState extends State<GalleryHome> {
       onOpenFastTrack: _artworks.where((art) =>
         art.museumSource == 'cleveland' &&
         art.sourceIdentity.startsWith('cleveland:') &&
-        art.rightsLicense == 'CC0').length == 300 ? _openFastTrack : null);
+        art.rightsLicense == 'CC0').length == 300 ? _openFastTrack : null,
+      onOpenFastTrackAic: _artworks.where((art) =>
+        art.museumSource == 'aic' &&
+        art.sourceIdentity.startsWith('aic:') &&
+        art.rightsEvidenceUrl.startsWith(
+            'https://api.artic.edu/api/v1/artworks/') &&
+        art.publicDomain && art.artworkType == 'Painting').length == 100
+          ? _openFastTrackAic : null);
     if (!mounted || selected == null) return;
     _open(selected);
   }

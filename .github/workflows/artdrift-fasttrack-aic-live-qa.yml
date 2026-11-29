@@ -1,0 +1,20 @@
+name: Art Drift Fast Track — AIC IIIF source image QA
+on:
+  pull_request:
+    branches:
+      - feat/artdrift-fasttrack2-cleveland-300-20261129
+      - main
+    paths:
+      - 'tools/fasttrack_artic_live_qa.py'
+      - 'assets/museums/catalog_fasttrack_aic_20261129_004.json'
+      - '.github/workflows/artdrift-fasttrack-aic-live-qa.yml'
+permissions:
+  contents: read
+jobs:
+  verify-aic-iiif:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch and verify 10 real AIC IIIF JPEG images sequentially
+        run: python3 tools/fasttrack_artic_live_qa.py
