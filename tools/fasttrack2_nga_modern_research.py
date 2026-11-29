@@ -152,8 +152,11 @@ def main():
             candidate_images[id_] = item
     by_artist = Counter()
     selected = []
+    # Fast Track 2.0 editorial priority: real post-war and 20th-century
+    # paintings first. 1850–1899 only backfills if licensed modern sources
+    # are insufficient. Do not select the earliest 100 by accident.
     for item in sorted(candidate_images.values(),
-                       key=lambda x: (x["period_sort_year"], x["source_identity"])):
+                       key=lambda x: (-x["period_sort_year"], x["source_identity"])):
         artist = item["artist_title"].lower()
         if by_artist[artist] >= MAX_ARTISTS:
             continue
