@@ -47,8 +47,10 @@ class ArtDriftToolbar extends StatelessWidget {
                       )),
                   )),
               ),
-              if (onWorldTour != null)
-                Positioned(left: 12, top: 5, child: Semantics(
+              // Compact phone shortcut sits between the canvas brand and
+              // central search. Wider screens keep this action in Search.
+              if (onWorldTour != null && w >= 320 && w < 460)
+                Positioned(left: 64, top: 5, child: Semantics(
                   key: const Key('artdrift-world-tour-control'),
                   button: true,
                   label: _worldTourTitles[language] ?? _worldTourTitles['en'],
