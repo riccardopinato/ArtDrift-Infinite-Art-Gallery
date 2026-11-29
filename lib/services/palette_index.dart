@@ -1,10 +1,12 @@
 import 'dart:convert';
 import 'dart:math' as math;
+import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:http/http.dart' as http;
 
 import '../models/artwork.dart';
 import 'art_offline_thumbnail_index.dart';
@@ -33,7 +35,7 @@ class PaletteIndex {
   static List<Artwork> indexedCandidates(List<Artwork> catalog) =>
       catalog.where((a) => a.displayable &&
           (a.hasBundledPreview ||
-              ArtOfflineThumbnailIndex.instance.assetFor(a) != null))
+              ArtOfflineThumbnailIndex.instance.has(a)))
           .toList(growable: false);
 
   static int identityOf(List<Artwork> candidates) {
@@ -69,22 +71,22 @@ class PaletteIndex {
     } catch (_) {
       // Invalid or stale caches must never yield a misidentified painting.
     }
-    onProgress?.call(bins.length, candidates.length);
+    var processed = bins.length;
+    onProgress?.call(processed, candidates.length);
     for (final art in candidates) {
       if (bins.containsKey(art.catalogKey)) continue;
-      final path = art.hasBundledPreview
-          ? art.bootstrapAsset
-          : ArtOfflineThumbnailIndex.instance.assetFor(art);
-      if (path == null) continue;
       try {
-        bins[art.catalogKey] = await _sample(path);
+        final bytes = await _imageBytes(art);
+        bins[art.catalogKey] = await _sample(bytes);
       } catch (_) {
-        // A missing/corrupt image is excluded rather than substituted.
+        // Images failing to decode remain absent from matching results.
+        bins[art.catalogKey] = const [];
       }
-      if (bins.length % 50 == 0) {
+      processed++;
+      if (processed % 50 == 0) {
         await _save(prefs, identity, candidates.length, bins);
       }
-      onProgress?.call(bins.length, candidates.length);
+      onProgress?.call(processed, candidates.length);
     }
     await _save(prefs, identity, candidates.length, bins);
     return PaletteIndex._(identity, Map.unmodifiable(bins));
@@ -98,10 +100,25 @@ class PaletteIndex {
     }));
   }
 
-  static Future<List<List<int>>> _sample(String path) async {
+  static Future<Uint8List> _imageBytes(Artwork art) async {
+    if (kIsWeb && !art.hasBundledPreview) {
+      final url = ArtOfflineThumbnailIndex.instance.urlFor(art);
+      if (url == null) throw const FormatException('No thumbnail');
+      final response = await http.get(Uri.parse(url)).timeout(
+        const Duration(seconds: 8));
+      if (response.statusCode != 200) throw const FormatException('Missing thumbnail');
+      return response.bodyBytes;
+    }
+    final path = art.hasBundledPreview ? art.bootstrapAsset :
+        ArtOfflineThumbnailIndex.instance.assetFor(art);
+    if (path == null) throw const FormatException('No bundled thumbnail');
     final bytes = await rootBundle.load(path);
+    return bytes.buffer.asUint8List(bytes.offsetInBytes, bytes.lengthInBytes);
+  }
+
+  static Future<List<List<int>>> _sample(Uint8List bytes) async {
     final codec = await ui.instantiateImageCodec(
-      bytes.buffer.asUint8List(bytes.offsetInBytes, bytes.lengthInBytes),
+      bytes,
       targetWidth: 32, targetHeight: 32,
     );
     try {
