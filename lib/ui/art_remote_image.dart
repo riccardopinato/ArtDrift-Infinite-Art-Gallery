@@ -90,7 +90,8 @@ class _ArtRemoteImageState extends State<ArtRemoteImage> {
           nativeAsset!,
           fit: widget.fit,
           cacheWidth: 240,
-          filterQuality: FilterQuality.low,
+          filterQuality: widget.width >= 800
+              ? FilterQuality.medium : FilterQuality.low,
           gaplessPlayback: true,
           errorBuilder: (context, error, stack) => onError(),
         );
