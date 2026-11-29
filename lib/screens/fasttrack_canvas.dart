@@ -45,7 +45,10 @@ class FastTrackCanvasScreen extends StatelessWidget {
       body: Stack(fit: StackFit.expand, children: [
         InfiniteGallery(
           artworks: artworks,
-          cameraKey: 'artdrift.fasttrack2.cleveland.20261129.camera',
+          // New geometry uses a distinct camera key; no legacy world-ID
+          // coordinates are ever remapped to cropped/mismatched paintings.
+          cameraKey: 'artdrift.fasttrack2.cleveland.masonry.v1.camera',
+          preserveOriginalAspect: true,
           onOpen: (art) => onOpen(art, artworks),
           onOpenAtRect: onOpenAtRect == null ? null
               : (art, rect) => onOpenAtRect!(art, rect, artworks),
