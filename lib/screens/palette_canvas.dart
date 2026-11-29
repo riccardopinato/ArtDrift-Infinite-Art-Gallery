@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../canvas/infinite_gallery.dart';
@@ -9,10 +10,13 @@ import '../ui/localization.dart';
 
 class PaletteCanvasScreen extends StatefulWidget {
   const PaletteCanvasScreen({super.key, required this.artworks,
-    required this.onOpen, required this.onOpenAtRect});
+    required this.onOpen, required this.onOpenAtRect, this.initialIndex});
   final List<Artwork> artworks;
   final void Function(Artwork, List<Artwork>) onOpen;
   final void Function(Artwork, Rect, List<Artwork>) onOpenAtRect;
+  /// Test-only injection; production builds always load the source-pixel index.
+  @visibleForTesting
+  final PaletteIndex? initialIndex;
   @override
   State<PaletteCanvasScreen> createState() => _PaletteCanvasScreenState();
 }
@@ -26,6 +30,7 @@ class _PaletteCanvasScreenState extends State<PaletteCanvasScreen> {
   double _tolerance = .5;
   int _done = 0, _total = 0;
   bool _loading = true;
+  bool _pendingApply = false;
   String? _error;
 
   static const _presets = <List<int>>[
@@ -73,7 +78,12 @@ class _PaletteCanvasScreenState extends State<PaletteCanvasScreen> {
   void initState() {
     super.initState();
     _loadSaved();
-    _loadIndex();
+    if (widget.initialIndex != null) {
+      _index = widget.initialIndex;
+      _loading = false;
+    } else {
+      _loadIndex();
+    }
   }
   Future<void> _loadSaved() async {
     try {
@@ -102,7 +112,13 @@ class _PaletteCanvasScreenState extends State<PaletteCanvasScreen> {
     if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(t(15))));
   }
   Future<void> _loadIndex() async {
-    setState(() { _loading = true; _error = null; });
+    setState(() {
+      _loading = true;
+      _index = null;
+      _error = null;
+      _done = 0;
+      _total = 0;
+    });
     try {
       final index = await PaletteIndex.build(widget.artworks,
         onProgress: (done,total) {
@@ -111,16 +127,47 @@ class _PaletteCanvasScreenState extends State<PaletteCanvasScreen> {
             setState(() { _done=done; _total=total; });
           }
         });
-      if (mounted) setState(() { _index=index; _loading=false; });
+      if (!mounted) return;
+      final applyRequested = _pendingApply;
+      setState(() {
+        _index = index;
+        _loading = false;
+        _pendingApply = false;
+      });
+      if (applyRequested) _apply();
     } catch(e) {
-      if (mounted) setState(() { _error='$e'; _loading=false; });
+      if (mounted) setState(() {
+        _error = '$e';
+        _loading = false;
+        _pendingApply = false;
+      });
     }
   }
+
+  /// Suggested and saved palettes are actions, not merely color previews.
+  /// If the first-visit pixel index is still loading, remember the requested
+  /// action and open the filtered canvas automatically when it becomes ready.
+  void _selectPalette(List<int> colors) {
+    setState(() {
+      _colors
+        ..clear()
+        ..addAll(colors);
+      _matches = null;
+    });
+    _apply();
+  }
+
   void _apply() {
-    if (_index == null) return;
+    if (_loading || _index == null) {
+      setState(() => _pendingApply = true);
+      return;
+    }
     final matches = _index!.match(widget.artworks,_colors,
       mode:_mode,tolerance:_tolerance);
-    setState(() => _matches = matches.map((m)=>m.artwork).toList());
+    setState(() {
+      _pendingApply = false;
+      _matches = matches.map((m)=>m.artwork).toList(growable:false);
+    });
   }
   Future<void> _pick(int? position) async {
     final old = position == null ? 0xBD6C54 : _colors[position];
@@ -213,6 +260,17 @@ class _PaletteCanvasScreenState extends State<PaletteCanvasScreen> {
       backgroundColor:const Color(0xFF17171D),
       appBar:AppBar(title:Text(t(0),style:const TextStyle(fontFamily:'serif')),
         backgroundColor:const Color(0xFF242026)),
+      bottomNavigationBar:SafeArea(top:false,child:Padding(
+        padding:const EdgeInsets.fromLTRB(18,9,18,14),
+        child:FilledButton.icon(
+          key:const Key('artdrift-palette-create'),
+          onPressed: _pendingApply ? null : _apply,
+          icon:Icon(_loading ? Icons.hourglass_top : Icons.auto_awesome),
+          label:Text(_pendingApply
+              ? '${t(8)} · $_done/$_total'
+              : t(7)),
+        ),
+      )),
       body:SafeArea(child:ListView(padding:const EdgeInsets.all(18),children:[
         Text(t(1),style:const TextStyle(
           color:Color(0xFFD8B891),fontSize:20,fontFamily:'serif')),
@@ -236,7 +294,7 @@ class _PaletteCanvasScreenState extends State<PaletteCanvasScreen> {
         const SizedBox(height:9),
         for(final palette in _presets) Padding(
           padding:const EdgeInsets.only(bottom:7),
-          child:InkWell(onTap:()=>setState(()=>_colors..clear()..addAll(palette)),
+          child:InkWell(onTap:()=>_selectPalette(palette),
             child:Row(children:[
               for(final c in palette)
                 Expanded(child:Container(height:30,color:Color(0xFF000000|c))),
@@ -264,7 +322,7 @@ class _PaletteCanvasScreenState extends State<PaletteCanvasScreen> {
           const SizedBox(height:9),
           SizedBox(height:50,child:ListView(scrollDirection:Axis.horizontal,children:[
             for(final palette in _saved) InkWell(
-              onTap:()=>setState(()=>_colors..clear()..addAll(palette)),
+              onTap:()=>_selectPalette(palette),
               child:Padding(padding:const EdgeInsets.only(right:10),
                 child:Row(children:[
                   for(final c in palette)
@@ -285,10 +343,6 @@ class _PaletteCanvasScreenState extends State<PaletteCanvasScreen> {
           Text(t(16)+': '+_error!,style:const TextStyle(color:Colors.redAccent)),
           TextButton(onPressed:_loadIndex,child:Text(t(17))),
         ],
-        const SizedBox(height:14),
-        FilledButton.icon(key:const Key('artdrift-palette-create'),
-          onPressed:_index==null||_loading?null:_apply,
-          icon:const Icon(Icons.auto_awesome),label:Text(t(7))),
         if(artworks!=null && artworks.isEmpty) Padding(
           padding:const EdgeInsets.all(16),
           child:Text(t(9),style:const TextStyle(color:Colors.white70))),
