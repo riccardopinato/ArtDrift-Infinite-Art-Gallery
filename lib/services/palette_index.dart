@@ -30,7 +30,7 @@ class PaletteIndex {
   final Map<String, List<List<int>>> _bins;
 
   static const _cacheKey = 'artdrift.palette.pixel-index.v1';
-  static const _schema = 2;
+  static const _schema = 3;
   static const _pixelCountMarker = 32768;
 
   static List<Artwork> indexedCandidates(List<Artwork> catalog) =>
@@ -136,27 +136,46 @@ class PaletteIndex {
         if (data == null) throw const FormatException('No image pixels');
         final values = data.buffer.asUint8List(
             data.offsetInBytes, data.lengthInBytes);
-        final hist = <int, int>{};
-        for (var i = 0; i + 3 < values.length; i += 4) {
-          if (values[i + 3] < 128) continue;
-          final id = ((values[i] >> 3) << 10) |
-              ((values[i + 1] >> 3) << 5) | (values[i + 2] >> 3);
-          hist[id] = (hist[id] ?? 0) + 1;
-        }
-        final top = hist.entries.toList()
-          ..sort((a, b) => b.value != a.value
-              ? b.value.compareTo(a.value) : a.key.compareTo(b.key));
-        final sampledPixels = hist.values.fold<int>(0, (a, b) => a + b);
-        return <List<int>>[
-          [_pixelCountMarker, sampledPixels],
-          ...top.take(20).map((e) => <int>[e.key, e.value]),
-        ];
+        return histogramFromRgba(values);
       } finally {
         frame.image.dispose();
       }
     } finally {
       codec.dispose();
     }
+  }
+
+  /// Aggregate every opaque pixel into at most 64 RGB color families.
+  /// Storing the measured centroid of each family preserves gradient
+  /// coverage without an unbounded 5-bit-per-channel histogram or top-N
+  /// truncation, which wrongly discards textured artwork colors.
+  @visibleForTesting
+  static List<List<int>> histogramFromRgba(Uint8List values) {
+    final buckets = <int, List<int>>{};
+    var total = 0;
+    for (var i = 0; i + 3 < values.length; i += 4) {
+      if (values[i + 3] < 128) continue;
+      final r = values[i], g = values[i + 1], b = values[i + 2];
+      final key = ((r >> 6) << 4) | ((g >> 6) << 2) | (b >> 6);
+      final bucket = buckets.putIfAbsent(key, () => <int>[0, 0, 0, 0]);
+      bucket[0] += r;
+      bucket[1] += g;
+      bucket[2] += b;
+      bucket[3]++;
+      total++;
+    }
+    final result = <List<int>>[[_pixelCountMarker, total]];
+    for (final entry in (buckets.entries.toList()
+        ..sort((a, b) => a.key.compareTo(b.key)))) {
+      final acc = entry.value;
+      final count = acc[3];
+      final r = (acc[0] ~/ count) >> 3;
+      final g = (acc[1] ~/ count) >> 3;
+      final b = (acc[2] ~/ count) >> 3;
+      final packed = (r << 10) | (g << 5) | b;
+      result.add([packed, count]);
+    }
+    return result;
   }
 
   @visibleForTesting
