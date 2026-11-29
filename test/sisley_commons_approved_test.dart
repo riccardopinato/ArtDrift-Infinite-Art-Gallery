@@ -1,3 +1,4 @@
+import 'support/fasttrack_counts.dart';
 import 'dart:convert';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -34,7 +35,7 @@ void main(){
  });
  test('bundled museum catalog stays stable unless explicit release build flag',() async {
   final paintings=await const MuseumCatalog().bundled();
-  expect(paintings.length,4428+(enabled?5:0));
+  expect(paintings.length,4428+fastTrackClevelandCount+(enabled?5:0));
   expect(paintings.where((x)=>x.museumSource=='commons').length,enabled?5:0);
   expect(paintings.map((x)=>x.catalogKey).toSet().length,paintings.length);
  });
