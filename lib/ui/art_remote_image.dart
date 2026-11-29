@@ -123,7 +123,8 @@ class _ArtRemoteImageState extends State<ArtRemoteImage> {
         key: ValueKey('${widget.artwork.catalogKey}:$index:$_retryCount'),
         fit: widget.fit,
         cacheWidth: kIsWeb ? null : widget.width,
-        filterQuality: FilterQuality.low,
+        filterQuality: widget.width >= 800
+            ? FilterQuality.medium : FilterQuality.low,
         gaplessPlayback: true,
         webHtmlElementStrategy: ArtRemoteImage.strategyFor(isWeb: kIsWeb),
         // frameBuilder avoids rebuilding on every byte of network progress.
