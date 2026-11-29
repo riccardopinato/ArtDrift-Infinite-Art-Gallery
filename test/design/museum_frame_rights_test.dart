@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:artdrift/models/artwork.dart';
 import 'package:artdrift/screens/artwork_detail.dart';
+import 'package:artdrift/services/artwork_aspect_index.dart';
+import 'package:artdrift/ui/museum_wood_frame.dart';
 
 void main() {
   const works = [
@@ -41,4 +43,27 @@ void main() {
     expect(find.byKey(const Key('artdrift-image-license-label')),
       findsOneWidget);
   });
+  testWidgets('frame inner opening matches packaged painting pixels',
+      (tester) async {
+    await ArtworkAspectIndex.instance.initialize();
+    const wrongMuseumMetadata = Artwork(
+      id: 100191, title: 'Source-accurate picture',
+      artist: 'Museum', date: '', imageId: '', publicDomain: true,
+      imageWidth: 200, imageHeight: 800, // Intentionally wrong.
+    );
+    await tester.pumpWidget(MaterialApp(
+      home: ArtworkDetail(
+        artworks: const [wrongMuseumMetadata], initialIndex: 0,
+        isFavorite: (_) => false, onToggleFavorite: (_) async {},
+      ),
+    ));
+    await tester.pump();
+    final frame = tester.getSize(
+        find.byKey(const Key('artdrift-museum-wood-frame')));
+    final interiorRatio = (frame.width - MuseumWoodFrame.totalInlay) /
+        (frame.height - MuseumWoodFrame.totalInlay);
+    expect(interiorRatio, closeTo(200 / 139, .002));
+    expect(interiorRatio, isNot(closeTo(.25, .02)));
+  });
+
 }
