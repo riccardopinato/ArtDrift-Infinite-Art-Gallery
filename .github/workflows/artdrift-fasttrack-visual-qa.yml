@@ -1,0 +1,27 @@
+name: Art Drift Fast Track — visual image sample QA
+on:
+  pull_request:
+    paths:
+      - 'assets/museums/catalog_fasttrack_cleveland_20261129_*.json'
+      - 'tools/fasttrack_cleveland_visual_qa.py'
+      - '.github/workflows/artdrift-fasttrack-visual-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  visual-source-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned image decoder
+        run: python3 -m pip install --disable-pip-version-check Pillow==11.3.0
+      - name: Decode original museum JPEGs and validate aspect/texture
+        run: python3 tools/fasttrack_cleveland_visual_qa.py
+      - name: Publish inspectable 39-artwork visual contact sheet
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ArtDrift-FastTrack-Cleveland-Visual-39
+          path: /tmp/artdrift-fasttrack-visual-qa/
+          if-no-files-found: warn
