@@ -9,7 +9,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-PATT = re.compile(r'^([a-z]+)_([0-9]+)\\.webp$')
+PATT = re.compile(r'^([a-z]+)_([0-9]+)\.webp$')
 
 def read_webp_dimensions(path: Path):
     with path.open('rb') as f:
@@ -27,7 +27,7 @@ def read_webp_dimensions(path: Path):
         width = 1 + b0 + ((b1 & 0x3F) << 8)
         height = 1 + (b1 >> 6) + (b2 << 2) + ((b3 & 0x0F) << 10)
     elif kind == b'VP8 ':
-        if data[23:26] != b'\\x9d\\x01\\x2a':
+        if data[23:26] != b'\x9d\x01\x2a':
             raise ValueError(f'invalid VP8 header: {path}')
         width = int.from_bytes(data[26:28], 'little') & 0x3FFF
         height = int.from_bytes(data[28:30], 'little') & 0x3FFF
@@ -80,7 +80,7 @@ def main():
     else:
         dest = ROOT / args.out
         dest.parent.mkdir(parents=True, exist_ok=True)
-        dest.write_text(payload + '\\n', encoding='utf8')
+        dest.write_text(payload + '\n', encoding='utf8')
     print('ARTDRIFT_VERIFIED_SHAPES', record['source_count'],
           'MISMATCHES', len(record['duplicate_aspect_mismatches']))
 
