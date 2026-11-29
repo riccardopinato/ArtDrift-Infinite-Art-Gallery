@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:artdrift/models/artwork.dart';
 import 'package:artdrift/services/palette_index.dart';
+import 'package:artdrift/services/art_joyful_palette.dart';
 
 Artwork art(int id) => Artwork(
   id:id, title:'Test painting', artist:'Test artist', date:'1880',
@@ -124,12 +125,7 @@ void main() {
     expect(entries.length, 4499);
     final sorted = entries.keys.toList()..sort();
     expect(data['catalog_fingerprint_fnv1a32'],
-        PaletteIndex.identityOf(sorted.map((key) => Artwork(
-          id: int.parse(key.split(':').last),
-          museumSource: key.split(':').first,
-          title: '', artist: '', date: '', imageId: '',
-          publicDomain: true,
-        )).toList()));
+        ArtJoyfulPalette.fingerprint(sorted));
   });
 
   test('source-bound index opens instantly for an eligible catalog subset',
