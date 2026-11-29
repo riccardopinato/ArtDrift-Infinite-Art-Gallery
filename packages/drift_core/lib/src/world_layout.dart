@@ -111,7 +111,8 @@ class AspectMasonryWorld {
             value.isFinite && value > 0 ? value : 1.0));
 
   static const double columnWidth = InfiniteWorld.columnWidth;
-  static const double gap = InfiniteWorld.gap;
+  // A nearly invisible two-pixel seam, not broad black empty cards.
+  static const double gap = 2.0;
   static const int cycleLength = 256;
   static const int _cacheColumns = 24;
   final List<double> _aspects;
