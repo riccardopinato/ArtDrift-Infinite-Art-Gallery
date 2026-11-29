@@ -5,6 +5,7 @@ import 'package:drift_core/drift_core.dart';
 
 import '../models/artwork.dart';
 import '../services/art_thumbnail_prefetch.dart';
+import '../services/artwork_aspect_index.dart';
 import '../services/art_offline_thumbnail_index.dart';
 import '../ui/art_remote_image.dart';
 import '../ui/localization.dart';
@@ -34,6 +35,21 @@ class InfiniteGallery extends StatefulWidget {
 }
 
 class _InfiniteGalleryState extends State<InfiniteGallery> {
+  late List<double> _itemAspects;
+  @override
+  void initState() {
+    super.initState();
+    _itemAspects = ArtworkAspectIndex.instance.forCatalog(widget.artworks);
+  }
+
+  @override
+  void didUpdateWidget(covariant InfiniteGallery oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!identical(oldWidget.artworks, widget.artworks)) {
+      _itemAspects = ArtworkAspectIndex.instance.forCatalog(widget.artworks);
+    }
+  }
+
   Artwork? _inspectedArtwork;
   Rect? _inspectedTile;
 
@@ -144,6 +160,7 @@ class _InfiniteGalleryState extends State<InfiniteGallery> {
       return Stack(fit: StackFit.expand, children: [
         DriftCanvas<Artwork>(
           items: widget.artworks,
+          itemAspects: _itemAspects,
           onOpen: widget.onOpen,
           onOpenAtRect: (art, localRect) {
             _hidePlaque();
