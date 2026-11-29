@@ -57,6 +57,15 @@ def main():
                 page.mouse.click(width * .50, 20)
                 page.wait_for_timeout(1300)
                 page.screenshot(path=str(OUT / (name + "_search_sheet.png")))
+                # Tap the exact reviewed fast-track row at its visible center.
+                # Flutter CanvasKit text lacks browser DOM semantics until
+                # accessibility is enabled; pointer coordinates are stable
+                # for these fixed QA screen sizes.
+                row_center_x = width * .50
+                row_center_y = 415 if name == "desktop" else 415
+                page.mouse.click(row_center_x, row_center_y)
+                page.wait_for_timeout(6500)
+                page.screenshot(path=str(OUT / (name + "_300_canvas.png")))
                 # Browser DOM semantics is best-effort; pixel capture of
                 # Flutter CustomPaint remains authoritative for visual QA.
                 semantics = page.locator("flt-semantics").count()
@@ -64,7 +73,8 @@ def main():
                                "errors": len(faults),
                                "semantics_nodes": semantics,
                                "screenshot_home": name + "_home.png",
-                               "screenshot_search": name + "_search_sheet.png"})
+                               "screenshot_search": name + "_search_sheet.png",
+                               "screenshot_canvas": name + "_300_canvas.png"})
                 page.close()
             browser.close()
         (OUT / "qa_report.json").write_text(json.dumps(result, indent=2))
