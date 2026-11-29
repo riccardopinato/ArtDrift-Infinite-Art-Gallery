@@ -6,6 +6,7 @@ import 'canvas/infinite_gallery.dart';
 import 'screens/search_sheet.dart';
 import 'screens/doppleganger.dart';
 import 'screens/collection_canvas.dart';
+import 'screens/palette_canvas.dart';
 import 'collections/art_collections.dart';
 import 'screens/settings_sheet.dart';
 import 'screens/favorites_sheet.dart';
@@ -126,9 +127,22 @@ class _GalleryHomeState extends State<GalleryHome> {
     final selected = await showArtSearchSheet(context, _artworks,
       collectionCatalog: collectionArtworks,
       onOpenCollection: _openCollection,
-      onOpenDoppleganger: _openDoppleganger);
+      onOpenDoppleganger: _openDoppleganger,
+      onOpenPalette: _openPalette);
     if (!mounted || selected == null) return;
     _open(selected);
+  }
+
+  void _openPalette() {
+    if (!mounted) return;
+    Navigator.of(context).push(MaterialPageRoute<void>(
+      builder: (_) => PaletteCanvasScreen(
+        artworks: _artworks,
+        onOpen: _openArtworkInGroup,
+        onOpenAtRect: (art, rect, group) =>
+            _openArtworkInGroup(art, group, tileRect: rect),
+      ),
+    ));
   }
 
   Future<void> _toggleFavorite(Artwork artwork) async {
