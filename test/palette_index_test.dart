@@ -59,4 +59,19 @@ void main() {
     expect(index.match([a,missing,b],[0xFF0000],tolerance:.15)
       .map((m)=>m.artwork.catalogKey),[b.catalogKey,a.catalogKey]);
   });
+  test('dominant share is measured against all sampled pixels', () {
+    final artWithTinyRedPatch=art(10);
+    final index=PaletteIndex.fromHistogram(321,{
+      artWithTinyRedPatch.catalogKey:[
+        [32768,1000],
+        [bin(255,0,0),35],
+        [bin(0,0,255),300],
+      ],
+    });
+    expect(index.match([artWithTinyRedPatch],[0xFF0000],
+      mode:PaletteMatchMode.dominant,tolerance:.15),isEmpty);
+    expect(index.match([artWithTinyRedPatch],[0xFF0000],
+      mode:PaletteMatchMode.any,tolerance:.15),isEmpty);
+  });
+
 }
