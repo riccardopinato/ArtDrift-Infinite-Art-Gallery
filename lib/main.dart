@@ -266,6 +266,7 @@ class _GalleryHomeState extends State<GalleryHome> {
       Positioned(top: 0, left: 0, right: 0,
         child: SafeArea(bottom: false, child: ArtDriftToolbar(
           onSearch: _openSearch,
+          onWorldTour: _openWorldTour,
           onFavorites: _openFavorites,
           onSettings: () => showArtDriftSettings(context),
         ))),
