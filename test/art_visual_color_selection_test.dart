@@ -55,7 +55,7 @@ void main(){
     final catalog=CatalogService();
     addTearDown(catalog.close);
     final all=await catalog.load();
-    expect(all.length,4500+fastTrackClevelandCount);
+    expect(all.length,4500+fastTrackTotalCount);
     final chosen=await ArtVisualColorSelection.select(all);
     expect(chosen.length,2400);
     expect(chosen.every((a)=>a.hasBundledPreview ||
