@@ -1,3 +1,5 @@
+import 'dart:convert';
+import 'package:flutter/services.dart' show rootBundle;
 import 'dart:typed_data';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:artdrift/models/artwork.dart';
@@ -95,6 +97,75 @@ void main() {
         mode: PaletteMatchMode.any), hasLength(1));
     expect(index.match([work], [0xFF0000],
         mode: PaletteMatchMode.dominant), hasLength(1));
+  });
+
+
+  test('pure black remains selectable at minimum tolerance', () {
+    final blackPainting = art(27);
+    final rgba = Uint8List(32 * 32 * 4);
+    for (var i = 0; i < rgba.length; i += 4) {
+      rgba[i + 3] = 255;
+    }
+    final index = PaletteIndex.fromHistogram(27, {
+      blackPainting.catalogKey: PaletteIndex.histogramFromRgba(rgba),
+    });
+    expect(index.match([blackPainting], [0x000000], tolerance: 0),
+        hasLength(1));
+  });
+
+  test('packaged WebP color index contains 4499 verified source entries',
+      () async {
+    final raw = await rootBundle.loadString(
+        PaletteIndex.bundledColorManifest);
+    final data = jsonDecode(raw) as Map<String, dynamic>;
+    expect(data['schema_version'], 1);
+    expect(data['source_count'], 4499);
+    final entries = data['entries'] as Map<String, dynamic>;
+    expect(entries.length, 4499);
+    final sorted = entries.keys.toList()..sort();
+    expect(data['catalog_fingerprint_fnv1a32'],
+        PaletteIndex.identityOf(sorted.map((key) => Artwork(
+          id: int.parse(key.split(':').last),
+          museumSource: key.split(':').first,
+          title: '', artist: '', date: '', imageId: '',
+          publicDomain: true,
+        )).toList()));
+  });
+
+  test('source-bound index opens instantly for an eligible catalog subset',
+      () {
+    final red = art(31);
+    final blue = art(32);
+    final redId = bin(201, 90, 84);
+    final blueId = bin(0, 0, 255);
+    String encoded(int id) => base64Encode(<int>[
+      id & 255, id >> 8, 0, 4,
+    ]);
+    final keys = [red.catalogKey, blue.catalogKey]..sort();
+    final manifest = jsonEncode({
+      'schema_version': 1,
+      'source_count': 2,
+      'catalog_fingerprint_fnv1a32': PaletteIndex.identityOf([red,blue]),
+      'entries': {
+        red.catalogKey: encoded(redId),
+        blue.catalogKey: encoded(blueId),
+      },
+    });
+    final index = PaletteIndex.fromPackagedManifest([red], manifest);
+    expect(index.match([red], [0xC95A54]), hasLength(1));
+    expect(index.match([red], [0x0000FF]), isEmpty);
+    expect(keys, hasLength(2));
+    final bad = jsonEncode({
+      'schema_version': 1,
+      'source_count': 2,
+      'catalog_fingerprint_fnv1a32': 0,
+      'entries': {
+        red.catalogKey: encoded(redId),
+        blue.catalogKey: encoded(blueId),
+      },
+    });
+    expect(() => PaletteIndex.fromPackagedManifest([red], bad),
+        throwsFormatException);
   });
 
 }
