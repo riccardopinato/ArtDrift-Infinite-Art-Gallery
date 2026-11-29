@@ -1,8 +1,7 @@
 name: Art Drift source shape manifest temporary extraction
 on:
-  push:
-    branches:
-      - feature/palette-canvas-multicolor-117
+  pull_request:
+    branches: [main]
 permissions:
   contents: read
 jobs:
