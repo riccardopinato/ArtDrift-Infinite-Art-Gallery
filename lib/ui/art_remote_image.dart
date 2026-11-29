@@ -110,11 +110,6 @@ class _ArtRemoteImageState extends State<ArtRemoteImage> {
         : localUrl != null
             ? packaged(onError: () => widget.loading)
             : widget.loading;
-    Widget finalFallback() => nativeAsset != null
-        ? nativePreview(onError: () => widget.fallback)
-        : localUrl != null
-            ? packaged(onError: () => widget.fallback)
-            : widget.fallback;
 
     Widget imageAt(int index) {
       final url = urls[index];
@@ -127,10 +122,28 @@ class _ArtRemoteImageState extends State<ArtRemoteImage> {
             ? FilterQuality.medium : FilterQuality.low,
         gaplessPlayback: true,
         webHtmlElementStrategy: ArtRemoteImage.strategyFor(isWeb: kIsWeb),
-        // frameBuilder avoids rebuilding on every byte of network progress.
-        // Keep the lower-quality artwork visible until a full frame arrives.
-        frameBuilder: (context, child, frame, wasSynchronouslyLoaded) =>
-            wasSynchronouslyLoaded || frame != null ? child : initialPreview(),
+        // Never remove the original preview while an HD frame is pending.
+        // AnimatedSwitcher fades in only a fully decoded image. The preview
+        // remains a persistent layer behind this image throughout loading.
+        frameBuilder: (context, child, frame, wasSynchronouslyLoaded) {
+          final ready = wasSynchronouslyLoaded || frame != null;
+          final reduceMotion = MediaQuery.maybeOf(context)?.disableAnimations
+              ?? false;
+          return AnimatedSwitcher(
+            duration: reduceMotion ? Duration.zero
+                : const Duration(milliseconds: 180),
+            reverseDuration: Duration.zero,
+            switchInCurve: Curves.easeOutCubic,
+            child: ready
+                ? KeyedSubtree(
+                    key: ValueKey('hd-decoded:$index:$_retryCount'),
+                    child: child,
+                  )
+                : const SizedBox.expand(
+                    key: ValueKey('hd-awaiting'),
+                  ),
+          );
+        },
         errorBuilder: (_, error, stack) {
           final failureKey = '$index:$_retryCount';
           if (_reportedFailures.add(failureKey)) {
@@ -139,7 +152,9 @@ class _ArtRemoteImageState extends State<ArtRemoteImage> {
           }
           if (index + 1 < urls.length) return imageAt(index + 1);
           _retryWhenVisible();
-          return finalFallback();
+          // The persistent preview underneath is never replaced by a blank
+          // error frame. The retry can still bring the HD image back later.
+          return const SizedBox.expand();
         },
       );
     }
@@ -147,6 +162,12 @@ class _ArtRemoteImageState extends State<ArtRemoteImage> {
     if (localUrl != null && widget.width <= 400) {
       return packaged(onError: () => imageAt(0));
     }
-    return imageAt(0);
+    // Keep the thumbnail mounted even after the browser/native decoder
+    // completes the official museum image. This prevents blank flashes
+    // from HTML platform view creation or late network responses.
+    return Stack(fit: StackFit.expand, children: [
+      initialPreview(),
+      imageAt(0),
+    ]);
   }
 }
