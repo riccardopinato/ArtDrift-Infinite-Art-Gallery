@@ -255,8 +255,12 @@ class PaletteIndex {
        double tolerance = .5}) {
     if (colors.isEmpty || colors.length > 6) return const [];
     final radius = .045 + tolerance.clamp(0, 1) * .27;
+    // Targets use the same five-bit bin center as source pixel histograms.
+    // Without this, pure black at minimum tolerance is incorrectly rejected.
     final targets = colors.map((c) => _oklab(
-      (c >> 16) & 255, (c >> 8) & 255, c & 255)).toList();
+      _binCenter((c >> 16) & 255),
+      _binCenter((c >> 8) & 255),
+      _binCenter(c & 255))).toList();
     final results = <PaletteMatch>[];
     for (final art in source) {
       final histogram = _bins[art.catalogKey];
@@ -305,6 +309,8 @@ class PaletteIndex {
     });
     return List.unmodifiable(results);
   }
+
+  static int _binCenter(int channel) => ((channel >> 3) << 3) + 4;
 
   static double _distance(List<double> a, List<double> b) {
     final dl = a[0] - b[0], da = a[1] - b[1], db = a[2] - b[2];
