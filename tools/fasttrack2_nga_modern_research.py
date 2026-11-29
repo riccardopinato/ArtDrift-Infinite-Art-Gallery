@@ -122,14 +122,23 @@ def main():
     prior = existing()
     paintings = {}
     stats = Counter()
+    object_columns = []
     for o in rows("objects.csv"):
         stats["objects_read"] += 1
+        if not object_columns: object_columns = list(o.keys())
         if painting(o):
+            stats["modern_paintings"] += 1
             paintings[as_year(o.get("objectID"))] = o
     candidate_images = {}
+    image_columns = []
     for image in rows("published_images.csv"):
         stats["images_read"] += 1
+        if not image_columns: image_columns = list(image.keys())
         id_ = as_year(image.get("depictstmsobjectid"))
+        if str(image.get("openaccess")).strip() == "1":
+            stats["openaccess_image_rows"] += 1
+        if id_ > 0: stats["image_has_valid_object_reference"] += 1
+        if id_ in paintings: stats["matched_modern_image_rows"] += 1
         if id_ in prior:
             stats["existing_nga"] += 1
             continue
@@ -170,7 +179,9 @@ def main():
     OUT.write_text(json.dumps(payload, indent=2)+"\n")
     print("FASTTRACK_NGA_RESEARCH_RESULT", json.dumps({
         "selected": len(selected), "eligible": len(candidate_images),
-        "stats": dict(stats), "artists": len(by_artist)
+        "stats": dict(stats), "artists": len(by_artist),
+        "object_columns": object_columns,
+        "image_columns": image_columns
     }), flush=True)
 
 if __name__ == "__main__":
