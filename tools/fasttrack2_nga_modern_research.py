@@ -3,7 +3,7 @@
 
 NGA differentiates free open-access source images (published_images.openaccess=1)
 from fair-use-only thumbnails (openaccess=0). Never accept the latter.
-Always join image depictsTMSObjectID to objects.objectID and dedupe.
+Always join image depictsTMSObjectID to objects.objectid and dedupe.
 No publication, no app code, no copies of source photographs.
 """
 import csv
@@ -69,13 +69,13 @@ def existing():
 
 def painting(obj):
     classification = (obj.get("classification") or "").lower()
-    browser = (obj.get("visualBrowserClassification") or "").lower()
-    year = as_year(obj.get("endYear"))
+    browser = (obj.get("visualbrowserclassification") or "").lower()
+    year = as_year(obj.get("endyear"))
     return (("painting" in classification or "painting" in browser)
             and 1850 <= year <= 2026)
 
 def normalize(obj,image):
-    oid = as_year(obj.get("objectID"))
+    oid = as_year(obj.get("objectid"))
     uuid = (image.get("uuid") or "").lower()
     if oid <= 0 or as_year(image.get("depictstmsobjectid")) != oid:
         return None
@@ -83,7 +83,7 @@ def normalize(obj,image):
         return None
     if not painting(obj) or (image.get("viewtype") or "").lower() != "primary":
         return None
-    iiif = image.get("iiifURL") or ""
+    iiif = image.get("iiifurl") or ""
     if not official_iiif(iiif):
         return None
     width = as_year(image.get("width"))
@@ -100,8 +100,8 @@ def normalize(obj,image):
         "museum_native_id": str(oid),
         "museum_source": "nga",
         "title": title, "artist_title": artist,
-        "date_display": (obj.get("displayDate") or "")[:70],
-        "period_sort_year": as_year(obj.get("endYear")),
+        "date_display": (obj.get("displaydate") or "")[:70],
+        "period_sort_year": as_year(obj.get("endyear")),
         "artwork_type_title": "Painting",
         "medium_display": (obj.get("medium") or "")[:160],
         "image_id": uuid,
@@ -128,7 +128,7 @@ def main():
         if not object_columns: object_columns = list(o.keys())
         if painting(o):
             stats["modern_paintings"] += 1
-            paintings[as_year(o.get("objectID"))] = o
+            paintings[as_year(o.get("objectid"))] = o
     candidate_images = {}
     image_columns = []
     for image in rows("published_images.csv"):
