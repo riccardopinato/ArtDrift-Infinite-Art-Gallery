@@ -180,9 +180,17 @@ class _PaletteCanvasScreenState extends State<PaletteCanvasScreen> {
   Widget build(BuildContext context) {
     final artworks=_matches;
     if(artworks!=null && artworks.isNotEmpty) {
+      // Changing swatches must not restore a camera whose world mapping
+      // belongs to a different artwork playlist.
+      final paletteIdentity = [
+        _mode.name, (_tolerance * 100).round().toString(),
+        ..._colors.map((c) => c.toRadixString(16).padLeft(6, '0')),
+      ].join('-');
+      final cameraKey = 'artdrift.palette.$paletteIdentity.camera';
       return Scaffold(body:Stack(fit:StackFit.expand,children:[
         InfiniteGallery(
-          artworks:artworks,cameraKey:'artdrift.palette.camera',
+          key: ValueKey(cameraKey),
+          artworks:artworks,cameraKey:cameraKey,
           onOpen:(art)=>widget.onOpen(art,artworks),
           onOpenAtRect:(art,rect)=>widget.onOpenAtRect(art,rect,artworks)),
         Positioned(top:0,right:12,child:SafeArea(bottom:false,
