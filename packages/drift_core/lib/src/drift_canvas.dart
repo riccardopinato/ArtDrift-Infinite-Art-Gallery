@@ -31,6 +31,7 @@ class DriftCanvas<T> extends StatefulWidget {
     this.museumControls = false,
     this.initialWorldCenter,
     this.itemAspects,
+    this.masonryColumnWidth = AspectMasonryWorld.columnWidth,
   });
 
   final List<T> items;
@@ -51,6 +52,10 @@ class DriftCanvas<T> extends StatefulWidget {
   /// canonical canvas uses original-aspect masonry instead of arbitrary
   /// heights. GalleryDrift passes null and retains its exact legacy layout.
   final List<double>? itemAspects;
+
+  /// Optional masonry column width; ignored unless [itemAspects] is given.
+  /// GalleryDrift retains 208dp and the original non-masonry world.
+  final double masonryColumnWidth;
 
   /// Explicitly opted-in Art-only discovery center. When null, restore the
   /// existing camera unmodified (including every GalleryDrift consumer).
@@ -124,7 +129,8 @@ class _DriftCanvasState<T> extends State<DriftCanvas<T>>
     super.initState();
     if (widget.itemAspects != null &&
         widget.itemAspects!.length == widget.items.length) {
-      _aspectWorld = AspectMasonryWorld(widget.itemAspects!);
+      _aspectWorld = AspectMasonryWorld(widget.itemAspects!,
+          tileWidth: widget.masonryColumnWidth);
     }
     _momentum = AnimationController(
       vsync: this, duration: const Duration(milliseconds: 450),
@@ -355,10 +361,12 @@ class _DriftCanvasState<T> extends State<DriftCanvas<T>>
   void didUpdateWidget(covariant DriftCanvas<T> oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (!identical(oldWidget.itemAspects, widget.itemAspects) ||
+        oldWidget.masonryColumnWidth != widget.masonryColumnWidth ||
         oldWidget.items.length != widget.items.length) {
       _aspectWorld = widget.itemAspects == null ||
           widget.itemAspects!.length != widget.items.length
-          ? null : AspectMasonryWorld(widget.itemAspects!);
+          ? null : AspectMasonryWorld(widget.itemAspects!,
+              tileWidth: widget.masonryColumnWidth);
     }
     if (!identical(oldWidget.items, widget.items)) {
       _focusedTileKey = null;
