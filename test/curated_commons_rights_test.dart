@@ -1,3 +1,4 @@
+import 'support/fasttrack_counts.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:artdrift/models/artwork.dart';
 import 'package:artdrift/museums/museum_catalog.dart';
@@ -122,9 +123,9 @@ void main() {
     expect(x.displayedMuseum, 'Städel Museum');
   });
 
-  test('existing bundled catalog remains at 4,428 museum paintings', () async {
+  test('original 4,428 museum paintings persist alongside admitted CC0 batch', () async {
     final list = await const MuseumCatalog().bundled();
-    expect(list.length, 4428);
+    expect(list.length, 4428+fastTrackClevelandCount);
     expect(list.where((w) => w.isCuratedCommons), isEmpty);
   });
 }

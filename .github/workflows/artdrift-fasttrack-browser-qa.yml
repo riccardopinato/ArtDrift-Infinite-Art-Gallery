@@ -1,0 +1,42 @@
+name: Art Drift Fast Track — browser visual QA
+on:
+  pull_request:
+    paths:
+      - 'tools/fasttrack_cleveland_browser_qa.py'
+      - '.github/workflows/artdrift-fasttrack-browser-qa.yml'
+      - 'lib/screens/fasttrack_canvas.dart'
+      - 'lib/screens/search_sheet.dart'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser-screens:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.50.1'
+          cache: true
+      - name: Build exact-head Flutter Web application
+        run: |
+          flutter create --project-name artdrift --org com.riccardopinato --platforms=web .
+          flutter pub get
+          flutter build web --release --base-href /
+      - name: Install Chromium browser automation
+        run: |
+          python3 -m pip install --disable-pip-version-check playwright==1.56.0
+          if ! command -v google-chrome >/dev/null 2>&1 && ! command -v chromium >/dev/null 2>&1; then
+            python3 -m playwright install --with-deps chromium
+          fi
+      - name: Capture actual compiled app in desktop and phone viewports
+        run: python3 tools/fasttrack_cleveland_browser_qa.py
+      - name: Upload source-visual app screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ArtDrift-FastTrack-300-App-Visual-QA
+          path: /tmp/artdrift-fasttrack-app-qa/
+          if-no-files-found: warn

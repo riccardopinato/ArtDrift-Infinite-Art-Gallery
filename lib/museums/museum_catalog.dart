@@ -15,6 +15,11 @@ class MuseumCatalog {
     for (final file in <String>[
       'assets/museums/catalog.json',
       'assets/museums/catalog_global.json',
+      // Fast Track 2.0: 3 x 100 new CC0 official Cleveland paintings,
+      // source-ID deduplicated and never bundled as phantom local WebPs.
+      'assets/museums/catalog_fasttrack_cleveland_20261129_001.json',
+      'assets/museums/catalog_fasttrack_cleveland_20261129_002.json',
+      'assets/museums/catalog_fasttrack_cleveland_20261129_003.json',
       // Intentionally empty until per-image provenance and rights approval.
       'assets/museums/catalog_curated_commons.json',
       // Official NGA image records: only visible with explicit release flag.

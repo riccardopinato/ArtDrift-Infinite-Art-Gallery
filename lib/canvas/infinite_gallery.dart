@@ -19,6 +19,7 @@ class InfiniteGallery extends StatefulWidget {
     required this.onOpen,
     this.cameraKey = 'artdrift.camera',
     this.initialWorldCenter,
+    this.preserveOriginalAspect = false,
     this.onOpenAtRect,
   });
 
@@ -26,6 +27,9 @@ class InfiniteGallery extends StatefulWidget {
   final ValueChanged<Artwork> onOpen;
   final String cameraKey;
   final Offset? initialWorldCenter;
+  /// Only new rights-verified image collections use native-shape masonry.
+  /// Original Home, favorite cameras and GalleryDrift retain legacy layout.
+  final bool preserveOriginalAspect;
   /// Real global screen rect of the selected painted tile.
   final void Function(Artwork, Rect)? onOpenAtRect;
 
@@ -34,6 +38,29 @@ class InfiniteGallery extends StatefulWidget {
 }
 
 class _InfiniteGalleryState extends State<InfiniteGallery> {
+  late List<double> _measuredAspects;
+  @override
+  void initState() {
+    super.initState();
+    _measuredAspects = _sourceAspects(widget.artworks);
+  }
+
+  @override
+  void didUpdateWidget(covariant InfiniteGallery oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!identical(oldWidget.artworks, widget.artworks)) {
+      _measuredAspects = _sourceAspects(widget.artworks);
+    }
+  }
+
+  static List<double> _sourceAspects(List<Artwork> paintings) =>
+      List<double>.unmodifiable(paintings.map((art) {
+        final w = art.imageWidth;
+        final h = art.imageHeight;
+        if (w == null || h == null || w <= 0 || h <= 0) return 1.0;
+        return w / h;
+      }));
+
   Artwork? _inspectedArtwork;
   Rect? _inspectedTile;
 
@@ -70,7 +97,7 @@ class _InfiniteGalleryState extends State<InfiniteGallery> {
     if (localAsset != null) {
       return Image.asset(
         localAsset,
-        fit: BoxFit.cover,
+        fit: widget.preserveOriginalAspect ? BoxFit.contain : BoxFit.cover,
         filterQuality: FilterQuality.low,
         cacheWidth: 240,
         gaplessPlayback: true,
@@ -115,7 +142,7 @@ class _InfiniteGalleryState extends State<InfiniteGallery> {
     return ArtRemoteImage(
       artwork: art,
       width: 400,
-      fit: BoxFit.cover,
+      fit: widget.preserveOriginalAspect ? BoxFit.contain : BoxFit.cover,
       fallback: _preview(art),
       loading: _preview(art),
     );
@@ -143,6 +170,10 @@ class _InfiniteGalleryState extends State<InfiniteGallery> {
 
       return Stack(fit: StackFit.expand, children: [
         DriftCanvas<Artwork>(
+          // New collections alone opt into source-proportioned geometry.
+          itemAspects: widget.preserveOriginalAspect ? _measuredAspects : null,
+          masonryColumnWidth: widget.preserveOriginalAspect && maxW >= 1024
+              ? 288 : 208,
           items: widget.artworks,
           onOpen: widget.onOpen,
           onOpenAtRect: (art, localRect) {

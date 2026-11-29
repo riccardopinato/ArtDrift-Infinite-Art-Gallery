@@ -1,3 +1,4 @@
+import 'support/fasttrack_counts.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:artdrift/models/artwork.dart';
@@ -69,7 +70,7 @@ void main() {
     final all=await c.load();
     expect(originals.length,72);
     expect(all.length, originals.length+more.length);
-    expect(all.length, 4500);
+    expect(all.length, 4500+fastTrackClevelandCount);
     for (var i=0;i<72;i++) {
       expect(all[i].catalogKey,originals[i].catalogKey);
       expect(all[i].hasBundledPreview,isTrue);

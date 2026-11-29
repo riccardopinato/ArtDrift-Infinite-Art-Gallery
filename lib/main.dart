@@ -6,6 +6,7 @@ import 'canvas/infinite_gallery.dart';
 import 'screens/search_sheet.dart';
 import 'screens/doppleganger.dart';
 import 'screens/collection_canvas.dart';
+import 'screens/fasttrack_canvas.dart';
 import 'collections/art_collections.dart';
 import 'screens/settings_sheet.dart';
 import 'screens/favorites_sheet.dart';
@@ -119,6 +120,23 @@ class _GalleryHomeState extends State<GalleryHome> {
       builder: (_) => const DopplegangerScreen()));
   }
 
+  void _openFastTrack() {
+    if (!mounted) return;
+    final paintings = _artworks.where((art) =>
+      art.museumSource == 'cleveland' &&
+      art.sourceIdentity.startsWith('cleveland:') &&
+      art.rightsLicense == 'CC0').toList(growable:false);
+    if (paintings.length != 300) return;
+    Navigator.of(context).push(MaterialPageRoute<void>(
+      builder: (_) => FastTrackCanvasScreen(
+        artworks: paintings,
+        onOpen: _openArtworkInGroup,
+        onOpenAtRect: (art, rect, group) =>
+          _openArtworkInGroup(art, group, tileRect: rect),
+      ),
+    ));
+  }
+
   Future<void> _openSearch() async {
     final collectionArtworks = _artworks.where((art) =>
       art.hasBundledPreview || ArtOfflineThumbnailIndex.instance.has(art))
@@ -126,7 +144,11 @@ class _GalleryHomeState extends State<GalleryHome> {
     final selected = await showArtSearchSheet(context, _artworks,
       collectionCatalog: collectionArtworks,
       onOpenCollection: _openCollection,
-      onOpenDoppleganger: _openDoppleganger);
+      onOpenDoppleganger: _openDoppleganger,
+      onOpenFastTrack: _artworks.where((art) =>
+        art.museumSource == 'cleveland' &&
+        art.sourceIdentity.startsWith('cleveland:') &&
+        art.rightsLicense == 'CC0').length == 300 ? _openFastTrack : null);
     if (!mounted || selected == null) return;
     _open(selected);
   }

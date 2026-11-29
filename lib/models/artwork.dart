@@ -243,9 +243,15 @@ class Artwork {
   String imageUrl({int width = 400}) {
     if (museumSource != 'aic') {
       if (width >= 600 && remoteFullUrl.isNotEmpty &&
-         (museumSource == 'commons' || museumSource == 'rijks' || museumSource == 'nga' ||
-          museumSource == 'getty' || museumSource == 'smk' ||
-          museumSource == 'smithsonian')) return remoteFullUrl;
+          const <String>{
+            'cleveland', 'commons', 'rijks', 'nga', 'getty', 'smk',
+            'smithsonian',
+          }.contains(museumSource) &&
+          officialImageUrl(remoteFullUrl, museumSource)) {
+        // Add Cleveland's CC0 print assets without altering Met's established
+        // preview-only fallback behavior or other museum image contracts.
+        return remoteFullUrl;
+      }
       return remotePreviewUrl;
     }
     if (!hasBundledPreview && width <= 400 &&

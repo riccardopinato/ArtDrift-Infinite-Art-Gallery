@@ -57,9 +57,19 @@ class ArtJoyfulPalette {
     });
   }
 
+  /// The original 4,500-source pixel pack must retain its exact identity.
+  /// Later rights-verified online additions never mutate that historical
+  /// playlist/camera mapping, and must not invalidate its color scores.
+  @visibleForTesting
+  static List<Artwork> originalScoredCatalog(List<Artwork> catalog) =>
+      List<Artwork>.unmodifiable(catalog.where((art) =>
+          !(art.museumSource == 'cleveland' &&
+            art.sourceIdentity.startsWith('cleveland:'))));
+
   static Future<Map<String, int>> load(List<Artwork> catalog) async {
     try {
-      return decode(catalog, await rootBundle.loadString(assetPath));
+      return decode(originalScoredCatalog(catalog),
+          await rootBundle.loadString(assetPath));
     } catch (error) {
       if (kDebugMode) debugPrint('Joyful source scores unavailable: $error');
       return const {};
@@ -93,11 +103,13 @@ class ArtJoyfulPalette {
   /// museum catalog. No new licenses and no unpublished file downloads.
   static List<Artwork> supplement(List<Artwork> catalog,
       Map<String, int> scores, List<Artwork> primary, {int limit = 800}) {
-    if (scores.length != catalog.length || primary.isEmpty || limit <= 0) {
+    final baseline = originalScoredCatalog(catalog);
+    if (scores.length != baseline.length ||
+        primary.isEmpty || limit <= 0) {
       return const [];
     }
     final used = primary.map((art) => art.catalogKey).toSet();
-    final candidates = catalog.where((art) =>
+    final candidates = baseline.where((art) =>
       !used.contains(art.catalogKey) && art.displayable &&
       (art.hasBundledPreview ||
        ArtOfflineThumbnailIndex.instance.has(art))).toList();
@@ -112,10 +124,11 @@ class ArtJoyfulPalette {
   /// post-1950 copyright clearance. Only real image-backed works may enter.
   static List<Artwork> select(List<Artwork> catalog,
       Map<String,int> scores) {
-    if (scores.length != catalog.length || catalog.length < 2400) {
+    final baseline = originalScoredCatalog(catalog);
+    if (scores.length != baseline.length || baseline.length < 2400) {
       return const [];
     }
-    final candidates = catalog.where((art) =>
+    final candidates = baseline.where((art) =>
       art.displayable && (art.hasBundledPreview ||
         ArtOfflineThumbnailIndex.instance.has(art))).toList();
     if (candidates.length < 2400) return const [];

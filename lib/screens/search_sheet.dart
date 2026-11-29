@@ -14,6 +14,7 @@ Future<Artwork?> showArtSearchSheet(BuildContext context,
     List<Artwork> catalog, {
       void Function(ArtCollection)? onOpenCollection,
       VoidCallback? onOpenDoppleganger,
+      VoidCallback? onOpenFastTrack,
       List<Artwork>? collectionCatalog,
     }) =>
     showModalBottomSheet<Artwork>(
@@ -24,6 +25,7 @@ Future<Artwork?> showArtSearchSheet(BuildContext context,
         collectionCatalog: collectionCatalog ?? catalog,
         onOpenCollection: onOpenCollection,
         onOpenDoppleganger: onOpenDoppleganger,
+        onOpenFastTrack: onOpenFastTrack,
       ),
     );
 
@@ -33,11 +35,13 @@ class _SearchSheet extends StatefulWidget {
     required this.collectionCatalog,
     this.onOpenCollection,
     this.onOpenDoppleganger,
+    this.onOpenFastTrack,
   });
   final List<Artwork> artworks;
   final List<Artwork> collectionCatalog;
   final void Function(ArtCollection)? onOpenCollection;
   final VoidCallback? onOpenDoppleganger;
+  final VoidCallback? onOpenFastTrack;
   @override
   State<_SearchSheet> createState() => _SearchSheetState();
 }
@@ -177,6 +181,8 @@ class _SearchSheetState extends State<_SearchSheet> {
             if (_text.text.trim().isEmpty) ...[
               if (widget.onOpenDoppleganger != null)
                 _dopplegangerRow(),
+              if (widget.onOpenFastTrack != null)
+                _fastTrackRow(),
               if (_collections.isNotEmpty) ...[
                 _section(_collectionHeader()),
                 for (final collection in _collections)
@@ -260,6 +266,47 @@ class _SearchSheetState extends State<_SearchSheet> {
           Center(child: Text(t('offline'),
             style: const TextStyle(color: Color(0xFF80684B),fontSize:10))),
         ])),
+      ),
+    );
+  }
+
+  /// New network-sourced image packs have an independent, discoverable
+  /// world so returning users keep every coordinate on their old canvas.
+  Widget _fastTrackRow() {
+    const titles = <String,String>{
+      'it':'Novità · 300 dipinti', 'en':'New · 300 paintings',
+      'fr':'Nouveautés · 300 peintures', 'es':'Novedades · 300 pinturas',
+      'de':'Neu · 300 Gemälde', 'pt':'Novidades · 300 pinturas',
+    };
+    const subtitles = <String,String>{
+      'it':'Cleveland Museum of Art · opere CC0 in alta qualità',
+      'en':'Cleveland Museum of Art · high-resolution CC0 paintings',
+      'fr':'Cleveland Museum of Art · peintures CC0 haute résolution',
+      'es':'Cleveland Museum of Art · pinturas CC0 en alta resolución',
+      'de':'Cleveland Museum of Art · hochauflösende CC0-Gemälde',
+      'pt':'Cleveland Museum of Art · pinturas CC0 em alta resolução',
+    };
+    final language = ArtDriftLocale.current.value;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: OrnateFrame(shadow: false, padding: EdgeInsets.zero,
+        child: ListTile(
+          key: const Key('artdrift-fasttrack-300-entry'),
+          leading: const Icon(Icons.museum_outlined, color: ArtPaper.gold),
+          title: Text(titles[language] ?? titles['en']!,
+            style: const TextStyle(
+              color: ArtPaper.ink, fontFamily: 'serif', fontSize: 17,
+              fontWeight: FontWeight.w600)),
+          subtitle: Text(subtitles[language] ?? subtitles['en']!,
+            style: const TextStyle(
+                color: Color(0xFF785C3C), fontSize: 11)),
+          trailing: const Icon(Icons.open_in_new_rounded,
+              color: ArtPaper.gold, size: 18),
+          onTap: () {
+            Navigator.of(context).pop();
+            widget.onOpenFastTrack?.call();
+          },
+        ),
       ),
     );
   }

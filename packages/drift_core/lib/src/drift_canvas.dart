@@ -30,6 +30,8 @@ class DriftCanvas<T> extends StatefulWidget {
     this.onImmersiveChanged,
     this.museumControls = false,
     this.initialWorldCenter,
+    this.itemAspects,
+    this.masonryColumnWidth = AspectMasonryWorld.columnWidth,
   });
 
   final List<T> items;
@@ -46,6 +48,11 @@ class DriftCanvas<T> extends StatefulWidget {
   final ValueChanged<bool>? onImmersiveChanged;
   final bool museumControls;
 
+  /// Optional exact source-image aspect ratios. Legacy GalleryDrift passes
+  /// null and retains every original tile, camera and hit-test coordinate.
+  final List<double>? itemAspects;
+  final double masonryColumnWidth;
+
   /// Explicitly opted-in Art-only discovery center. When null, restore the
   /// existing camera unmodified (including every GalleryDrift consumer).
   final Offset? initialWorldCenter;
@@ -57,6 +64,7 @@ class DriftCanvas<T> extends StatefulWidget {
 class _DriftCanvasState<T> extends State<DriftCanvas<T>>
     with TickerProviderStateMixin {
   final _world = const InfiniteWorld();
+  AspectMasonryWorld? _aspectWorld;
   late final AnimationController _momentum;
   late final Ticker _autoTicker;
   Duration? _lastAutoFrame;
@@ -115,6 +123,11 @@ class _DriftCanvasState<T> extends State<DriftCanvas<T>>
   @override
   void initState() {
     super.initState();
+    if (widget.itemAspects != null &&
+        widget.itemAspects!.length == widget.items.length) {
+      _aspectWorld = AspectMasonryWorld(widget.itemAspects!,
+          tileWidth: widget.masonryColumnWidth);
+    }
     _momentum = AnimationController(
       vsync: this, duration: const Duration(milliseconds: 450),
     )..addListener(() {
@@ -312,8 +325,10 @@ class _DriftCanvasState<T> extends State<DriftCanvas<T>>
         visible, movement, auto: _autoRunning);
     final priority = Rect.fromCenter(
         center: focus, width: visible.width, height: visible.height);
-    final futureTiles = _world.visible(nearby, widget.items.length,
-        limit: 240, priorityViewport: priority);
+    final futureTiles = _aspectWorld?.visible(nearby,
+            limit: 240, priorityViewport: priority) ??
+        _world.visible(nearby, widget.items.length,
+            limit: 240, priorityViewport: priority);
     futureTiles.sort((a, b) {
       final aDelta = (a.rect.center - focus).distanceSquared;
       final bDelta = (b.rect.center - focus).distanceSquared;
@@ -341,6 +356,14 @@ class _DriftCanvasState<T> extends State<DriftCanvas<T>>
   @override
   void didUpdateWidget(covariant DriftCanvas<T> oldWidget) {
     super.didUpdateWidget(oldWidget);
+    if (!identical(oldWidget.itemAspects, widget.itemAspects) ||
+        oldWidget.masonryColumnWidth != widget.masonryColumnWidth ||
+        oldWidget.items.length != widget.items.length) {
+      _aspectWorld = widget.itemAspects == null ||
+          widget.itemAspects!.length != widget.items.length
+          ? null : AspectMasonryWorld(widget.itemAspects!,
+              tileWidth: widget.masonryColumnWidth);
+    }
     if (!identical(oldWidget.items, widget.items)) {
       _focusedTileKey = null;
       _warmKeys.clear();
@@ -497,8 +520,10 @@ class _DriftCanvasState<T> extends State<DriftCanvas<T>>
         (_viewport.width - _offset.dx) / _zoom,
         (_viewport.height - _offset.dy) / _zoom,
       );
-      final tiles = _world.visible(bounds, widget.items.length,
-          priorityViewport: actualViewport);
+      final tiles = _aspectWorld?.visible(bounds,
+              priorityViewport: actualViewport) ??
+          _world.visible(bounds, widget.items.length,
+              priorityViewport: actualViewport);
       _tileHitZones = [
         for (final tile in tiles)
           (key: tile.key, bounds: Rect.fromLTWH(
@@ -579,7 +604,10 @@ class _DriftCanvasState<T> extends State<DriftCanvas<T>>
                       child: ClipRect(
                         child: AnimatedScale(
                           key: ValueKey('drift-motion-${tile.key}'),
-                          scale: !reducedMotion && _focusedTileKey == tile.key
+                          // Never enlarge source-proportioned paintings
+                          // past the bounds of their own visible tile.
+                          scale: widget.itemAspects == null &&
+                              !reducedMotion && _focusedTileKey == tile.key
                               ? 1.12 : 1.0,
                           duration: reducedMotion ? Duration.zero :
                               const Duration(milliseconds: 220),
