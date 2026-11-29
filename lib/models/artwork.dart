@@ -243,9 +243,11 @@ class Artwork {
   String imageUrl({int width = 400}) {
     if (museumSource != 'aic') {
       if (width >= 600 && remoteFullUrl.isNotEmpty &&
-         (museumSource == 'commons' || museumSource == 'rijks' || museumSource == 'nga' ||
-          museumSource == 'getty' || museumSource == 'smk' ||
-          museumSource == 'smithsonian')) return remoteFullUrl;
+          officialImageUrl(remoteFullUrl, museumSource)) {
+        // Prefer the museum's verified high-detail image in the opened
+        // artwork view. Unsupported/unsafe hosts never enter the pipeline.
+        return remoteFullUrl;
+      }
       return remotePreviewUrl;
     }
     if (!hasBundledPreview && width <= 400 &&
