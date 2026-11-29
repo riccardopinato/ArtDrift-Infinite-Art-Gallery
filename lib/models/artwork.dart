@@ -243,9 +243,13 @@ class Artwork {
   String imageUrl({int width = 400}) {
     if (museumSource != 'aic') {
       if (width >= 600 && remoteFullUrl.isNotEmpty &&
+          const <String>{
+            'cleveland', 'commons', 'rijks', 'nga', 'getty', 'smk',
+            'smithsonian',
+          }.contains(museumSource) &&
           officialImageUrl(remoteFullUrl, museumSource)) {
-        // Source-released full-res print JPEG; the canvas uses the smaller
-        // preview. The official image host is verified before display.
+        // Add Cleveland's CC0 print assets without altering Met's established
+        // preview-only fallback behavior or other museum image contracts.
         return remoteFullUrl;
       }
       return remotePreviewUrl;
