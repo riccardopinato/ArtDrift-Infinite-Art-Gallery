@@ -1,0 +1,16 @@
+name: Art Drift temporary palette pixel source export
+on:
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  palette-export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install source pixel decoder
+        run: python3 -m pip install --disable-pip-version-check Pillow==11.3.0
+      - name: Export measured source-color bins as numbered log chunks
+        run: python3 scripts/artwork_palette_manifest.py --emit
