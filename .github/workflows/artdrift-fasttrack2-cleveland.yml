@@ -1,0 +1,34 @@
+name: Art Drift Fast Track 2.0 — Cleveland 300 CC0 paintings
+on:
+  pull_request:
+    paths:
+      - 'tools/artdrift_fasttrack2_cleveland.py'
+      - 'tools/test_artdrift_fasttrack2_cleveland.py'
+      - 'assets/museums/catalog_fasttrack_cleveland_20261129_*.json'
+      - 'data/fasttrack2/**'
+      - '.github/workflows/artdrift-fasttrack2-cleveland.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-batch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - name: Python negative copyright and idempotence tests
+        run: python3 -m unittest tools/test_artdrift_fasttrack2_cleveland.py -v
+      - name: Produce three independent 100-work source-verified waves
+        run: |
+          if [ -f assets/museums/catalog_fasttrack_cleveland_20261129_001.json ]; then
+            echo "FASTTRACK_SOURCE_COLLECT_ALREADY_COMMITTED"
+          else
+            python3 tools/artdrift_fasttrack2_cleveland.py --collect --emit
+          fi
+      - name: Validate committed catalog if present
+        run: |
+          if [ -f assets/museums/catalog_fasttrack_cleveland_20261129_001.json ]; then
+            python3 tools/artdrift_fasttrack2_cleveland.py --verify
+          else
+            echo "FASTTRACK_PREPARED_NOT_YET_COMMITTED"
+          fi
