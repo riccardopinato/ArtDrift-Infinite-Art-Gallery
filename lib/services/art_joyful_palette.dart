@@ -63,8 +63,12 @@ class ArtJoyfulPalette {
   @visibleForTesting
   static List<Artwork> originalScoredCatalog(List<Artwork> catalog) =>
       List<Artwork>.unmodifiable(catalog.where((art) =>
-          !(art.museumSource == 'cleveland' &&
-            art.sourceIdentity.startsWith('cleveland:'))));
+          !((art.museumSource == 'cleveland' &&
+            art.sourceIdentity.startsWith('cleveland:')) ||
+            (art.museumSource == 'aic' &&
+            art.sourceIdentity.startsWith('aic:') &&
+            art.rightsEvidenceUrl.startsWith(
+                'https://api.artic.edu/api/v1/artworks/')))));
 
   static Future<Map<String, int>> load(List<Artwork> catalog) async {
     try {
