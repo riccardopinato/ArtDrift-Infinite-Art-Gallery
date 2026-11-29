@@ -6,9 +6,10 @@ import 'package:flutter/material.dart';
 class MuseumWoodFrame extends StatelessWidget {
   const MuseumWoodFrame({super.key, required this.child});
 
-  /// Outer stroke 2 * 2, timber mat 14 * 2, inner stroke 1.5 * 2,
-  /// inner relief 2 * 2. Layout consumers reserve this exact extent.
-  static const double totalInlay = 39.0;
+  /// Layout inset on both sides: outer border 2, walnut padding 14,
+  /// inner relief padding 2 => 2 * (2 + 14 + 2) = 36 logical pixels.
+  /// The inner DecoratedBox border is painted, not additional padding.
+  static const double totalInlay = 36.0;
   final Widget child;
 
   @override
