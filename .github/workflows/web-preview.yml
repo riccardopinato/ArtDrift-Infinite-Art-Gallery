@@ -20,6 +20,8 @@ jobs:
           cache: true
       - name: Validate source-bound image color scores
         run: python3 scripts/validate_visual_palette.py
+      - name: Measure exact source WebP aspect ratios for museum geometry
+        run: python3 scripts/artwork_aspect_manifest.py --emit
       - name: Prepare Flutter Web, analyze and test
         run: |
           flutter create --project-name artdrift --org com.riccardopinato --platforms=web .
