@@ -32,6 +32,8 @@ class PaletteIndex {
   static const _cacheKey = 'artdrift.palette.pixel-index.v1';
   static const _schema = 3;
   static const _pixelCountMarker = 32768;
+  static const bundledColorManifest =
+      'assets/museums/palette_histograms_v1.json';
 
   static List<Artwork> indexedCandidates(List<Artwork> catalog) =>
       catalog.where((a) => a.displayable &&
@@ -44,11 +46,74 @@ class PaletteIndex {
     return ArtJoyfulPalette.fingerprint(ids);
   }
 
+  /// Rejects stale or forged color records. Pixel color bins must be keyed
+  /// to precisely the same catalog identity as the preview files used by
+  /// this build. Valid manifests open instantly without downloading or
+  /// decoding thousands of individual WebP files on every new device.
+  @visibleForTesting
+  static PaletteIndex fromPackagedManifest(
+      List<Artwork> candidates, String raw) {
+    final record = jsonDecode(raw);
+    if (record is! Map ||
+        record['schema_version'] != 1 ||
+        record['source_count'] != candidates.length ||
+        record['catalog_fingerprint_fnv1a32'] != identityOf(candidates) ||
+        record['entries'] is! Map) {
+      throw const FormatException('Stale bundled palette color index');
+    }
+    final entries = record['entries'] as Map;
+    if (entries.length != candidates.length) {
+      throw const FormatException('Incomplete bundled palette color index');
+    }
+    final bins = <String, List<List<int>>>{};
+    for (final art in candidates) {
+      final encoded = entries[art.catalogKey];
+      if (encoded is! String || encoded.isEmpty) {
+        throw const FormatException('Missing source-bound palette pixels');
+      }
+      final bytes = base64Decode(encoded);
+      if (bytes.isEmpty || bytes.length % 4 != 0 || bytes.length > 256) {
+        throw const FormatException('Invalid palette histogram encoding');
+      }
+      var total = 0;
+      final seen = <int>{};
+      final colors = <List<int>>[];
+      for (var i = 0; i < bytes.length; i += 4) {
+        final id = bytes[i] | bytes[i + 1] << 8;
+        final count = bytes[i + 2] | bytes[i + 3] << 8;
+        if (id >= _pixelCountMarker || !seen.add(id) ||
+            count == 0 || count > 1024) {
+          throw const FormatException('Invalid measured color histogram');
+        }
+        total += count;
+        colors.add(<int>[id, count]);
+      }
+      if (total < 1 || total > 1024) {
+        throw const FormatException('Invalid pixel sample count');
+      }
+      bins[art.catalogKey] = <List<int>>[
+        <int>[_pixelCountMarker, total],
+        ...colors,
+      ];
+    }
+    return PaletteIndex._(identityOf(candidates), Map.unmodifiable(bins));
+  }
+
   static Future<PaletteIndex> build(List<Artwork> source, {
     void Function(int done, int total)? onProgress,
   }) async {
     final candidates = indexedCandidates(source);
     final identity = identityOf(candidates);
+    try {
+      final raw = await rootBundle.loadString(bundledColorManifest);
+      final packaged = fromPackagedManifest(candidates, raw);
+      onProgress?.call(candidates.length, candidates.length);
+      return packaged;
+    } catch (error) {
+      // Only a missing/mismatched pack falls back to the original resumable
+      // local sampling. Never pair a color bin with the wrong artwork.
+      if (kDebugMode) debugPrint('Palette manifest fallback: $error');
+    }
     final prefs = await SharedPreferences.getInstance();
     final bins = <String, List<List<int>>>{};
     try {
