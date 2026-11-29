@@ -6,10 +6,18 @@ import 'parchment.dart';
 /// central third of available width, with nothing wider until it is tapped.
 class ArtDriftToolbar extends StatelessWidget {
   const ArtDriftToolbar({super.key, required this.onSearch,
-    required this.onSettings, required this.onFavorites});
+    required this.onSettings, required this.onFavorites,
+    this.onWorldTour});
   final VoidCallback onSearch;
   final VoidCallback onSettings;
   final VoidCallback onFavorites;
+  final VoidCallback? onWorldTour;
+
+  static const _worldTourTitles = <String, String>{
+    'it':'Giro del mondo', 'en':'World museum tour',
+    'fr':'Tour des musées', 'es':'Vuelta al mundo',
+    'de':'Museumsweltreise', 'pt':'Volta ao mundo',
+  };
 
   @override
   Widget build(BuildContext context) =>
@@ -39,6 +47,20 @@ class ArtDriftToolbar extends StatelessWidget {
                       )),
                   )),
               ),
+              if (onWorldTour != null)
+                Positioned(left: 12, top: 5, child: Semantics(
+                  key: const Key('artdrift-world-tour-control'),
+                  button: true,
+                  label: _worldTourTitles[language] ?? _worldTourTitles['en'],
+                  child: Material(color: Colors.transparent,
+                    child: InkWell(onTap: onWorldTour,
+                      borderRadius: BorderRadius.circular(9),
+                      child: OrnateFrame(padding: const EdgeInsets.all(8),
+                        child: const SizedBox(width: 21, height: 21,
+                          child: Icon(Icons.public_outlined,
+                            color: ArtPaper.ink, size: 21))),
+                    )),
+                )),
               Positioned(right: 64, top: 5, child: Semantics(
                 key: const Key('artdrift-favorites-control'),
                 button: true, label: ArtDriftLocale.text('favorites'),
