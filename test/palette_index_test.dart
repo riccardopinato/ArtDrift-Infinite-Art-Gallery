@@ -1,3 +1,4 @@
+import 'dart:typed_data';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:artdrift/models/artwork.dart';
 import 'package:artdrift/services/palette_index.dart';
@@ -72,6 +73,28 @@ void main() {
       mode:PaletteMatchMode.dominant,tolerance:.15),isEmpty);
     expect(index.match([artWithTinyRedPatch],[0xFF0000],
       mode:PaletteMatchMode.any,tolerance:.15),isEmpty);
+  });
+
+  test('textured red gradient retains whole image color coverage', () {
+    final work = art(11);
+    final rgba = Uint8List(32 * 32 * 4);
+    for (var pixel = 0; pixel < 1024; pixel++) {
+      final i = pixel * 4;
+      rgba[i] = 255;
+      rgba[i + 1] = pixel % 64;
+      rgba[i + 2] = 0;
+      rgba[i + 3] = 255;
+    }
+    final histogram = PaletteIndex.histogramFromRgba(rgba);
+    expect(histogram.length, lessThanOrEqualTo(65));
+    expect(histogram.first, [32768, 1024]);
+    final index = PaletteIndex.fromHistogram(321, {
+      work.catalogKey: histogram,
+    });
+    expect(index.match([work], [0xFF0000],
+        mode: PaletteMatchMode.any), hasLength(1));
+    expect(index.match([work], [0xFF0000],
+        mode: PaletteMatchMode.dominant), hasLength(1));
   });
 
 }
