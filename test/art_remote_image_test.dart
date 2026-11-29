@@ -34,10 +34,12 @@ void main() {
       remotePreviewUrl: 'https://images.metmuseum.org/CRDImages/ep/web-large/preview.jpg',
       remoteFullUrl: 'https://images.metmuseum.org/CRDImages/ep/original/full.jpg',
     );
-    // The Met uses its official preview for both sizes; duplicate requests
-    // must be suppressed.
-    expect(ArtRemoteImage.candidateUrls(art, width: 843),
-        ['https://images.metmuseum.org/CRDImages/ep/web-large/preview.jpg']);
+    // The Met's verified original should be tried first, with its source
+    // preview as an intact fallback if high-resolution delivery fails.
+    expect(ArtRemoteImage.candidateUrls(art, width: 843), [
+      'https://images.metmuseum.org/CRDImages/ep/original/full.jpg',
+      'https://images.metmuseum.org/CRDImages/ep/web-large/preview.jpg',
+    ]);
   });
 
   test('full-resolution remote sources fall back to the verified preview', () {
