@@ -191,7 +191,7 @@ class _PaletteCanvasScreenState extends State<PaletteCanvasScreen> {
         artworks.length.toString(),
         orderedArtworkIdentity.toRadixString(16),
       ].join('-');
-      final cameraKey = 'artdrift.palette.$paletteIdentity.camera';
+      final cameraKey = 'artdrift.palette.masonry.v1.$paletteIdentity.camera';
       return Scaffold(body:Stack(fit:StackFit.expand,children:[
         InfiniteGallery(
           key: ValueKey(cameraKey),
