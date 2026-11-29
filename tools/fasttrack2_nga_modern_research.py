@@ -177,6 +177,10 @@ def main():
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(payload, indent=2)+"\n")
+    packed = json.dumps(payload, separators=(",", ":"), ensure_ascii=True)
+    for index, start in enumerate(range(0, len(packed), 8000)):
+        print(f"ARTDRIFT_NGA_CANDIDATE_CHUNK:{index:05}:{packed[start:start+8000]}",
+              flush=True)
     print("FASTTRACK_NGA_RESEARCH_RESULT", json.dumps({
         "selected": len(selected), "eligible": len(candidate_images),
         "stats": dict(stats), "artists": len(by_artist),
