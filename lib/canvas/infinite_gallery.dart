@@ -70,8 +70,8 @@ class _InfiniteGalleryState extends State<InfiniteGallery> {
     if (localAsset != null) {
       return Image.asset(
         localAsset,
-        fit: BoxFit.cover,
-        filterQuality: FilterQuality.low,
+        fit: BoxFit.contain,
+        filterQuality: FilterQuality.medium,
         cacheWidth: 240,
         gaplessPlayback: true,
         errorBuilder: (_, error, stack) => const ColoredBox(
@@ -114,8 +114,8 @@ class _InfiniteGalleryState extends State<InfiniteGallery> {
     }
     return ArtRemoteImage(
       artwork: art,
-      width: 400,
-      fit: BoxFit.cover,
+      width: zoom > 1.65 ? 1200 : 800,
+      fit: BoxFit.contain,
       fallback: _preview(art),
       loading: _preview(art),
     );
