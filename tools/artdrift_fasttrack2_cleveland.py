@@ -100,7 +100,7 @@ def int_in_range(value, minimum=1, maximum=100000):
 def catalog_path(filename):
     return OUT / filename
 
-def existing_ids(root=ROOT):
+def existing_ids(root=ROOT, include_fasttrack=False):
     # Main catalog is source of truth; these files must parse, not fail open.
     paths = [
         root / "assets/gallery/catalog.json",
@@ -124,15 +124,16 @@ def existing_ids(root=ROOT):
             if not isinstance(source, str) or not isinstance(native, int):
                 continue
             present.add((source, native))
-    for filename in PACK_FILES:
-        path = root / "assets/museums" / filename
-        if not path.is_file():
-            continue
-        entries = json.loads(path.read_text(encoding="utf-8"))
-        if not isinstance(entries, list):
-            raise ValueError("Invalid existing Fast Track pack")
-        for art in entries:
-            present.add((art.get("museum_source"), art.get("id")))
+    if include_fasttrack:
+        for filename in PACK_FILES:
+            path = root / "assets/museums" / filename
+            if not path.is_file():
+                continue
+            entries = json.loads(path.read_text(encoding="utf-8"))
+            if not isinstance(entries, list):
+                raise ValueError("Invalid existing Fast Track pack")
+            for art in entries:
+                present.add((art.get("museum_source"), art.get("id")))
     return present
 
 def artist_of(source):
@@ -333,6 +334,7 @@ def select(lane_outputs, previously_present, target=TARGET):
 def audit_packs(root=ROOT, require_full=True):
     existing = existing_ids(root)
     merged = set()
+    ordered_ids = []
     per_pack = []
     for filename in PACK_FILES:
         path = root / "assets/museums" / filename
@@ -348,7 +350,10 @@ def audit_packs(root=ROOT, require_full=True):
             source_id = ("cleveland", entry.get("id"))
             if source_id in merged:
                 raise ValueError("Duplicate ID across Fast Track waves")
+            if source_id in existing:
+                raise ValueError("Fast Track record already in base museum catalog")
             merged.add(source_id)
+            ordered_ids.append(entry["id"])
             if entry.get("rights_license") != "CC0":
                 raise ValueError("Non-CC0 image!")
             if entry.get("artwork_type_title") != "Painting":
@@ -370,6 +375,18 @@ def audit_packs(root=ROOT, require_full=True):
                 raise ValueError("Unbundled art cannot claim a local thumbnail")
     if require_full and per_pack != [WAVE_SIZE] * WAVES:
         raise ValueError("Incomplete 3x100 pack")
+    manifest = root / "data/fasttrack2/cleveland_20261129_manifest.json"
+    if require_full:
+        meta = json.loads(manifest.read_text(encoding="utf-8"))
+        digest = hashlib.sha256(
+            ",".join(str(native) for native in ordered_ids)
+            .encode("ascii")).hexdigest()
+        if (meta["record_ids_sha256"] != digest or
+                meta["stats"]["chosen"] != len(merged) or
+                meta["stats"]["wave_counts"] != per_pack or
+                meta["moma_image_published"] != 0 or
+                meta["d1_write_performed"] is not False):
+            raise ValueError("Batch manifest integrity or publication gate failed")
     return {"waves": per_pack, "count": len(merged)}
 
 def build(emit=False):
