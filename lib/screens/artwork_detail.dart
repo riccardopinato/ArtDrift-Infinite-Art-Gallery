@@ -133,7 +133,7 @@ class _ArtworkDetailState extends State<ArtworkDetail> {
           onTap: () => setState(() => _contemplation = !_contemplation),
           child: InteractiveViewer(
           key: ValueKey('detail-${current.catalogKey}'),
-          minScale: 0.9, maxScale: 5,
+          minScale: 1.0, maxScale: 5,
           child: LayoutBuilder(builder: (context, imageBounds) => SizedBox(
             width: imageBounds.maxWidth,
             height: imageBounds.maxHeight,
