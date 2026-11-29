@@ -14,6 +14,7 @@ Future<Artwork?> showArtSearchSheet(BuildContext context,
     List<Artwork> catalog, {
       void Function(ArtCollection)? onOpenCollection,
       VoidCallback? onOpenDoppleganger,
+      VoidCallback? onOpenWorldTour,
       VoidCallback? onOpenFastTrack,
       List<Artwork>? collectionCatalog,
     }) =>
@@ -25,6 +26,7 @@ Future<Artwork?> showArtSearchSheet(BuildContext context,
         collectionCatalog: collectionCatalog ?? catalog,
         onOpenCollection: onOpenCollection,
         onOpenDoppleganger: onOpenDoppleganger,
+        onOpenWorldTour: onOpenWorldTour,
         onOpenFastTrack: onOpenFastTrack,
       ),
     );
@@ -35,12 +37,14 @@ class _SearchSheet extends StatefulWidget {
     required this.collectionCatalog,
     this.onOpenCollection,
     this.onOpenDoppleganger,
+    this.onOpenWorldTour,
     this.onOpenFastTrack,
   });
   final List<Artwork> artworks;
   final List<Artwork> collectionCatalog;
   final void Function(ArtCollection)? onOpenCollection;
   final VoidCallback? onOpenDoppleganger;
+  final VoidCallback? onOpenWorldTour;
   final VoidCallback? onOpenFastTrack;
   @override
   State<_SearchSheet> createState() => _SearchSheetState();
@@ -179,6 +183,8 @@ class _SearchSheetState extends State<_SearchSheet> {
           const SizedBox(height: 8),
           Expanded(child: ListView(children: [
             if (_text.text.trim().isEmpty) ...[
+              if (widget.onOpenWorldTour != null)
+                _worldTourRow(),
               if (widget.onOpenDoppleganger != null)
                 _dopplegangerRow(),
               if (widget.onOpenFastTrack != null)
@@ -272,6 +278,45 @@ class _SearchSheetState extends State<_SearchSheet> {
 
   /// New network-sourced image packs have an independent, discoverable
   /// world so returning users keep every coordinate on their old canvas.
+  Widget _worldTourRow() {
+    const titles = <String, String>{
+      'it': 'Giro del mondo', 'en': 'World museum tour',
+      'fr': 'Tour des musées', 'es': 'Vuelta al mundo',
+      'de': 'Museumsweltreise', 'pt': 'Volta ao mundo',
+    };
+    const subtitles = <String, String>{
+      'it': 'Più musei, meno ripetizioni · immagini disponibili',
+      'en': 'More museums, fewer repeats · available images',
+      'fr': 'Plus de musées, moins de répétitions · images disponibles',
+      'es': 'Más museos, menos repeticiones · imágenes disponibles',
+      'de': 'Mehr Museen, weniger Wiederholungen · verfügbare Bilder',
+      'pt': 'Mais museus, menos repetições · imagens disponíveis',
+    };
+    final language = ArtDriftLocale.current.value;
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: OrnateFrame(shadow: false, padding: EdgeInsets.zero,
+        child: ListTile(
+          key: const Key('artdrift-world-tour-entry'),
+          leading: const Icon(Icons.public_outlined, color: ArtPaper.gold),
+          title: Text(titles[language] ?? titles['en']!,
+            style: const TextStyle(
+              color: ArtPaper.ink, fontFamily: 'serif', fontSize: 17,
+              fontWeight: FontWeight.w600)),
+          subtitle: Text(subtitles[language] ?? subtitles['en']!,
+            style: const TextStyle(
+              color: Color(0xFF785C3C), fontSize: 11)),
+          trailing: const Icon(Icons.open_in_new_rounded,
+              color: ArtPaper.gold, size: 18),
+          onTap: () {
+            Navigator.of(context).pop();
+            widget.onOpenWorldTour?.call();
+          },
+        ),
+      ),
+    );
+  }
+
   Widget _fastTrackRow() {
     const titles = <String,String>{
       'it':'Novità · 300 dipinti', 'en':'New · 300 paintings',
