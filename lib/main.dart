@@ -19,6 +19,7 @@ import 'ui/tile_origin_flight.dart';
 import 'services/catalog_service.dart';
 import 'services/favorites.dart';
 import 'services/art_offline_thumbnail_index.dart';
+import 'services/artwork_aspect_index.dart';
 import 'services/art_visual_color_selection.dart';
 import 'services/art_joyful_palette.dart';
 import 'services/art_mobile_canvas_selection.dart';
@@ -76,6 +77,7 @@ class _GalleryHomeState extends State<GalleryHome> {
       await _favorites.load();
       // Fetch a tiny same-origin index before mounting remote image widgets.
       await ArtOfflineThumbnailIndex.instance.initialize();
+      await ArtworkAspectIndex.instance.initialize();
       final works = await _catalog.load(refresh: refresh);
       // First installs get a carefully selected, image-backed color canvas.
       // Saved artdrift.camera coordinates or ID playlists retain the exact
@@ -229,6 +231,7 @@ class _GalleryHomeState extends State<GalleryHome> {
     return Scaffold(body: Stack(fit: StackFit.expand, children: [
       InfiniteGallery(
         artworks: _canvasArtworks,
+        cameraKey: 'artdrift.masonry.v1.camera',
         onOpen: _open,
         initialWorldCenter: _launchWorldCenter,
         onOpenAtRect: (artwork, rect) =>
