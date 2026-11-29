@@ -144,8 +144,10 @@ def collect():
     # Official search returns IDs, not paintings; individual detail is the
     # only reliable source of year, rights, object classification and image.
     for term in TERMS:
-        url = API + "/search?" + urlencode({
+        url = "https://collectionapi.metmuseum.org/public/collection/v1.1/search?" + urlencode({
             "q": term, "hasImages": "true",
+            "dateBegin": 1850, "dateEnd": 2026,
+            "limit": 200, "offset": 0,
         })
         result = fetch_json(url)
         ids = result.get("objectIDs") or []
