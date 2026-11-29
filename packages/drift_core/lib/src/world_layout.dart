@@ -106,8 +106,10 @@ class InfiniteWorld {
 /// coordinates, while binary search culls off-screen works. This option is
 /// independent of camera controls and is disabled by default for GalleryDrift.
 class AspectMasonryWorld {
-  AspectMasonryWorld(List<double> sourceAspects)
-      : _aspects = List<double>.unmodifiable(sourceAspects.map((value) =>
+  AspectMasonryWorld(List<double> sourceAspects,
+      {this.tileWidth = columnWidth})
+      : assert(tileWidth >= 64 && tileWidth <= 768),
+        _aspects = List<double>.unmodifiable(sourceAspects.map((value) =>
             value.isFinite && value > 0 ? value : 1.0));
 
   static const double columnWidth = InfiniteWorld.columnWidth;
@@ -115,6 +117,10 @@ class AspectMasonryWorld {
   static const double gap = 2.0;
   static const int cycleLength = 256;
   static const int _cacheColumns = 24;
+
+  /// Source-independent column width. Desktop Art Drift opts into a larger
+  /// value; the 208dp legacy/mobile default and GalleryDrift stay unchanged.
+  final double tileWidth;
   final List<double> _aspects;
   final Map<int, _AspectColumn> _columns = {};
 
@@ -131,7 +137,7 @@ class AspectMasonryWorld {
       // The picture's original pixel ratio dictates its tile height. Do not
       // clamp portrait/landscape images into arbitrary card templates.
       prefix[slot + 1] = prefix[slot] +
-          columnWidth / _aspects[indices[slot]] + gap;
+          tileWidth / _aspects[indices[slot]] + gap;
     }
     final layout = _AspectColumn(indices, prefix);
     _columns[column] = layout;
@@ -159,7 +165,7 @@ class AspectMasonryWorld {
       Rect? priorityViewport}) {
     if (_aspects.isEmpty || world.isEmpty || limit <= 0) return const [];
     final tiles = <WorldTile>[];
-    final pitch = columnWidth + gap;
+    final pitch = tileWidth + gap;
     final left = (world.left / pitch).floor() - 1;
     final right = (world.right / pitch).ceil() + 1;
     for (var column = left; column <= right; column++) {
@@ -176,7 +182,7 @@ class AspectMasonryWorld {
           final height = layout.prefix[slot + 1] -
               layout.prefix[slot] - gap;
           final rect = Rect.fromLTWH(column * pitch, top,
-              columnWidth, height);
+              tileWidth, height);
           if (!rect.overlaps(world)) continue;
           tiles.add(WorldTile(
             column: column, row: cycle * cycleLength + slot,
