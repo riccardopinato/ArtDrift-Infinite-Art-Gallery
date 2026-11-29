@@ -45,9 +45,16 @@ class ArtMobileCanvasSelection {
         prefs.containsKey('$cameraKey.y') ||
         prefs.containsKey('$cameraKey.zoom');
     if (legacyCamera) {
+      // Version 0.3.5 stored only camera coordinates, not source IDs. Newly
+      // acquired 300 Cleveland remote paintings must never enter the legacy
+      // modulo-based world map, or almost every saved tile is remapped.
+      final legacyWorks = catalog.where((art) =>
+          !(art.museumSource == 'cleveland' &&
+              art.sourceIdentity.startsWith('cleveland:')))
+          .toList(growable: false);
       await prefs.setStringList(preferenceKey,
-          catalog.map((art) => art.catalogKey).toList(growable: false));
-      return List.unmodifiable(catalog);
+          legacyWorks.map((art) => art.catalogKey).toList(growable: false));
+      return List.unmodifiable(legacyWorks);
     }
 
     // Only fresh installations receive the artwork-backed color-first seed.
