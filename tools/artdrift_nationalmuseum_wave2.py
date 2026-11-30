@@ -65,7 +65,7 @@ def execute(root,output):
         return
     result=import_verified(root,output,output_source=PACK2,output_audit=EVIDENCE2,
         existing_files=EXISTING+[PACK1],
-        count_updater=update_wave2_counts)
+        count_updater=update_wave2_counts,new_museums=0)
     count=result["integrated"]
     assert count>0 and count<=100
     rows=json.loads(second.read_text())
