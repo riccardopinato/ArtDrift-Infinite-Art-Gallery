@@ -28,10 +28,12 @@ class DeepCollectorTest(unittest.TestCase):
             {"classified_as": [{"id": collect.CC0}]}]}), [])
         visual = {"type": "VisualItem", "id": "https://data.getty.edu/media/image/id",
                   "subject_to": [{"classified_as": [{"id": collect.CC0}]}]}
-        self.assertEqual(len(collect.rights_of_visuals({"representation": [visual]})), 1)
+        # Getty object representation is only a stub: it cannot certify media.
+        self.assertEqual(collect.rights_of_visuals({"representation": [visual]}), [])
+        self.assertEqual(len(collect.rights_of_visuals(visual)), 1)
         visual["subject_to"] = [{"classified_as": [{
             "id": "https://creativecommons.org/licenses/by/4.0/"}]}]
-        self.assertEqual(collect.rights_of_visuals({"representation": [visual]}), [])
+        self.assertEqual(collect.rights_of_visuals(visual), [])
 
     def test_commons_license_gate(self):
         good = {"extmetadata": {"LicenseShortName": {"value": "CC0"},
