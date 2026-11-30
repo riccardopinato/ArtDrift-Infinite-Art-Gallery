@@ -200,7 +200,7 @@ def commons_candidate(page,official):
     }
 
 
-def discover(official,max_pages=25,target=100,fetch=commons_query):
+def discover(official,max_pages=25,target=100,fetch=commons_query,excluded_ids=frozenset()):
     if not 1<=target<=100 or not 1<=max_pages<=40:
         raise ValueError("Unbounded source batch")
     found,seen={},set()
@@ -259,7 +259,7 @@ def discover(official,max_pages=25,target=100,fetch=commons_query):
                 info=(page.get("imageinfo") or [{}])[0]
                 license_hist[meta(info,"LicenseShortName")]+=1
             item=commons_candidate(page,official)
-            if item and item["museum_native_id"] not in seen:
+            if item and item["museum_native_id"] not in seen and item["museum_native_id"] not in excluded_ids:
                 seen.add(item["museum_native_id"])
                 found[item["museum_native_id"]]=item
                 count+=1
@@ -370,14 +370,14 @@ def acquire_one(candidate,downloader=image_bytes):
                           "error_type":type(exc).__name__}
 
 
-def build(output,*,target=100,max_pages=25,workers=6):
+def build(output,*,target=100,max_pages=25,workers=6,excluded_ids=frozenset()):
     if not 1<=workers<=8:
         raise ValueError("Unbounded image acquisition workers")
     blob=museum_source_bytes(ROOT+"/"+ARCHIVE)
     original=source_records(blob)
     print("NATIONALMUSEUM_LIDO_VERIFIED",len(original),
           "PINNED_SOURCE_COMMIT",SHA,flush=True)
-    candidates,pages=discover(original,max_pages=max_pages,target=target)
+    candidates,pages=discover(original,max_pages=max_pages,target=target,excluded_ids=excluded_ids)
     print("NATIONALMUSEUM_LIDO_COMMONS_MATCHES",len(candidates),
           "SOURCE_PAGES",len(pages),flush=True)
     accepted,images,logs=[],{},[]
