@@ -1,6 +1,6 @@
 # Art Drift — real integrated museum coverage
 
-Snapshot 2026-11-30, source head `ea715b61091172057d5c6c0e67d0d2961c224777`. PR #135 is **Draft and not merged**. This report is an evidence-backed snapshot, not an always-live counter.
+Snapshot 2026-11-30, source head `9f1437e99bca99ee11efe5a6a292e73970258cc1`. PR #135 is **Draft and not merged**. This report is an evidence-backed snapshot, not an always-live counter.
 
 ## Real catalog works, by institution
 
@@ -17,7 +17,7 @@ Only records admitted in the actual `MuseumCatalog` packs and the original 72 `C
 | Smithsonian National Portrait Gallery | 225 |
 | Yale Center for British Art | 177 |
 | The Metropolitan Museum of Art | 169 |
-| Nationalmuseum, Stockholm | 129 |
+| Nationalmuseum, Stockholm | 228 |
 | The Walters Art Museum | 100 |
 | Art Institute of Chicago | 72 |
 | Petit Palais, musée des Beaux-arts de la Ville de Paris | 66 |
@@ -32,7 +32,7 @@ Only records admitted in the actual `MuseumCatalog` packs and the original 72 `C
 | Belvedere, Vienna | 2 |
 | J. Paul Getty Museum | 1 |
 | Kunsthistorisches Museum, Vienna | 1 |
-| **Total: 24 actual named institutions** | **5,352 works** |
+| **Total: 24 actual named institutions** | **5,451 works** |
 
 ## Source reconciliation
 
@@ -41,16 +41,17 @@ Earlier verified baseline: **5,222 works across 18 institutions**, retaining the
 | New verified pack since the prior snapshot | Added works | New institutions |
 | --- | ---: | ---: |
 | Nationalmuseum wave 2 (`catalog_fasttrack_nationalmuseum_20261130_002.json`) | 30 | 0 |
+| Nationalmuseum wave 3 (`catalog_fasttrack_nationalmuseum_20261130_003.json`) | 99 | 0 |
 | Paris Musées official-image CC0 batch (`catalog_fasttrack_parismusees_20261130_001.json`) | 77 (66 Petit Palais; 11 Vie romantique) | 2 |
 | Detroit (`catalog_fasttrack_detroit_20261130_001.json`) | 4 | 1 |
 | Belvedere (`catalog_fasttrack_belvedere_20261130_001.json`) | 2 | 1 |
 | Wellcome (`catalog_fasttrack_wellcome_20261130_001.json`) | 16 | 1 |
 | Kunsthistorisches Museum (`catalog_fasttrack_eu_four_museums_20261130_001.json`) | 1 | 1 |
-| **New since prior evidence** | **130** | **6** |
+| **New since prior evidence** | **229** | **6** |
 
-Formula: `5,222 + 30 + 77 + 4 + 2 + 16 + 1 = 5,352`. The catalog tests assert the matching pack total and preserve the original 72 gallery works in order. Nationalmuseum increases from 99 to 129 works while remaining one institution.
+Formula: `5,222 + 30 + 99 + 77 + 4 + 2 + 16 + 1 = 5,451`. The catalog tests assert the matching pack total and preserve the original 72 gallery works in order. Nationalmuseum increases from 99 to 228 works while remaining one institution.
 
-Relevant provenance: `docs/evidence/ARTDRIFT_PARISMUSEES_SOURCE_IMAGE_RIGHTS_20261130.json`, Nationalmuseum wave-2 and source-image rights, Detroit/Belvedere/Wellcome/European source-rights files, `test/museum_catalog_test.dart`, and `test/support/fasttrack_counts.dart`.
+Relevant provenance: `docs/evidence/ARTDRIFT_PARISMUSEES_SOURCE_IMAGE_RIGHTS_20261130.json`, Nationalmuseum wave-2 source rights and **`docs/evidence/ARTDRIFT_NATIONALMUSEUM_WAVE3_SOURCE_IMAGE_RIGHTS_20261130.json` (99 independent source IDs and 99 WebP SHA-256 digests)**, Detroit/Belvedere/Wellcome/European source-rights files, `test/museum_catalog_test.dart`, `test/nationalmuseum_wave3_catalog_test.dart`, `tools/test_artdrift_nationalmuseum_wave3_published.py`, and `test/support/fasttrack_counts.dart`.
 
 ## Certification limits
 
