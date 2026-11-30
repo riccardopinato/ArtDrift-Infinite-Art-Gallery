@@ -7,6 +7,8 @@ on:
       - 'tools/test_artdrift_qwen_pilot.py'
       - 'tools/artdrift_qwen_repair_pass.py'
       - 'tools/test_artdrift_qwen_repair_pass.py'
+      - 'tools/artdrift_qwen_publish_reviewed.py'
+      - 'tools/test_artdrift_qwen_publish_reviewed.py'
       - '.github/workflows/artdrift-qwen-pilot.yml'
   workflow_dispatch:
 permissions:
@@ -24,6 +26,7 @@ jobs:
         run: |
           python3 -m unittest discover -s tools -p 'test_artdrift_qwen_pilot.py' -v
           python3 -m unittest discover -s tools -p 'test_artdrift_qwen_repair_pass.py' -v
+          python3 -m unittest discover -s tools -p 'test_artdrift_qwen_publish_reviewed.py' -v
       - name: Verify the exact 100 local-image source records
         run: python3 tools/artdrift_qwen_pilot.py inspect --out build/artdrift-qwen-pilot
       - name: Baseline metrics (no inference without a local model)
