@@ -198,14 +198,34 @@ def source_display_attribution(source):
     boilerplate or Smithsonian `born/active` biography suffixes.
     """
     value = source["artist_title"].strip()
-    value = re.split(r",\\s*(?:born|active)\\b", value, maxsplit=1,
+    value = re.split(r",\s*(?:born|active)\b", value, maxsplit=1,
                      flags=re.IGNORECASE)[0].strip()
     value = re.sub(
-        r"\\s*\\((?:French|American|Italian|Spanish|Dutch|Japanese|British|English)\\b[^)]*\\)$",
+        r"\s*\((?:French|American|Italian|Spanish|Dutch|Japanese|British|English)\b[^)]*\)$",
+        "", value, flags=re.IGNORECASE).strip()
+    value = re.sub(
+        r",\s*(?:Italian|French|American|Spanish|Dutch|Japanese|British|English),\s*n\.d\.$",
         "", value, flags=re.IGNORECASE).strip()
     if not value:
         raise ValueError("Empty primary artist credit")
     return value
+
+
+_UNIDENTIFIED_ARTIST: Final[dict[str, str]] = {
+    "it": "artista non identificato",
+    "en": "unidentified artist",
+    "fr": "artiste non identifié",
+    "es": "artista no identificado",
+    "de": "nicht identifizierter Künstler",
+    "pt": "artista não identificado",
+}
+
+
+def localized_attribution(source, locale):
+    original = source_display_attribution(source)
+    if original.casefold() == "unidentified artist":
+        return _UNIDENTIFIED_ARTIST[locale]
+    return original
 
 
 def material_translations(source):
@@ -232,8 +252,9 @@ def curated_draft(item):
     texts = {}
     for locale in LOCALES:
         short_pattern, date_pattern, medium_pattern = _SENTENCES[locale]
-        short = short_pattern.format_map(raw)
-        detail = date_pattern.format_map(raw) + " " + (
+        localized = {**raw, "artist": localized_attribution(source, locale)}
+        short = short_pattern.format_map(localized)
+        detail = date_pattern.format_map(localized) + " " + (
             medium_pattern.format(medium=medium[locale])
             if medium else _UNKNOWN_MEDIUM[locale])
         texts[locale] = {"short": short, "detail": detail}
@@ -258,7 +279,7 @@ def validate_editorial_item(item, draft):
             flags.append("TITLE_MISSING_" + locale)
         if source["museum_name"] not in entry["short"]:
             flags.append("MUSEUM_MISSING_" + locale)
-        if source_display_attribution(source) not in entry["detail"]:
+        if localized_attribution(source, locale) not in entry["detail"]:
             flags.append("ATTRIBUTION_MISSING_" + locale)
         if source["date_display"] not in entry["detail"]:
             flags.append("SOURCE_DATE_MISSING_" + locale)
