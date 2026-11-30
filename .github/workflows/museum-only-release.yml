@@ -278,3 +278,73 @@ jobs:
           path: docs/evidence/ARTDRIFT_BELVEDERE_SOURCE_IMAGE_RIGHTS_20261130.json
           if-no-files-found: warn
           retention-days: 30
+
+  nationalmuseum-wave2-real-images:
+    name: 100 new public-domain Nationalmuseum paintings, cumulative PR 135
+    needs: [belvedere-verified-images]
+    if: always() && github.event_name == 'pull_request' && github.head_ref == 'feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    permissions:
+      contents: write
+      actions: read
+    concurrency:
+      group: nationalmuseum-second-wave-pr135
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install real image decoder
+        run: python3 -m pip install Pillow==11.3.0
+      - name: Test Nationalmuseum official ID, Commons image and second-wave exclusions
+        run: |
+          python3 -m unittest discover -s tools -p 'test_artdrift_nationalmuseum_acquire.py' -v
+          python3 -m unittest discover -s tools -p 'test_artdrift_nationalmuseum_integrate.py' -v
+          python3 -m unittest discover -s tools -p 'test_artdrift_nationalmuseum_wave2.py' -v
+      - name: Acquire up to 100 NEW original Nationalmuseum LIDO/Commons licensed images
+        run: python3 -u tools/artdrift_nationalmuseum_wave2.py --root . --out build/nationalmuseum/wave2
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.50.1'
+          cache: true
+      - name: Reconcile all cumulative source IDs and Flutter art/test admission
+        run: |
+          flutter pub get
+          flutter analyze --no-fatal-infos
+          flutter test
+      - name: Append only new source-verified Stockholm paintings to same PR
+        run: |
+          set -euo pipefail
+          if ! test -f docs/evidence/ARTDRIFT_NATIONALMUSEUM_WAVE2_SOURCE_IMAGE_RIGHTS_20261130.json; then
+            echo NATIONALMUSEUM_WAVE2_NO_NEW_IMAGES
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/museums/catalog_fasttrack_nationalmuseum_20261130_002.json \
+            test/support/fasttrack_counts.dart \
+            docs/evidence/ARTDRIFT_NATIONALMUSEUM_WAVE2_SOURCE_IMAGE_RIGHTS_20261130.json
+          shopt -s nullglob
+          pictures=(assets/museums/thumbs/nationalmuseum_*.webp)
+          if [ "${#pictures[@]}" -gt 0 ]; then git add -- "${pictures[@]}"; fi
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "data(art): second 100 verified Nationalmuseum public-domain paintings"
+          git fetch origin "${GITHUB_HEAD_REF}"
+          git rebase "origin/${GITHUB_HEAD_REF}"
+          git push origin "HEAD:${GITHUB_HEAD_REF}"
+      - name: Retain individual rights and SHA256 audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: artdrift-nationalmuseum-second-wave-real-image-source
+          path: |
+            build/nationalmuseum/wave2/nationalmuseum_source_image_audit.json
+            docs/evidence/ARTDRIFT_NATIONALMUSEUM_WAVE2_SOURCE_IMAGE_RIGHTS_20261130.json
+          if-no-files-found: warn
+          retention-days: 30
