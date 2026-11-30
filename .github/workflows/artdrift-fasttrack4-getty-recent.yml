@@ -1,4 +1,5 @@
 name: Art Drift Fast Track 4 — Getty latest ActivityStream source candidates
+# 2026-11-30 follow VisualItem IDs and verify per-image CC0 instead of metadata CC0.
 
 on:
   push:
