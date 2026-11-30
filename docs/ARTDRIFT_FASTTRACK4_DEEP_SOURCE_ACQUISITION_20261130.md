@@ -19,8 +19,17 @@ Initial official-provider probe: [Actions #46397915651](https://github.com/ricca
 - Each artifact contains original source identifiers, response hashes when supported, error/HOLD reasons, and provenance. No private GitHub secrets, paid API, generation or Cloudflare write.
 - No new gallery image is published: every source candidate stays `HOLD` until exact per-image rights, actual decoded image dimensions, deduplication against current source-native IDs, truthful six-locale descriptions, Android/Web runtime validation and canonical app asset registry.
 - Qwen3 4B is appropriate **after** real image-backed, fully sourced batches have passed those gates. Machine generation or structural JSON validation alone cannot certify artwork narratives.
-- Split actual source admission into separate per-provider branches/PRs; avoid mixing source reconnaissance with runtime release.
+- Keep all homogeneous source/image/catalog work in this existing cumulative PR #135; parallel provider lanes write distinct source artifacts, then one controlled ordered integration. Do not fork new micro-PRs. PR #135 remains Draft until real checks pass and any required review gates are met.
 
 ## Product scope
 
 Art-only catalog expansion. No changes to GalleryDrift, Drift Core, persisted cameras, favorites, preview paths for existing museum records, approved UI, MoMA or Tate rights policies. Preserve the World Tour source-balance quota.
+
+## Cumulative Yale source-to-image expansion (second 30 November batch)
+
+- Source: tools/artdrift_fasttrack4_yale_paintings.py; official OAI LIDO, 1000 distinct source IDs per window with offsets 1000 and 2000. Preserve the existing 60 exact source IDs.
+- GitHub Action: .github/workflows/artdrift-fasttrack4-yale-wave2-cumulative.yml. Two independent bounded source lanes and a single sequential image/rights/fingerprint/Flutter consolidation job. May commit verified images to the same PR #135 branch only.
+- Admissions: real official IIIF manifest, public-domain object statement, per-canvas image CC0, exact title, genuine decoded JPEG, optimized WebP, SHA256 hashes, and six source-fact-bound locale captions. No synthesized images.
+- Limits: up to 100 candidate paintings per new source window and 500 maximum total cumulative approved assets. This is a safety bound, NOT an assertion that 500 are already imported. World Tour keeps its 160-per-museum diversity quota.
+- Qwen: can draft richer descriptions or flag cross-language discrepancies only after artwork facts and rights are verified. No paid endpoint and no model execution asserted without a real log. AI cannot change license HOLD into PASS.
+- The current 60 Yale records remain only in PR #135 until merged; count any further imports only after verified publication in the branch.
