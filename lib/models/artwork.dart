@@ -295,29 +295,21 @@ class Artwork {
         museumNativeId.trim().isNotEmpty;
   }
 
-  /// Wellcome Collection: exact internal museum work ID and per-image PD/CC0
-  /// evidence, with SHA256-validated decoded WebP bundled in the app.
+  /// Wellcome Collection: independently licensed image and exact official work.
   bool get wellcomeRightsEvidenceComplete {
     if (museumSource != 'wellcome' || !publicDomain ||
         artworkType.toLowerCase() != 'painting' ||
         !pixelManifestAdditive || !hasBundledPreview ||
         museumName != 'Wellcome Collection, London' ||
         !const <String>{'Public Domain','CC0'}.contains(rightsLicense) ||
-        rightsReviewReference !=
-          'docs/evidence/ARTDRIFT_WELLCOME_IMAGE_RIGHTS_20261130.json' ||
-        !officialImageUrl(remotePreviewUrl, 'wellcome') ||
-        !officialImageUrl(remoteFullUrl, 'wellcome') ||
+        rightsReviewReference != 'docs/evidence/ARTDRIFT_WELLCOME_IMAGE_RIGHTS_20261130.json' ||
+        !officialImageUrl(remotePreviewUrl,'wellcome') ||
+        !officialImageUrl(remoteFullUrl,'wellcome') ||
         !remotePreviewUrl.endsWith('/full/480,/0/default.jpg') ||
         !remoteMuseumUrl.startsWith('https://wellcomecollection.org/works/') ||
         !rightsEvidenceUrl.startsWith('https://api.wellcomecollection.org/catalogue/v2/images/') ||
-        title.trim().isEmpty || artist.trim().isEmpty ||
-        (rightsLicense == 'CC0' &&
-         imageLicenseUrl != 'https://creativecommons.org/publicdomain/zero/1.0/') ||
-        (rightsLicense == 'Public Domain' &&
-         imageLicenseUrl != 'https://creativecommons.org/publicdomain/mark/1.0/')) {
-      return false;
-    }
-    final id = museumNativeId;
+        title.trim().isEmpty || artist.trim().isEmpty) return false;
+    final native=museumNativeId;
     if (!RegExp(r'^[a-z0-9]{6,24}
       museumSource != 'commons' && museumSource != 'staedel' &&
       !isCuratedOfficialNga;
@@ -382,12 +374,8 @@ class Artwork {
     if (museumSource == 'belvedere') {
       return belvedereRightsEvidenceComplete;
     }
-    if (museumSource == 'wellcome') {
-      return wellcomeRightsEvidenceComplete;
-    }
-    if (museumSource == 'europd') {
-      return europeanMuseumRightsEvidenceComplete;
-    }
+    if (museumSource == 'wellcome') return wellcomeRightsEvidenceComplete;
+    if (museumSource == 'europd') return europeanMuseumRightsEvidenceComplete;
     if (!const <String>{'met','cleveland','rijks','nga','getty','smithsonian','smk','mia','walters','yale'}
         .contains(museumSource)) return false;
     return artworkType.toLowerCase() == 'painting' &&
@@ -447,8 +435,7 @@ class Artwork {
       'detroit': {'dia.org', 'www.dia.org'},
       'belvedere': {'sammlung.belvedere.at'},
       'wellcome': {'wellcomecollection.org'},
-      'europd': {'www.mauritshuis.nl', 'pinacotecabrera.org',
-        'www.nationalgallery.org.uk', 'www.khm.at', 'www.uffizi.it'},
+      'europd': {'www.mauritshuis.nl', 'pinacotecabrera.org', 'www.nationalgallery.org.uk', 'www.khm.at', 'www.uffizi.it'},
       'commons': {'commons.wikimedia.org'},
       'staedel': {'sammlung.staedelmuseum.de'},
     };
@@ -580,17 +567,14 @@ class Artwork {
         if (technique.isNotEmpty) 'technique_display': technique,
       };
 }
-).hasMatch(id) ||
-        sourceIdentity != 'wellcome:' + id ||
-        remoteMuseumUrl != 'https://wellcomecollection.org/works/' + id) {
-      return false;
+).hasMatch(native) ||
+        sourceIdentity != 'wellcome:' + native ||
+        remoteMuseumUrl != 'https://wellcomecollection.org/works/' + native) return false;
+    if (rightsLicense == 'CC0') {
+      return imageLicenseUrl == 'https://creativecommons.org/publicdomain/zero/1.0/';
     }
-    return idValueMatchesWellcome(id);
+    return imageLicenseUrl == 'https://creativecommons.org/publicdomain/mark/1.0/';
   }
-
-  /// Short Wellcome work IDs are hashed deterministically, never guessed.
-  bool idValueMatchesWellcome(String id) =>
-      this.id > 14000000000 && this.id < 1200000000000;
 
   /// Source-qualified individual old paintings across four European museums.
   /// Every museum name must map to its own official source host and prefix.
@@ -683,7 +667,6 @@ class Artwork {
       'fng': {'upload.wikimedia.org','thumb.wikimedia.org'},
       'detroit': {'upload.wikimedia.org','thumb.wikimedia.org'},
       'belvedere': {'upload.wikimedia.org','thumb.wikimedia.org'},
-      'wellcome': {'iiif.wellcomecollection.org'},
       'commons': {'upload.wikimedia.org', 'thumb.wikimedia.org'},
     };
     if ((museum == 'commons' || museum == 'nationalmuseum' ||
@@ -718,9 +701,6 @@ class Artwork {
     }
     if (museumSource == 'belvedere') {
       return belvedereRightsEvidenceComplete;
-    }
-    if (museumSource == 'wellcome') {
-      return wellcomeRightsEvidenceComplete;
     }
     if (!const <String>{'met','cleveland','rijks','nga','getty','smithsonian','smk','mia','walters','yale'}
         .contains(museumSource)) return false;
@@ -780,7 +760,6 @@ class Artwork {
       'fng': {'commons.wikimedia.org'},
       'detroit': {'dia.org', 'www.dia.org'},
       'belvedere': {'sammlung.belvedere.at'},
-      'wellcome': {'wellcomecollection.org'},
       'commons': {'commons.wikimedia.org'},
       'staedel': {'sammlung.staedelmuseum.de'},
     };
@@ -803,7 +782,6 @@ class Artwork {
       'fng':'https://www.kansallisgalleria.fi/en/',
       'detroit':'https://dia.org/',
       'belvedere':'https://sammlung.belvedere.at/',
-      'wellcome':'https://wellcomecollection.org/works/',
       'commons':'https://commons.wikimedia.org/',
       'staedel':'https://sammlung.staedelmuseum.de/',
     };
