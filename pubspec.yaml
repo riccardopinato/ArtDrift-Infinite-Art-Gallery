@@ -34,6 +34,7 @@ flutter:
     - assets/museums/catalog.json
     - assets/museums/catalog_fasttrack_smithsonian_paintings_20261130_001.json
     - assets/museums/catalog_fasttrack_nationalmuseum_20261130_001.json
+    - assets/museums/catalog_fasttrack_nationalmuseum_20261130_002.json
     - assets/museums/catalog_fasttrack_fng_20261130_001.json
     - assets/museums/catalog_fasttrack_detroit_20261130_001.json
     - assets/museums/catalog_fasttrack_belvedere_20261130_001.json
