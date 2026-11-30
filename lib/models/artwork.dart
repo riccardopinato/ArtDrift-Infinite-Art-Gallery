@@ -309,11 +309,82 @@ class Artwork {
         !remoteMuseumUrl.startsWith('https://wellcomecollection.org/works/') ||
         !rightsEvidenceUrl.startsWith('https://api.wellcomecollection.org/catalogue/v2/images/') ||
         title.trim().isEmpty || artist.trim().isEmpty) return false;
-    final native=museumNativeId;
-    if (!RegExp(r'^[a-z0-9]{6,24}
+    final native = museumNativeId;
+    if (!RegExp(r'^[a-z0-9]{6,24}$').hasMatch(native) ||
+        sourceIdentity != 'wellcome:' + native ||
+        remoteMuseumUrl != 'https://wellcomecollection.org/works/' + native) return false;
+    return rightsLicense == 'CC0'
+        ? imageLicenseUrl == 'https://creativecommons.org/publicdomain/zero/1.0/'
+        : imageLicenseUrl == 'https://creativecommons.org/publicdomain/mark/1.0/';
+  }
+
+  /// Source-qualified individual old paintings across four European museums.
+  /// Every museum name must map to its own official source host and prefix.
+  bool get europeanMuseumRightsEvidenceComplete {
+    if (museumSource != 'europd' || !publicDomain ||
+        artworkType.toLowerCase() != 'painting' ||
+        !pixelManifestAdditive || !hasBundledPreview ||
+        !const <String>{'Public Domain','CC0'}.contains(rightsLicense) ||
+        rightsReviewReference !=
+          'docs/evidence/ARTDRIFT_FOUR_EUROPEAN_MUSEUMS_RIGHTS_20261130.json' ||
+        !officialCommonsFilePage(rightsEvidenceUrl) ||
+        !officialImageUrl(remotePreviewUrl,'europd') ||
+        !officialImageUrl(remoteFullUrl,'europd') ||
+        title.trim().isEmpty || artist.trim().isEmpty ||
+        (rightsLicense == 'CC0' &&
+         imageLicenseUrl != 'https://creativecommons.org/publicdomain/zero/1.0/') ||
+        (rightsLicense == 'Public Domain' &&
+         imageLicenseUrl != 'https://creativecommons.org/publicdomain/mark/1.0/')) {
+      return false;
+    }
+    const names = <String,String>{
+      'mauritshuis': 'Mauritshuis, The Hague',
+      'brera': 'Pinacoteca di Brera, Milan',
+      'national_gallery_london': 'The National Gallery, London',
+      'khm_vienna': 'Kunsthistorisches Museum, Vienna',
+      'mauritshuis_goldfinch': 'Mauritshuis, The Hague',
+      'mauritshuis_view_delft': 'Mauritshuis, The Hague',
+      'national_gallery_arnolfini': 'The National Gallery, London',
+      'uffizi_venus': 'Uffizi Gallery, Florence',
+    };
+    const hosts = <String,String>{
+      'mauritshuis': 'www.mauritshuis.nl',
+      'brera': 'pinacotecabrera.org',
+      'national_gallery_london': 'www.nationalgallery.org.uk',
+      'khm_vienna': 'www.khm.at',
+      'mauritshuis_goldfinch': 'www.mauritshuis.nl',
+      'mauritshuis_view_delft': 'www.mauritshuis.nl',
+      'national_gallery_arnolfini': 'www.nationalgallery.org.uk',
+      'uffizi_venus': 'www.uffizi.it',
+    };
+    const prefixes = <String,String>{
+      'mauritshuis': '/en/our-collection/artworks/',
+      'brera': '/collezioni/collezione-on-line/',
+      'national_gallery_london': '/paintings/',
+      'khm_vienna': '/objektdb/detail/',
+      'mauritshuis_goldfinch': '/en/our-collection/artworks/',
+      'mauritshuis_view_delft': '/en/our-collection/artworks/',
+      'national_gallery_arnolfini': '/paintings/',
+      'uffizi_venus': '/en/artworks/',
+    };
+    final parts=sourceIdentity.split(':');
+    if(parts.length!=3 || parts.first!='europd') return false;
+    final key=parts[1];
+    if(names[key]!=museumName || museumNativeId!=parts[2] ||
+       museumNativeId.trim().isEmpty) return false;
+    final uri=Uri.tryParse(remoteMuseumUrl);
+    final commonsId=int.tryParse(imageId);
+    return commonsId!=null && commonsId>0 &&
+        id==15000000000+commonsId &&
+        uri!=null && uri.scheme=='https' && uri.userInfo.isEmpty &&
+        (!uri.hasPort || uri.port==443) &&
+        uri.host==hosts[key] &&
+        uri.path.startsWith(prefixes[key]!);
+  }
+
+  bool get wallpaperAllowed =>
       museumSource != 'commons' && museumSource != 'staedel' &&
       !isCuratedOfficialNga;
-
   String get catalogKey => '$museumSource:$id';
 
   static bool officialImageUrl(String url, String museum) {
@@ -460,328 +531,6 @@ class Artwork {
       'belvedere':'https://sammlung.belvedere.at/',
       'wellcome':'https://wellcomecollection.org/works/',
       'europd':'https://commons.wikimedia.org/',
-      'commons':'https://commons.wikimedia.org/',
-      'staedel':'https://sammlung.staedelmuseum.de/',
-    };
-    return home[museumSource] ?? 'https://www.artic.edu/';
-  }
-
-  /// Original factual caption built solely from metadata, not museum prose.
-  /// Concise original prose assembled only from museum factual fields.
-  String get shortDescription {
-    final creator = artist.isEmpty ? 'un artista non identificato' : artist;
-    final when = date.isEmpty ? '' : ', datata $date';
-    final method = technique.isNotEmpty ? technique : medium;
-    final how = method.isEmpty ? '' : ' Tecnica e materiali: $method.';
-    final scale = dimensions.isEmpty ? '' : ' Dimensioni: $dimensions.';
-    final where = origin.isEmpty ? '' : ' Origine: $origin.';
-    final museum = (museumSource == 'aic' || isCuratedCommons) ? '' :
-        ' Conservata presso $displayedMuseum.';
-    return '«$title» è un’opera attribuita a $creator$when.$how$scale$where$museum';
-  }
-
-  static String _str(Object? value) => value is String ? value.trim() : '';
-  static int? _int(Object? value) => value is num ? value.toInt() : null;
-
-  factory Artwork.fromJson(Map<String, dynamic> json) {
-    final thumb = json['thumbnail'];
-    final image = thumb is Map ? thumb : const {};
-    return Artwork(
-      id: _int(json['id']) ?? 0,
-      title: _str(json['title']).isEmpty ? 'Senza titolo' : _str(json['title']),
-      artist: _str(json['artist_title']).isNotEmpty
-          ? _str(json['artist_title']) : _str(json['artist_display']),
-      date: _str(json['date_display']),
-      imageId: _str(json['image_id']),
-      publicDomain: json['is_public_domain'] == true,
-      medium: _str(json['medium_display']),
-      origin: _str(json['place_of_origin']),
-      creditLine: _str(json['credit_line']),
-      artworkType: _str(json['artwork_type_title']),
-      imageWidth: _int(image['width']),
-      imageHeight: _int(image['height']),
-      bootstrapAsset: _str(json['bootstrap_asset']),
-      museumSource: _str(json['museum_source']).isEmpty ? 'aic' : _str(json['museum_source']),
-      remotePreviewUrl: _str(json['remote_preview_url']),
-      remoteFullUrl: _str(json['remote_full_url']),
-      pixelManifestAdditive: json['pixel_manifest_additive'] == true,
-      museumName: _str(json['museum_name']),
-      museumNativeId: _str(json['museum_native_id']),
-      rightsLicense: _str(json['rights_license']),
-      rightsEvidenceUrl: _str(json['rights_evidence_url']),
-      imageCreator: _str(json['image_creator']),
-      imageAttribution: _str(json['image_attribution']),
-      imageLicenseUrl: _str(json['image_license_url']),
-      imageModifications: _str(json['image_modifications']),
-      sourceIdentity: _str(json['source_identity']),
-      commerciallyApproved: json['commercially_approved'] == true,
-      provenanceVerified: json['source_provenance_verified'] == true,
-      worldwideDistributionReviewed:
-          json['worldwide_distribution_reviewed'] == true,
-      rightsReviewReference: _str(json['rights_review_reference']),
-      dimensions: _str(json['dimensions_display']),
-      technique: _str(json['technique_display']),
-      remoteMuseumUrl: _str(json['remote_museum_url']),
-      subjectTerms: (json['subject_terms'] is List)
-          ? (json['subject_terms'] as List).whereType<String>().take(32).toList(growable: false)
-          : const [],
-    );
-  }
-
-  Map<String, dynamic> toJson() => {
-        'id': id,
-        'title': title,
-        'artist_title': artist,
-        'date_display': date,
-        'image_id': imageId,
-        'is_public_domain': publicDomain,
-        'medium_display': medium,
-        'place_of_origin': origin,
-        'credit_line': creditLine,
-        'artwork_type_title': artworkType,
-        'thumbnail': {'width': imageWidth, 'height': imageHeight},
-        if (hasBundledPreview) 'bootstrap_asset': bootstrapAsset,
-        if (museumSource != 'aic') 'museum_source': museumSource,
-        if (remotePreviewUrl.isNotEmpty) 'remote_preview_url': remotePreviewUrl,
-        if (remoteMuseumUrl.isNotEmpty) 'remote_museum_url': remoteMuseumUrl,
-        if (subjectTerms.isNotEmpty) 'subject_terms': subjectTerms,
-        if (remoteFullUrl.isNotEmpty) 'remote_full_url': remoteFullUrl,
-        if (pixelManifestAdditive) 'pixel_manifest_additive': true,
-        if (museumName.isNotEmpty) 'museum_name': museumName,
-        if (museumNativeId.isNotEmpty) 'museum_native_id': museumNativeId,
-        if (rightsLicense.isNotEmpty) 'rights_license': rightsLicense,
-        if (rightsEvidenceUrl.isNotEmpty) 'rights_evidence_url': rightsEvidenceUrl,
-        if (imageCreator.isNotEmpty) 'image_creator': imageCreator,
-        if (imageAttribution.isNotEmpty) 'image_attribution': imageAttribution,
-        if (imageLicenseUrl.isNotEmpty) 'image_license_url': imageLicenseUrl,
-        if (imageModifications.isNotEmpty)
-          'image_modifications': imageModifications,
-        if (sourceIdentity.isNotEmpty) 'source_identity': sourceIdentity,
-        if (commerciallyApproved) 'commercially_approved': true,
-        if (provenanceVerified) 'source_provenance_verified': true,
-        if (worldwideDistributionReviewed)
-          'worldwide_distribution_reviewed': true,
-        if (rightsReviewReference.isNotEmpty)
-          'rights_review_reference': rightsReviewReference,
-        if (dimensions.isNotEmpty) 'dimensions_display': dimensions,
-        if (technique.isNotEmpty) 'technique_display': technique,
-      };
-}
-).hasMatch(native) ||
-        sourceIdentity != 'wellcome:' + native ||
-        remoteMuseumUrl != 'https://wellcomecollection.org/works/' + native) return false;
-    if (rightsLicense == 'CC0') {
-      return imageLicenseUrl == 'https://creativecommons.org/publicdomain/zero/1.0/';
-    }
-    return imageLicenseUrl == 'https://creativecommons.org/publicdomain/mark/1.0/';
-  }
-
-  /// Source-qualified individual old paintings across four European museums.
-  /// Every museum name must map to its own official source host and prefix.
-  bool get europeanMuseumRightsEvidenceComplete {
-    if (museumSource != 'europd' || !publicDomain ||
-        artworkType.toLowerCase() != 'painting' ||
-        !pixelManifestAdditive || !hasBundledPreview ||
-        !const <String>{'Public Domain','CC0'}.contains(rightsLicense) ||
-        rightsReviewReference !=
-          'docs/evidence/ARTDRIFT_FOUR_EUROPEAN_MUSEUMS_RIGHTS_20261130.json' ||
-        !officialCommonsFilePage(rightsEvidenceUrl) ||
-        !officialImageUrl(remotePreviewUrl,'europd') ||
-        !officialImageUrl(remoteFullUrl,'europd') ||
-        title.trim().isEmpty || artist.trim().isEmpty ||
-        (rightsLicense == 'CC0' &&
-         imageLicenseUrl != 'https://creativecommons.org/publicdomain/zero/1.0/') ||
-        (rightsLicense == 'Public Domain' &&
-         imageLicenseUrl != 'https://creativecommons.org/publicdomain/mark/1.0/')) {
-      return false;
-    }
-    const names = <String,String>{
-      'mauritshuis': 'Mauritshuis, The Hague',
-      'brera': 'Pinacoteca di Brera, Milan',
-      'national_gallery_london': 'The National Gallery, London',
-      'khm_vienna': 'Kunsthistorisches Museum, Vienna',
-      'mauritshuis_goldfinch': 'Mauritshuis, The Hague',
-      'mauritshuis_view_delft': 'Mauritshuis, The Hague',
-      'national_gallery_arnolfini': 'The National Gallery, London',
-      'uffizi_venus': 'Uffizi Gallery, Florence',
-    };
-    const hosts = <String,String>{
-      'mauritshuis': 'www.mauritshuis.nl',
-      'brera': 'pinacotecabrera.org',
-      'national_gallery_london': 'www.nationalgallery.org.uk',
-      'khm_vienna': 'www.khm.at',
-      'mauritshuis_goldfinch': 'www.mauritshuis.nl',
-      'mauritshuis_view_delft': 'www.mauritshuis.nl',
-      'national_gallery_arnolfini': 'www.nationalgallery.org.uk',
-      'uffizi_venus': 'www.uffizi.it',
-    };
-    const prefixes = <String,String>{
-      'mauritshuis': '/en/our-collection/artworks/',
-      'brera': '/collezioni/collezione-on-line/',
-      'national_gallery_london': '/paintings/',
-      'khm_vienna': '/objektdb/detail/',
-      'mauritshuis_goldfinch': '/en/our-collection/artworks/',
-      'mauritshuis_view_delft': '/en/our-collection/artworks/',
-      'national_gallery_arnolfini': '/paintings/',
-      'uffizi_venus': '/en/artworks/',
-    };
-    final parts=sourceIdentity.split(':');
-    if(parts.length!=3 || parts.first!='europd') return false;
-    final key=parts[1];
-    if(names[key]!=museumName || museumNativeId!=parts[2] ||
-       museumNativeId.trim().isEmpty) return false;
-    final uri=Uri.tryParse(remoteMuseumUrl);
-    final commonsId=int.tryParse(imageId);
-    return commonsId!=null && commonsId>0 &&
-        id==15000000000+commonsId &&
-        uri!=null && uri.scheme=='https' && uri.userInfo.isEmpty &&
-        (!uri.hasPort || uri.port==443) &&
-        uri.host==hosts[key] &&
-        uri.path.startsWith(prefixes[key]!);
-  }
-
-  bool get wallpaperAllowed =>
-      museumSource != 'commons' && museumSource != 'staedel' &&
-      !isCuratedOfficialNga;
-
-  String get catalogKey => '$museumSource:$id';
-
-  static bool officialImageUrl(String url, String museum) {
-    final uri = Uri.tryParse(url);
-    if (uri == null || uri.scheme != 'https' || uri.userInfo.isNotEmpty ||
-        (uri.hasPort && uri.port != 443)) return false;
-    const hosts = <String, Set<String>>{
-      'aic': {'www.artic.edu'},
-      'met': {'images.metmuseum.org'},
-      'cleveland': {'openaccess-cdn.clevelandart.org',
-        'clevelandart.org', 'www.clevelandart.org'},
-      'rijks': {'iiif.micr.io'},
-      'nga': {'api.nga.gov', 'media.nga.gov'},
-      'getty': {'media.getty.edu'},
-      'smithsonian': {'ids.si.edu', 'www.si.edu', 'si.edu'},
-      'smk': {'iip.smk.dk', 'iip-thumb.smk.dk'},
-      'mia': {'api.artsmia.org'},
-      'walters': {'images.thewalters.org', 'art.thewalters.org'},
-      'yale': {'images.collections.yale.edu'},
-      'nationalmuseum': {'upload.wikimedia.org','thumb.wikimedia.org'},
-      'fng': {'upload.wikimedia.org','thumb.wikimedia.org'},
-      'detroit': {'upload.wikimedia.org','thumb.wikimedia.org'},
-      'belvedere': {'upload.wikimedia.org','thumb.wikimedia.org'},
-      'commons': {'upload.wikimedia.org', 'thumb.wikimedia.org'},
-    };
-    if ((museum == 'commons' || museum == 'nationalmuseum' ||
-         museum == 'fng' || museum == 'detroit' || museum == 'belvedere') &&
-        !uri.path.startsWith('/wikipedia/commons/')) return false;
-    return hosts[museum]?.contains(uri.host.toLowerCase()) ?? false;
-  }
-  bool get hasBundledPreview => museumSource == 'aic'
-      ? bootstrapAsset == 'assets/gallery/thumbs/$id.webp'
-      : bootstrapAsset == 'assets/museums/thumbs/' + museumSource + '_$id.webp';
-
-  static final RegExp _imageIdPattern = RegExp(r'^[0-9a-fA-F-]{16,64}$');
-  bool get displayable {
-    if (id <= 0 || !publicDomain) return false;
-    if (isCuratedCommons) return curatedCommonsReleaseReady;
-    if (isCuratedOfficialNga) return curatedNgaReleaseReady;
-    // Museum reproduction licence mismatch still unresolved.
-    if (museumSource == 'staedel') return false;
-    if (museumSource == 'aic') {
-      return _imageIdPattern.hasMatch(imageId) &&
-          (artworkType.isEmpty || artworkType.toLowerCase() == 'painting') &&
-          (remotePreviewUrl.isEmpty || officialImageUrl(remotePreviewUrl, 'aic'));
-    }
-    if (museumSource == 'nationalmuseum') {
-      return nationalmuseumRightsEvidenceComplete;
-    }
-    if (museumSource == 'fng') {
-      return fngRightsEvidenceComplete;
-    }
-    if (museumSource == 'detroit') {
-      return detroitRightsEvidenceComplete;
-    }
-    if (museumSource == 'belvedere') {
-      return belvedereRightsEvidenceComplete;
-    }
-    if (!const <String>{'met','cleveland','rijks','nga','getty','smithsonian','smk','mia','walters','yale'}
-        .contains(museumSource)) return false;
-    return artworkType.toLowerCase() == 'painting' &&
-        officialImageUrl(remotePreviewUrl, museumSource) &&
-        (remoteFullUrl.isEmpty ||
-         officialImageUrl(remoteFullUrl, museumSource));
-  }
-
-  double get naturalAspectRatio {
-    if (imageWidth == null || imageHeight == null || imageHeight == 0) {
-      return 1;
-    }
-    return (imageWidth! / imageHeight!).clamp(0.35, 3.0).toDouble();
-  }
-
-  String imageUrl({int width = 400}) {
-    if (museumSource != 'aic') {
-      if (width >= 600 && remoteFullUrl.isNotEmpty &&
-          const <String>{
-            'cleveland', 'commons', 'rijks', 'nga', 'getty', 'smk',
-            'smithsonian',
-          }.contains(museumSource) &&
-          officialImageUrl(remoteFullUrl, museumSource)) {
-        // Add Cleveland's CC0 print assets without altering Met's established
-        // preview-only fallback behavior or other museum image contracts.
-        return remoteFullUrl;
-      }
-      return remotePreviewUrl;
-    }
-    if (!hasBundledPreview && width <= 400 &&
-        officialImageUrl(remotePreviewUrl, 'aic')) {
-      return remotePreviewUrl;
-    }
-    final safeWidth = <int>{112, 200, 400, 600, 800, 843, 1200, 1686}
-        .contains(width) ? width : 843;
-    return 'https://www.artic.edu/iiif/2/$imageId/full/$safeWidth,/0/default.jpg';
-  }
-
-  String get museumUrl {
-    if (museumSource == 'aic') return 'https://www.artic.edu/artworks/$id';
-    final uri = Uri.tryParse(remoteMuseumUrl);
-    const hosts = <String, Set<String>>{
-      'met': {'www.metmuseum.org','metmuseum.org'},
-      'cleveland': {'www.clevelandart.org','clevelandart.org'},
-      'rijks': {'www.rijksmuseum.nl','rijksmuseum.nl','data.rijksmuseum.nl'},
-      'nga': {'www.nga.gov','nga.gov'},
-      'getty': {'www.getty.edu','getty.edu','data.getty.edu'},
-      'smithsonian': {'americanart.si.edu','www.si.edu','si.edu',
-        'npg.si.edu','asia.si.edu'},
-      'smk': {'open.smk.dk', 'www.open.smk.dk', 'www.smk.dk', 'smk.dk'},
-      'mia': {'collections.artsmia.org'},
-      'walters': {'art.thewalters.org', 'www.thewalters.org',
-        'purl.thewalters.org'},
-      'yale': {'manifests.collections.yale.edu', 'britishart.yale.edu'},
-      'nationalmuseum': {'commons.wikimedia.org'},
-      'fng': {'commons.wikimedia.org'},
-      'detroit': {'dia.org', 'www.dia.org'},
-      'belvedere': {'sammlung.belvedere.at'},
-      'commons': {'commons.wikimedia.org'},
-      'staedel': {'sammlung.staedelmuseum.de'},
-    };
-    if (uri != null && uri.scheme == 'https' && uri.userInfo.isEmpty &&
-        (hosts[museumSource]?.contains(uri.host) ?? false)) {
-      return remoteMuseumUrl;
-    }
-    const home = <String,String>{
-      'met':'https://www.metmuseum.org/',
-      'cleveland':'https://www.clevelandart.org/',
-      'rijks':'https://www.rijksmuseum.nl/en',
-      'nga':'https://www.nga.gov/',
-      'getty':'https://www.getty.edu/art/collection/',
-      'smithsonian':'https://www.si.edu/',
-      'smk':'https://open.smk.dk/',
-      'mia':'https://collections.artsmia.org/',
-      'walters':'https://art.thewalters.org/',
-      'yale':'https://britishart.yale.edu/',
-      'nationalmuseum':'https://www.nationalmuseum.se/en/',
-      'fng':'https://www.kansallisgalleria.fi/en/',
-      'detroit':'https://dia.org/',
-      'belvedere':'https://sammlung.belvedere.at/',
       'commons':'https://commons.wikimedia.org/',
       'staedel':'https://sammlung.staedelmuseum.de/',
     };
