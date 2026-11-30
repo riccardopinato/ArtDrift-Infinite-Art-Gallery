@@ -28,6 +28,7 @@ flutter:
     # Editorial records are empty until human-approved; Qwen drafts never ship.
     - assets/gallery/editorial_approved.json
     - assets/gallery/editorial_walters_6lang.json
+    - assets/gallery/editorial_yale_6lang.json
     - assets/doppleganger.json
     - assets/gallery/thumbs/
     - assets/museums/catalog.json
@@ -38,6 +39,7 @@ flutter:
     - assets/museums/catalog_fasttrack_cleveland_20261129_002.json
     - assets/museums/catalog_fasttrack_cleveland_20261129_003.json
     - assets/museums/catalog_fasttrack_walters_20261130_001.json
+    - assets/museums/catalog_fasttrack_yale_20261130_001.json
     - assets/museums/catalog_curated_commons.json
     - assets/museums/catalog_nga_openaccess_20261127.json
     - assets/museums/thumbs/
