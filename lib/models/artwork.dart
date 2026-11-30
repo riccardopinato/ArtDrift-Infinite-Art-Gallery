@@ -92,6 +92,7 @@ class Artwork {
       museumSource == 'detroit' ? 'Detroit Institute of Arts' :
       museumSource == 'belvedere' ? 'Belvedere, Vienna' :
       museumSource == 'wellcome' ? 'Wellcome Collection, London' :
+      museumSource == 'europd' ? museumName :
       'Art Institute of Chicago';
   String get displayedLicense => rightsLicense.isNotEmpty ? rightsLicense :
       museumSource == 'aic' && publicDomain
@@ -345,10 +346,11 @@ class Artwork {
       'detroit': {'upload.wikimedia.org','thumb.wikimedia.org'},
       'belvedere': {'upload.wikimedia.org','thumb.wikimedia.org'},
       'wellcome': {'iiif.wellcomecollection.org'},
+      'europd': {'upload.wikimedia.org','thumb.wikimedia.org'},
       'commons': {'upload.wikimedia.org', 'thumb.wikimedia.org'},
     };
     if ((museum == 'commons' || museum == 'nationalmuseum' ||
-         museum == 'fng' || museum == 'detroit' || museum == 'belvedere') &&
+         museum == 'fng' || museum == 'detroit' || museum == 'belvedere' || museum == 'europd') &&
         !uri.path.startsWith('/wikipedia/commons/')) return false;
     return hosts[museum]?.contains(uri.host.toLowerCase()) ?? false;
   }
@@ -382,6 +384,9 @@ class Artwork {
     }
     if (museumSource == 'wellcome') {
       return wellcomeRightsEvidenceComplete;
+    }
+    if (museumSource == 'europd') {
+      return europeanMuseumRightsEvidenceComplete;
     }
     if (!const <String>{'met','cleveland','rijks','nga','getty','smithsonian','smk','mia','walters','yale'}
         .contains(museumSource)) return false;
@@ -442,6 +447,8 @@ class Artwork {
       'detroit': {'dia.org', 'www.dia.org'},
       'belvedere': {'sammlung.belvedere.at'},
       'wellcome': {'wellcomecollection.org'},
+      'europd': {'www.mauritshuis.nl', 'pinacotecabrera.org',
+        'www.nationalgallery.org.uk', 'www.khm.at'},
       'commons': {'commons.wikimedia.org'},
       'staedel': {'sammlung.staedelmuseum.de'},
     };
@@ -465,6 +472,7 @@ class Artwork {
       'detroit':'https://dia.org/',
       'belvedere':'https://sammlung.belvedere.at/',
       'wellcome':'https://wellcomecollection.org/works/',
+      'europd':'https://commons.wikimedia.org/',
       'commons':'https://commons.wikimedia.org/',
       'staedel':'https://sammlung.staedelmuseum.de/',
     };
@@ -583,6 +591,58 @@ class Artwork {
   /// Short Wellcome work IDs are hashed deterministically, never guessed.
   bool idValueMatchesWellcome(String id) =>
       this.id > 14000000000 && this.id < 1200000000000;
+
+  /// Source-qualified individual old paintings across four European museums.
+  /// Every museum name must map to its own official source host and prefix.
+  bool get europeanMuseumRightsEvidenceComplete {
+    if (museumSource != 'europd' || !publicDomain ||
+        artworkType.toLowerCase() != 'painting' ||
+        !pixelManifestAdditive || !hasBundledPreview ||
+        !const <String>{'Public Domain','CC0'}.contains(rightsLicense) ||
+        rightsReviewReference !=
+          'docs/evidence/ARTDRIFT_FOUR_EUROPEAN_MUSEUMS_RIGHTS_20261130.json' ||
+        !officialCommonsFilePage(rightsEvidenceUrl) ||
+        !officialImageUrl(remotePreviewUrl,'europd') ||
+        !officialImageUrl(remoteFullUrl,'europd') ||
+        title.trim().isEmpty || artist.trim().isEmpty ||
+        (rightsLicense == 'CC0' &&
+         imageLicenseUrl != 'https://creativecommons.org/publicdomain/zero/1.0/') ||
+        (rightsLicense == 'Public Domain' &&
+         imageLicenseUrl != 'https://creativecommons.org/publicdomain/mark/1.0/')) {
+      return false;
+    }
+    const names = <String,String>{
+      'mauritshuis': 'Mauritshuis, The Hague',
+      'brera': 'Pinacoteca di Brera, Milan',
+      'national_gallery_london': 'The National Gallery, London',
+      'khm_vienna': 'Kunsthistorisches Museum, Vienna',
+    };
+    const hosts = <String,String>{
+      'mauritshuis': 'www.mauritshuis.nl',
+      'brera': 'pinacotecabrera.org',
+      'national_gallery_london': 'www.nationalgallery.org.uk',
+      'khm_vienna': 'www.khm.at',
+    };
+    const prefixes = <String,String>{
+      'mauritshuis': '/en/our-collection/artworks/',
+      'brera': '/collezioni/collezione-on-line/',
+      'national_gallery_london': '/paintings/',
+      'khm_vienna': '/objektdb/detail/',
+    };
+    final parts=sourceIdentity.split(':');
+    if(parts.length!=3 || parts.first!='europd') return false;
+    final key=parts[1];
+    if(names[key]!=museumName || museumNativeId!=parts[2] ||
+       museumNativeId.trim().isEmpty) return false;
+    final uri=Uri.tryParse(remoteMuseumUrl);
+    final commonsId=int.tryParse(imageId);
+    return commonsId!=null && commonsId>0 &&
+        id==15000000000+commonsId &&
+        uri!=null && uri.scheme=='https' && uri.userInfo.isEmpty &&
+        (!uri.hasPort || uri.port==443) &&
+        uri.host==hosts[key] &&
+        uri.path.startsWith(prefixes[key]!);
+  }
 
   bool get wallpaperAllowed =>
       museumSource != 'commons' && museumSource != 'staedel' &&
