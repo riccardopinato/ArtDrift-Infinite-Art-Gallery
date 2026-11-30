@@ -1,0 +1,2902 @@
+[
+  {
+    "id": 7000000155,
+    "museum_source": "walters",
+    "museum_native_id": "155",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:155",
+    "title": "Indian Girl with Papoose Crossing Stream",
+    "artist_title": "Alfred Jacob Miller",
+    "date_display": "1858-1860",
+    "artwork_type_title": "Painting",
+    "medium_display": "wash heightened with white on paper",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "H: 11 3/4 x W: 9 1/2 in. (29.8 x 24.1 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PS3_37.1940.14_Fnt_DD_KI13.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PS3_37.1940.14_Fnt_DD_KI13.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.1940.14",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000000155.webp",
+    "thumbnail": {
+      "width": 1442,
+      "height": 1800
+    },
+    "subject_terms": [
+      "watercolors (paintings)"
+    ]
+  },
+  {
+    "id": 7000000320,
+    "museum_source": "walters",
+    "museum_native_id": "320",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:320",
+    "title": "Portrait Bust of Inigo Jones",
+    "artist_title": "Anthony van Dyck",
+    "date_display": "17th century",
+    "artwork_type_title": "Painting",
+    "medium_display": "oil on canvas",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "H: 25 1/4 x W: 20 3/4 in. (64.1 x 52.7 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PL7_37.803_Fnt_BW_H77.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PL7_37.803_Fnt_BW_H77.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.803",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000000320.webp",
+    "thumbnail": {
+      "width": 1526,
+      "height": 1800
+    },
+    "subject_terms": [
+      "paintings"
+    ]
+  },
+  {
+    "id": 7000000369,
+    "museum_source": "walters",
+    "museum_native_id": "369",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:369",
+    "title": "\"\"Vanitas\"\" Still Life",
+    "artist_title": "Adam Bernaert",
+    "date_display": "ca. 1665 (Baroque)",
+    "artwork_type_title": "Painting",
+    "medium_display": "oil on panel",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "H: 16 3/4 x W: 22 5/16 in. (42.5 x 56.6 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PL9_37.682_Fnt_SL_C80.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PL9_37.682_Fnt_SL_C80.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.682",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000000369.webp",
+    "thumbnail": {
+      "width": 1800,
+      "height": 1367
+    },
+    "subject_terms": [
+      "paintings"
+    ]
+  },
+  {
+    "id": 7000000438,
+    "museum_source": "walters",
+    "museum_native_id": "438",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:438",
+    "title": "Woman Carrying Jug Through Portal",
+    "artist_title": "Alexandre-Gabriel Decamps",
+    "date_display": "mid 19th century",
+    "artwork_type_title": "Painting",
+    "medium_display": "pencil, ink, chalk, and wash on paper",
+    "credit_line": "given to Walters Art Museum, 1994.[1] passed directly from the artist down through his family.",
+    "dimensions_display": "H: 5 9/16 x W: 4 7/16 in. (14.1 x 11.3 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PS3_37.2737_Fnt_DD_KI13.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PS3_37.2737_Fnt_DD_KI13.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.2737",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000000438.webp",
+    "thumbnail": {
+      "width": 1429,
+      "height": 1800
+    },
+    "subject_terms": [
+      "drawings (visual works)"
+    ]
+  },
+  {
+    "id": 7000000478,
+    "museum_source": "walters",
+    "museum_native_id": "478",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:478",
+    "title": "Madonna and Child",
+    "artist_title": "Antonio Badile II",
+    "date_display": "ca. 1490 (Renaissance)",
+    "artwork_type_title": "Painting",
+    "medium_display": "oil on wood panel",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "Painted surface H: 26 11/16 x W: 18 1/8 x D: 13/16 in. (67.8 x 46 x 2 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PL7_37.497_Fnt_BW.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PL7_37.497_Fnt_BW.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.497",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000000478.webp",
+    "thumbnail": {
+      "width": 1251,
+      "height": 1800
+    },
+    "subject_terms": [
+      "oil paintings (visual works)"
+    ]
+  },
+  {
+    "id": 7000000597,
+    "museum_source": "walters",
+    "museum_native_id": "597",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:597",
+    "title": "Portrait of Napoleon III",
+    "artist_title": "Adolphe Yvon",
+    "date_display": "1868",
+    "artwork_type_title": "Painting",
+    "medium_display": "oil on canvas",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "H: 21 15/16 x W: 18 3/8 in. (55.7 x 46.7 cm); Framed H: 31 x W: 27 5/8 in. (78.74 x 70.17 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PL7_37.95_Fnt_TR_C80IV.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PL7_37.95_Fnt_TR_C80IV.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.95",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000000597.webp",
+    "thumbnail": {
+      "width": 1503,
+      "height": 1800
+    },
+    "subject_terms": [
+      "oil paintings (visual works); portraits"
+    ]
+  },
+  {
+    "id": 7000000888,
+    "museum_source": "walters",
+    "museum_native_id": "888",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:888",
+    "title": "Saint Jerome in the Wilderness",
+    "artist_title": "Angelo Caroselli",
+    "date_display": "ca. 1620-1630 (Baroque)",
+    "artwork_type_title": "Painting",
+    "medium_display": "oil on panel",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "Painted surface H: 24 3/8 x W: 23 5/16 x D: 3/8 in. (61.9 x 59.2 x 0.9 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PS1_37.1910_Fnt_DD_T10.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PS1_37.1910_Fnt_DD_T10.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.1910",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000000888.webp",
+    "thumbnail": {
+      "width": 1716,
+      "height": 1800
+    },
+    "subject_terms": [
+      "oil paintings (visual works); panel paintings"
+    ]
+  },
+  {
+    "id": 7000001271,
+    "museum_source": "walters",
+    "museum_native_id": "1271",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:1271",
+    "title": "Portrait of a Woman Holding a Fan",
+    "artist_title": "Adriaen Cornelisz Beeldemaacker",
+    "date_display": "1653",
+    "artwork_type_title": "Painting",
+    "medium_display": "oil on panel",
+    "credit_line": "Walters Art Museum, 1947, by gift.",
+    "dimensions_display": "Overall: 28 7/16 x 21 15/16 in. (72.3 x 55.7 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PL2_37.2003_Fnt_BW.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PL2_37.2003_Fnt_BW.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.2003",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000001271.webp",
+    "thumbnail": {
+      "width": 1403,
+      "height": 1800
+    },
+    "subject_terms": [
+      "paintings"
+    ]
+  },
+  {
+    "id": 7000001416,
+    "museum_source": "walters",
+    "museum_native_id": "1416",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:1416",
+    "title": "View of Constantinople",
+    "artist_title": "Antoine de Favray",
+    "date_display": "1762-1771",
+    "artwork_type_title": "Painting",
+    "medium_display": "oil on canvas",
+    "credit_line": "given to Walters Art Museum, 2003.",
+    "dimensions_display": "H: 33 x W: 91 3/8 in. (83.8 x 232.1 cm); Framed H: 39 1/2 x W: 98 3/8 x D: 3 1/8 in. (100.3 x 249.9 x 7.9 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PS1_37.2769_Fnt_DD_T11.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PS1_37.2769_Fnt_DD_T11.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.2769",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000001416.webp",
+    "thumbnail": {
+      "width": 1800,
+      "height": 648
+    },
+    "subject_terms": [
+      "paintings"
+    ]
+  },
+  {
+    "id": 7000001550,
+    "museum_source": "walters",
+    "museum_native_id": "1550",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:1550",
+    "title": "Large Lion",
+    "artist_title": "Antoine-Louis Barye",
+    "date_display": "early 1830s",
+    "artwork_type_title": "Painting",
+    "medium_display": "watercolor and scraping on beige, thick, smooth wove paper",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "H: 12 3/4 x W: 19 9/16 in. (32.4 x 49.7 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PS1_37.827_Fnt_DD_T10.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PS1_37.827_Fnt_DD_T10.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.827",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000001550.webp",
+    "thumbnail": {
+      "width": 1799,
+      "height": 1173
+    },
+    "subject_terms": [
+      "watercolors (paintings)"
+    ]
+  },
+  {
+    "id": 7000001952,
+    "museum_source": "walters",
+    "museum_native_id": "1952",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:1952",
+    "title": "View of Saint-Mammès",
+    "artist_title": "Alfred Sisley",
+    "date_display": "1881",
+    "artwork_type_title": "Painting",
+    "medium_display": "oil on canvas",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "H: 21 1/2 × W: 29 1/8 in. (54.61 × 73.98 cm); Framed: H: 31 9/16 x W: 39 x D: 5 1/8 in. (80.17 x 99.06 x 13.02 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PL1_37.355_Fnt_TR_T03V.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PL1_37.355_Fnt_TR_T03V.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.355",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000001952.webp",
+    "thumbnail": {
+      "width": 1799,
+      "height": 1337
+    },
+    "subject_terms": [
+      "paintings"
+    ]
+  },
+  {
+    "id": 7000001961,
+    "museum_source": "walters",
+    "museum_native_id": "1961",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:1961",
+    "title": "Genre Scene: A Merry Party",
+    "artist_title": "Abraham van Westervelt",
+    "date_display": "17th century",
+    "artwork_type_title": "Painting",
+    "medium_display": "oil on panel",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "H: 16 1/4 x W: 21 3/4 in. (41.3 x 55.3 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PL2_37.794_fnt_BW_H77.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PL2_37.794_fnt_BW_H77.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.794",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000001961.webp",
+    "thumbnail": {
+      "width": 1800,
+      "height": 1349
+    },
+    "subject_terms": [
+      "paintings"
+    ]
+  },
+  {
+    "id": 7000002016,
+    "museum_source": "walters",
+    "museum_native_id": "2016",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:2016",
+    "title": "A Man",
+    "artist_title": "American",
+    "date_display": "1810-1825",
+    "artwork_type_title": "Painting",
+    "medium_display": "watercolor on ivory",
+    "credit_line": "Walters Art Museum, 1965, by gift.",
+    "dimensions_display": "H: 3 1/4 x W: 3 15/16 in. (8.2 x 10 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PS3_38.616_Fnt_DD_T13.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PS3_38.616_Fnt_DD_T13.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/38.616",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000002016.webp",
+    "thumbnail": {
+      "width": 1604,
+      "height": 1800
+    },
+    "subject_terms": [
+      "miniatures (paintings)"
+    ]
+  },
+  {
+    "id": 7000002122,
+    "museum_source": "walters",
+    "museum_native_id": "2122",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:2122",
+    "title": "Coastal Scene",
+    "artist_title": "Alfred Thompson Bricher",
+    "date_display": "2nd half 19th century",
+    "artwork_type_title": "Painting",
+    "medium_display": "watercolor",
+    "credit_line": "given to Walters Art Museum, 1995.",
+    "dimensions_display": "Image: H: 21 × W: 26 in. (53.3 × 66 cm)Framed: H: 25 7/16 × W: 30 1/2 × D: 1 3/8 in. (64.6 × 77.5 × 3.5 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PS1_37.2741_Fnt_DD_T13.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PS1_37.2741_Fnt_DD_T13.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.2741",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000002122.webp",
+    "thumbnail": {
+      "width": 1800,
+      "height": 1275
+    },
+    "subject_terms": [
+      "watercolors (paintings)"
+    ]
+  },
+  {
+    "id": 7000002450,
+    "museum_source": "walters",
+    "museum_native_id": "2450",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:2450",
+    "title": "Tobias and the Angel (Apocrypha, Tobit, V-VI)",
+    "artist_title": "Adam Elsheimer",
+    "date_display": "17th century",
+    "artwork_type_title": "Painting",
+    "medium_display": "oil on copper",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "H: 7 7/8 x W: 11 7/8 in. (20 x 30.2 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PL7_37.1140_Fnt_BW_H56.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PL7_37.1140_Fnt_BW_H56.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.1140",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000002450.webp",
+    "thumbnail": {
+      "width": 1800,
+      "height": 1168
+    },
+    "subject_terms": [
+      "paintings"
+    ]
+  },
+  {
+    "id": 7000002518,
+    "museum_source": "walters",
+    "museum_native_id": "2518",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:2518",
+    "title": "Madonna and Child",
+    "artist_title": "Agnolo di Domenico del Mazziere",
+    "date_display": "1492-1498 (Renaissance)",
+    "artwork_type_title": "Painting",
+    "medium_display": "oil on wood panel",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "Panel H: 23 x W: 15 1/2 x D excluding cradle: 7/16 in. (58.4 x 39.3 x 1.1 cm); Painted surface H: 22 1/2 x W: 15 1/16 in. (57.1 x 38.2 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PL7_37.426_Fnt_BW.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PL7_37.426_Fnt_BW.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.426",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000002518.webp",
+    "thumbnail": {
+      "width": 1398,
+      "height": 1799
+    },
+    "subject_terms": [
+      "panel paintings"
+    ]
+  },
+  {
+    "id": 7000003337,
+    "museum_source": "walters",
+    "museum_native_id": "3337",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:3337",
+    "title": "Prince Maurits with His Horse and Groom",
+    "artist_title": "Adriaen van Nieulandt the younger",
+    "date_display": "1624 (Baroque)",
+    "artwork_type_title": "Painting",
+    "medium_display": "oil on canvas",
+    "credit_line": "Walters Art Museum, 1973, by gift.",
+    "dimensions_display": "H: 81 11/16 x W: 119 1/8 in. (207.5 x 302.5 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PL1_37.2507_Fnt_TR_T01VI.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PL1_37.2507_Fnt_TR_T01VI.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.2507",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000003337.webp",
+    "thumbnail": {
+      "width": 1800,
+      "height": 1207
+    },
+    "subject_terms": [
+      "paintings"
+    ]
+  },
+  {
+    "id": 7000003349,
+    "museum_source": "walters",
+    "museum_native_id": "3349",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:3349",
+    "title": "Portrait of Infante Ferdinand of Spain",
+    "artist_title": "Alonso Sánchez Coello",
+    "date_display": "ca. 1574 (Renaissance)",
+    "artwork_type_title": "Painting",
+    "medium_display": "oil on canvas",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "H: 22 7/8 x W: 18 1/4 in. (58 x 46.3 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PL1_37.551_Fnt_TR_T03III.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PL1_37.551_Fnt_TR_T03III.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.551",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000003349.webp",
+    "thumbnail": {
+      "width": 1437,
+      "height": 1800
+    },
+    "subject_terms": [
+      "paintings"
+    ]
+  },
+  {
+    "id": 7000003471,
+    "museum_source": "walters",
+    "museum_native_id": "3471",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:3471",
+    "title": "Portrait of a Boy",
+    "artist_title": "Abraham Ragueneau",
+    "date_display": "ca. 1655",
+    "artwork_type_title": "Painting",
+    "medium_display": "oil on panel",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "H: 20 x W: 10 1/2 in. (50.8 x 26.7 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PL2_37.679_Fnt_BW_H45.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PL2_37.679_Fnt_BW_H45.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.679",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000003471.webp",
+    "thumbnail": {
+      "width": 1513,
+      "height": 1800
+    },
+    "subject_terms": [
+      "paintings"
+    ]
+  },
+  {
+    "id": 7000004150,
+    "museum_source": "walters",
+    "museum_native_id": "4150",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:4150",
+    "title": "A Gentleman",
+    "artist_title": "Andrew Plimer",
+    "date_display": "1763-1837",
+    "artwork_type_title": "Painting",
+    "medium_display": "",
+    "credit_line": "",
+    "dimensions_display": "",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PL7_38.313_NF_A-281-tms.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PL7_38.313_NF_A-281-tms.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/38.313",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000004150.webp",
+    "thumbnail": {
+      "width": 1326,
+      "height": 1800
+    },
+    "subject_terms": [
+      "miniatures (paintings)"
+    ]
+  },
+  {
+    "id": 7000004646,
+    "museum_source": "walters",
+    "museum_native_id": "4646",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:4646",
+    "title": "Madonna and Child",
+    "artist_title": "Alessandro Oliverio",
+    "date_display": "ca. 1500 (Renaissance)",
+    "artwork_type_title": "Painting",
+    "medium_display": "oil on wood panel",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "Painted surface H: 13 3/16 x W: 10 9/16 in. (33.5 x 26.8 cm); Panel H: 13 9/16 x W: 10 11/16 x D excluding cradle: 3/16 in. (34.4 x 27.2 x 0.4 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PL7_37.1039_Fnt_BW_H67.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PL7_37.1039_Fnt_BW_H67.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.1039",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000004646.webp",
+    "thumbnail": {
+      "width": 1459,
+      "height": 1800
+    },
+    "subject_terms": [
+      "oil paintings (visual works)"
+    ]
+  },
+  {
+    "id": 7000004911,
+    "museum_source": "walters",
+    "museum_native_id": "4911",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:4911",
+    "title": "The Attack at Dawn",
+    "artist_title": "Alphonse de Neuville",
+    "date_display": "1877",
+    "artwork_type_title": "Painting",
+    "medium_display": "oil on canvas",
+    "credit_line": "by bequest, Walters Art Museum, 1931.[1] Goupil et Cie Stockbook 9, Stock no. 12781, Page 163, Row 7",
+    "dimensions_display": "H: 57 11/16 x W: 87 3/8 in. (146.5 x 222 cm); Framed H: 80 1/2 x W: 110 x D: 7 3/4 in. (204.5 x 279.4 x 19.7 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PS1_37.40_Fnt_DD_T16-tms.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PS1_37.40_Fnt_DD_T16-tms.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.40",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000004911.webp",
+    "thumbnail": {
+      "width": 1800,
+      "height": 1187
+    },
+    "subject_terms": [
+      "oil paintings (visual works)"
+    ]
+  },
+  {
+    "id": 7000005312,
+    "museum_source": "walters",
+    "museum_native_id": "5312",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:5312",
+    "title": "Napoleon III",
+    "artist_title": "Alexandre Cabanel",
+    "date_display": "ca. 1865",
+    "artwork_type_title": "Painting",
+    "medium_display": "oil on red painted hardwood panel",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "H: 16 1/8 x W: 12 5/8 in. (41 x 32 cm); Framed H with buildup: 23 x W: 17 1/2 x D: 5 in. (58.26 x 44.45 x 12.7 cm); Framed H without buildup: 23 x W: 17 1/2 x D: 3 1/4 in. (58.42 x 44.45 x 8.26 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PS1_37.146_Fnt_DD_T09.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PS1_37.146_Fnt_DD_T09.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.146",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000005312.webp",
+    "thumbnail": {
+      "width": 1416,
+      "height": 1800
+    },
+    "subject_terms": [
+      "oil paintings (visual works); panel paintings; portraits"
+    ]
+  },
+  {
+    "id": 7000005729,
+    "museum_source": "walters",
+    "museum_native_id": "5729",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:5729",
+    "title": "Portrait of a Young Woman as a Saint",
+    "artist_title": "Amico Aspertini",
+    "date_display": "ca. 1510-1520 (Renaissance)",
+    "artwork_type_title": "Painting",
+    "medium_display": "oil on wood panel",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "Painted surface H: 23 13/16 x W: 17 1/8 x D: 5/16 in. (60.5 x 43.5 x 0.8 cm); Framed H: 31 1/2 x W: 24 3/4 x D: 2 3/4 in. (80.01 x 62.87 x 6.99 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PS1_37.441_Fnt_DD_T08.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PS1_37.441_Fnt_DD_T08.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.441",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000005729.webp",
+    "thumbnail": {
+      "width": 1291,
+      "height": 1800
+    },
+    "subject_terms": [
+      "panel paintings; oil paintings"
+    ]
+  },
+  {
+    "id": 7000005863,
+    "museum_source": "walters",
+    "museum_native_id": "5863",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:5863",
+    "title": "Lady in a wine red dress",
+    "artist_title": "Anne Hall",
+    "date_display": "ca. 1850",
+    "artwork_type_title": "Painting",
+    "medium_display": "watercolor on ivory",
+    "credit_line": "Walters Art Museum, 1963, by gift.",
+    "dimensions_display": "H excluding frame: 3 1/2 x W: 2 3/4 in. (8.89 x 6.99 cm); Framed H: 6 1/4 x W: 5 1/4 in. (15.88 x 13.34 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PS3_38.464_Fnt_DD_T12.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PS3_38.464_Fnt_DD_T12.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/38.464",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000005863.webp",
+    "thumbnail": {
+      "width": 1493,
+      "height": 1800
+    },
+    "subject_terms": [
+      "miniatures (paintings)"
+    ]
+  },
+  {
+    "id": 7000005990,
+    "museum_source": "walters",
+    "museum_native_id": "5990",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:5990",
+    "title": "A Windy Day",
+    "artist_title": "Andreas Achenbach",
+    "date_display": "1870",
+    "artwork_type_title": "Painting",
+    "medium_display": "oil on wood (mahogany) panel",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "H: 23 1/2 x W: 31 13/16 in. (59.7 x 80.8 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PL7_37.155_Fnt_BW.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PL7_37.155_Fnt_BW.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.155",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000005990.webp",
+    "thumbnail": {
+      "width": 2389,
+      "height": 1800
+    },
+    "subject_terms": [
+      "oil paintings (visual works); panel paintings"
+    ]
+  },
+  {
+    "id": 7000006060,
+    "museum_source": "walters",
+    "museum_native_id": "6060",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:6060",
+    "title": "Saint Francis of Assisi",
+    "artist_title": "Annibale Carracci",
+    "date_display": "1585-1590 (Renaissance)",
+    "artwork_type_title": "Painting",
+    "medium_display": "paint on canvas",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "Painted surface H: 43 5/16 x W: 36 3/4 in. (110 x 93.3 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PS4_37.1920_Fnt_DD_AT19_16506-tms.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PS4_37.1920_Fnt_DD_AT19_16506-tms.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.1920",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000006060.webp",
+    "thumbnail": {
+      "width": 1541,
+      "height": 1800
+    },
+    "subject_terms": [
+      "paintings"
+    ]
+  },
+  {
+    "id": 7000006146,
+    "museum_source": "walters",
+    "museum_native_id": "6146",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:6146",
+    "title": "Italian Peasant Girls at Prayer",
+    "artist_title": "Alexandre-Marie Guillemin",
+    "date_display": "1864",
+    "artwork_type_title": "Painting",
+    "medium_display": "watercolor with graphite underdrawing, white heightening and gum heightening on moderately thick, heavily textured wove paper",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "H: 9 13/16 x W: 7 1/2 in. (24.9 x 19 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/ARG_37.1292_Fnt_BW.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/ARG_37.1292_Fnt_BW.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.1292",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000006146.webp",
+    "thumbnail": {
+      "width": 798,
+      "height": 1024
+    },
+    "subject_terms": [
+      "watercolors (paintings)"
+    ]
+  },
+  {
+    "id": 7000006700,
+    "museum_source": "walters",
+    "museum_native_id": "6700",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:6700",
+    "title": "Governor William Charles Coles Claiborne",
+    "artist_title": "Ambrose Duval",
+    "date_display": "ca. 1803-1817",
+    "artwork_type_title": "Painting",
+    "medium_display": "watercolor on ivory",
+    "credit_line": "given to Walters Art Museum, 1963.",
+    "dimensions_display": "H excluding frame: 3 3/4 x W: 3 1/8 in. (9.53 x 7.94 cm); Framed H: 4 1/8 x W: 3 1/2 in. (10.48 x 8.89 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PS3_38.459_Fnt_DD_T12.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PS3_38.459_Fnt_DD_T12.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/38.459",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000006700.webp",
+    "thumbnail": {
+      "width": 1352,
+      "height": 1800
+    },
+    "subject_terms": [
+      "miniatures (paintings); portraits"
+    ]
+  },
+  {
+    "id": 7000006926,
+    "museum_source": "walters",
+    "museum_native_id": "6926",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:6926",
+    "title": "Queen Marie-Antoinette",
+    "artist_title": "Anne Vallayer-Coster",
+    "date_display": "1778",
+    "artwork_type_title": "Painting",
+    "medium_display": "watercolor on ivory; vari-colored frame",
+    "credit_line": "Walters Art Museum, 1963, by gift.",
+    "dimensions_display": "3 1/2 in. (8.89 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PL1_38.323_Fnt_TR_T01.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PL1_38.323_Fnt_TR_T01.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/38.323",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000006926.webp",
+    "thumbnail": {
+      "width": 1549,
+      "height": 1799
+    },
+    "subject_terms": [
+      "miniatures (paintings)"
+    ]
+  },
+  {
+    "id": 7000007200,
+    "museum_source": "walters",
+    "museum_native_id": "7200",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:7200",
+    "title": "Scene in a Tavern Yard",
+    "artist_title": "Antoine Daniel Prudhomme",
+    "date_display": "18th century",
+    "artwork_type_title": "Painting",
+    "medium_display": "oil on panel",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "H: 8 3/4 x W: 11 5/16 in. (22.2 x 28.7 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PL7_37.618_Fnt_BW_T92.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PL7_37.618_Fnt_BW_T92.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.618",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000007200.webp",
+    "thumbnail": {
+      "width": 1800,
+      "height": 1407
+    },
+    "subject_terms": [
+      "paintings"
+    ]
+  },
+  {
+    "id": 7000007896,
+    "museum_source": "walters",
+    "museum_native_id": "7896",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:7896",
+    "title": "News from Afar",
+    "artist_title": "Alfred Stevens",
+    "date_display": "mid 1860s",
+    "artwork_type_title": "Painting",
+    "medium_display": "oil on canvas",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "H: 24 11/16 x W: 15 15/16 in. (62.7 x 40.5 cm); Framed without buildup H: 37 1/8 × W: 28 9/16 × D: 4 1/2 in. (94.3 × 72.6 × 11.5 cm); Framed with buildup D: 6 1/8 in. (15.5 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PS1_37.183_DD_AST18-tms.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PS1_37.183_DD_AST18-tms.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.183",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000007896.webp",
+    "thumbnail": {
+      "width": 1150,
+      "height": 1800
+    },
+    "subject_terms": [
+      "oil paintings (visual works)"
+    ]
+  },
+  {
+    "id": 7000007927,
+    "museum_source": "walters",
+    "museum_native_id": "7927",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:7927",
+    "title": "People Leaving Church in Winter",
+    "artist_title": "André-Henri Dargelas",
+    "date_display": "1828-1906",
+    "artwork_type_title": "Painting",
+    "medium_display": "watercolor and graphite with white heightening on cream, moderately thick, moderately textured wove paper",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "H: 7 5/16 x W: 10 7/8 in. (18.5 x 27.7 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/ARG_37.1317_Fnt_UK.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/ARG_37.1317_Fnt_UK.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.1317",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000007927.webp",
+    "thumbnail": {
+      "width": 1129,
+      "height": 768
+    },
+    "subject_terms": [
+      "drawings (visual works)"
+    ]
+  },
+  {
+    "id": 7000008186,
+    "museum_source": "walters",
+    "museum_native_id": "8186",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:8186",
+    "title": "The Hopeless Case",
+    "artist_title": "Antonio Rotta",
+    "date_display": "1871",
+    "artwork_type_title": "Painting",
+    "medium_display": "oil on fabric",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "H: 25 x W 20 1/2 in. (63.5 x 52 cm); Framed H: 38 1/16 × W: 34 1/2 × D: 5 1/2 in. (96.6 × 87.7 × 14 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PS1_37.182_Fnt_DD_T14.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PS1_37.182_Fnt_DD_T14.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.182",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000008186.webp",
+    "thumbnail": {
+      "width": 1800,
+      "height": 2177
+    },
+    "subject_terms": [
+      "oil paintings (visual works)"
+    ]
+  },
+  {
+    "id": 7000008519,
+    "museum_source": "walters",
+    "museum_native_id": "8519",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:8519",
+    "title": "Suffer the Little Children",
+    "artist_title": "Anton Weber",
+    "date_display": "1859",
+    "artwork_type_title": "Painting",
+    "medium_display": "watercolor on paper",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "Image: 5 3/4 x 6 7/16 in. (14.6 x 16.4 cm)Matte: 9 × 9 1/2 in. (22.86 × 24.13 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PS1_37.1296_Fnt_DD_T17-tms.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PS1_37.1296_Fnt_DD_T17-tms.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.1296",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000008519.webp",
+    "thumbnail": {
+      "width": 1800,
+      "height": 1610
+    },
+    "subject_terms": [
+      "watercolors (paintings)"
+    ]
+  },
+  {
+    "id": 7000009507,
+    "museum_source": "walters",
+    "museum_native_id": "9507",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:9507",
+    "title": "A Storm in the Roman Campagna",
+    "artist_title": "Alphonse Chierici",
+    "date_display": "1850-1859",
+    "artwork_type_title": "Painting",
+    "medium_display": "oil on canvas",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "H: 11 7/16 x W: 8 7/8 in. (29 x 22.5 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PL2_37.1150_Fnt_BW_H43.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PL2_37.1150_Fnt_BW_H43.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.1150",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000009507.webp",
+    "thumbnail": {
+      "width": 1481,
+      "height": 1800
+    },
+    "subject_terms": [
+      "paintings"
+    ]
+  },
+  {
+    "id": 7000009616,
+    "museum_source": "walters",
+    "museum_native_id": "9616",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:9616",
+    "title": "Boar Hunt in Spring",
+    "artist_title": "Antonio Aguatti",
+    "date_display": "early 19th century",
+    "artwork_type_title": "Painting",
+    "medium_display": "gold, glass tesserae",
+    "credit_line": "Walters Art Museum, 1975, by gift.",
+    "dimensions_display": "1 9/16 x 2 9/16 in. (3.9 x 6.51 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PS1_43.21_Fnt_DD_T09.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PS1_43.21_Fnt_DD_T09.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/43.21",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000009616.webp",
+    "thumbnail": {
+      "width": 1799,
+      "height": 1367
+    },
+    "subject_terms": [
+      "miniatures (paintings); mosaics; boxes"
+    ]
+  },
+  {
+    "id": 7000009837,
+    "museum_source": "walters",
+    "museum_native_id": "9837",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:9837",
+    "title": "Mr. John T.(?) Pilling",
+    "artist_title": "Anna Claypoole Peale",
+    "date_display": "1834",
+    "artwork_type_title": "Painting",
+    "medium_display": "watercolor on ivory",
+    "credit_line": "Walters Art Museum, 1963, by gift.",
+    "dimensions_display": "H excluding frame: 3 5/16 x 2 3/4 in. (8.41 x 6.99 cm); Framed H: 5 1/2 x W: 4 3/4 in. (13.97 x 12.07 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PS3_38.465_Fnt_DD_T13.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PS3_38.465_Fnt_DD_T13.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/38.465",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000009837.webp",
+    "thumbnail": {
+      "width": 1347,
+      "height": 1800
+    },
+    "subject_terms": [
+      "miniatures (paintings); portraits"
+    ]
+  },
+  {
+    "id": 7000010181,
+    "museum_source": "walters",
+    "museum_native_id": "10181",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:10181",
+    "title": "The Foolish Virgins",
+    "artist_title": "Alexandre Bida",
+    "date_display": "1884-1885",
+    "artwork_type_title": "Painting",
+    "medium_display": "brush and ink and black crayon with scraping over charcoal (?) underdrawing on moderately thick, moderately textured, laminate, wove (?) paper prepared with a white pigmented ground",
+    "credit_line": "Walters Art Museum, 1931, by bequest.[1] See Lucas Diaries, vol. 2, p. 606. \"Call from Bida to whom paid (cash) 1500 fs for drawing 'Les vierges folles' for WTWs\"",
+    "dimensions_display": "H: 18 5/16 x W: 12 5/8 in. (46.5 x 32 cm); Framed H: 29 1/2 × W: 25 13/16 × D: 1 9/16 in. (75 × 65.5 × 4 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PS1_37.914_Fnt_DD_T15-tms.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PS1_37.914_Fnt_DD_T15-tms.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.914",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000010181.webp",
+    "thumbnail": {
+      "width": 1230,
+      "height": 1800
+    },
+    "subject_terms": [
+      "drawings (visual works)"
+    ]
+  },
+  {
+    "id": 7000010404,
+    "museum_source": "walters",
+    "museum_native_id": "10404",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:10404",
+    "title": "Allegory",
+    "artist_title": "Adolphe Monticelli",
+    "date_display": "ca. 1860-1865",
+    "artwork_type_title": "Painting",
+    "medium_display": "oil on panel",
+    "credit_line": "Walters Art Museum, 1996, by purchase.",
+    "dimensions_display": "13 1/2 x 26 7/8 in. (34.3 x 68.2 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PL9_37.1990_Fnt_BW_H54.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PL9_37.1990_Fnt_BW_H54.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.1990",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000010404.webp",
+    "thumbnail": {
+      "width": 1800,
+      "height": 918
+    },
+    "subject_terms": [
+      "paintings"
+    ]
+  },
+  {
+    "id": 7000010487,
+    "museum_source": "walters",
+    "museum_native_id": "10487",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:10487",
+    "title": "Portrait of a Man with a Red Coat",
+    "artist_title": "Anton Raphael Mengs",
+    "date_display": "18th century",
+    "artwork_type_title": "Painting",
+    "medium_display": "oil on panel",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "H: 25 3/16 x W: 19 1/8 in. (64 x 48.5 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PL2_37.1008_Fnt_BW_H51.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PL2_37.1008_Fnt_BW_H51.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.1008",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000010487.webp",
+    "thumbnail": {
+      "width": 1202,
+      "height": 1800
+    },
+    "subject_terms": [
+      "paintings"
+    ]
+  },
+  {
+    "id": 7000010569,
+    "museum_source": "walters",
+    "museum_native_id": "10569",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:10569",
+    "title": "Medieval Cloister, Wintertime",
+    "artist_title": "Adolf Leel",
+    "date_display": "1864",
+    "artwork_type_title": "Painting",
+    "medium_display": "watercolor on paper",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "H: 8 1/4 x W: 6 in. (20.9 x 15.3 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PL7_37.1318_Fnt_BW_C82.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PL7_37.1318_Fnt_BW_C82.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.1318",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000010569.webp",
+    "thumbnail": {
+      "width": 1350,
+      "height": 1800
+    },
+    "subject_terms": [
+      "watercolors (paintings)"
+    ]
+  },
+  {
+    "id": 7000010928,
+    "museum_source": "walters",
+    "museum_native_id": "10928",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:10928",
+    "title": "Circular Snuffbox with Portrait of Louis XIV, King of France",
+    "artist_title": "Adrien Jean Maximilien Vachette",
+    "date_display": "Miniature: ca. 1670-1680; Snuffbox: 1789 (Baroque)",
+    "artwork_type_title": "Painting",
+    "medium_display": "painted enamel set in tortoiseshell, gold, and silver gilding",
+    "credit_line": "by bequest to Walters Art Museum, 1931.",
+    "dimensions_display": "H: 1 x W: 3 1/4 in. (2.6 x 8.3 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PS1_57.243_Top_DD_T16-tms.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PS1_57.243_Top_DD_T16-tms.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/57.243",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000010928.webp",
+    "thumbnail": {
+      "width": 1800,
+      "height": 1775
+    },
+    "subject_terms": [
+      "miniatures (paintings); portraits; snuffboxes"
+    ]
+  },
+  {
+    "id": 7000011281,
+    "museum_source": "walters",
+    "museum_native_id": "11281",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:11281",
+    "title": "Damascus",
+    "artist_title": "Alberto Pasini",
+    "date_display": "1880",
+    "artwork_type_title": "Painting",
+    "medium_display": "oil on fabric",
+    "credit_line": "by bequest to Walters Art Museum, 1931.[1] The Diary of George A. Lucas, p. 515.",
+    "dimensions_display": "H: 16 3/4 x W: 12 13/16 in. (42.6 x 32.6 cm); Framed H: 28 3/16 x W: 24 5/16 in. (71.6 x 61.75 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PS1_37.193_FntAftTrt_DD_T09.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PS1_37.193_FntAftTrt_DD_T09.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.193",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000011281.webp",
+    "thumbnail": {
+      "width": 1392,
+      "height": 1800
+    },
+    "subject_terms": [
+      "oil paintings (visual works)"
+    ]
+  },
+  {
+    "id": 7000011499,
+    "museum_source": "walters",
+    "museum_native_id": "11499",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:11499",
+    "title": "Major General Henry Wager Halleck",
+    "artist_title": "Alexander Hay Ritchie",
+    "date_display": "ca. 1865",
+    "artwork_type_title": "Painting",
+    "medium_display": "watercolor on ivory",
+    "credit_line": "Walters Art Museum, 1963, by gift.",
+    "dimensions_display": "Overall (excluding frame) H: 3 3/8 × W: 2 9/16 in. (8.6 × 6.5 cm)Framed H: 5 13/16 × W: 4 13/16 × D: 13/16 in. (14.7 × 12.3 × 2 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PS3_38.489_Fnt_DD_T13.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PS3_38.489_Fnt_DD_T13.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/38.489",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000011499.webp",
+    "thumbnail": {
+      "width": 1528,
+      "height": 1800
+    },
+    "subject_terms": [
+      "miniatures (paintings); portraits"
+    ]
+  },
+  {
+    "id": 7000011662,
+    "museum_source": "walters",
+    "museum_native_id": "11662",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:11662",
+    "title": "The Baptism of Christ",
+    "artist_title": "Andrea Appiani the elder",
+    "date_display": "ca. 1800",
+    "artwork_type_title": "Painting",
+    "medium_display": "oil on panel",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "10 7/8 x 13 11/16 in. (27.6 x 34.7 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PL9_37.1017_Fnt_BW.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PL9_37.1017_Fnt_BW.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.1017",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000011662.webp",
+    "thumbnail": {
+      "width": 1800,
+      "height": 1436
+    },
+    "subject_terms": [
+      "paintings"
+    ]
+  },
+  {
+    "id": 7000011771,
+    "museum_source": "walters",
+    "museum_native_id": "11771",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:11771",
+    "title": "Women at Prayer In Church",
+    "artist_title": "Alfred Walter Bayes",
+    "date_display": "19th century",
+    "artwork_type_title": "Painting",
+    "medium_display": "Watercolor on paper",
+    "credit_line": "-1870",
+    "dimensions_display": "H: 5 3/16 x W: 3 7/8 in. (13.2 x 9.8 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PL2_37.1310_Fnt_BW_T82.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PL2_37.1310_Fnt_BW_T82.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.1310",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000011771.webp",
+    "thumbnail": {
+      "width": 1800,
+      "height": 2383
+    },
+    "subject_terms": [
+      "watercolors (paintings)"
+    ]
+  },
+  {
+    "id": 7000011977,
+    "museum_source": "walters",
+    "museum_native_id": "11977",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:11977",
+    "title": "Saint Sebastian",
+    "artist_title": "Antonio Pirri",
+    "date_display": "1510-1525 (Renaissance)",
+    "artwork_type_title": "Painting",
+    "medium_display": "oil on wood panel",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "Painted surface H: 17 x W: 12 1/4 x D excluding modern auxiliary wood support: 3/16 in. (43.2 x 31.1 x 0.5 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PL7_37.447_Fnt_BW_H65.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PL7_37.447_Fnt_BW_H65.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.447",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000011977.webp",
+    "thumbnail": {
+      "width": 1310,
+      "height": 1800
+    },
+    "subject_terms": [
+      "panel paintings"
+    ]
+  },
+  {
+    "id": 7000012165,
+    "museum_source": "walters",
+    "museum_native_id": "12165",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:12165",
+    "title": "Portrait of a Lady",
+    "artist_title": "Agostino Masucci",
+    "date_display": "1723-1727 (Baroque)",
+    "artwork_type_title": "Painting",
+    "medium_display": "oil on canvas",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "Painted surface H: 38 1/2 x W: 28 15/16 in. (97.8 x 73.5 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PL7_37.1927_Fnt_BW_H69.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PL7_37.1927_Fnt_BW_H69.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.1927",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000012165.webp",
+    "thumbnail": {
+      "width": 1363,
+      "height": 1800
+    },
+    "subject_terms": [
+      "oil paintings (visual works); portraits"
+    ]
+  },
+  {
+    "id": 7000012593,
+    "museum_source": "walters",
+    "museum_native_id": "12593",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:12593",
+    "title": "Head of a Soldier",
+    "artist_title": "Antoine-Charles-Horace Vernet",
+    "date_display": "ca. 1830",
+    "artwork_type_title": "Painting",
+    "medium_display": "graphite on cream, moderately-thick, slightly textured wove paper",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "3 7/16 x 4 3/16 in. (8.7 x 10.6 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/ARG_37.1585_Fnt_UK.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/ARG_37.1585_Fnt_UK.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.1585",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000012593.webp",
+    "thumbnail": {
+      "width": 1024,
+      "height": 860
+    },
+    "subject_terms": [
+      "drawings (visual works)"
+    ]
+  },
+  {
+    "id": 7000012953,
+    "museum_source": "walters",
+    "museum_native_id": "12953",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:12953",
+    "title": "The Virgin Mary Reading",
+    "artist_title": "Antonello da Messina",
+    "date_display": "ca. 1460-1462 (Renaissance)",
+    "artwork_type_title": "Painting",
+    "medium_display": "tempera and oil on wood panel",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "Painted surface H: 17 3/8 x W: 12 5/8 x D: 5/16 in. (44.1 x 32 x 0.8 cm); Framed H: 25 1/2 x W: 20 1/2 x D: 2 1/4 in. (64.8 x 52.1 x 5.7 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PS1_37.433_Fnt_DD_T12.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PS1_37.433_Fnt_DD_T12.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.433",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000012953.webp",
+    "thumbnail": {
+      "width": 1333,
+      "height": 1800
+    },
+    "subject_terms": [
+      "panel paintings"
+    ]
+  },
+  {
+    "id": 7000013684,
+    "museum_source": "walters",
+    "museum_native_id": "13684",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:13684",
+    "title": "Mademoiselle Marie-Nicole Vestier at Her Easel",
+    "artist_title": "Antoine Vestier",
+    "date_display": "1785",
+    "artwork_type_title": "Painting",
+    "medium_display": "watercolor on ivory; copper frame set with pearls",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "H: 3 5/16 in. (8.4 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PL1_38.5_Fnt_TR_T01II.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PL1_38.5_Fnt_TR_T01II.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/38.5",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000013684.webp",
+    "thumbnail": {
+      "width": 1406,
+      "height": 1800
+    },
+    "subject_terms": [
+      "miniatures (paintings)"
+    ]
+  },
+  {
+    "id": 7000014232,
+    "museum_source": "walters",
+    "museum_native_id": "14232",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:14232",
+    "title": "Empress Marie Louise",
+    "artist_title": "André-Léon Larue",
+    "date_display": "1812",
+    "artwork_type_title": "Painting",
+    "medium_display": "enamel on copper, gold frame",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "H: 2 1/8 × W: 1 3/16 in. (5.4 × 3.05 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PL7_38.2_Fnt_BW_2414.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PL7_38.2_Fnt_BW_2414.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/38.2",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000014232.webp",
+    "thumbnail": {
+      "width": 1368,
+      "height": 1800
+    },
+    "subject_terms": [
+      "miniatures (paintings)"
+    ]
+  },
+  {
+    "id": 7000014701,
+    "museum_source": "walters",
+    "museum_native_id": "14701",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:14701",
+    "title": "A Lady",
+    "artist_title": "Anne Foldsone Mee",
+    "date_display": "1770-1831",
+    "artwork_type_title": "Painting",
+    "medium_display": "",
+    "credit_line": "",
+    "dimensions_display": "",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PL7_38.298_NF_A-33-tms.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PL7_38.298_NF_A-33-tms.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/38.298",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000014701.webp",
+    "thumbnail": {
+      "width": 1192,
+      "height": 1800
+    },
+    "subject_terms": [
+      "miniatures (paintings)"
+    ]
+  },
+  {
+    "id": 7000014934,
+    "museum_source": "walters",
+    "museum_native_id": "14934",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:14934",
+    "title": "Devotion",
+    "artist_title": "Antoine-Émile Plassan",
+    "date_display": "1863-1864",
+    "artwork_type_title": "Painting",
+    "medium_display": "oil on panel (mahogany)",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "H: 9 5/8 x W: 7 3/8 in. (24.5 x 18.8 cm); Framed H: 19 3/16 × W: 16 5/8 × D: 2 13/16 in. (48.7 × 42.3 × 7.2 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PS1_37.45_ATFnt_DD_T14.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PS1_37.45_ATFnt_DD_T14.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.45",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000014934.webp",
+    "thumbnail": {
+      "width": 1046,
+      "height": 1373
+    },
+    "subject_terms": [
+      "oil paintings (visual works); panel paintings"
+    ]
+  },
+  {
+    "id": 7000015935,
+    "museum_source": "walters",
+    "museum_native_id": "15935",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:15935",
+    "title": "Madonna and Child",
+    "artist_title": "Antonello da Serravalle",
+    "date_display": "late 1400s (Renaissance)",
+    "artwork_type_title": "Painting",
+    "medium_display": "oil and gold leaf (?) on wood panel",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "Painted surface H: 22 11/16 x W: 17 1/16 x D excluding cradle: 3/8 in. (57.7 x 43.4 x 1 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PL7_37.438_Fnt_BW_H66.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PL7_37.438_Fnt_BW_H66.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.438",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000015935.webp",
+    "thumbnail": {
+      "width": 1397,
+      "height": 1800
+    },
+    "subject_terms": [
+      "oil paintings (visual works)"
+    ]
+  },
+  {
+    "id": 7000016367,
+    "museum_source": "walters",
+    "museum_native_id": "16367",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:16367",
+    "title": "Still Life with Fruit",
+    "artist_title": "Alexandre Couder",
+    "date_display": "ca. 1865",
+    "artwork_type_title": "Painting",
+    "medium_display": "watercolor with white heightening and graphite underdrawing on cream, moderately thick, slightly textured wove paper",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "H: 6 11/16 x W: 9 3/16 in. (17 x 23.4 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/ARG_37.1602_Fnt_BW.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/ARG_37.1602_Fnt_BW.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.1602",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000016367.webp",
+    "thumbnail": {
+      "width": 1039,
+      "height": 768
+    },
+    "subject_terms": [
+      "watercolors (paintings)"
+    ]
+  },
+  {
+    "id": 7000016937,
+    "museum_source": "walters",
+    "museum_native_id": "16937",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:16937",
+    "title": "Portrait of a Noblewoman",
+    "artist_title": "Antonio Franchi",
+    "date_display": "ca. 1695 (Renaissance)",
+    "artwork_type_title": "Painting",
+    "medium_display": "oil on canvas",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "Painted surface H: 29 3/16 x W: 24 3/16 in. (74.2 x 61.5 cm): Framed, H: 33 5/8 × W: 28 1/8 × D: 7/8 in. (85.4 × 71.4 × 2.3 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PL7_37.1872_Fnt_BW.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PL7_37.1872_Fnt_BW.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.1872",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000016937.webp",
+    "thumbnail": {
+      "width": 1454,
+      "height": 1800
+    },
+    "subject_terms": [
+      "oil paintings (visual works)"
+    ]
+  },
+  {
+    "id": 7000017300,
+    "museum_source": "walters",
+    "museum_native_id": "17300",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:17300",
+    "title": "On the Derwent, Derbyshire",
+    "artist_title": "Alfred Vickers",
+    "date_display": "1861",
+    "artwork_type_title": "Painting",
+    "medium_display": "oil on canvas",
+    "credit_line": "Walters Art Museum, June 25 1964, by gift.",
+    "dimensions_display": "H: 11 1/4 x W: 15 1/16 in. (28.5 x 38.3 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PL2_37.2406_Fnt_BW_H65.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PL2_37.2406_Fnt_BW_H65.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.2406",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000017300.webp",
+    "thumbnail": {
+      "width": 1800,
+      "height": 1323
+    },
+    "subject_terms": [
+      "paintings"
+    ]
+  },
+  {
+    "id": 7000018216,
+    "museum_source": "walters",
+    "museum_native_id": "18216",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:18216",
+    "title": "Madonna and Child with the Four Evangelists",
+    "artist_title": "Andrea di Bartolo",
+    "date_display": "ca. 1400-1410 (Renaissance)",
+    "artwork_type_title": "Painting",
+    "medium_display": "tempera and gold leaf on panel",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "Visible painted surface excluding modern gilded molding H: 33 7/16 x W: 21 5/8 x D: 1 3/16 in. (85 x 55 x 3 cm); Framed H: 31 x W: 30 1/4 x D: 3 1/2 in. (78.7 x 76.8 x 8.9 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/ARG_37.717_Fnt_UK.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/ARG_37.717_Fnt_UK.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.717",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000018216.webp",
+    "thumbnail": {
+      "width": 656,
+      "height": 979
+    },
+    "subject_terms": [
+      "paintings"
+    ]
+  },
+  {
+    "id": 7000018788,
+    "museum_source": "walters",
+    "museum_native_id": "18788",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:18788",
+    "title": "Bunch of Grapes",
+    "artist_title": "Andrew John Henry Way",
+    "date_display": "1870s",
+    "artwork_type_title": "Painting",
+    "medium_display": "oil on canvas",
+    "credit_line": "given to Walters Art Museum, 1981.",
+    "dimensions_display": "Framed, H: 29 3/8 × W: 23 7/16 × D without build-up: 3 15/16 in. (74.6 × 59.5 × 10 cm); D with build-up:: 5 1/2 in. (14 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PS1_37.2591_Fnt_DD_T13.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PS1_37.2591_Fnt_DD_T13.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.2591",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000018788.webp",
+    "thumbnail": {
+      "width": 1262,
+      "height": 1800
+    },
+    "subject_terms": [
+      "paintings"
+    ]
+  },
+  {
+    "id": 7000018940,
+    "museum_source": "walters",
+    "museum_native_id": "18940",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:18940",
+    "title": "Portrait of a Princess de Bouillon",
+    "artist_title": "Alexis-Simon Belle",
+    "date_display": "ca. 1720",
+    "artwork_type_title": "Painting",
+    "medium_display": "oil on canvas",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "H: 52 1/16 x W: 39 1/16 in. (132.3 x 99.2 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PL2_37.401_Fnt_BW_H77.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PL2_37.401_Fnt_BW_H77.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.401",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000018940.webp",
+    "thumbnail": {
+      "width": 1377,
+      "height": 1800
+    },
+    "subject_terms": [
+      "paintings"
+    ]
+  },
+  {
+    "id": 7000019250,
+    "museum_source": "walters",
+    "museum_native_id": "19250",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:19250",
+    "title": "Virgin and Child in a Landscape",
+    "artist_title": "Albrecht Dürer",
+    "date_display": "ca. 1600 (Late Renaissance)",
+    "artwork_type_title": "Painting",
+    "medium_display": "oil on copper",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "H: 10 1/2 x W: 7 13/16 in. (26.7 x 19.9 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PL2_37.383_Fnt_TR_II.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PL2_37.383_Fnt_TR_II.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.383",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000019250.webp",
+    "thumbnail": {
+      "width": 1356,
+      "height": 1799
+    },
+    "subject_terms": [
+      "paintings"
+    ]
+  },
+  {
+    "id": 7000019370,
+    "museum_source": "walters",
+    "museum_native_id": "19370",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:19370",
+    "title": "Courtier Standing by a Column",
+    "artist_title": "Adolphe-René Lefevre",
+    "date_display": "ca. 1860",
+    "artwork_type_title": "Painting",
+    "medium_display": "graphite on cream, moderately-thick, moderately textured laid paper",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "8 1/2 x 6 3/16 in. (21.6 x 15.7 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/ARG_37.1630_Fnt_UK.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/ARG_37.1630_Fnt_UK.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.1630",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000019370.webp",
+    "thumbnail": {
+      "width": 768,
+      "height": 1051
+    },
+    "subject_terms": [
+      "drawings (visual works)"
+    ]
+  },
+  {
+    "id": 7000020315,
+    "museum_source": "walters",
+    "museum_native_id": "20315",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:20315",
+    "title": "Portrait of a Man Wearing the Order of the Golden Fleece",
+    "artist_title": "Adam de Clerck",
+    "date_display": "ca. 1680-85",
+    "artwork_type_title": "Painting",
+    "medium_display": "oil on canvas",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "H: 48 3/8 x W: 36 in. (122.8 x 91.4 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PL2_37.1912_Fnt_BW_H69.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PL2_37.1912_Fnt_BW_H69.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.1912",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000020315.webp",
+    "thumbnail": {
+      "width": 1405,
+      "height": 1800
+    },
+    "subject_terms": [
+      "paintings"
+    ]
+  },
+  {
+    "id": 7000021135,
+    "museum_source": "walters",
+    "museum_native_id": "21135",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:21135",
+    "title": "The Holy Family with the Young Saint John the Baptist and Saint Elizabeth (?)",
+    "artist_title": "Antonio Solario",
+    "date_display": "ca. 1510 (Renaissance)",
+    "artwork_type_title": "Painting",
+    "medium_display": "oil on wood panel",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "Painted surface H including modern additions: 29 1/2 x W: 40 1/16 in. (75 x 101.7 cm); Surviving panel H: 28 1/8 x W: 37 5/16 x Approx. D excluding cradle: 7/16 in. (71.5 x 94.7 x 1.1 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PL7_37.502_Fnt_BW.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PL7_37.502_Fnt_BW.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.502",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000021135.webp",
+    "thumbnail": {
+      "width": 1800,
+      "height": 1343
+    },
+    "subject_terms": [
+      "panel paintings"
+    ]
+  },
+  {
+    "id": 7000021164,
+    "museum_source": "walters",
+    "museum_native_id": "21164",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:21164",
+    "title": "Christ Blessing Little Children among Classical Ruins",
+    "artist_title": "Alberto Carlieri",
+    "date_display": "1st quarter 18th century (Renaissance)",
+    "artwork_type_title": "Painting",
+    "medium_display": "oil on canvas",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "Painted surface H: 37 1/4 x W: 28 1/16 in. (94.6 x 71.2 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PL7_37.525_Fnt_BW_H45.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PL7_37.525_Fnt_BW_H45.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.525",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000021164.webp",
+    "thumbnail": {
+      "width": 1366,
+      "height": 1800
+    },
+    "subject_terms": [
+      "oil paintings (visual works)"
+    ]
+  },
+  {
+    "id": 7000021512,
+    "museum_source": "walters",
+    "museum_native_id": "21512",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:21512",
+    "title": "Madonna and Child Enthroned",
+    "artist_title": "Andrea di Giusto Manzini",
+    "date_display": "ca. 1450 (Renaissance)",
+    "artwork_type_title": "Painting",
+    "medium_display": "tempera and gold leaf on wood panel",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "Painted surface H: 30 11/16 x W: 15 3/8 in. (78 x 39 cm); Panel H: 38 3/16 x W: 20 1/16 x D: 1 3/8 in. (97 x 51 x 3.5 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PL7_37.643_Fnt_BW.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PL7_37.643_Fnt_BW.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.643",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000021512.webp",
+    "thumbnail": {
+      "width": 1173,
+      "height": 1800
+    },
+    "subject_terms": [
+      "paintings"
+    ]
+  },
+  {
+    "id": 7000021710,
+    "museum_source": "walters",
+    "museum_native_id": "21710",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:21710",
+    "title": "Two Peasants in an Inn",
+    "artist_title": "Adriaen Brouwer",
+    "date_display": "1630-1639 (Baroque)",
+    "artwork_type_title": "Painting",
+    "medium_display": "oil on panel",
+    "credit_line": "Walters Art Museum, 1964, by gift.",
+    "dimensions_display": "H: 8 1/4 x W: 6 5/8 in. (21 x 16.8 cm); Framed: H: 17 3/16 x W: 15 1/2 x D: 2 3/8 in. (43.6 x 39.3 x 6 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PS1_37.2409_Fnt_DD_T12.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PS1_37.2409_Fnt_DD_T12.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.2409",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000021710.webp",
+    "thumbnail": {
+      "width": 1453,
+      "height": 1800
+    },
+    "subject_terms": [
+      "paintings"
+    ]
+  },
+  {
+    "id": 7000023095,
+    "museum_source": "walters",
+    "museum_native_id": "23095",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:23095",
+    "title": "Portrait of Elizabeth Farren (later Countess of Derby)",
+    "artist_title": "Andrew Robertson",
+    "date_display": "1777-1845",
+    "artwork_type_title": "Painting",
+    "medium_display": "watercolor on ivory, diamond-set gold frame",
+    "credit_line": "given to Walters Art Museum, 1963.",
+    "dimensions_display": "H: 2 1/2 x W: 3 1/2 in. (6.35 x 8.89 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PL7_38.287_Fnt_BW_119.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PL7_38.287_Fnt_BW_119.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/38.287",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000023095.webp",
+    "thumbnail": {
+      "width": 988,
+      "height": 1334
+    },
+    "subject_terms": [
+      "miniatures (paintings)"
+    ]
+  },
+  {
+    "id": 7000023544,
+    "museum_source": "walters",
+    "museum_native_id": "23544",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:23544",
+    "title": "Cross And Crown Of Thorns And Flowers",
+    "artist_title": "Adolf Schrodter",
+    "date_display": "1805-1875",
+    "artwork_type_title": "Painting",
+    "medium_display": "Watercolor on paper",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "H: 11 15/16 x W: 9 5/16 in. (30.3 x 23.6 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PS1_37.1279_Fnt_DD_T16-tms.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PS1_37.1279_Fnt_DD_T16-tms.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.1279",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000023544.webp",
+    "thumbnail": {
+      "width": 1379,
+      "height": 1800
+    },
+    "subject_terms": [
+      "watercolors (paintings)"
+    ]
+  },
+  {
+    "id": 7000024607,
+    "museum_source": "walters",
+    "museum_native_id": "24607",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:24607",
+    "title": "The Blue Grotto, Capri",
+    "artist_title": "Albert Bierstadt",
+    "date_display": "1857-1860",
+    "artwork_type_title": "Painting",
+    "medium_display": "oil on cardboard",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "H: 6 13/16 × W: 8 13/16 in. (17.3 × 22.4 cm): Paper Support H: 13 1/4 × W: 14 1/2 in. (33.6 × 36.8 cm); Mat H: 14 1/4 × W: 19 1/4 in. (36.2 × 48.9 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PS1_37.1565_Fnt_DD_T13.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PS1_37.1565_Fnt_DD_T13.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.1565",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000024607.webp",
+    "thumbnail": {
+      "width": 1799,
+      "height": 1392
+    },
+    "subject_terms": [
+      "oil paintings (visual works)"
+    ]
+  },
+  {
+    "id": 7000025563,
+    "museum_source": "walters",
+    "museum_native_id": "25563",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:25563",
+    "title": "The Christ Child",
+    "artist_title": "Andreas Johann Jacob Müller",
+    "date_display": "1849",
+    "artwork_type_title": "Painting",
+    "medium_display": "oil on panel",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "H: 4 9/16 x W: 6 1/8 in. (11.6 x 15.5 cm); Framed: H: 10 1/2 x W: 12 5/16 x D: 2 3/8 in. (26.7 x 31.2 x 6 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PS1_37.178_ATFnt_DD_T12.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PS1_37.178_ATFnt_DD_T12.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.178",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000025563.webp",
+    "thumbnail": {
+      "width": 1800,
+      "height": 1338
+    },
+    "subject_terms": [
+      "oil paintings (visual works); panel paintings"
+    ]
+  },
+  {
+    "id": 7000026091,
+    "museum_source": "walters",
+    "museum_native_id": "26091",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:26091",
+    "title": "Madonna and Child",
+    "artist_title": "Antoniazzo Romano",
+    "date_display": "ca. 1495 (Renaissance)",
+    "artwork_type_title": "Painting",
+    "medium_display": "oil and gold leaf on wood panel",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "H with tabernacle and lunette: 44 7/8 x W: 25 9/16 x D: 1 5/16 in. (114 x 65 x 3.3 cm); Main panel painted surface H: 22 1/16 x W: 14 13/16 in. (56 x 37.6 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PL7_37.703_Fnt_BW_H65.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PL7_37.703_Fnt_BW_H65.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.703",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000026091.webp",
+    "thumbnail": {
+      "width": 1387,
+      "height": 1800
+    },
+    "subject_terms": [
+      "panel paintings; tabernacles"
+    ]
+  },
+  {
+    "id": 7000026419,
+    "museum_source": "walters",
+    "museum_native_id": "26419",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:26419",
+    "title": "Parable of the Wheat and the Tares",
+    "artist_title": "Abraham Bloemaert",
+    "date_display": "1624 (Baroque)",
+    "artwork_type_title": "Painting",
+    "medium_display": "oil on canvas",
+    "credit_line": "Walters Art Museum, 1973, by gift.",
+    "dimensions_display": "H: 39 1/2 x W: 52 3/16 in. (100.4 x 132.5 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PL1_37.2505_Fnt_TR_T86III.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PL1_37.2505_Fnt_TR_T86III.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.2505",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000026419.webp",
+    "thumbnail": {
+      "width": 1799,
+      "height": 1369
+    },
+    "subject_terms": [
+      "paintings"
+    ]
+  },
+  {
+    "id": 7000026452,
+    "museum_source": "walters",
+    "museum_native_id": "26452",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:26452",
+    "title": "Madonna and Child",
+    "artist_title": "Alvise Vivarini",
+    "date_display": "ca. 1485 (Renaissance)",
+    "artwork_type_title": "Painting",
+    "medium_display": "oil on wood panel",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "Painted surface H: 14 13/16 x W: 12 1/4 x D excluding cradle: 3/16 in. (37.7 x 31.1 x 0.5 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PL7_37.535_Fnt_BW_H70.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PL7_37.535_Fnt_BW_H70.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.535",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000026452.webp",
+    "thumbnail": {
+      "width": 1450,
+      "height": 1800
+    },
+    "subject_terms": [
+      "oil paintings (visual works)"
+    ]
+  },
+  {
+    "id": 7000027071,
+    "museum_source": "walters",
+    "museum_native_id": "27071",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:27071",
+    "title": "Portrait of Baccio Bandinelli, formerly believed to be of Andrea del Sarto",
+    "artist_title": "Andrea del Sarto",
+    "date_display": "16th century (?) (Renaissance)",
+    "artwork_type_title": "Painting",
+    "medium_display": "oil on wood panel",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "H: 23 9/16 x W: 17 9/16 in. (59.8 x 44.6 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PL7_37.1099_Fnt_BW.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PL7_37.1099_Fnt_BW.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.1099",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000027071.webp",
+    "thumbnail": {
+      "width": 1350,
+      "height": 1800
+    },
+    "subject_terms": [
+      "paintings"
+    ]
+  },
+  {
+    "id": 7000027774,
+    "museum_source": "walters",
+    "museum_native_id": "27774",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:27774",
+    "title": "The Holy Family with an Angel",
+    "artist_title": "Andrea Piccinelli",
+    "date_display": "ca. 1520 (Renaissance)",
+    "artwork_type_title": "Painting",
+    "medium_display": "oil on wood panel",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "Painted surface H: 37 3/16 x W: 27 3/8 x D excluding cradle: 3/8 in. (94.5 x 69.6 x 0.9 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PL7_37.1678_Fnt_BW.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PL7_37.1678_Fnt_BW.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.1678",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000027774.webp",
+    "thumbnail": {
+      "width": 1337,
+      "height": 1800
+    },
+    "subject_terms": [
+      "oil paintings (visual works); panel paintings"
+    ]
+  },
+  {
+    "id": 7000027942,
+    "museum_source": "walters",
+    "museum_native_id": "27942",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:27942",
+    "title": "Portrait of Cardinal François Joachim de Pierre de Bernis",
+    "artist_title": "Antoine-François Callet",
+    "date_display": "after 1758",
+    "artwork_type_title": "Painting",
+    "medium_display": "oil on canvas",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "H: 53 15/16 x W: 39 in. (137 x 99 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PL2_37.245_Fnt_BW_H45.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PL2_37.245_Fnt_BW_H45.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.245",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000027942.webp",
+    "thumbnail": {
+      "width": 1300,
+      "height": 1800
+    },
+    "subject_terms": [
+      "paintings; oil paintings"
+    ]
+  },
+  {
+    "id": 7000028077,
+    "museum_source": "walters",
+    "museum_native_id": "28077",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:28077",
+    "title": "The Mourning Virgin Mary",
+    "artist_title": "Alberto Sotio",
+    "date_display": "ca. 1180-1190 (Medieval)",
+    "artwork_type_title": "Painting",
+    "medium_display": "Tempera paint and gold on parchment mounted on wood panel",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "H: 35 1/16 x W: 11 7/16 x D: 2 5/16 in. (89 x 29 x 5.8 cm); Painted surface H: 33 1/4 x W: 9 5/8 in. (84.5 x 24.5 cm); Original panel max. H: 33 3/4 x W: 10 1/4 x D: 1 11/16 in. (85.8 x 26 x 4.3 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PS4_37.1155_BTFnt_DD_AT120_18087-tms.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PS4_37.1155_BTFnt_DD_AT120_18087-tms.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.1155",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000028077.webp",
+    "thumbnail": {
+      "width": 596,
+      "height": 1800
+    },
+    "subject_terms": [
+      "panel paintings"
+    ]
+  },
+  {
+    "id": 7000028105,
+    "museum_source": "walters",
+    "museum_native_id": "28105",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:28105",
+    "title": "Italian Peasants near Rome",
+    "artist_title": "Anton Romako",
+    "date_display": "1834-1889",
+    "artwork_type_title": "Painting",
+    "medium_display": "watercolor on paper",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "H: 5 15/16 x W: 8 13/16 in. (15.1 x 22.4 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PL2_37.1378_Fnt_BW_H54.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PL2_37.1378_Fnt_BW_H54.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.1378",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000028105.webp",
+    "thumbnail": {
+      "width": 1800,
+      "height": 1199
+    },
+    "subject_terms": [
+      "watercolors (paintings)"
+    ]
+  },
+  {
+    "id": 7000028436,
+    "museum_source": "walters",
+    "museum_native_id": "28436",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:28436",
+    "title": "Two Girls Resting on Mountain",
+    "artist_title": "Adolph Tidemand",
+    "date_display": "1859",
+    "artwork_type_title": "Painting",
+    "medium_display": "pencil and sepia on paper",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "H: 6 9/16 x W: 5 7/8 in. (16.6 x 15 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PS1_37.1253_Fnt_DD_T13.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PS1_37.1253_Fnt_DD_T13.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.1253",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000028436.webp",
+    "thumbnail": {
+      "width": 1626,
+      "height": 1799
+    },
+    "subject_terms": [
+      "drawings (visual works)"
+    ]
+  },
+  {
+    "id": 7000029882,
+    "museum_source": "walters",
+    "museum_native_id": "29882",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:29882",
+    "title": "Exmouth, Devonshire",
+    "artist_title": "Alfred Parsons",
+    "date_display": "before 1903",
+    "artwork_type_title": "Painting",
+    "medium_display": "watercolor on paper",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "H: 9 × W: 13 in. (22.86 × 33.02 cm) (approximate)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PL2_37.919_Fnt_BW_H62.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PL2_37.919_Fnt_BW_H62.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.919",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000029882.webp",
+    "thumbnail": {
+      "width": 1800,
+      "height": 1260
+    },
+    "subject_terms": [
+      "watercolors (paintings)"
+    ]
+  },
+  {
+    "id": 7000030460,
+    "museum_source": "walters",
+    "museum_native_id": "30460",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:30460",
+    "title": "The Jungfrau, Switzerland",
+    "artist_title": "Alexandre Calame",
+    "date_display": "1853-1855",
+    "artwork_type_title": "Painting",
+    "medium_display": "oil on canvas",
+    "credit_line": "by bequest to Walters Art Museum, 1931.[1] early Walters publications erroneously state that the painting had belonged to Duc de Morny, 18-11-1865.[2] The Diary of George A. Lucas, p. 238.",
+    "dimensions_display": "H: 33 9/16 x W: 41 9/16 in. (85.3 x 105.5 cm); Framed H: 47 1/2 x W: 55 1/2 x D: 6 in. (120.7 x 141 x 15.2 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PL1_37.108_Fnt_TR_T99II.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PL1_37.108_Fnt_TR_T99II.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.108",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000030460.webp",
+    "thumbnail": {
+      "width": 1800,
+      "height": 1450
+    },
+    "subject_terms": [
+      "oil paintings (visual works)"
+    ]
+  },
+  {
+    "id": 7000031747,
+    "museum_source": "walters",
+    "museum_native_id": "31747",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:31747",
+    "title": "Aged Man Receiving Communion",
+    "artist_title": "Alfred Johannot",
+    "date_display": "1831",
+    "artwork_type_title": "Painting",
+    "medium_display": "watercolor and graphite underdrawing with white heighteing and gum heightening on cream, moderately thick, moderately textured wove paper",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "H: 10 3/8 x W: 8 9/16 in. (26.4 x 21.8 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/ARG_37.1418_Fnt_BW.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/ARG_37.1418_Fnt_BW.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.1418",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000031747.webp",
+    "thumbnail": {
+      "width": 857,
+      "height": 1024
+    },
+    "subject_terms": [
+      "watercolors (paintings)"
+    ]
+  },
+  {
+    "id": 7000033642,
+    "museum_source": "walters",
+    "museum_native_id": "33642",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:33642",
+    "title": "Nocturnal Landscape",
+    "artist_title": "Aert van der Neer",
+    "date_display": "17th century",
+    "artwork_type_title": "Painting",
+    "medium_display": "oil on panel",
+    "credit_line": "Walters Art Museum, 1981, by gift.",
+    "dimensions_display": "Overall: 22 5/8 x 29 3/16 in. (57.4 x 74.2 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PL2_37.2593_Fnt_BW_C81.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PL2_37.2593_Fnt_BW_C81.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.2593",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000033642.webp",
+    "thumbnail": {
+      "width": 1800,
+      "height": 1425
+    },
+    "subject_terms": [
+      "paintings"
+    ]
+  },
+  {
+    "id": 7000034086,
+    "museum_source": "walters",
+    "museum_native_id": "34086",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:34086",
+    "title": "Children at Prayer",
+    "artist_title": "Antoine Édouard Joseph Moulinet",
+    "date_display": "ca. 1860",
+    "artwork_type_title": "Painting",
+    "medium_display": "charcoal and graphite on slightly textured, moderately thick, cream wove paper",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "H: 9 15/16 x W: 7 5/8 in. (25.3 x 19.3 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PS1_37.1389_Fnt_DD_T09.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PS1_37.1389_Fnt_DD_T09.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.1389",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000034086.webp",
+    "thumbnail": {
+      "width": 1381,
+      "height": 1800
+    },
+    "subject_terms": [
+      "drawings (visual works)"
+    ]
+  },
+  {
+    "id": 7000034407,
+    "museum_source": "walters",
+    "museum_native_id": "34407",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:34407",
+    "title": "Portrait of a Lady",
+    "artist_title": "Anton Domenico Gabbiani",
+    "date_display": "ca. 1720 (Baroque)",
+    "artwork_type_title": "Painting",
+    "medium_display": "oil on canvas",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "Painted Surface H: 31 11/16 x W: 25 1/4 in. (80.5 x 64.1 cm); Framed H: 43 11/16 × W: 38 9/16 × D: 4 1/8 in. (111 × 98 × 10.5 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PL7_37.1846_Fnt_BW.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PL7_37.1846_Fnt_BW.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.1846",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000034407.webp",
+    "thumbnail": {
+      "width": 1448,
+      "height": 1800
+    },
+    "subject_terms": [
+      "oil paintings (visual works); portraits"
+    ]
+  },
+  {
+    "id": 7000034645,
+    "museum_source": "walters",
+    "museum_native_id": "34645",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:34645",
+    "title": "Landscape with a Scene of Witchcraft",
+    "artist_title": "Agostino Tassi",
+    "date_display": "1620-1644 (Baroque)",
+    "artwork_type_title": "Painting",
+    "medium_display": "oil on canvas",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "Painted surface H: 24 7/8 x W: 29 5/16 in. (63.2 x 74.5 cm); Stretcher H: 25 3/8 x W: 29 7/8 in. (64.5 x 75.9 cm); Framed H: 36 x W: 40 1/4 x D: 5 1/4 in. (91.44 x 102.24 x 13.34 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PS1_37.1145_Fnt_DD_T11.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PS1_37.1145_Fnt_DD_T11.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.1145",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000034645.webp",
+    "thumbnail": {
+      "width": 1800,
+      "height": 1520
+    },
+    "subject_terms": [
+      "oil paintings (visual works)"
+    ]
+  },
+  {
+    "id": 7000037523,
+    "museum_source": "walters",
+    "museum_native_id": "37523",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:37523",
+    "title": "Mr. Taft",
+    "artist_title": "Alvan Clark",
+    "date_display": "ca. 1840",
+    "artwork_type_title": "Painting",
+    "medium_display": "watercolor on ivory",
+    "credit_line": "Walters Art Museum, 1963, by gift.",
+    "dimensions_display": "H excluding frame: 2 7/8 x W: 2 1/4 in. (7.3 x 5.72 cm); Framed H: 3 x W: 2 1/2 in. (7.62 x 6.35 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PS3_38.485_Fnt_DD_T12.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PS3_38.485_Fnt_DD_T12.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/38.485",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000037523.webp",
+    "thumbnail": {
+      "width": 1362,
+      "height": 1800
+    },
+    "subject_terms": [
+      "miniatures (paintings); portraits"
+    ]
+  },
+  {
+    "id": 7000037598,
+    "museum_source": "walters",
+    "museum_native_id": "37598",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:37598",
+    "title": "Portrait of Doge Silvestro Valier",
+    "artist_title": "Antonio Zanchi",
+    "date_display": "1694-1700 (Renaissance)",
+    "artwork_type_title": "Painting",
+    "medium_display": "oil on canvas",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "Painted surface H: 28 3/4 x W: 22 9/16 in. (73 x 57.3 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PS4_37.555_Fnt_DD_AT26_67098.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PS4_37.555_Fnt_DD_AT26_67098.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.555",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000037598.webp",
+    "thumbnail": {
+      "width": 1435,
+      "height": 1800
+    },
+    "subject_terms": [
+      "oil paintings (visual works); portraits"
+    ]
+  },
+  {
+    "id": 7000038497,
+    "museum_source": "walters",
+    "museum_native_id": "38497",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:38497",
+    "title": "Cattle",
+    "artist_title": "Anton Mauve",
+    "date_display": "1870-1888",
+    "artwork_type_title": "Painting",
+    "medium_display": "oil on canvas",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "H: 34 7/16 x W: 54 1/8 in. (87.4 x 137.5 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PL2_37.661_Fnt_BW_C81.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PL2_37.661_Fnt_BW_C81.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.661",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000038497.webp",
+    "thumbnail": {
+      "width": 1800,
+      "height": 1163
+    },
+    "subject_terms": [
+      "paintings"
+    ]
+  },
+  {
+    "id": 7000038921,
+    "museum_source": "walters",
+    "museum_native_id": "38921",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:38921",
+    "title": "Saint Sebastian",
+    "artist_title": "Antonio Rimpacta",
+    "date_display": "ca. 1505 (Renaissance)",
+    "artwork_type_title": "Painting",
+    "medium_display": "oil and gold leaf on wood panel",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "Painted surface H: 39 x W: 29 7/16 in. (99 x 74.7 cm); Panel H: 39 x W: 30 x D excluding cradle: 3/8 in. (99 x 76.2 x 1 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PS4_37.469_Fnt_DD_AT23_39407-tms.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PS4_37.469_Fnt_DD_AT23_39407-tms.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.469",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000038921.webp",
+    "thumbnail": {
+      "width": 1401,
+      "height": 1800
+    },
+    "subject_terms": [
+      "paintings"
+    ]
+  },
+  {
+    "id": 7000039102,
+    "museum_source": "walters",
+    "museum_native_id": "39102",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:39102",
+    "title": "Esther Before Ahasuerus (Esther 5:1-8)",
+    "artist_title": "Abraham van Dyck",
+    "date_display": "1635-1672",
+    "artwork_type_title": "Painting",
+    "medium_display": "oil on canvas",
+    "credit_line": "Walters Art Museum, April 6, 1949, by gift.",
+    "dimensions_display": "Overall: 24 1/2 x 32 3/4 in. (62.3 x 83.2 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PS1_37.2013_Fnt_DD_AT-035168-tms.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PS1_37.2013_Fnt_DD_AT-035168-tms.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.2013",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000039102.webp",
+    "thumbnail": {
+      "width": 1800,
+      "height": 1559
+    },
+    "subject_terms": [
+      "paintings"
+    ]
+  },
+  {
+    "id": 7000039103,
+    "museum_source": "walters",
+    "museum_native_id": "39103",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:39103",
+    "title": "Virgin and Child with Two Angels in a Landscape",
+    "artist_title": "Adrien Ysenbrandt",
+    "date_display": "ca. 1500-1550 (Renaissance)",
+    "artwork_type_title": "Painting",
+    "medium_display": "oil on panel",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "H: 23 13/16 x W: 19 3/4 in. (60.5 x 50.1 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PL2_37.266_Fnt_BW.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PL2_37.266_Fnt_BW.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.266",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000039103.webp",
+    "thumbnail": {
+      "width": 1537,
+      "height": 1800
+    },
+    "subject_terms": [
+      "paintings"
+    ]
+  },
+  {
+    "id": 7000039996,
+    "museum_source": "walters",
+    "museum_native_id": "39996",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:39996",
+    "title": "Madonna and Child Enthroned with Saints",
+    "artist_title": "Andrea Delitio",
+    "date_display": "ca. 1444 (Renaissance)",
+    "artwork_type_title": "Painting",
+    "medium_display": "tempera and gold leaf on wood panel with tooled gilt frame",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "H with frame: 31 1/8 x W: 30 5/16 x D: 11/16 in. (79 x 77 x 1.8 cm); Center panel painted surface H: 23 5/8 x W: 11 7/8 in. (60 x 30.2 cm); Left wing painted surface H: 20 7/8 x W: 4 7/16 in. (53 x 11.2 cm); Right wing painted surface H: 20 7/8 x W: 4 7/16 in. (53 x 11.2 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PS1_37.715_Fnt_DD_T07.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PS1_37.715_Fnt_DD_T07.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.715",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000039996.webp",
+    "thumbnail": {
+      "width": 1720,
+      "height": 1800
+    },
+    "subject_terms": [
+      "paintings; triptychs"
+    ]
+  },
+  {
+    "id": 7000040064,
+    "museum_source": "walters",
+    "museum_native_id": "40064",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:40064",
+    "title": "Wildflowers with a View of Dublin Bay from Kingstown",
+    "artist_title": "Andrew Nicholl",
+    "date_display": "1830s",
+    "artwork_type_title": "Painting",
+    "medium_display": "watercolor on paper",
+    "credit_line": "given to Walters Art Museum, 1987.",
+    "dimensions_display": "H: 16 1/4 x W: 26 7/8 in. (41.2 x 68.2 cm); Framed H: 30 1/2 x W: 38 1/2 x D: 1 in. (77.5 x 97.8 x 2.5 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PL1_37.2628_Fnt_TR_T90II.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PL1_37.2628_Fnt_TR_T90II.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.2628",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000040064.webp",
+    "thumbnail": {
+      "width": 1800,
+      "height": 1225
+    },
+    "subject_terms": [
+      "watercolors (paintings)"
+    ]
+  },
+  {
+    "id": 7000040566,
+    "museum_source": "walters",
+    "museum_native_id": "40566",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:40566",
+    "title": "Portrait of a Baby Boy",
+    "artist_title": "Agnolo Bronzino",
+    "date_display": "1540-1549 (Renaissance)",
+    "artwork_type_title": "Painting",
+    "medium_display": "oil on wood (poplar) panel",
+    "credit_line": "by bequest to Walters Art Museum, 1931.",
+    "dimensions_display": "Painted surface H: 13 3/16 x W: 10 1/4 x D: 1 5/16 in. (33.5 x 26 x 3.3 cm); Framed H: 16 7/8 x W: 19 9/16 x D: 2 5/8 in. (42.86 x 49.69 x 6.67 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PL1_37.451_Fnt_TR_T86II.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PL1_37.451_Fnt_TR_T86II.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.451",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000040566.webp",
+    "thumbnail": {
+      "width": 1385,
+      "height": 1800
+    },
+    "subject_terms": [
+      "oil paintings (visual works)"
+    ]
+  },
+  {
+    "id": 7000079186,
+    "museum_source": "walters",
+    "museum_native_id": "79186",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:79186",
+    "title": "Man Bowing to a Woman",
+    "artist_title": "Alfred Grevin",
+    "date_display": "n.d.",
+    "artwork_type_title": "Painting",
+    "medium_display": "watercolor on paper adhered to a French mat",
+    "credit_line": "Walters Art Museum, 2009, by gift.",
+    "dimensions_display": "H: 9 1/2 x W: 8 in. (24.13 x 20.32 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PS1_37.2806_Fnt_DD_T09.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PS1_37.2806_Fnt_DD_T09.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.2806",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000079186.webp",
+    "thumbnail": {
+      "width": 1518,
+      "height": 1800
+    },
+    "subject_terms": [
+      "watercolors (paintings)"
+    ]
+  },
+  {
+    "id": 7000101818,
+    "museum_source": "walters",
+    "museum_native_id": "101818",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:101818",
+    "title": "Young Men Smoking in an Inn",
+    "artist_title": "Adriaen van Ostade",
+    "date_display": "1630s",
+    "artwork_type_title": "Painting",
+    "medium_display": "oil on panel",
+    "credit_line": "purchased by Walters Art Museum, 2019.",
+    "dimensions_display": "Framed, H: 17 5/16 × W: 13 3/8 × D: 2 3/8 in. (44 × 34 × 6 cm); H: 14 1/2 × W: 10 1/2 in. (36.8 × 26.7 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PS4_37.2941_Fnt_DD_AT19_13609_tms_RS429015.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PS4_37.2941_Fnt_DD_AT19_13609_tms_RS429015.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.2941",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000101818.webp",
+    "thumbnail": {
+      "width": 1335,
+      "height": 1800
+    },
+    "subject_terms": [
+      "oil paintings"
+    ]
+  }
+]
