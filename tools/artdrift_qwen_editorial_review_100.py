@@ -282,6 +282,13 @@ def review_manifest(manifest, repaired_dir):
         records.append({
             "sourceKey": key,
             "sourceFingerprint": pilot.source_fingerprint(item),
+            "sourceFacts": {
+                "title": item["source_record"]["title"],
+                "artist": item["source_record"]["artist_title"],
+                "date": item["source_record"]["date_display"],
+                "medium": item["source_record"]["medium_display"] or "",
+                "museum": item["source_record"]["museum_name"],
+            },
             "status": "APPROVED",
             "sourceFactChecked": True,
             "translationReviewed": True,
