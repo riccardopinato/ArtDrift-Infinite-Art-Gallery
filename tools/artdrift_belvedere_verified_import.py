@@ -137,25 +137,47 @@ def convert(title,page):
     return record,webp,proof
 
 def build(root):
-    # Avoid rewriting a timestamp-only audit on each PR-triggered CI rerun.
-    # An already published source pack can only be updated by an explicit new
-    # source importer revision with a separate verified source proof.
+    # An existing verified WebP must never disappear because Commons is down,
+    # its transient thumbnail endpoint fails, or a new candidate stays HOLD.
     packed=root/"assets/museums/catalog_fasttrack_belvedere_20261130_001.json"
-    proof=root/REVIEW
-    if packed.is_file() and proof.is_file():
+    proof_path=root/REVIEW
+    older=[]
+    old_evidence={}
+    if packed.is_file() and proof_path.is_file():
         prior=json.loads(packed.read_text())
-        audit=json.loads(proof.read_text())
-        if prior and len(prior)==len(audit.get("records",[])):
-            print("BELVEDERE_ALREADY_SOURCE_VERIFIED_NOOP",len(prior),flush=True)
-            return
+        audit=json.loads(proof_path.read_text())
+        verified={x.get("source_identity"):x for x in audit.get("records",[])
+                  if x.get("status")=="SOURCE_IMAGE_VALIDATED"}
+        for row in prior:
+            source=row["source_identity"]
+            doc=verified.get(source)
+            bitmap=root/row["bootstrap_asset"]
+            if not doc or not bitmap.is_file() or (
+              hashlib.sha256(bitmap.read_bytes()).hexdigest()!=doc["webp_sha256"]):
+                raise ValueError("Existing verified Belvedere image audit/hash mismatch")
+            if row["museum_source"]!="belvedere" or row["museum_native_id"] not in (
+              x[0] for x in OBJECTS.values()):
+                raise ValueError("Unknown existing Belvedere source identity")
+            older.append(row)
+            old_evidence[source]=doc
+    # Nothing to rediscover if all named objects already have real image bytes.
+    if len(older)==len(OBJECTS) and older:
+        print("BELVEDERE_ALL_SOURCES_ALREADY_VERIFIED_NOOP",len(older),flush=True)
+        return
     pages=lookup()
-    records=[]
-    proofs=[]
+    records=list(older)
+    proofs=list(old_evidence.values())
     assets={}
     holds=[]
-    for title in OBJECTS:
+    existing_ids={x["source_identity"] for x in older}
+    for title,details in OBJECTS.items():
+        accession=details[0]
+        if "belvedere:"+accession in existing_ids: continue
         try:
             row,bits,proof=convert(title,pages.get(title,{}))
+            if row["source_identity"] in existing_ids:
+                raise ValueError("Duplicate museum accession")
+            existing_ids.add(row["source_identity"])
             records.append(row)
             proofs.append(proof)
             assets[row["bootstrap_asset"]]=bits
@@ -164,22 +186,23 @@ def build(root):
             holds.append({"file_title":title,"reason":type(exc).__name__,"detail":str(exc)[:120]})
             print("BELVEDERE_HOLD",title,type(exc).__name__,flush=True)
     if not records: raise ValueError("NO_BELVEDERE_LICENSED_REAL_IMAGES")
+    if len(records)==len(older):
+        print("BELVEDERE_NO_NEW_VERIFIED_PAINTINGS",len(older),"HOLD",len(holds),flush=True)
+        return
     for path,bits in assets.items():
         dest=root/path
         dest.parent.mkdir(parents=True,exist_ok=True)
         dest.write_bytes(bits)
-    dest=root/"assets/museums/catalog_fasttrack_belvedere_20261130_001.json"
-    dest.write_text(json.dumps(sorted(records,key=lambda r:r["id"]),ensure_ascii=False,indent=2)+"\n")
-    audit=root/REVIEW
-    audit.parent.mkdir(parents=True,exist_ok=True)
-    audit.write_text(json.dumps({"schema":"artdrift.belvedere.official_accession_commons_images.v1",
+    packed.write_text(json.dumps(sorted(records,key=lambda r:r["id"]),ensure_ascii=False,indent=2)+"\n")
+    proof_path.parent.mkdir(parents=True,exist_ok=True)
+    proof_path.write_text(json.dumps({"schema":"artdrift.belvedere.official_accession_commons_images.v1",
         "checked_utc":datetime.now(timezone.utc).isoformat(),
         "verified_image_count":len(records),"verified_new_museums":1,
         "records":proofs,"held":holds},ensure_ascii=False,indent=2)+"\n")
     cp=root/"test/support/fasttrack_counts.dart"
     txt=cp.read_text()
     for symbol in ("fastTrackBelvedereNetNewCount","fastTrackBelvedereNewPinnedCount"):
-        txt,n=re.subn(rf"const int {symbol} = \d+;",f"const int {symbol} = {len(records)};",txt)
+        txt,n=re.subn(rf"const int {symbol} = \\d+;",f"const int {symbol} = {len(records)};",txt)
         if n!=1: raise ValueError("Missing Belvedere count")
     cp.write_text(txt)
     print("BELVEDERE_APP_SOURCE_REAL_IMAGES",len(records),"HOLD",len(holds),flush=True)
