@@ -1,5 +1,5 @@
 name: Art Drift Fast Track 4 — exact-head Walters catalog and 600-locale release QA
-# Revalidate 4500 original pixel fingerprint separately from new 100 Walters images.
+# Revalidate source pinned original pixel fingerprint after Dart syntax correction.
 
 on:
   push:
