@@ -621,7 +621,90 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if git diff-tree --no-commit-id --name-only -r HEAD | grep -Eq '^tools/artdrift_parismusees_(targeted_wave|verified_import|probe)\.py$'; then
+          # Include this workflow itself: a CI acquisition policy change must be
+          # executable once, while bot commits of image/catalog data must not
+          # trigger repeated Paris API calls.
+          if git diff-tree --no-commit-id --name-only -r HEAD | grep -Eq '^(tools/artdrift_parismusees_(targeted_wave|verified_import|probe)\\.py|\\.github/workflows/museum-only-release\\.yml)
+            echo "acquire=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "acquire=false" >> "$GITHUB_OUTPUT"
+            echo PARISMUSEES_SOURCE_CODE_UNCHANGED_SKIP_API
+          fi
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install source image decoder
+        run: python3 -m pip install Pillow==11.3.0
+      - name: Check targeted French artworks and per-image source licence logic
+        run: |
+          python3 -m py_compile tools/artdrift_parismusees_targeted_wave.py
+          python3 -m unittest discover -s tools -p 'test_artdrift_parismusees_targeted_wave.py' -v
+          python3 -m unittest discover -s tools -p 'test_artdrift_parismusees_reconcile.py' -v
+      - name: Source and convert additional officially CC0 paintings with SHA proofs
+        if: steps.source_scope.outputs.acquire == 'true'
+        env:
+          PARIS_MUSEES_API_KEY: ${{ secrets.PARIS_MUSEES_API_KEY }}
+        run: python3 -u tools/artdrift_parismusees_targeted_wave.py --target 125 --candidate-limit 3200 --workers 8 --search-wave 2
+      - uses: subosito/flutter-action@v2
+        if: steps.source_scope.outputs.acquire == 'true'
+        with:
+          channel: stable
+          flutter-version: '3.50.1'
+          cache: true
+      - name: Validate Paris image gates and aggregate museum catalog once
+        if: steps.source_scope.outputs.acquire == 'true'
+        run: |
+          flutter pub get
+          flutter analyze --no-fatal-infos
+          flutter test test/parismusees_verified_cc0_catalog_test.dart test/parismusees_rights_gate_test.dart test/museum_catalog_test.dart
+      - name: Persist reconciled source-qualified paintings within the SAME PR #135
+        if: steps.source_scope.outputs.acquire == 'true'
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- assets/museums/catalog_fasttrack_parismusees_20261130_001.json; then
+            echo PARISMUSEES_TARGETED_NO_NEW_VERIFIED_PAINTINGS_HOLD
+            exit 0
+          fi
+          # Preserve the already-tested source results outside Git before reading new HEAD.
+          mkdir -p build/parismusees-validated/thumbs
+          cp assets/museums/catalog_fasttrack_parismusees_20261130_001.json build/parismusees-validated/catalog.json
+          cp docs/evidence/ARTDRIFT_PARISMUSEES_SOURCE_IMAGE_RIGHTS_20261130.json build/parismusees-validated/audit.json
+          shopt -s nullglob
+          pictures=(assets/museums/thumbs/parismusees_*.webp)
+          if [ "${#pictures[@]}" -eq 0 ]; then echo MISSING_PARISMUSEES_SOURCE_WEBPS >&2; exit 1; fi
+          cp -- "${pictures[@]}" build/parismusees-validated/thumbs/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # The validated stage is immutable. Retry only Git consolidation, never API acquisition.
+          for attempt in 1 2 3; do
+            git fetch origin "${GITHUB_HEAD_REF}"
+            git reset --hard "origin/${GITHUB_HEAD_REF}"
+            python3 tools/artdrift_parismusees_reconcile.py --root . --stage build/parismusees-validated
+            if git diff --quiet -- assets/museums/catalog_fasttrack_parismusees_20261130_001.json; then
+              echo PARISMUSEES_RECONCILED_NO_NEW_ARTWORKS
+              exit 0
+            fi
+            flutter test test/parismusees_verified_cc0_catalog_test.dart test/parismusees_rights_gate_test.dart test/museum_catalog_test.dart
+            git add assets/museums/catalog_fasttrack_parismusees_20261130_001.json \
+              test/support/fasttrack_counts.dart \
+              docs/evidence/ARTDRIFT_PARISMUSEES_SOURCE_IMAGE_RIGHTS_20261130.json
+            git add -- assets/museums/thumbs/parismusees_*.webp
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m "data(art): reconcile concurrent Paris Musées CC0 WebPs and SHA evidence"
+            if git push origin "HEAD:${GITHUB_HEAD_REF}"; then exit 0; fi
+            sleep "$attempt"
+          done
+          echo PARISMUSEES_SAFE_PUSH_RETRIES_EXHAUSTED >&2
+          exit 1
+      - name: Retain verified individual-media CC0 rights and SHA256 provenance
+        if: always() && steps.source_scope.outputs.acquire == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: artdrift-parismusees-targeted-wave2-cc0-proof
+          path: docs/evidence/ARTDRIFT_PARISMUSEES_SOURCE_IMAGE_RIGHTS_20261130.json
+          if-no-files-found: warn
+          retention-days: 30
+; then
             echo "acquire=true" >> "$GITHUB_OUTPUT"
           else
             echo "acquire=false" >> "$GITHUB_OUTPUT"
