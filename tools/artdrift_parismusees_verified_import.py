@@ -57,7 +57,7 @@ GRAPHQL_PAGE='''query ArtDriftParisMuseesPaintings {
   }
  }
 }'''
-IMAGE_RE=re.compile(r"^/sites/default/files/[^\\s]+$")
+IMAGE_RE=re.compile(r"^/sites/default/files/[^\s]+$")
 ID_RE=re.compile(r"^[0-9]{2,12}$")
 
 def source_url(url,*,manifest=False):
@@ -118,7 +118,7 @@ def cc0_canvas(canvas):
     m=metadata(canvas.get("metadata") or [])
     rights=field(m,"Droits","Rights").replace("CCØ","CC0")
     license_url=field(m,"Copyright")
-    return (re.search(r"(?:^|\\W)CC0(?:\\W|$)",rights,re.I) is not None
+    return (re.search(r"(?:^|\W)CC0(?:\W|$)",rights,re.I) is not None
             and license_url.strip().rstrip("/")==LICENCE.rstrip("/")
             and "tous droits" not in rights.lower()),rights
 
@@ -181,7 +181,7 @@ def convert(node):
     years=[int(y) for y in (start,end) if isinstance(y,int) and 1000<=y<=2026]
     if not years:
         date_txt=field(m,"Date de production","Production date")
-        years=[int(x) for x in re.findall(r"(?<!\\d)(1[0-9]{3}|20[0-2][0-9])(?!\\d)",date_txt)]
+        years=[int(x) for x in re.findall(r"(?<!\d)(1[0-9]{3}|20[0-2][0-9])(?!\d)",date_txt)]
     if not years or max(years)>1955:
         raise ValueError("Old artwork creation date not established")
     # Image rights are tied to the exact selected canvas, NOT a work-level flag.
@@ -342,7 +342,7 @@ def build(root,target=100,pages=25,page_size=50,workers=4):
     text=cp.read_text()
     for name in ("fastTrackParisMuseesNetNewCount",
                  "fastTrackParisMuseesPinnedCount"):
-        text,n=re.subn(rf"const int {name} = \\d+;",f"const int {name} = {len(artworks)};",text)
+        text,n=re.subn(rf"const int {name} = \d+;",f"const int {name} = {len(artworks)};",text)
         if n!=1: raise ValueError("Missing Paris Musées Flutter count")
     cp.write_text(text)
     print("PARISMUSEES_CC0_REAL_WEBP_IN_APP",len(artworks),
