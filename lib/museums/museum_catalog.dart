@@ -53,7 +53,8 @@ class MuseumCatalog {
           file.contains('/catalog_fasttrack_detroit_') ||
           file.contains('/catalog_fasttrack_belvedere_') ||
           file.contains('/catalog_fasttrack_wellcome_') ||
-          file.contains('/catalog_fasttrack_eu_four_museums_');
+          file.contains('/catalog_fasttrack_eu_four_museums_') ||
+          file.contains('/catalog_fasttrack_parismusees_');
       try {
         final decoded = jsonDecode(await source.loadString(file));
         if (decoded is! List) continue;
