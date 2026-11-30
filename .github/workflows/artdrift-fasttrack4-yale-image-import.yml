@@ -1,6 +1,7 @@
 name: Art Drift — Yale real CC0 images, full 100-source Fast Track batch
 
-# Only manual until the source-run artifact has completed and been inspected.
+# The 1000-OAI source wave completed; preserve old verified artwork IDs even if
+# a second 100-candidate shortlist cap excludes them.
 on:
   push:
     branches:
