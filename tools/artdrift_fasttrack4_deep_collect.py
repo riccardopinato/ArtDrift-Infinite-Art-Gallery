@@ -131,9 +131,39 @@ def getty_record(url):
                 "error": type(exc).__name__ + ": " + str(exc)[:180]}
 
 
+def getty_recent_page_numbers(root, *, pages=50):
+    """Use the source's advertised last ActivityStream page, not 2020 page 1.
+
+    Page 1 contained only Group/Person entities in the actual 2026 runner.
+    Never fabricate a page number; fail closed if Getty stops advertising it.
+    """
+    last = root.get("last") if isinstance(root, dict) else None
+    if isinstance(last, dict):
+        last = last.get("id")
+    if not isinstance(last, str):
+        raise ValueError("Getty ActivityStream does not advertise last page")
+    match = re.fullmatch(
+        r"https://data\.getty\.edu/museum/collection/activity-stream/page/(\d+)",
+        last,
+    )
+    if not match:
+        raise ValueError("Unexpected Getty ActivityStream last-page URL")
+    n = int(match.group(1))
+    if n < 1:
+        raise ValueError("Bad Getty ActivityStream page number")
+    return range(n, max(0, n - pages), -1)
+
+
 def collect_getty(target=100, pages=50):
     ids, pages_ok, errors = set(), [], []
-    for page in range(1, pages + 1):
+    try:
+        index, index_ev = get_json(GETTY + "/activity-stream", "getty")
+        page_numbers = getty_recent_page_numbers(index, pages=pages)
+        index_hash = index_ev["sha256"]
+    except Exception as exc:
+        return [], {"root_error": type(exc).__name__ + ": " + str(exc)[:200],
+                    "activity_pages_read": [], "distinct_source_object_urls": 0}
+    for page in page_numbers:
         url = f"{GETTY}/activity-stream/page/{page}"
         try:
             data, ev = get_json(url, "getty")
@@ -156,6 +186,7 @@ def collect_getty(target=100, pages=50):
     records.sort(key=lambda x: x.get("source_id", ""))
     valid = [x for x in records if x.get("source_type_painting") and x.get("cc0_visual_items")]
     return valid[:target], {
+        "root_activity_stream_sha256": index_hash,
         "activity_pages_read": pages_ok, "activity_page_errors": errors,
         "distinct_source_object_urls": len(ids),
         "object_records_attempted": len(records),
