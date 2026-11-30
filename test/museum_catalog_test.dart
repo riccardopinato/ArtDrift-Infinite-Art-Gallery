@@ -12,7 +12,7 @@ void main() {
     final art = await const MuseumCatalog().bundled();
     final pinned = art.where((a) => a.hasBundledPreview &&
         a.museumSource != 'walters' && a.museumSource != 'yale').toList();
-    expect(pinned.length, 385+fastTrackSmithsonianNewPinnedCount+fastTrackNationalmuseumNewPinnedCount+fastTrackNationalmuseumWave2PinnedCount+fastTrackNationalmuseumWave3PinnedCount+fastTrackFngNewPinnedCount+fastTrackDetroitNewPinnedCount+fastTrackBelvedereNewPinnedCount+fastTrackWellcomePinnedCount+fastTrackEuMultiPinnedCount);
+    expect(pinned.length, 385+fastTrackSmithsonianNewPinnedCount+fastTrackNationalmuseumNewPinnedCount+fastTrackNationalmuseumWave2PinnedCount+fastTrackNationalmuseumWave3PinnedCount+fastTrackFngNewPinnedCount+fastTrackDetroitNewPinnedCount+fastTrackBelvedereNewPinnedCount+fastTrackWellcomePinnedCount+fastTrackEuMultiPinnedCount+fastTrackParisMuseesPinnedCount);
     expect(pinned.map((a) => a.museumSource).toSet(),
       containsAll({'met','cleveland','rijks','nga','smithsonian','getty'}));
     var totalBytes = 0;
