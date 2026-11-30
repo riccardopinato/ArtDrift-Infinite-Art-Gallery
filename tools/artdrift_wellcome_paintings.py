@@ -213,9 +213,15 @@ def build(root,target=80,pages=10,workers=6):
             return
     candidates=list(batches(pages))
     if not candidates: raise ValueError("Wellcome returned no source candidates")
+    # Avoid blindly downloading thousands of images. Preselect only items
+    # already carrying explicit per-file PD/CC0, then process bounded work IDs.
+    eligible=[row for row in candidates if license_of(row)[0] in {"Public Domain","CC0"}]
+    eligible=eligible[:max(target*4,target+100)]
+    print("WELLCOME_LICENSE_PRESELECTION",len(eligible),
+          "of",len(candidates),"official_candidates",flush=True)
     accepted,proofs,assets,holds=[],[],{},[]
     with ThreadPoolExecutor(max_workers=workers) as pool:
-        future=[pool.submit(convert,row) for row in candidates]
+        future=[pool.submit(convert,row) for row in eligible]
         for task in as_completed(future):
             try:
                 row,binary,proof=task.result()
