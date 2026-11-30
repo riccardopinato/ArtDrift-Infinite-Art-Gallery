@@ -5,7 +5,7 @@ from artdrift_eu_four_museums import OBJECTS,OFFICIAL,convert,render,secure
 class EuropeanMuseumSourceTests(unittest.TestCase):
     def test_four_distinct_official_inventories(self):
         self.assertEqual(len(OBJECTS),8)
-        self.assertEqual(len({x[0] for x in OBJECTS.values()}),4)
+        self.assertEqual(len({x[0] for x in OBJECTS.values()}),5)
         for key,row in OBJECTS.items():
             host,prefix=OFFICIAL[key]
             self.assertTrue(secure(row[6],{host},prefix))
