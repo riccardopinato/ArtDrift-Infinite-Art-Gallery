@@ -41,6 +41,19 @@ class SourceBoundEditorialReviewTest(unittest.TestCase):
                                     for x in translated))
                 # Some short technical terms legitimately share identical\n                # Spanish and Portuguese spelling (e.g. óleo sobre cobre).\n                self.assertTrue(all(' ' in value for value in translated))
 
+    def test_credited_artist_names_preserved_without_english_bio_suffix(self):
+        smithsonian = next(x for x in self.manifest["artworks"]
+                           if x["source_key"] == "smithsonian:99293969")
+        cleveland = next(x for x in self.manifest["artworks"]
+                         if x["source_key"] == "cleveland:108541")
+        self.assertEqual(editorial.source_display_attribution(
+            smithsonian["source_record"]), "Mary Vaux Walcott")
+        self.assertEqual(editorial.source_display_attribution(
+            cleveland["source_record"]), "El Greco")
+        entry = editorial.curated_draft(smithsonian)["locales"]["it"]
+        self.assertIn("Mary Vaux Walcott", entry["detail"])
+        self.assertNotIn("born Philadelphia", entry["detail"])
+
     def test_source_lifespan_years_not_recast_as_artwork_dates(self):
         work = next(x for x in self.manifest["artworks"]
                     if x["source_key"] == "rijks:200107832")
