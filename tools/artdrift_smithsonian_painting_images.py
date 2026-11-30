@@ -98,7 +98,7 @@ def painting_candidate(row: dict) -> tuple[dict | None, str]:
             not 6_000_000_000 <= row["id"] < 6_100_000_000):
         return None, "NON_NATIVE_ID"
     native = plain(row.get("museum_native_id"), 180)
-    if not re.fullmatch(r"[a-z0-9]+:[a-z0-9_.-]+", native):
+    if not re.fullmatch(r"[a-z0-9]+:[A-Za-z0-9_.-]+", native):
         return None, "UNTRUSTED_NATIVE_ID"
     if not plain(row.get("title")) or not plain(row.get("date_display")):
         return None, "MISSING_ARTWORK_FACTS"
