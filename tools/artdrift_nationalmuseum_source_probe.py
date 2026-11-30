@@ -98,12 +98,15 @@ def summarize_archive(blob,archive):
             "member_names_sample":examples,
             "xml_structure_samples":sample_xml}
 
-def probe():
+def probe(cache_dir: Path | None = None):
     reports=[]
     for archive in ARCHIVES:
         url=ROOT+"/"+archive
         try:
             blob=get(url)
+            if cache_dir is not None:
+                cache_dir.mkdir(parents=True,exist_ok=True)
+                (cache_dir/archive).write_bytes(blob)
             item=summarize_archive(blob,archive)
             item["status"]="SOURCE_ARCHIVE_VERIFIED"
             print("NATIONALMUSEUM_ARCHIVE",archive,"FILES",
@@ -127,7 +130,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out",type=Path,required=True)
     opt=parser.parse_args()
-    data=probe()
+    data=probe(cache_dir=opt.out.parent/'archives')
     opt.out.parent.mkdir(parents=True,exist_ok=True)
     opt.out.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n")
     print("NATIONALMUSEUM_SOURCE_IMAGES_NOT_YET_PUBLISHED")
