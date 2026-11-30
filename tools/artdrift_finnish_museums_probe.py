@@ -30,18 +30,12 @@ MUSEUMS={
         "Category:Paintings in the Sinebrychoff Art Museum",
     ),
 }
+# Regex extension must match one literal dot; accession strings preserve case.
 FILENAME=re.compile(
-    r"^File:.+ - ([A-Z][A-Z0-9 .\\-]{2,45}) - Finnish National Gallery\\.(?:jpg|jpeg|png)$",
+    r"^File:.+ - ([A-Z][A-Z0-9 .-]{2,45}) - Finnish National Gallery\.(?:jpg|jpeg|png)$",
     re.I,
 )
 
-def safe_https(url,hosts):
-    try:
-        p=urlsplit(url)
-        return (p.scheme=="https" and p.hostname in hosts and
-                p.userInfo is None)
-    except (ValueError,TypeError):
-        return False
 
 def host_safe(url,allowed):
     try:
@@ -180,7 +174,7 @@ def main():
     opt=parser.parse_args()
     report=gather(opt.museum)
     opt.out.parent.mkdir(parents=True,exist_ok=True)
-    opt.out.write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\\n")
+    opt.out.write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n")
     print("FINNISH_MUSEUM_FILE_CANDIDATES",opt.museum,
           report["license_matched_file_candidates"],
           "app_integrated",report["app_visible_artworks_added"])
