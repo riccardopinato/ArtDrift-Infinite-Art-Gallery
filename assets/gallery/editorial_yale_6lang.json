@@ -1,0 +1,1766 @@
+{
+  "schemaVersion": 1,
+  "reviewMode": "CURATED_AI",
+  "records": [
+    {
+      "sourceKey": "yale:101",
+      "sourceFingerprint": "9f431a7fe15c10934f6e4ef54b0dc904840dd7f07ecbd527d21c73f52de0e1dc",
+      "sourceFacts": {
+        "title": "A Couple, Traditionally Identified as Mr. and Mrs. Hill",
+        "artist": "Arthur Devis, 1712–1787",
+        "date": "between 1750 and 1751",
+        "medium": "Oil on canvas",
+        "museum": "Yale Center for British Art"
+      },
+      "status": "APPROVED",
+      "sourceFactChecked": true,
+      "translationReviewed": true,
+      "editorialReviewApproved": true,
+      "reviewMethod": "AI_SOURCE_BOUND",
+      "reviewedBy": "App Factory AI — source-grounded editorial QA",
+      "reviewEvidence": "docs/ARTDRIFT_YALE_SOURCE_RIGHTS_EDITORIAL_20261130.md",
+      "locales": {
+        "it": {
+          "short": "«A Couple, Traditionally Identified as Mr. and Mrs. Hill» è un dipinto conservato presso Yale Center for British Art.",
+          "detail": "L’autore riportato è «Arthur Devis, 1712–1787»; la datazione registrata è «between 1750 and 1751»."
+        },
+        "en": {
+          "short": "“A Couple, Traditionally Identified as Mr. and Mrs. Hill” is a painting in the collection of Yale Center for British Art.",
+          "detail": "The credited artist is “Arthur Devis, 1712–1787”; the recorded date is “between 1750 and 1751”."
+        },
+        "fr": {
+          "short": "« A Couple, Traditionally Identified as Mr. and Mrs. Hill » est une peinture conservée par Yale Center for British Art.",
+          "detail": "L’artiste indiqué est « Arthur Devis, 1712–1787 » ; la datation enregistrée est « between 1750 and 1751 »."
+        },
+        "es": {
+          "short": "«A Couple, Traditionally Identified as Mr. and Mrs. Hill» es una pintura conservada en Yale Center for British Art.",
+          "detail": "El artista acreditado es «Arthur Devis, 1712–1787»; la fecha registrada es «between 1750 and 1751»."
+        },
+        "de": {
+          "short": "„A Couple, Traditionally Identified as Mr. and Mrs. Hill“ ist ein Gemälde in der Sammlung von Yale Center for British Art.",
+          "detail": "Als Künstler ist „Arthur Devis, 1712–1787“ angegeben; die Datierung lautet „between 1750 and 1751“."
+        },
+        "pt": {
+          "short": "“A Couple, Traditionally Identified as Mr. and Mrs. Hill” é uma pintura da coleção de Yale Center for British Art.",
+          "detail": "O artista creditado é “Arthur Devis, 1712–1787”; a datação registada é “between 1750 and 1751”."
+        }
+      }
+    },
+    {
+      "sourceKey": "yale:1000",
+      "sourceFingerprint": "8de578f2489eb0fc0dfe8c0abab657b786942f59f6982ba3db30b4a508afc56a",
+      "sourceFacts": {
+        "title": "The Blue Passion Flower, for Robert John Thornton’s Temple of Flora (London, 1799–1812)",
+        "artist": "Philip Reinagle, 1749–1833",
+        "date": "1800",
+        "medium": "Oil on canvas",
+        "museum": "Yale Center for British Art"
+      },
+      "status": "APPROVED",
+      "sourceFactChecked": true,
+      "translationReviewed": true,
+      "editorialReviewApproved": true,
+      "reviewMethod": "AI_SOURCE_BOUND",
+      "reviewedBy": "App Factory AI — source-grounded editorial QA",
+      "reviewEvidence": "docs/ARTDRIFT_YALE_SOURCE_RIGHTS_EDITORIAL_20261130.md",
+      "locales": {
+        "it": {
+          "short": "«The Blue Passion Flower, for Robert John Thornton’s Temple of Flora (London, 1799–1812)» è un dipinto conservato presso Yale Center for British Art.",
+          "detail": "L’autore riportato è «Philip Reinagle, 1749–1833»; la datazione registrata è «1800»."
+        },
+        "en": {
+          "short": "“The Blue Passion Flower, for Robert John Thornton’s Temple of Flora (London, 1799–1812)” is a painting in the collection of Yale Center for British Art.",
+          "detail": "The credited artist is “Philip Reinagle, 1749–1833”; the recorded date is “1800”."
+        },
+        "fr": {
+          "short": "« The Blue Passion Flower, for Robert John Thornton’s Temple of Flora (London, 1799–1812) » est une peinture conservée par Yale Center for British Art.",
+          "detail": "L’artiste indiqué est « Philip Reinagle, 1749–1833 » ; la datation enregistrée est « 1800 »."
+        },
+        "es": {
+          "short": "«The Blue Passion Flower, for Robert John Thornton’s Temple of Flora (London, 1799–1812)» es una pintura conservada en Yale Center for British Art.",
+          "detail": "El artista acreditado es «Philip Reinagle, 1749–1833»; la fecha registrada es «1800»."
+        },
+        "de": {
+          "short": "„The Blue Passion Flower, for Robert John Thornton’s Temple of Flora (London, 1799–1812)“ ist ein Gemälde in der Sammlung von Yale Center for British Art.",
+          "detail": "Als Künstler ist „Philip Reinagle, 1749–1833“ angegeben; die Datierung lautet „1800“."
+        },
+        "pt": {
+          "short": "“The Blue Passion Flower, for Robert John Thornton’s Temple of Flora (London, 1799–1812)” é uma pintura da coleção de Yale Center for British Art.",
+          "detail": "O artista creditado é “Philip Reinagle, 1749–1833”; a datação registada é “1800”."
+        }
+      }
+    },
+    {
+      "sourceKey": "yale:1001",
+      "sourceFingerprint": "759eb03391484cb58276c2841d7e41388dbb99e3a90afc49ddb2f86634996d73",
+      "sourceFacts": {
+        "title": "An Ornithologist, Possibly John Latham",
+        "artist": "Ramsay Richard Reinagle, 1775–1862",
+        "date": "1802",
+        "medium": "Oil on canvas",
+        "museum": "Yale Center for British Art"
+      },
+      "status": "APPROVED",
+      "sourceFactChecked": true,
+      "translationReviewed": true,
+      "editorialReviewApproved": true,
+      "reviewMethod": "AI_SOURCE_BOUND",
+      "reviewedBy": "App Factory AI — source-grounded editorial QA",
+      "reviewEvidence": "docs/ARTDRIFT_YALE_SOURCE_RIGHTS_EDITORIAL_20261130.md",
+      "locales": {
+        "it": {
+          "short": "«An Ornithologist, Possibly John Latham» è un dipinto conservato presso Yale Center for British Art.",
+          "detail": "L’autore riportato è «Ramsay Richard Reinagle, 1775–1862»; la datazione registrata è «1802»."
+        },
+        "en": {
+          "short": "“An Ornithologist, Possibly John Latham” is a painting in the collection of Yale Center for British Art.",
+          "detail": "The credited artist is “Ramsay Richard Reinagle, 1775–1862”; the recorded date is “1802”."
+        },
+        "fr": {
+          "short": "« An Ornithologist, Possibly John Latham » est une peinture conservée par Yale Center for British Art.",
+          "detail": "L’artiste indiqué est « Ramsay Richard Reinagle, 1775–1862 » ; la datation enregistrée est « 1802 »."
+        },
+        "es": {
+          "short": "«An Ornithologist, Possibly John Latham» es una pintura conservada en Yale Center for British Art.",
+          "detail": "El artista acreditado es «Ramsay Richard Reinagle, 1775–1862»; la fecha registrada es «1802»."
+        },
+        "de": {
+          "short": "„An Ornithologist, Possibly John Latham“ ist ein Gemälde in der Sammlung von Yale Center for British Art.",
+          "detail": "Als Künstler ist „Ramsay Richard Reinagle, 1775–1862“ angegeben; die Datierung lautet „1802“."
+        },
+        "pt": {
+          "short": "“An Ornithologist, Possibly John Latham” é uma pintura da coleção de Yale Center for British Art.",
+          "detail": "O artista creditado é “Ramsay Richard Reinagle, 1775–1862”; a datação registada é “1802”."
+        }
+      }
+    },
+    {
+      "sourceKey": "yale:1002",
+      "sourceFingerprint": "6e00974c47b7eb0cff585f54c5536e54bf45b09c793c75eea0ad7e43f7c43c2f",
+      "sourceFacts": {
+        "title": "A Wooded Landscape",
+        "artist": "Ramsay Richard Reinagle, 1775–1862",
+        "date": "1833",
+        "medium": "Oil on artist's board mounted on panel",
+        "museum": "Yale Center for British Art"
+      },
+      "status": "APPROVED",
+      "sourceFactChecked": true,
+      "translationReviewed": true,
+      "editorialReviewApproved": true,
+      "reviewMethod": "AI_SOURCE_BOUND",
+      "reviewedBy": "App Factory AI — source-grounded editorial QA",
+      "reviewEvidence": "docs/ARTDRIFT_YALE_SOURCE_RIGHTS_EDITORIAL_20261130.md",
+      "locales": {
+        "it": {
+          "short": "«A Wooded Landscape» è un dipinto conservato presso Yale Center for British Art.",
+          "detail": "L’autore riportato è «Ramsay Richard Reinagle, 1775–1862»; la datazione registrata è «1833»."
+        },
+        "en": {
+          "short": "“A Wooded Landscape” is a painting in the collection of Yale Center for British Art.",
+          "detail": "The credited artist is “Ramsay Richard Reinagle, 1775–1862”; the recorded date is “1833”."
+        },
+        "fr": {
+          "short": "« A Wooded Landscape » est une peinture conservée par Yale Center for British Art.",
+          "detail": "L’artiste indiqué est « Ramsay Richard Reinagle, 1775–1862 » ; la datation enregistrée est « 1833 »."
+        },
+        "es": {
+          "short": "«A Wooded Landscape» es una pintura conservada en Yale Center for British Art.",
+          "detail": "El artista acreditado es «Ramsay Richard Reinagle, 1775–1862»; la fecha registrada es «1833»."
+        },
+        "de": {
+          "short": "„A Wooded Landscape“ ist ein Gemälde in der Sammlung von Yale Center for British Art.",
+          "detail": "Als Künstler ist „Ramsay Richard Reinagle, 1775–1862“ angegeben; die Datierung lautet „1833“."
+        },
+        "pt": {
+          "short": "“A Wooded Landscape” é uma pintura da coleção de Yale Center for British Art.",
+          "detail": "O artista creditado é “Ramsay Richard Reinagle, 1775–1862”; a datação registada é “1833”."
+        }
+      }
+    },
+    {
+      "sourceKey": "yale:1003",
+      "sourceFingerprint": "5709d0a80c54302025909ad3241f1409c9c3c933d5d96022e219274841eb02a9",
+      "sourceFacts": {
+        "title": "An Unknown Woman",
+        "artist": "Francesco Renaldi, born in Piedmont, Italy, 1755; active England, Italy, India; died in Cheltenham, England, 1800",
+        "date": "1789",
+        "medium": "Oil on canvas",
+        "museum": "Yale Center for British Art"
+      },
+      "status": "APPROVED",
+      "sourceFactChecked": true,
+      "translationReviewed": true,
+      "editorialReviewApproved": true,
+      "reviewMethod": "AI_SOURCE_BOUND",
+      "reviewedBy": "App Factory AI — source-grounded editorial QA",
+      "reviewEvidence": "docs/ARTDRIFT_YALE_SOURCE_RIGHTS_EDITORIAL_20261130.md",
+      "locales": {
+        "it": {
+          "short": "«An Unknown Woman» è un dipinto conservato presso Yale Center for British Art.",
+          "detail": "L’autore riportato è «Francesco Renaldi, born in Piedmont, Italy, 1755; active England, Italy, India; died in Cheltenham, England, 1800»; la datazione registrata è «1789»."
+        },
+        "en": {
+          "short": "“An Unknown Woman” is a painting in the collection of Yale Center for British Art.",
+          "detail": "The credited artist is “Francesco Renaldi, born in Piedmont, Italy, 1755; active England, Italy, India; died in Cheltenham, England, 1800”; the recorded date is “1789”."
+        },
+        "fr": {
+          "short": "« An Unknown Woman » est une peinture conservée par Yale Center for British Art.",
+          "detail": "L’artiste indiqué est « Francesco Renaldi, born in Piedmont, Italy, 1755; active England, Italy, India; died in Cheltenham, England, 1800 » ; la datation enregistrée est « 1789 »."
+        },
+        "es": {
+          "short": "«An Unknown Woman» es una pintura conservada en Yale Center for British Art.",
+          "detail": "El artista acreditado es «Francesco Renaldi, born in Piedmont, Italy, 1755; active England, Italy, India; died in Cheltenham, England, 1800»; la fecha registrada es «1789»."
+        },
+        "de": {
+          "short": "„An Unknown Woman“ ist ein Gemälde in der Sammlung von Yale Center for British Art.",
+          "detail": "Als Künstler ist „Francesco Renaldi, born in Piedmont, Italy, 1755; active England, Italy, India; died in Cheltenham, England, 1800“ angegeben; die Datierung lautet „1789“."
+        },
+        "pt": {
+          "short": "“An Unknown Woman” é uma pintura da coleção de Yale Center for British Art.",
+          "detail": "O artista creditado é “Francesco Renaldi, born in Piedmont, Italy, 1755; active England, Italy, India; died in Cheltenham, England, 1800”; a datação registada é “1789”."
+        }
+      }
+    },
+    {
+      "sourceKey": "yale:1004",
+      "sourceFingerprint": "908ca2ffeb3ee0533e5ccc8a8634103b5ef644c771498e484b30dfb9e5b0ee0e",
+      "sourceFacts": {
+        "title": "Mary Robinson (née Darby)",
+        "artist": "Sir Joshua Reynolds, born in Plympton, England, 1723; active in England and Italy; died in London, England, 1792",
+        "date": "ca. 1784",
+        "medium": "Oil on canvas",
+        "museum": "Yale Center for British Art"
+      },
+      "status": "APPROVED",
+      "sourceFactChecked": true,
+      "translationReviewed": true,
+      "editorialReviewApproved": true,
+      "reviewMethod": "AI_SOURCE_BOUND",
+      "reviewedBy": "App Factory AI — source-grounded editorial QA",
+      "reviewEvidence": "docs/ARTDRIFT_YALE_SOURCE_RIGHTS_EDITORIAL_20261130.md",
+      "locales": {
+        "it": {
+          "short": "«Mary Robinson (née Darby)» è un dipinto conservato presso Yale Center for British Art.",
+          "detail": "L’autore riportato è «Sir Joshua Reynolds, born in Plympton, England, 1723; active in England and Italy; died in London, England, 1792»; la datazione registrata è «ca. 1784»."
+        },
+        "en": {
+          "short": "“Mary Robinson (née Darby)” is a painting in the collection of Yale Center for British Art.",
+          "detail": "The credited artist is “Sir Joshua Reynolds, born in Plympton, England, 1723; active in England and Italy; died in London, England, 1792”; the recorded date is “ca. 1784”."
+        },
+        "fr": {
+          "short": "« Mary Robinson (née Darby) » est une peinture conservée par Yale Center for British Art.",
+          "detail": "L’artiste indiqué est « Sir Joshua Reynolds, born in Plympton, England, 1723; active in England and Italy; died in London, England, 1792 » ; la datation enregistrée est « ca. 1784 »."
+        },
+        "es": {
+          "short": "«Mary Robinson (née Darby)» es una pintura conservada en Yale Center for British Art.",
+          "detail": "El artista acreditado es «Sir Joshua Reynolds, born in Plympton, England, 1723; active in England and Italy; died in London, England, 1792»; la fecha registrada es «ca. 1784»."
+        },
+        "de": {
+          "short": "„Mary Robinson (née Darby)“ ist ein Gemälde in der Sammlung von Yale Center for British Art.",
+          "detail": "Als Künstler ist „Sir Joshua Reynolds, born in Plympton, England, 1723; active in England and Italy; died in London, England, 1792“ angegeben; die Datierung lautet „ca. 1784“."
+        },
+        "pt": {
+          "short": "“Mary Robinson (née Darby)” é uma pintura da coleção de Yale Center for British Art.",
+          "detail": "O artista creditado é “Sir Joshua Reynolds, born in Plympton, England, 1723; active in England and Italy; died in London, England, 1792”; a datação registada é “ca. 1784”."
+        }
+      }
+    },
+    {
+      "sourceKey": "yale:1005",
+      "sourceFingerprint": "f5d538b22f6ad1e09a05b9209c1e7a7283309539d321097096aac0b7acbb9419",
+      "sourceFacts": {
+        "title": "Charles Carroll of Carrollton",
+        "artist": "Sir Joshua Reynolds, born in Plympton, England, 1723; active in England and Italy; died in London, England, 1792",
+        "date": "1763",
+        "medium": "Oil on canvas",
+        "museum": "Yale Center for British Art"
+      },
+      "status": "APPROVED",
+      "sourceFactChecked": true,
+      "translationReviewed": true,
+      "editorialReviewApproved": true,
+      "reviewMethod": "AI_SOURCE_BOUND",
+      "reviewedBy": "App Factory AI — source-grounded editorial QA",
+      "reviewEvidence": "docs/ARTDRIFT_YALE_SOURCE_RIGHTS_EDITORIAL_20261130.md",
+      "locales": {
+        "it": {
+          "short": "«Charles Carroll of Carrollton» è un dipinto conservato presso Yale Center for British Art.",
+          "detail": "L’autore riportato è «Sir Joshua Reynolds, born in Plympton, England, 1723; active in England and Italy; died in London, England, 1792»; la datazione registrata è «1763»."
+        },
+        "en": {
+          "short": "“Charles Carroll of Carrollton” is a painting in the collection of Yale Center for British Art.",
+          "detail": "The credited artist is “Sir Joshua Reynolds, born in Plympton, England, 1723; active in England and Italy; died in London, England, 1792”; the recorded date is “1763”."
+        },
+        "fr": {
+          "short": "« Charles Carroll of Carrollton » est une peinture conservée par Yale Center for British Art.",
+          "detail": "L’artiste indiqué est « Sir Joshua Reynolds, born in Plympton, England, 1723; active in England and Italy; died in London, England, 1792 » ; la datation enregistrée est « 1763 »."
+        },
+        "es": {
+          "short": "«Charles Carroll of Carrollton» es una pintura conservada en Yale Center for British Art.",
+          "detail": "El artista acreditado es «Sir Joshua Reynolds, born in Plympton, England, 1723; active in England and Italy; died in London, England, 1792»; la fecha registrada es «1763»."
+        },
+        "de": {
+          "short": "„Charles Carroll of Carrollton“ ist ein Gemälde in der Sammlung von Yale Center for British Art.",
+          "detail": "Als Künstler ist „Sir Joshua Reynolds, born in Plympton, England, 1723; active in England and Italy; died in London, England, 1792“ angegeben; die Datierung lautet „1763“."
+        },
+        "pt": {
+          "short": "“Charles Carroll of Carrollton” é uma pintura da coleção de Yale Center for British Art.",
+          "detail": "O artista creditado é “Sir Joshua Reynolds, born in Plympton, England, 1723; active in England and Italy; died in London, England, 1792”; a datação registada é “1763”."
+        }
+      }
+    },
+    {
+      "sourceKey": "yale:1006",
+      "sourceFingerprint": "9ee5343b3431aa7e5207b10a8af7549911338a5ac76ce77c3c13878f8ba8fa09",
+      "sourceFacts": {
+        "title": "Sir Jeffery Amherst",
+        "artist": "Sir Joshua Reynolds, born in Plympton, England, 1723; active in England and Italy; died in London, England, 1792",
+        "date": "ca. 1768",
+        "medium": "Oil on canvas",
+        "museum": "Yale Center for British Art"
+      },
+      "status": "APPROVED",
+      "sourceFactChecked": true,
+      "translationReviewed": true,
+      "editorialReviewApproved": true,
+      "reviewMethod": "AI_SOURCE_BOUND",
+      "reviewedBy": "App Factory AI — source-grounded editorial QA",
+      "reviewEvidence": "docs/ARTDRIFT_YALE_SOURCE_RIGHTS_EDITORIAL_20261130.md",
+      "locales": {
+        "it": {
+          "short": "«Sir Jeffery Amherst» è un dipinto conservato presso Yale Center for British Art.",
+          "detail": "L’autore riportato è «Sir Joshua Reynolds, born in Plympton, England, 1723; active in England and Italy; died in London, England, 1792»; la datazione registrata è «ca. 1768»."
+        },
+        "en": {
+          "short": "“Sir Jeffery Amherst” is a painting in the collection of Yale Center for British Art.",
+          "detail": "The credited artist is “Sir Joshua Reynolds, born in Plympton, England, 1723; active in England and Italy; died in London, England, 1792”; the recorded date is “ca. 1768”."
+        },
+        "fr": {
+          "short": "« Sir Jeffery Amherst » est une peinture conservée par Yale Center for British Art.",
+          "detail": "L’artiste indiqué est « Sir Joshua Reynolds, born in Plympton, England, 1723; active in England and Italy; died in London, England, 1792 » ; la datation enregistrée est « ca. 1768 »."
+        },
+        "es": {
+          "short": "«Sir Jeffery Amherst» es una pintura conservada en Yale Center for British Art.",
+          "detail": "El artista acreditado es «Sir Joshua Reynolds, born in Plympton, England, 1723; active in England and Italy; died in London, England, 1792»; la fecha registrada es «ca. 1768»."
+        },
+        "de": {
+          "short": "„Sir Jeffery Amherst“ ist ein Gemälde in der Sammlung von Yale Center for British Art.",
+          "detail": "Als Künstler ist „Sir Joshua Reynolds, born in Plympton, England, 1723; active in England and Italy; died in London, England, 1792“ angegeben; die Datierung lautet „ca. 1768“."
+        },
+        "pt": {
+          "short": "“Sir Jeffery Amherst” é uma pintura da coleção de Yale Center for British Art.",
+          "detail": "O artista creditado é “Sir Joshua Reynolds, born in Plympton, England, 1723; active in England and Italy; died in London, England, 1792”; a datação registada é “ca. 1768”."
+        }
+      }
+    },
+    {
+      "sourceKey": "yale:1007",
+      "sourceFingerprint": "770ec07a52303791864216e32180959d2a2c9c860af7eba042c4356f20ef974d",
+      "sourceFacts": {
+        "title": "Rehearsal of an opera",
+        "artist": "Marco Ricci, born in Belluno, Italy, 1676; active in Italy and England; died in Venice, Italy, 1730",
+        "date": "ca. 1709",
+        "medium": "Oil on canvas",
+        "museum": "Yale Center for British Art"
+      },
+      "status": "APPROVED",
+      "sourceFactChecked": true,
+      "translationReviewed": true,
+      "editorialReviewApproved": true,
+      "reviewMethod": "AI_SOURCE_BOUND",
+      "reviewedBy": "App Factory AI — source-grounded editorial QA",
+      "reviewEvidence": "docs/ARTDRIFT_YALE_SOURCE_RIGHTS_EDITORIAL_20261130.md",
+      "locales": {
+        "it": {
+          "short": "«Rehearsal of an opera» è un dipinto conservato presso Yale Center for British Art.",
+          "detail": "L’autore riportato è «Marco Ricci, born in Belluno, Italy, 1676; active in Italy and England; died in Venice, Italy, 1730»; la datazione registrata è «ca. 1709»."
+        },
+        "en": {
+          "short": "“Rehearsal of an opera” is a painting in the collection of Yale Center for British Art.",
+          "detail": "The credited artist is “Marco Ricci, born in Belluno, Italy, 1676; active in Italy and England; died in Venice, Italy, 1730”; the recorded date is “ca. 1709”."
+        },
+        "fr": {
+          "short": "« Rehearsal of an opera » est une peinture conservée par Yale Center for British Art.",
+          "detail": "L’artiste indiqué est « Marco Ricci, born in Belluno, Italy, 1676; active in Italy and England; died in Venice, Italy, 1730 » ; la datation enregistrée est « ca. 1709 »."
+        },
+        "es": {
+          "short": "«Rehearsal of an opera» es una pintura conservada en Yale Center for British Art.",
+          "detail": "El artista acreditado es «Marco Ricci, born in Belluno, Italy, 1676; active in Italy and England; died in Venice, Italy, 1730»; la fecha registrada es «ca. 1709»."
+        },
+        "de": {
+          "short": "„Rehearsal of an opera“ ist ein Gemälde in der Sammlung von Yale Center for British Art.",
+          "detail": "Als Künstler ist „Marco Ricci, born in Belluno, Italy, 1676; active in Italy and England; died in Venice, Italy, 1730“ angegeben; die Datierung lautet „ca. 1709“."
+        },
+        "pt": {
+          "short": "“Rehearsal of an opera” é uma pintura da coleção de Yale Center for British Art.",
+          "detail": "O artista creditado é “Marco Ricci, born in Belluno, Italy, 1676; active in Italy and England; died in Venice, Italy, 1730”; a datação registada é “ca. 1709”."
+        }
+      }
+    },
+    {
+      "sourceKey": "yale:1008",
+      "sourceFingerprint": "770ec07a52303791864216e32180959d2a2c9c860af7eba042c4356f20ef974d",
+      "sourceFacts": {
+        "title": "Rehearsal of an opera",
+        "artist": "Marco Ricci, born in Belluno, Italy, 1676; active in Italy and England; died in Venice, Italy, 1730",
+        "date": "ca. 1709",
+        "medium": "Oil on canvas",
+        "museum": "Yale Center for British Art"
+      },
+      "status": "APPROVED",
+      "sourceFactChecked": true,
+      "translationReviewed": true,
+      "editorialReviewApproved": true,
+      "reviewMethod": "AI_SOURCE_BOUND",
+      "reviewedBy": "App Factory AI — source-grounded editorial QA",
+      "reviewEvidence": "docs/ARTDRIFT_YALE_SOURCE_RIGHTS_EDITORIAL_20261130.md",
+      "locales": {
+        "it": {
+          "short": "«Rehearsal of an opera» è un dipinto conservato presso Yale Center for British Art.",
+          "detail": "L’autore riportato è «Marco Ricci, born in Belluno, Italy, 1676; active in Italy and England; died in Venice, Italy, 1730»; la datazione registrata è «ca. 1709»."
+        },
+        "en": {
+          "short": "“Rehearsal of an opera” is a painting in the collection of Yale Center for British Art.",
+          "detail": "The credited artist is “Marco Ricci, born in Belluno, Italy, 1676; active in Italy and England; died in Venice, Italy, 1730”; the recorded date is “ca. 1709”."
+        },
+        "fr": {
+          "short": "« Rehearsal of an opera » est une peinture conservée par Yale Center for British Art.",
+          "detail": "L’artiste indiqué est « Marco Ricci, born in Belluno, Italy, 1676; active in Italy and England; died in Venice, Italy, 1730 » ; la datation enregistrée est « ca. 1709 »."
+        },
+        "es": {
+          "short": "«Rehearsal of an opera» es una pintura conservada en Yale Center for British Art.",
+          "detail": "El artista acreditado es «Marco Ricci, born in Belluno, Italy, 1676; active in Italy and England; died in Venice, Italy, 1730»; la fecha registrada es «ca. 1709»."
+        },
+        "de": {
+          "short": "„Rehearsal of an opera“ ist ein Gemälde in der Sammlung von Yale Center for British Art.",
+          "detail": "Als Künstler ist „Marco Ricci, born in Belluno, Italy, 1676; active in Italy and England; died in Venice, Italy, 1730“ angegeben; die Datierung lautet „ca. 1709“."
+        },
+        "pt": {
+          "short": "“Rehearsal of an opera” é uma pintura da coleção de Yale Center for British Art.",
+          "detail": "O artista creditado é “Marco Ricci, born in Belluno, Italy, 1676; active in Italy and England; died in Venice, Italy, 1730”; a datação registada é “ca. 1709”."
+        }
+      }
+    },
+    {
+      "sourceKey": "yale:1009",
+      "sourceFingerprint": "631dbb918b8075b54cac6b0cd2a343970bf69607fc698cd08b9118628537e929",
+      "sourceFacts": {
+        "title": "A Scene from 'The Maid of the Mill'",
+        "artist": "John Inigo Richards, 1730/31?–1810",
+        "date": "1765",
+        "medium": "Oil on canvas",
+        "museum": "Yale Center for British Art"
+      },
+      "status": "APPROVED",
+      "sourceFactChecked": true,
+      "translationReviewed": true,
+      "editorialReviewApproved": true,
+      "reviewMethod": "AI_SOURCE_BOUND",
+      "reviewedBy": "App Factory AI — source-grounded editorial QA",
+      "reviewEvidence": "docs/ARTDRIFT_YALE_SOURCE_RIGHTS_EDITORIAL_20261130.md",
+      "locales": {
+        "it": {
+          "short": "«A Scene from 'The Maid of the Mill'» è un dipinto conservato presso Yale Center for British Art.",
+          "detail": "L’autore riportato è «John Inigo Richards, 1730/31?–1810»; la datazione registrata è «1765»."
+        },
+        "en": {
+          "short": "“A Scene from 'The Maid of the Mill'” is a painting in the collection of Yale Center for British Art.",
+          "detail": "The credited artist is “John Inigo Richards, 1730/31?–1810”; the recorded date is “1765”."
+        },
+        "fr": {
+          "short": "« A Scene from 'The Maid of the Mill' » est une peinture conservée par Yale Center for British Art.",
+          "detail": "L’artiste indiqué est « John Inigo Richards, 1730/31?–1810 » ; la datation enregistrée est « 1765 »."
+        },
+        "es": {
+          "short": "«A Scene from 'The Maid of the Mill'» es una pintura conservada en Yale Center for British Art.",
+          "detail": "El artista acreditado es «John Inigo Richards, 1730/31?–1810»; la fecha registrada es «1765»."
+        },
+        "de": {
+          "short": "„A Scene from 'The Maid of the Mill'“ ist ein Gemälde in der Sammlung von Yale Center for British Art.",
+          "detail": "Als Künstler ist „John Inigo Richards, 1730/31?–1810“ angegeben; die Datierung lautet „1765“."
+        },
+        "pt": {
+          "short": "“A Scene from 'The Maid of the Mill'” é uma pintura da coleção de Yale Center for British Art.",
+          "detail": "O artista creditado é “John Inigo Richards, 1730/31?–1810”; a datação registada é “1765”."
+        }
+      }
+    },
+    {
+      "sourceKey": "yale:1010",
+      "sourceFingerprint": "8b19daf0bf659363875d5ade821968eeb5ed99fae69d6a5320648c33c92c5fd2",
+      "sourceFacts": {
+        "title": "Corfe Castle, Dorset",
+        "artist": "John Inigo Richards, 1730/31?–1810",
+        "date": "1764",
+        "medium": "Oil on canvas",
+        "museum": "Yale Center for British Art"
+      },
+      "status": "APPROVED",
+      "sourceFactChecked": true,
+      "translationReviewed": true,
+      "editorialReviewApproved": true,
+      "reviewMethod": "AI_SOURCE_BOUND",
+      "reviewedBy": "App Factory AI — source-grounded editorial QA",
+      "reviewEvidence": "docs/ARTDRIFT_YALE_SOURCE_RIGHTS_EDITORIAL_20261130.md",
+      "locales": {
+        "it": {
+          "short": "«Corfe Castle, Dorset» è un dipinto conservato presso Yale Center for British Art.",
+          "detail": "L’autore riportato è «John Inigo Richards, 1730/31?–1810»; la datazione registrata è «1764»."
+        },
+        "en": {
+          "short": "“Corfe Castle, Dorset” is a painting in the collection of Yale Center for British Art.",
+          "detail": "The credited artist is “John Inigo Richards, 1730/31?–1810”; the recorded date is “1764”."
+        },
+        "fr": {
+          "short": "« Corfe Castle, Dorset » est une peinture conservée par Yale Center for British Art.",
+          "detail": "L’artiste indiqué est « John Inigo Richards, 1730/31?–1810 » ; la datation enregistrée est « 1764 »."
+        },
+        "es": {
+          "short": "«Corfe Castle, Dorset» es una pintura conservada en Yale Center for British Art.",
+          "detail": "El artista acreditado es «John Inigo Richards, 1730/31?–1810»; la fecha registrada es «1764»."
+        },
+        "de": {
+          "short": "„Corfe Castle, Dorset“ ist ein Gemälde in der Sammlung von Yale Center for British Art.",
+          "detail": "Als Künstler ist „John Inigo Richards, 1730/31?–1810“ angegeben; die Datierung lautet „1764“."
+        },
+        "pt": {
+          "short": "“Corfe Castle, Dorset” é uma pintura da coleção de Yale Center for British Art.",
+          "detail": "O artista creditado é “John Inigo Richards, 1730/31?–1810”; a datação registada é “1764”."
+        }
+      }
+    },
+    {
+      "sourceKey": "yale:1011",
+      "sourceFingerprint": "949e5b91702e76b23a9d7555fd6dd3df99e35e0ed43d92462a7c94b16c3fa6bb",
+      "sourceFacts": {
+        "title": "The Colosseum",
+        "artist": "John Inigo Richards, 1730/31?–1810",
+        "date": "1776",
+        "medium": "Oil on canvas",
+        "museum": "Yale Center for British Art"
+      },
+      "status": "APPROVED",
+      "sourceFactChecked": true,
+      "translationReviewed": true,
+      "editorialReviewApproved": true,
+      "reviewMethod": "AI_SOURCE_BOUND",
+      "reviewedBy": "App Factory AI — source-grounded editorial QA",
+      "reviewEvidence": "docs/ARTDRIFT_YALE_SOURCE_RIGHTS_EDITORIAL_20261130.md",
+      "locales": {
+        "it": {
+          "short": "«The Colosseum» è un dipinto conservato presso Yale Center for British Art.",
+          "detail": "L’autore riportato è «John Inigo Richards, 1730/31?–1810»; la datazione registrata è «1776»."
+        },
+        "en": {
+          "short": "“The Colosseum” is a painting in the collection of Yale Center for British Art.",
+          "detail": "The credited artist is “John Inigo Richards, 1730/31?–1810”; the recorded date is “1776”."
+        },
+        "fr": {
+          "short": "« The Colosseum » est une peinture conservée par Yale Center for British Art.",
+          "detail": "L’artiste indiqué est « John Inigo Richards, 1730/31?–1810 » ; la datation enregistrée est « 1776 »."
+        },
+        "es": {
+          "short": "«The Colosseum» es una pintura conservada en Yale Center for British Art.",
+          "detail": "El artista acreditado es «John Inigo Richards, 1730/31?–1810»; la fecha registrada es «1776»."
+        },
+        "de": {
+          "short": "„The Colosseum“ ist ein Gemälde in der Sammlung von Yale Center for British Art.",
+          "detail": "Als Künstler ist „John Inigo Richards, 1730/31?–1810“ angegeben; die Datierung lautet „1776“."
+        },
+        "pt": {
+          "short": "“The Colosseum” é uma pintura da coleção de Yale Center for British Art.",
+          "detail": "O artista creditado é “John Inigo Richards, 1730/31?–1810”; a datação registada é “1776”."
+        }
+      }
+    },
+    {
+      "sourceKey": "yale:1012",
+      "sourceFingerprint": "1b93c33a3599b054df6546a072f8a797c3840fcaeae9ae2656054a33ad8ad537",
+      "sourceFacts": {
+        "title": "Castel Sant'Angelo, Rome",
+        "artist": "John Inigo Richards, 1730/31?–1810",
+        "date": "1776",
+        "medium": "Oil on canvas",
+        "museum": "Yale Center for British Art"
+      },
+      "status": "APPROVED",
+      "sourceFactChecked": true,
+      "translationReviewed": true,
+      "editorialReviewApproved": true,
+      "reviewMethod": "AI_SOURCE_BOUND",
+      "reviewedBy": "App Factory AI — source-grounded editorial QA",
+      "reviewEvidence": "docs/ARTDRIFT_YALE_SOURCE_RIGHTS_EDITORIAL_20261130.md",
+      "locales": {
+        "it": {
+          "short": "«Castel Sant'Angelo, Rome» è un dipinto conservato presso Yale Center for British Art.",
+          "detail": "L’autore riportato è «John Inigo Richards, 1730/31?–1810»; la datazione registrata è «1776»."
+        },
+        "en": {
+          "short": "“Castel Sant'Angelo, Rome” is a painting in the collection of Yale Center for British Art.",
+          "detail": "The credited artist is “John Inigo Richards, 1730/31?–1810”; the recorded date is “1776”."
+        },
+        "fr": {
+          "short": "« Castel Sant'Angelo, Rome » est une peinture conservée par Yale Center for British Art.",
+          "detail": "L’artiste indiqué est « John Inigo Richards, 1730/31?–1810 » ; la datation enregistrée est « 1776 »."
+        },
+        "es": {
+          "short": "«Castel Sant'Angelo, Rome» es una pintura conservada en Yale Center for British Art.",
+          "detail": "El artista acreditado es «John Inigo Richards, 1730/31?–1810»; la fecha registrada es «1776»."
+        },
+        "de": {
+          "short": "„Castel Sant'Angelo, Rome“ ist ein Gemälde in der Sammlung von Yale Center for British Art.",
+          "detail": "Als Künstler ist „John Inigo Richards, 1730/31?–1810“ angegeben; die Datierung lautet „1776“."
+        },
+        "pt": {
+          "short": "“Castel Sant'Angelo, Rome” é uma pintura da coleção de Yale Center for British Art.",
+          "detail": "O artista creditado é “John Inigo Richards, 1730/31?–1810”; a datação registada é “1776”."
+        }
+      }
+    },
+    {
+      "sourceKey": "yale:1013",
+      "sourceFingerprint": "5dc77cdcbdab7b1a775f34d92785f6a9929b2ee8357ba0a942811aeb020d0fd0",
+      "sourceFacts": {
+        "title": "Portrait of the Artist",
+        "artist": "unknown artist",
+        "date": "1733 or after",
+        "medium": "Oil on canvas",
+        "museum": "Yale Center for British Art"
+      },
+      "status": "APPROVED",
+      "sourceFactChecked": true,
+      "translationReviewed": true,
+      "editorialReviewApproved": true,
+      "reviewMethod": "AI_SOURCE_BOUND",
+      "reviewedBy": "App Factory AI — source-grounded editorial QA",
+      "reviewEvidence": "docs/ARTDRIFT_YALE_SOURCE_RIGHTS_EDITORIAL_20261130.md",
+      "locales": {
+        "it": {
+          "short": "«Portrait of the Artist» è un dipinto conservato presso Yale Center for British Art.",
+          "detail": "L’autore riportato è «unknown artist»; la datazione registrata è «1733 or after»."
+        },
+        "en": {
+          "short": "“Portrait of the Artist” is a painting in the collection of Yale Center for British Art.",
+          "detail": "The credited artist is “unknown artist”; the recorded date is “1733 or after”."
+        },
+        "fr": {
+          "short": "« Portrait of the Artist » est une peinture conservée par Yale Center for British Art.",
+          "detail": "L’artiste indiqué est « unknown artist » ; la datation enregistrée est « 1733 or after »."
+        },
+        "es": {
+          "short": "«Portrait of the Artist» es una pintura conservada en Yale Center for British Art.",
+          "detail": "El artista acreditado es «unknown artist»; la fecha registrada es «1733 or after»."
+        },
+        "de": {
+          "short": "„Portrait of the Artist“ ist ein Gemälde in der Sammlung von Yale Center for British Art.",
+          "detail": "Als Künstler ist „unknown artist“ angegeben; die Datierung lautet „1733 or after“."
+        },
+        "pt": {
+          "short": "“Portrait of the Artist” é uma pintura da coleção de Yale Center for British Art.",
+          "detail": "O artista creditado é “unknown artist”; a datação registada é “1733 or after”."
+        }
+      }
+    },
+    {
+      "sourceKey": "yale:1014",
+      "sourceFingerprint": "95a7710fe08abbcccbf4af60b5367d7055cd43460193f1c9b574199ac27c4455",
+      "sourceFacts": {
+        "title": "Francis, second Earl of Godolphin",
+        "artist": "Jonathan Richardson the Elder, 1667–1745",
+        "date": "ca. 1725",
+        "medium": "Oil on canvas",
+        "museum": "Yale Center for British Art"
+      },
+      "status": "APPROVED",
+      "sourceFactChecked": true,
+      "translationReviewed": true,
+      "editorialReviewApproved": true,
+      "reviewMethod": "AI_SOURCE_BOUND",
+      "reviewedBy": "App Factory AI — source-grounded editorial QA",
+      "reviewEvidence": "docs/ARTDRIFT_YALE_SOURCE_RIGHTS_EDITORIAL_20261130.md",
+      "locales": {
+        "it": {
+          "short": "«Francis, second Earl of Godolphin» è un dipinto conservato presso Yale Center for British Art.",
+          "detail": "L’autore riportato è «Jonathan Richardson the Elder, 1667–1745»; la datazione registrata è «ca. 1725»."
+        },
+        "en": {
+          "short": "“Francis, second Earl of Godolphin” is a painting in the collection of Yale Center for British Art.",
+          "detail": "The credited artist is “Jonathan Richardson the Elder, 1667–1745”; the recorded date is “ca. 1725”."
+        },
+        "fr": {
+          "short": "« Francis, second Earl of Godolphin » est une peinture conservée par Yale Center for British Art.",
+          "detail": "L’artiste indiqué est « Jonathan Richardson the Elder, 1667–1745 » ; la datation enregistrée est « ca. 1725 »."
+        },
+        "es": {
+          "short": "«Francis, second Earl of Godolphin» es una pintura conservada en Yale Center for British Art.",
+          "detail": "El artista acreditado es «Jonathan Richardson the Elder, 1667–1745»; la fecha registrada es «ca. 1725»."
+        },
+        "de": {
+          "short": "„Francis, second Earl of Godolphin“ ist ein Gemälde in der Sammlung von Yale Center for British Art.",
+          "detail": "Als Künstler ist „Jonathan Richardson the Elder, 1667–1745“ angegeben; die Datierung lautet „ca. 1725“."
+        },
+        "pt": {
+          "short": "“Francis, second Earl of Godolphin” é uma pintura da coleção de Yale Center for British Art.",
+          "detail": "O artista creditado é “Jonathan Richardson the Elder, 1667–1745”; a datação registada é “ca. 1725”."
+        }
+      }
+    },
+    {
+      "sourceKey": "yale:1015",
+      "sourceFingerprint": "02fe833479d8d7f71f8fbd9a3fcf4cf1feba18012dd74a1c413cdfb00d321638",
+      "sourceFacts": {
+        "title": "Nathaniel Seymour",
+        "artist": "Jonathan Richardson the Elder, 1667–1745",
+        "date": "between 1730 and 1735",
+        "medium": "Oil on canvas",
+        "museum": "Yale Center for British Art"
+      },
+      "status": "APPROVED",
+      "sourceFactChecked": true,
+      "translationReviewed": true,
+      "editorialReviewApproved": true,
+      "reviewMethod": "AI_SOURCE_BOUND",
+      "reviewedBy": "App Factory AI — source-grounded editorial QA",
+      "reviewEvidence": "docs/ARTDRIFT_YALE_SOURCE_RIGHTS_EDITORIAL_20261130.md",
+      "locales": {
+        "it": {
+          "short": "«Nathaniel Seymour» è un dipinto conservato presso Yale Center for British Art.",
+          "detail": "L’autore riportato è «Jonathan Richardson the Elder, 1667–1745»; la datazione registrata è «between 1730 and 1735»."
+        },
+        "en": {
+          "short": "“Nathaniel Seymour” is a painting in the collection of Yale Center for British Art.",
+          "detail": "The credited artist is “Jonathan Richardson the Elder, 1667–1745”; the recorded date is “between 1730 and 1735”."
+        },
+        "fr": {
+          "short": "« Nathaniel Seymour » est une peinture conservée par Yale Center for British Art.",
+          "detail": "L’artiste indiqué est « Jonathan Richardson the Elder, 1667–1745 » ; la datation enregistrée est « between 1730 and 1735 »."
+        },
+        "es": {
+          "short": "«Nathaniel Seymour» es una pintura conservada en Yale Center for British Art.",
+          "detail": "El artista acreditado es «Jonathan Richardson the Elder, 1667–1745»; la fecha registrada es «between 1730 and 1735»."
+        },
+        "de": {
+          "short": "„Nathaniel Seymour“ ist ein Gemälde in der Sammlung von Yale Center for British Art.",
+          "detail": "Als Künstler ist „Jonathan Richardson the Elder, 1667–1745“ angegeben; die Datierung lautet „between 1730 and 1735“."
+        },
+        "pt": {
+          "short": "“Nathaniel Seymour” é uma pintura da coleção de Yale Center for British Art.",
+          "detail": "O artista creditado é “Jonathan Richardson the Elder, 1667–1745”; a datação registada é “between 1730 and 1735”."
+        }
+      }
+    },
+    {
+      "sourceKey": "yale:1021",
+      "sourceFingerprint": "79573ffb41990abb8145e61991c825657b40983c7846396f4119cbefb365bc22",
+      "sourceFacts": {
+        "title": "'The Triumph of Mercy,' from Collins' 'Ode To Mercy'",
+        "artist": "William Artaud, 1763–1823",
+        "date": "1788 to 1790",
+        "medium": "Oil on canvas",
+        "museum": "Yale Center for British Art"
+      },
+      "status": "APPROVED",
+      "sourceFactChecked": true,
+      "translationReviewed": true,
+      "editorialReviewApproved": true,
+      "reviewMethod": "AI_SOURCE_BOUND",
+      "reviewedBy": "App Factory AI — source-grounded editorial QA",
+      "reviewEvidence": "docs/ARTDRIFT_YALE_SOURCE_RIGHTS_EDITORIAL_20261130.md",
+      "locales": {
+        "it": {
+          "short": "«'The Triumph of Mercy,' from Collins' 'Ode To Mercy'» è un dipinto conservato presso Yale Center for British Art.",
+          "detail": "L’autore riportato è «William Artaud, 1763–1823»; la datazione registrata è «1788 to 1790»."
+        },
+        "en": {
+          "short": "“'The Triumph of Mercy,' from Collins' 'Ode To Mercy'” is a painting in the collection of Yale Center for British Art.",
+          "detail": "The credited artist is “William Artaud, 1763–1823”; the recorded date is “1788 to 1790”."
+        },
+        "fr": {
+          "short": "« 'The Triumph of Mercy,' from Collins' 'Ode To Mercy' » est une peinture conservée par Yale Center for British Art.",
+          "detail": "L’artiste indiqué est « William Artaud, 1763–1823 » ; la datation enregistrée est « 1788 to 1790 »."
+        },
+        "es": {
+          "short": "«'The Triumph of Mercy,' from Collins' 'Ode To Mercy'» es una pintura conservada en Yale Center for British Art.",
+          "detail": "El artista acreditado es «William Artaud, 1763–1823»; la fecha registrada es «1788 to 1790»."
+        },
+        "de": {
+          "short": "„'The Triumph of Mercy,' from Collins' 'Ode To Mercy'“ ist ein Gemälde in der Sammlung von Yale Center for British Art.",
+          "detail": "Als Künstler ist „William Artaud, 1763–1823“ angegeben; die Datierung lautet „1788 to 1790“."
+        },
+        "pt": {
+          "short": "“'The Triumph of Mercy,' from Collins' 'Ode To Mercy'” é uma pintura da coleção de Yale Center for British Art.",
+          "detail": "O artista creditado é “William Artaud, 1763–1823”; a datação registada é “1788 to 1790”."
+        }
+      }
+    },
+    {
+      "sourceKey": "yale:1024",
+      "sourceFingerprint": "6c2e0801c5d3f4d98bf3b356eb45a72861a5a9c3c5a6aea9bcccb501e4fe5e27",
+      "sourceFacts": {
+        "title": "St. Augustine's Gate, Canterbury",
+        "artist": "Michael \"Angelo\" Rooker, 1746–1801",
+        "date": "ca. 1778",
+        "medium": "Oil on canvas",
+        "museum": "Yale Center for British Art"
+      },
+      "status": "APPROVED",
+      "sourceFactChecked": true,
+      "translationReviewed": true,
+      "editorialReviewApproved": true,
+      "reviewMethod": "AI_SOURCE_BOUND",
+      "reviewedBy": "App Factory AI — source-grounded editorial QA",
+      "reviewEvidence": "docs/ARTDRIFT_YALE_SOURCE_RIGHTS_EDITORIAL_20261130.md",
+      "locales": {
+        "it": {
+          "short": "«St. Augustine's Gate, Canterbury» è un dipinto conservato presso Yale Center for British Art.",
+          "detail": "L’autore riportato è «Michael \"Angelo\" Rooker, 1746–1801»; la datazione registrata è «ca. 1778»."
+        },
+        "en": {
+          "short": "“St. Augustine's Gate, Canterbury” is a painting in the collection of Yale Center for British Art.",
+          "detail": "The credited artist is “Michael \"Angelo\" Rooker, 1746–1801”; the recorded date is “ca. 1778”."
+        },
+        "fr": {
+          "short": "« St. Augustine's Gate, Canterbury » est une peinture conservée par Yale Center for British Art.",
+          "detail": "L’artiste indiqué est « Michael \"Angelo\" Rooker, 1746–1801 » ; la datation enregistrée est « ca. 1778 »."
+        },
+        "es": {
+          "short": "«St. Augustine's Gate, Canterbury» es una pintura conservada en Yale Center for British Art.",
+          "detail": "El artista acreditado es «Michael \"Angelo\" Rooker, 1746–1801»; la fecha registrada es «ca. 1778»."
+        },
+        "de": {
+          "short": "„St. Augustine's Gate, Canterbury“ ist ein Gemälde in der Sammlung von Yale Center for British Art.",
+          "detail": "Als Künstler ist „Michael \"Angelo\" Rooker, 1746–1801“ angegeben; die Datierung lautet „ca. 1778“."
+        },
+        "pt": {
+          "short": "“St. Augustine's Gate, Canterbury” é uma pintura da coleção de Yale Center for British Art.",
+          "detail": "O artista creditado é “Michael \"Angelo\" Rooker, 1746–1801”; a datação registada é “ca. 1778”."
+        }
+      }
+    },
+    {
+      "sourceKey": "yale:1025",
+      "sourceFingerprint": "dc3bd4403edc8bd0cdae707075b6708c032205e9d9be51dde8aa33cfa3955fa4",
+      "sourceFacts": {
+        "title": "St. Mary's Abbey, York",
+        "artist": "Michael \"Angelo\" Rooker, 1746–1801",
+        "date": "ca. 1778",
+        "medium": "Oil on canvas",
+        "museum": "Yale Center for British Art"
+      },
+      "status": "APPROVED",
+      "sourceFactChecked": true,
+      "translationReviewed": true,
+      "editorialReviewApproved": true,
+      "reviewMethod": "AI_SOURCE_BOUND",
+      "reviewedBy": "App Factory AI — source-grounded editorial QA",
+      "reviewEvidence": "docs/ARTDRIFT_YALE_SOURCE_RIGHTS_EDITORIAL_20261130.md",
+      "locales": {
+        "it": {
+          "short": "«St. Mary's Abbey, York» è un dipinto conservato presso Yale Center for British Art.",
+          "detail": "L’autore riportato è «Michael \"Angelo\" Rooker, 1746–1801»; la datazione registrata è «ca. 1778»."
+        },
+        "en": {
+          "short": "“St. Mary's Abbey, York” is a painting in the collection of Yale Center for British Art.",
+          "detail": "The credited artist is “Michael \"Angelo\" Rooker, 1746–1801”; the recorded date is “ca. 1778”."
+        },
+        "fr": {
+          "short": "« St. Mary's Abbey, York » est une peinture conservée par Yale Center for British Art.",
+          "detail": "L’artiste indiqué est « Michael \"Angelo\" Rooker, 1746–1801 » ; la datation enregistrée est « ca. 1778 »."
+        },
+        "es": {
+          "short": "«St. Mary's Abbey, York» es una pintura conservada en Yale Center for British Art.",
+          "detail": "El artista acreditado es «Michael \"Angelo\" Rooker, 1746–1801»; la fecha registrada es «ca. 1778»."
+        },
+        "de": {
+          "short": "„St. Mary's Abbey, York“ ist ein Gemälde in der Sammlung von Yale Center for British Art.",
+          "detail": "Als Künstler ist „Michael \"Angelo\" Rooker, 1746–1801“ angegeben; die Datierung lautet „ca. 1778“."
+        },
+        "pt": {
+          "short": "“St. Mary's Abbey, York” é uma pintura da coleção de Yale Center for British Art.",
+          "detail": "O artista creditado é “Michael \"Angelo\" Rooker, 1746–1801”; a datação registada é “ca. 1778”."
+        }
+      }
+    },
+    {
+      "sourceKey": "yale:1026",
+      "sourceFingerprint": "729d4e57acd1cf89d4da5bbb2480a429448d28eca2c01dfff51ab4bae3b398f5",
+      "sourceFacts": {
+        "title": "Mary and Joseph Outside the Inn",
+        "artist": "John Runciman, 1744–1768",
+        "date": "1763 to 1768",
+        "medium": "Oil on panel",
+        "museum": "Yale Center for British Art"
+      },
+      "status": "APPROVED",
+      "sourceFactChecked": true,
+      "translationReviewed": true,
+      "editorialReviewApproved": true,
+      "reviewMethod": "AI_SOURCE_BOUND",
+      "reviewedBy": "App Factory AI — source-grounded editorial QA",
+      "reviewEvidence": "docs/ARTDRIFT_YALE_SOURCE_RIGHTS_EDITORIAL_20261130.md",
+      "locales": {
+        "it": {
+          "short": "«Mary and Joseph Outside the Inn» è un dipinto conservato presso Yale Center for British Art.",
+          "detail": "L’autore riportato è «John Runciman, 1744–1768»; la datazione registrata è «1763 to 1768»."
+        },
+        "en": {
+          "short": "“Mary and Joseph Outside the Inn” is a painting in the collection of Yale Center for British Art.",
+          "detail": "The credited artist is “John Runciman, 1744–1768”; the recorded date is “1763 to 1768”."
+        },
+        "fr": {
+          "short": "« Mary and Joseph Outside the Inn » est une peinture conservée par Yale Center for British Art.",
+          "detail": "L’artiste indiqué est « John Runciman, 1744–1768 » ; la datation enregistrée est « 1763 to 1768 »."
+        },
+        "es": {
+          "short": "«Mary and Joseph Outside the Inn» es una pintura conservada en Yale Center for British Art.",
+          "detail": "El artista acreditado es «John Runciman, 1744–1768»; la fecha registrada es «1763 to 1768»."
+        },
+        "de": {
+          "short": "„Mary and Joseph Outside the Inn“ ist ein Gemälde in der Sammlung von Yale Center for British Art.",
+          "detail": "Als Künstler ist „John Runciman, 1744–1768“ angegeben; die Datierung lautet „1763 to 1768“."
+        },
+        "pt": {
+          "short": "“Mary and Joseph Outside the Inn” é uma pintura da coleção de Yale Center for British Art.",
+          "detail": "O artista creditado é “John Runciman, 1744–1768”; a datação registada é “1763 to 1768”."
+        }
+      }
+    },
+    {
+      "sourceKey": "yale:1027",
+      "sourceFingerprint": "1745ea7e745715fc5577341a90e6cf7c7fa0e95d65ec7cd6123f3b42cd5a9797",
+      "sourceFacts": {
+        "title": "'The Vicar of Wakefield,' Vol. II, Chap. III: The Return of Olivia",
+        "artist": "Charles Reuben Ryley, 1752–1798",
+        "date": "1786",
+        "medium": "Oil on canvas",
+        "museum": "Yale Center for British Art"
+      },
+      "status": "APPROVED",
+      "sourceFactChecked": true,
+      "translationReviewed": true,
+      "editorialReviewApproved": true,
+      "reviewMethod": "AI_SOURCE_BOUND",
+      "reviewedBy": "App Factory AI — source-grounded editorial QA",
+      "reviewEvidence": "docs/ARTDRIFT_YALE_SOURCE_RIGHTS_EDITORIAL_20261130.md",
+      "locales": {
+        "it": {
+          "short": "«'The Vicar of Wakefield,' Vol. II, Chap. III: The Return of Olivia» è un dipinto conservato presso Yale Center for British Art.",
+          "detail": "L’autore riportato è «Charles Reuben Ryley, 1752–1798»; la datazione registrata è «1786»."
+        },
+        "en": {
+          "short": "“'The Vicar of Wakefield,' Vol. II, Chap. III: The Return of Olivia” is a painting in the collection of Yale Center for British Art.",
+          "detail": "The credited artist is “Charles Reuben Ryley, 1752–1798”; the recorded date is “1786”."
+        },
+        "fr": {
+          "short": "« 'The Vicar of Wakefield,' Vol. II, Chap. III: The Return of Olivia » est une peinture conservée par Yale Center for British Art.",
+          "detail": "L’artiste indiqué est « Charles Reuben Ryley, 1752–1798 » ; la datation enregistrée est « 1786 »."
+        },
+        "es": {
+          "short": "«'The Vicar of Wakefield,' Vol. II, Chap. III: The Return of Olivia» es una pintura conservada en Yale Center for British Art.",
+          "detail": "El artista acreditado es «Charles Reuben Ryley, 1752–1798»; la fecha registrada es «1786»."
+        },
+        "de": {
+          "short": "„'The Vicar of Wakefield,' Vol. II, Chap. III: The Return of Olivia“ ist ein Gemälde in der Sammlung von Yale Center for British Art.",
+          "detail": "Als Künstler ist „Charles Reuben Ryley, 1752–1798“ angegeben; die Datierung lautet „1786“."
+        },
+        "pt": {
+          "short": "“'The Vicar of Wakefield,' Vol. II, Chap. III: The Return of Olivia” é uma pintura da coleção de Yale Center for British Art.",
+          "detail": "O artista creditado é “Charles Reuben Ryley, 1752–1798”; a datação registada é “1786”."
+        }
+      }
+    },
+    {
+      "sourceKey": "yale:1028",
+      "sourceFingerprint": "a19a40cae08807a82b69e43d392c17f2733c1b540682ad8afe9933a02c0726fa",
+      "sourceFacts": {
+        "title": "'The Vicar of Wakefield,' Vol. I, Chap. VIII: Dining in the Hayfields' (Surprised by Mr. Thornhill's Chaplain)",
+        "artist": "Charles Reuben Ryley, 1752–1798",
+        "date": "1786",
+        "medium": "Oil on canvas",
+        "museum": "Yale Center for British Art"
+      },
+      "status": "APPROVED",
+      "sourceFactChecked": true,
+      "translationReviewed": true,
+      "editorialReviewApproved": true,
+      "reviewMethod": "AI_SOURCE_BOUND",
+      "reviewedBy": "App Factory AI — source-grounded editorial QA",
+      "reviewEvidence": "docs/ARTDRIFT_YALE_SOURCE_RIGHTS_EDITORIAL_20261130.md",
+      "locales": {
+        "it": {
+          "short": "«'The Vicar of Wakefield,' Vol. I, Chap. VIII: Dining in the Hayfields' (Surprised by Mr. Thornhill's Chaplain)» è un dipinto conservato presso Yale Center for British Art.",
+          "detail": "L’autore riportato è «Charles Reuben Ryley, 1752–1798»; la datazione registrata è «1786»."
+        },
+        "en": {
+          "short": "“'The Vicar of Wakefield,' Vol. I, Chap. VIII: Dining in the Hayfields' (Surprised by Mr. Thornhill's Chaplain)” is a painting in the collection of Yale Center for British Art.",
+          "detail": "The credited artist is “Charles Reuben Ryley, 1752–1798”; the recorded date is “1786”."
+        },
+        "fr": {
+          "short": "« 'The Vicar of Wakefield,' Vol. I, Chap. VIII: Dining in the Hayfields' (Surprised by Mr. Thornhill's Chaplain) » est une peinture conservée par Yale Center for British Art.",
+          "detail": "L’artiste indiqué est « Charles Reuben Ryley, 1752–1798 » ; la datation enregistrée est « 1786 »."
+        },
+        "es": {
+          "short": "«'The Vicar of Wakefield,' Vol. I, Chap. VIII: Dining in the Hayfields' (Surprised by Mr. Thornhill's Chaplain)» es una pintura conservada en Yale Center for British Art.",
+          "detail": "El artista acreditado es «Charles Reuben Ryley, 1752–1798»; la fecha registrada es «1786»."
+        },
+        "de": {
+          "short": "„'The Vicar of Wakefield,' Vol. I, Chap. VIII: Dining in the Hayfields' (Surprised by Mr. Thornhill's Chaplain)“ ist ein Gemälde in der Sammlung von Yale Center for British Art.",
+          "detail": "Als Künstler ist „Charles Reuben Ryley, 1752–1798“ angegeben; die Datierung lautet „1786“."
+        },
+        "pt": {
+          "short": "“'The Vicar of Wakefield,' Vol. I, Chap. VIII: Dining in the Hayfields' (Surprised by Mr. Thornhill's Chaplain)” é uma pintura da coleção de Yale Center for British Art.",
+          "detail": "O artista creditado é “Charles Reuben Ryley, 1752–1798”; a datação registada é “1786”."
+        }
+      }
+    },
+    {
+      "sourceKey": "yale:1032",
+      "sourceFingerprint": "af57b988087b0a5e47d5a5e8a8b782bb6fe0a60f55b351214b2793dd827fb078",
+      "sourceFacts": {
+        "title": "Landscape with a Lake",
+        "artist": "Paul Sandby, 1731–1809",
+        "date": "1808",
+        "medium": "Oil on canvas",
+        "museum": "Yale Center for British Art"
+      },
+      "status": "APPROVED",
+      "sourceFactChecked": true,
+      "translationReviewed": true,
+      "editorialReviewApproved": true,
+      "reviewMethod": "AI_SOURCE_BOUND",
+      "reviewedBy": "App Factory AI — source-grounded editorial QA",
+      "reviewEvidence": "docs/ARTDRIFT_YALE_SOURCE_RIGHTS_EDITORIAL_20261130.md",
+      "locales": {
+        "it": {
+          "short": "«Landscape with a Lake» è un dipinto conservato presso Yale Center for British Art.",
+          "detail": "L’autore riportato è «Paul Sandby, 1731–1809»; la datazione registrata è «1808»."
+        },
+        "en": {
+          "short": "“Landscape with a Lake” is a painting in the collection of Yale Center for British Art.",
+          "detail": "The credited artist is “Paul Sandby, 1731–1809”; the recorded date is “1808”."
+        },
+        "fr": {
+          "short": "« Landscape with a Lake » est une peinture conservée par Yale Center for British Art.",
+          "detail": "L’artiste indiqué est « Paul Sandby, 1731–1809 » ; la datation enregistrée est « 1808 »."
+        },
+        "es": {
+          "short": "«Landscape with a Lake» es una pintura conservada en Yale Center for British Art.",
+          "detail": "El artista acreditado es «Paul Sandby, 1731–1809»; la fecha registrada es «1808»."
+        },
+        "de": {
+          "short": "„Landscape with a Lake“ ist ein Gemälde in der Sammlung von Yale Center for British Art.",
+          "detail": "Als Künstler ist „Paul Sandby, 1731–1809“ angegeben; die Datierung lautet „1808“."
+        },
+        "pt": {
+          "short": "“Landscape with a Lake” é uma pintura da coleção de Yale Center for British Art.",
+          "detail": "O artista creditado é “Paul Sandby, 1731–1809”; a datação registada é “1808”."
+        }
+      }
+    },
+    {
+      "sourceKey": "yale:1033",
+      "sourceFingerprint": "0b5e94b8d05ac4679a33ae656a6bbbc9f466834daa3ba162dae07a63eecedc54",
+      "sourceFacts": {
+        "title": "Landscape with a Castle",
+        "artist": "Paul Sandby, 1731–1809",
+        "date": "ca. 1808",
+        "medium": "Oil on canvas",
+        "museum": "Yale Center for British Art"
+      },
+      "status": "APPROVED",
+      "sourceFactChecked": true,
+      "translationReviewed": true,
+      "editorialReviewApproved": true,
+      "reviewMethod": "AI_SOURCE_BOUND",
+      "reviewedBy": "App Factory AI — source-grounded editorial QA",
+      "reviewEvidence": "docs/ARTDRIFT_YALE_SOURCE_RIGHTS_EDITORIAL_20261130.md",
+      "locales": {
+        "it": {
+          "short": "«Landscape with a Castle» è un dipinto conservato presso Yale Center for British Art.",
+          "detail": "L’autore riportato è «Paul Sandby, 1731–1809»; la datazione registrata è «ca. 1808»."
+        },
+        "en": {
+          "short": "“Landscape with a Castle” is a painting in the collection of Yale Center for British Art.",
+          "detail": "The credited artist is “Paul Sandby, 1731–1809”; the recorded date is “ca. 1808”."
+        },
+        "fr": {
+          "short": "« Landscape with a Castle » est une peinture conservée par Yale Center for British Art.",
+          "detail": "L’artiste indiqué est « Paul Sandby, 1731–1809 » ; la datation enregistrée est « ca. 1808 »."
+        },
+        "es": {
+          "short": "«Landscape with a Castle» es una pintura conservada en Yale Center for British Art.",
+          "detail": "El artista acreditado es «Paul Sandby, 1731–1809»; la fecha registrada es «ca. 1808»."
+        },
+        "de": {
+          "short": "„Landscape with a Castle“ ist ein Gemälde in der Sammlung von Yale Center for British Art.",
+          "detail": "Als Künstler ist „Paul Sandby, 1731–1809“ angegeben; die Datierung lautet „ca. 1808“."
+        },
+        "pt": {
+          "short": "“Landscape with a Castle” é uma pintura da coleção de Yale Center for British Art.",
+          "detail": "O artista creditado é “Paul Sandby, 1731–1809”; a datação registada é “ca. 1808”."
+        }
+      }
+    },
+    {
+      "sourceKey": "yale:1034",
+      "sourceFingerprint": "0ed25ed77c59e6600a7fd79be73b7b7c4a327871478dd9c635f4495044810bc6",
+      "sourceFacts": {
+        "title": "Lord Bulkeley and his Harriers, his Huntsman John Wells and Whipper-In R. Jennings",
+        "artist": "Thomas Stringer, 1722–1790",
+        "date": "1773",
+        "medium": "Oil on canvas",
+        "museum": "Yale Center for British Art"
+      },
+      "status": "APPROVED",
+      "sourceFactChecked": true,
+      "translationReviewed": true,
+      "editorialReviewApproved": true,
+      "reviewMethod": "AI_SOURCE_BOUND",
+      "reviewedBy": "App Factory AI — source-grounded editorial QA",
+      "reviewEvidence": "docs/ARTDRIFT_YALE_SOURCE_RIGHTS_EDITORIAL_20261130.md",
+      "locales": {
+        "it": {
+          "short": "«Lord Bulkeley and his Harriers, his Huntsman John Wells and Whipper-In R. Jennings» è un dipinto conservato presso Yale Center for British Art.",
+          "detail": "L’autore riportato è «Thomas Stringer, 1722–1790»; la datazione registrata è «1773»."
+        },
+        "en": {
+          "short": "“Lord Bulkeley and his Harriers, his Huntsman John Wells and Whipper-In R. Jennings” is a painting in the collection of Yale Center for British Art.",
+          "detail": "The credited artist is “Thomas Stringer, 1722–1790”; the recorded date is “1773”."
+        },
+        "fr": {
+          "short": "« Lord Bulkeley and his Harriers, his Huntsman John Wells and Whipper-In R. Jennings » est une peinture conservée par Yale Center for British Art.",
+          "detail": "L’artiste indiqué est « Thomas Stringer, 1722–1790 » ; la datation enregistrée est « 1773 »."
+        },
+        "es": {
+          "short": "«Lord Bulkeley and his Harriers, his Huntsman John Wells and Whipper-In R. Jennings» es una pintura conservada en Yale Center for British Art.",
+          "detail": "El artista acreditado es «Thomas Stringer, 1722–1790»; la fecha registrada es «1773»."
+        },
+        "de": {
+          "short": "„Lord Bulkeley and his Harriers, his Huntsman John Wells and Whipper-In R. Jennings“ ist ein Gemälde in der Sammlung von Yale Center for British Art.",
+          "detail": "Als Künstler ist „Thomas Stringer, 1722–1790“ angegeben; die Datierung lautet „1773“."
+        },
+        "pt": {
+          "short": "“Lord Bulkeley and his Harriers, his Huntsman John Wells and Whipper-In R. Jennings” é uma pintura da coleção de Yale Center for British Art.",
+          "detail": "O artista creditado é “Thomas Stringer, 1722–1790”; a datação registada é “1773”."
+        }
+      }
+    },
+    {
+      "sourceKey": "yale:1039",
+      "sourceFingerprint": "bd8d0a32eff81e2e02c26adcf0e7af5e5a69ed0b67679e410a7a9e9c4d677ef3",
+      "sourceFacts": {
+        "title": "View on the Thames with Westminster Bridge",
+        "artist": "Samuel Scott, born in London, England, ca. 1702; active in England; died in Bath, England, 1772",
+        "date": "between 1743 and 1744",
+        "medium": "Oil on canvas",
+        "museum": "Yale Center for British Art"
+      },
+      "status": "APPROVED",
+      "sourceFactChecked": true,
+      "translationReviewed": true,
+      "editorialReviewApproved": true,
+      "reviewMethod": "AI_SOURCE_BOUND",
+      "reviewedBy": "App Factory AI — source-grounded editorial QA",
+      "reviewEvidence": "docs/ARTDRIFT_YALE_SOURCE_RIGHTS_EDITORIAL_20261130.md",
+      "locales": {
+        "it": {
+          "short": "«View on the Thames with Westminster Bridge» è un dipinto conservato presso Yale Center for British Art.",
+          "detail": "L’autore riportato è «Samuel Scott, born in London, England, ca. 1702; active in England; died in Bath, England, 1772»; la datazione registrata è «between 1743 and 1744»."
+        },
+        "en": {
+          "short": "“View on the Thames with Westminster Bridge” is a painting in the collection of Yale Center for British Art.",
+          "detail": "The credited artist is “Samuel Scott, born in London, England, ca. 1702; active in England; died in Bath, England, 1772”; the recorded date is “between 1743 and 1744”."
+        },
+        "fr": {
+          "short": "« View on the Thames with Westminster Bridge » est une peinture conservée par Yale Center for British Art.",
+          "detail": "L’artiste indiqué est « Samuel Scott, born in London, England, ca. 1702; active in England; died in Bath, England, 1772 » ; la datation enregistrée est « between 1743 and 1744 »."
+        },
+        "es": {
+          "short": "«View on the Thames with Westminster Bridge» es una pintura conservada en Yale Center for British Art.",
+          "detail": "El artista acreditado es «Samuel Scott, born in London, England, ca. 1702; active in England; died in Bath, England, 1772»; la fecha registrada es «between 1743 and 1744»."
+        },
+        "de": {
+          "short": "„View on the Thames with Westminster Bridge“ ist ein Gemälde in der Sammlung von Yale Center for British Art.",
+          "detail": "Als Künstler ist „Samuel Scott, born in London, England, ca. 1702; active in England; died in Bath, England, 1772“ angegeben; die Datierung lautet „between 1743 and 1744“."
+        },
+        "pt": {
+          "short": "“View on the Thames with Westminster Bridge” é uma pintura da coleção de Yale Center for British Art.",
+          "detail": "O artista creditado é “Samuel Scott, born in London, England, ca. 1702; active in England; died in Bath, England, 1772”; a datação registada é “between 1743 and 1744”."
+        }
+      }
+    },
+    {
+      "sourceKey": "yale:1042",
+      "sourceFingerprint": "696028a1b7605f489d6b0186155a73679f3b8dcaf6409d43a489dd6c4fcffc57",
+      "sourceFacts": {
+        "title": "Shipping in a Choppy Sea",
+        "artist": "Samuel Scott, born in London, England, ca. 1702; active in England; died in Bath, England, 1772",
+        "date": "1753",
+        "medium": "Oil on canvas",
+        "museum": "Yale Center for British Art"
+      },
+      "status": "APPROVED",
+      "sourceFactChecked": true,
+      "translationReviewed": true,
+      "editorialReviewApproved": true,
+      "reviewMethod": "AI_SOURCE_BOUND",
+      "reviewedBy": "App Factory AI — source-grounded editorial QA",
+      "reviewEvidence": "docs/ARTDRIFT_YALE_SOURCE_RIGHTS_EDITORIAL_20261130.md",
+      "locales": {
+        "it": {
+          "short": "«Shipping in a Choppy Sea» è un dipinto conservato presso Yale Center for British Art.",
+          "detail": "L’autore riportato è «Samuel Scott, born in London, England, ca. 1702; active in England; died in Bath, England, 1772»; la datazione registrata è «1753»."
+        },
+        "en": {
+          "short": "“Shipping in a Choppy Sea” is a painting in the collection of Yale Center for British Art.",
+          "detail": "The credited artist is “Samuel Scott, born in London, England, ca. 1702; active in England; died in Bath, England, 1772”; the recorded date is “1753”."
+        },
+        "fr": {
+          "short": "« Shipping in a Choppy Sea » est une peinture conservée par Yale Center for British Art.",
+          "detail": "L’artiste indiqué est « Samuel Scott, born in London, England, ca. 1702; active in England; died in Bath, England, 1772 » ; la datation enregistrée est « 1753 »."
+        },
+        "es": {
+          "short": "«Shipping in a Choppy Sea» es una pintura conservada en Yale Center for British Art.",
+          "detail": "El artista acreditado es «Samuel Scott, born in London, England, ca. 1702; active in England; died in Bath, England, 1772»; la fecha registrada es «1753»."
+        },
+        "de": {
+          "short": "„Shipping in a Choppy Sea“ ist ein Gemälde in der Sammlung von Yale Center for British Art.",
+          "detail": "Als Künstler ist „Samuel Scott, born in London, England, ca. 1702; active in England; died in Bath, England, 1772“ angegeben; die Datierung lautet „1753“."
+        },
+        "pt": {
+          "short": "“Shipping in a Choppy Sea” é uma pintura da coleção de Yale Center for British Art.",
+          "detail": "O artista creditado é “Samuel Scott, born in London, England, ca. 1702; active in England; died in Bath, England, 1772”; a datação registada é “1753”."
+        }
+      }
+    },
+    {
+      "sourceKey": "yale:1046",
+      "sourceFingerprint": "167bf86875955903b2934e7e6ccc6f8d11ee2e1d07273883200739bca3641a00",
+      "sourceFacts": {
+        "title": "Captain William Locker",
+        "artist": "Dominic Serres, 1722–1793",
+        "date": "1769",
+        "medium": "Oil on canvas",
+        "museum": "Yale Center for British Art"
+      },
+      "status": "APPROVED",
+      "sourceFactChecked": true,
+      "translationReviewed": true,
+      "editorialReviewApproved": true,
+      "reviewMethod": "AI_SOURCE_BOUND",
+      "reviewedBy": "App Factory AI — source-grounded editorial QA",
+      "reviewEvidence": "docs/ARTDRIFT_YALE_SOURCE_RIGHTS_EDITORIAL_20261130.md",
+      "locales": {
+        "it": {
+          "short": "«Captain William Locker» è un dipinto conservato presso Yale Center for British Art.",
+          "detail": "L’autore riportato è «Dominic Serres, 1722–1793»; la datazione registrata è «1769»."
+        },
+        "en": {
+          "short": "“Captain William Locker” is a painting in the collection of Yale Center for British Art.",
+          "detail": "The credited artist is “Dominic Serres, 1722–1793”; the recorded date is “1769”."
+        },
+        "fr": {
+          "short": "« Captain William Locker » est une peinture conservée par Yale Center for British Art.",
+          "detail": "L’artiste indiqué est « Dominic Serres, 1722–1793 » ; la datation enregistrée est « 1769 »."
+        },
+        "es": {
+          "short": "«Captain William Locker» es una pintura conservada en Yale Center for British Art.",
+          "detail": "El artista acreditado es «Dominic Serres, 1722–1793»; la fecha registrada es «1769»."
+        },
+        "de": {
+          "short": "„Captain William Locker“ ist ein Gemälde in der Sammlung von Yale Center for British Art.",
+          "detail": "Als Künstler ist „Dominic Serres, 1722–1793“ angegeben; die Datierung lautet „1769“."
+        },
+        "pt": {
+          "short": "“Captain William Locker” é uma pintura da coleção de Yale Center for British Art.",
+          "detail": "O artista creditado é “Dominic Serres, 1722–1793”; a datação registada é “1769”."
+        }
+      }
+    },
+    {
+      "sourceKey": "yale:1048",
+      "sourceFingerprint": "1e4fb918dc61120323a5d7047b885270b4fad643d5d76e8ee29dddbf87b86370",
+      "sourceFacts": {
+        "title": "A Woman in a Landscape",
+        "artist": "Sir Martin Archer Shee, 1769–1850",
+        "date": "ca. 1840",
+        "medium": "Oil on canvas",
+        "museum": "Yale Center for British Art"
+      },
+      "status": "APPROVED",
+      "sourceFactChecked": true,
+      "translationReviewed": true,
+      "editorialReviewApproved": true,
+      "reviewMethod": "AI_SOURCE_BOUND",
+      "reviewedBy": "App Factory AI — source-grounded editorial QA",
+      "reviewEvidence": "docs/ARTDRIFT_YALE_SOURCE_RIGHTS_EDITORIAL_20261130.md",
+      "locales": {
+        "it": {
+          "short": "«A Woman in a Landscape» è un dipinto conservato presso Yale Center for British Art.",
+          "detail": "L’autore riportato è «Sir Martin Archer Shee, 1769–1850»; la datazione registrata è «ca. 1840»."
+        },
+        "en": {
+          "short": "“A Woman in a Landscape” is a painting in the collection of Yale Center for British Art.",
+          "detail": "The credited artist is “Sir Martin Archer Shee, 1769–1850”; the recorded date is “ca. 1840”."
+        },
+        "fr": {
+          "short": "« A Woman in a Landscape » est une peinture conservée par Yale Center for British Art.",
+          "detail": "L’artiste indiqué est « Sir Martin Archer Shee, 1769–1850 » ; la datation enregistrée est « ca. 1840 »."
+        },
+        "es": {
+          "short": "«A Woman in a Landscape» es una pintura conservada en Yale Center for British Art.",
+          "detail": "El artista acreditado es «Sir Martin Archer Shee, 1769–1850»; la fecha registrada es «ca. 1840»."
+        },
+        "de": {
+          "short": "„A Woman in a Landscape“ ist ein Gemälde in der Sammlung von Yale Center for British Art.",
+          "detail": "Als Künstler ist „Sir Martin Archer Shee, 1769–1850“ angegeben; die Datierung lautet „ca. 1840“."
+        },
+        "pt": {
+          "short": "“A Woman in a Landscape” é uma pintura da coleção de Yale Center for British Art.",
+          "detail": "O artista creditado é “Sir Martin Archer Shee, 1769–1850”; a datação registada é “ca. 1840”."
+        }
+      }
+    },
+    {
+      "sourceKey": "yale:1051",
+      "sourceFingerprint": "0299161424a8086ac9a6332757eccc573ee432b0fe4b43c0bb33e32373d3e772",
+      "sourceFacts": {
+        "title": "The Wandering Sailor",
+        "artist": "Henry Singleton, 1766–1839",
+        "date": "ca. 1798",
+        "medium": "Oil on paper laid on canvas",
+        "museum": "Yale Center for British Art"
+      },
+      "status": "APPROVED",
+      "sourceFactChecked": true,
+      "translationReviewed": true,
+      "editorialReviewApproved": true,
+      "reviewMethod": "AI_SOURCE_BOUND",
+      "reviewedBy": "App Factory AI — source-grounded editorial QA",
+      "reviewEvidence": "docs/ARTDRIFT_YALE_SOURCE_RIGHTS_EDITORIAL_20261130.md",
+      "locales": {
+        "it": {
+          "short": "«The Wandering Sailor» è un dipinto conservato presso Yale Center for British Art.",
+          "detail": "L’autore riportato è «Henry Singleton, 1766–1839»; la datazione registrata è «ca. 1798»."
+        },
+        "en": {
+          "short": "“The Wandering Sailor” is a painting in the collection of Yale Center for British Art.",
+          "detail": "The credited artist is “Henry Singleton, 1766–1839”; the recorded date is “ca. 1798”."
+        },
+        "fr": {
+          "short": "« The Wandering Sailor » est une peinture conservée par Yale Center for British Art.",
+          "detail": "L’artiste indiqué est « Henry Singleton, 1766–1839 » ; la datation enregistrée est « ca. 1798 »."
+        },
+        "es": {
+          "short": "«The Wandering Sailor» es una pintura conservada en Yale Center for British Art.",
+          "detail": "El artista acreditado es «Henry Singleton, 1766–1839»; la fecha registrada es «ca. 1798»."
+        },
+        "de": {
+          "short": "„The Wandering Sailor“ ist ein Gemälde in der Sammlung von Yale Center for British Art.",
+          "detail": "Als Künstler ist „Henry Singleton, 1766–1839“ angegeben; die Datierung lautet „ca. 1798“."
+        },
+        "pt": {
+          "short": "“The Wandering Sailor” é uma pintura da coleção de Yale Center for British Art.",
+          "detail": "O artista creditado é “Henry Singleton, 1766–1839”; a datação registada é “ca. 1798”."
+        }
+      }
+    },
+    {
+      "sourceKey": "yale:1052",
+      "sourceFingerprint": "99959d618c4dd5f7187d99642291cfcc31709c2035e2eb103b7b5b42f14b796b",
+      "sourceFacts": {
+        "title": "The Surrender of the Two Sons of Tipu Sahib, Sultan of Mysore, to Sir David Baird",
+        "artist": "Henry Singleton, 1766–1839",
+        "date": "ca. 1800",
+        "medium": "Oil on canvas",
+        "museum": "Yale Center for British Art"
+      },
+      "status": "APPROVED",
+      "sourceFactChecked": true,
+      "translationReviewed": true,
+      "editorialReviewApproved": true,
+      "reviewMethod": "AI_SOURCE_BOUND",
+      "reviewedBy": "App Factory AI — source-grounded editorial QA",
+      "reviewEvidence": "docs/ARTDRIFT_YALE_SOURCE_RIGHTS_EDITORIAL_20261130.md",
+      "locales": {
+        "it": {
+          "short": "«The Surrender of the Two Sons of Tipu Sahib, Sultan of Mysore, to Sir David Baird» è un dipinto conservato presso Yale Center for British Art.",
+          "detail": "L’autore riportato è «Henry Singleton, 1766–1839»; la datazione registrata è «ca. 1800»."
+        },
+        "en": {
+          "short": "“The Surrender of the Two Sons of Tipu Sahib, Sultan of Mysore, to Sir David Baird” is a painting in the collection of Yale Center for British Art.",
+          "detail": "The credited artist is “Henry Singleton, 1766–1839”; the recorded date is “ca. 1800”."
+        },
+        "fr": {
+          "short": "« The Surrender of the Two Sons of Tipu Sahib, Sultan of Mysore, to Sir David Baird » est une peinture conservée par Yale Center for British Art.",
+          "detail": "L’artiste indiqué est « Henry Singleton, 1766–1839 » ; la datation enregistrée est « ca. 1800 »."
+        },
+        "es": {
+          "short": "«The Surrender of the Two Sons of Tipu Sahib, Sultan of Mysore, to Sir David Baird» es una pintura conservada en Yale Center for British Art.",
+          "detail": "El artista acreditado es «Henry Singleton, 1766–1839»; la fecha registrada es «ca. 1800»."
+        },
+        "de": {
+          "short": "„The Surrender of the Two Sons of Tipu Sahib, Sultan of Mysore, to Sir David Baird“ ist ein Gemälde in der Sammlung von Yale Center for British Art.",
+          "detail": "Als Künstler ist „Henry Singleton, 1766–1839“ angegeben; die Datierung lautet „ca. 1800“."
+        },
+        "pt": {
+          "short": "“The Surrender of the Two Sons of Tipu Sahib, Sultan of Mysore, to Sir David Baird” é uma pintura da coleção de Yale Center for British Art.",
+          "detail": "O artista creditado é “Henry Singleton, 1766–1839”; a datação registada é “ca. 1800”."
+        }
+      }
+    },
+    {
+      "sourceKey": "yale:1053",
+      "sourceFingerprint": "f0982a6c1fb87c4475c00330971ac66f10d8b7942a3ba253726d04525af17db6",
+      "sourceFacts": {
+        "title": "James Thomson (1700-1748)",
+        "artist": "Stephen Slaughter, 1697–1765",
+        "date": "1736",
+        "medium": "Oil on canvas",
+        "museum": "Yale Center for British Art"
+      },
+      "status": "APPROVED",
+      "sourceFactChecked": true,
+      "translationReviewed": true,
+      "editorialReviewApproved": true,
+      "reviewMethod": "AI_SOURCE_BOUND",
+      "reviewedBy": "App Factory AI — source-grounded editorial QA",
+      "reviewEvidence": "docs/ARTDRIFT_YALE_SOURCE_RIGHTS_EDITORIAL_20261130.md",
+      "locales": {
+        "it": {
+          "short": "«James Thomson (1700-1748)» è un dipinto conservato presso Yale Center for British Art.",
+          "detail": "L’autore riportato è «Stephen Slaughter, 1697–1765»; la datazione registrata è «1736»."
+        },
+        "en": {
+          "short": "“James Thomson (1700-1748)” is a painting in the collection of Yale Center for British Art.",
+          "detail": "The credited artist is “Stephen Slaughter, 1697–1765”; the recorded date is “1736”."
+        },
+        "fr": {
+          "short": "« James Thomson (1700-1748) » est une peinture conservée par Yale Center for British Art.",
+          "detail": "L’artiste indiqué est « Stephen Slaughter, 1697–1765 » ; la datation enregistrée est « 1736 »."
+        },
+        "es": {
+          "short": "«James Thomson (1700-1748)» es una pintura conservada en Yale Center for British Art.",
+          "detail": "El artista acreditado es «Stephen Slaughter, 1697–1765»; la fecha registrada es «1736»."
+        },
+        "de": {
+          "short": "„James Thomson (1700-1748)“ ist ein Gemälde in der Sammlung von Yale Center for British Art.",
+          "detail": "Als Künstler ist „Stephen Slaughter, 1697–1765“ angegeben; die Datierung lautet „1736“."
+        },
+        "pt": {
+          "short": "“James Thomson (1700-1748)” é uma pintura da coleção de Yale Center for British Art.",
+          "detail": "O artista creditado é “Stephen Slaughter, 1697–1765”; a datação registada é “1736”."
+        }
+      }
+    },
+    {
+      "sourceKey": "yale:1054",
+      "sourceFingerprint": "a32da3a44f694caac4a7f85a4c03161111d688304efc267858acfc45df1d4bc8",
+      "sourceFacts": {
+        "title": "Windham Quin of Adare, Co. Limerick, Ireland",
+        "artist": "Stephen Slaughter, 1697–1765",
+        "date": "ca. 1745",
+        "medium": "Oil on canvas",
+        "museum": "Yale Center for British Art"
+      },
+      "status": "APPROVED",
+      "sourceFactChecked": true,
+      "translationReviewed": true,
+      "editorialReviewApproved": true,
+      "reviewMethod": "AI_SOURCE_BOUND",
+      "reviewedBy": "App Factory AI — source-grounded editorial QA",
+      "reviewEvidence": "docs/ARTDRIFT_YALE_SOURCE_RIGHTS_EDITORIAL_20261130.md",
+      "locales": {
+        "it": {
+          "short": "«Windham Quin of Adare, Co. Limerick, Ireland» è un dipinto conservato presso Yale Center for British Art.",
+          "detail": "L’autore riportato è «Stephen Slaughter, 1697–1765»; la datazione registrata è «ca. 1745»."
+        },
+        "en": {
+          "short": "“Windham Quin of Adare, Co. Limerick, Ireland” is a painting in the collection of Yale Center for British Art.",
+          "detail": "The credited artist is “Stephen Slaughter, 1697–1765”; the recorded date is “ca. 1745”."
+        },
+        "fr": {
+          "short": "« Windham Quin of Adare, Co. Limerick, Ireland » est une peinture conservée par Yale Center for British Art.",
+          "detail": "L’artiste indiqué est « Stephen Slaughter, 1697–1765 » ; la datation enregistrée est « ca. 1745 »."
+        },
+        "es": {
+          "short": "«Windham Quin of Adare, Co. Limerick, Ireland» es una pintura conservada en Yale Center for British Art.",
+          "detail": "El artista acreditado es «Stephen Slaughter, 1697–1765»; la fecha registrada es «ca. 1745»."
+        },
+        "de": {
+          "short": "„Windham Quin of Adare, Co. Limerick, Ireland“ ist ein Gemälde in der Sammlung von Yale Center for British Art.",
+          "detail": "Als Künstler ist „Stephen Slaughter, 1697–1765“ angegeben; die Datierung lautet „ca. 1745“."
+        },
+        "pt": {
+          "short": "“Windham Quin of Adare, Co. Limerick, Ireland” é uma pintura da coleção de Yale Center for British Art.",
+          "detail": "O artista creditado é “Stephen Slaughter, 1697–1765”; a datação registada é “ca. 1745”."
+        }
+      }
+    },
+    {
+      "sourceKey": "yale:1059",
+      "sourceFingerprint": "469895d576ce09d352e3993cd5fec661bbc4af0cbc7784f0cdc22437410330cd",
+      "sourceFacts": {
+        "title": "A View Near Arundel, Sussex, with Ruins by Water",
+        "artist": "George Smith of Chichester, 1714–1776",
+        "date": "mid-18th century",
+        "medium": "Oil on canvas",
+        "museum": "Yale Center for British Art"
+      },
+      "status": "APPROVED",
+      "sourceFactChecked": true,
+      "translationReviewed": true,
+      "editorialReviewApproved": true,
+      "reviewMethod": "AI_SOURCE_BOUND",
+      "reviewedBy": "App Factory AI — source-grounded editorial QA",
+      "reviewEvidence": "docs/ARTDRIFT_YALE_SOURCE_RIGHTS_EDITORIAL_20261130.md",
+      "locales": {
+        "it": {
+          "short": "«A View Near Arundel, Sussex, with Ruins by Water» è un dipinto conservato presso Yale Center for British Art.",
+          "detail": "L’autore riportato è «George Smith of Chichester, 1714–1776»; la datazione registrata è «mid-18th century»."
+        },
+        "en": {
+          "short": "“A View Near Arundel, Sussex, with Ruins by Water” is a painting in the collection of Yale Center for British Art.",
+          "detail": "The credited artist is “George Smith of Chichester, 1714–1776”; the recorded date is “mid-18th century”."
+        },
+        "fr": {
+          "short": "« A View Near Arundel, Sussex, with Ruins by Water » est une peinture conservée par Yale Center for British Art.",
+          "detail": "L’artiste indiqué est « George Smith of Chichester, 1714–1776 » ; la datation enregistrée est « mid-18th century »."
+        },
+        "es": {
+          "short": "«A View Near Arundel, Sussex, with Ruins by Water» es una pintura conservada en Yale Center for British Art.",
+          "detail": "El artista acreditado es «George Smith of Chichester, 1714–1776»; la fecha registrada es «mid-18th century»."
+        },
+        "de": {
+          "short": "„A View Near Arundel, Sussex, with Ruins by Water“ ist ein Gemälde in der Sammlung von Yale Center for British Art.",
+          "detail": "Als Künstler ist „George Smith of Chichester, 1714–1776“ angegeben; die Datierung lautet „mid-18th century“."
+        },
+        "pt": {
+          "short": "“A View Near Arundel, Sussex, with Ruins by Water” é uma pintura da coleção de Yale Center for British Art.",
+          "detail": "O artista creditado é “George Smith of Chichester, 1714–1776”; a datação registada é “mid-18th century”."
+        }
+      }
+    },
+    {
+      "sourceKey": "yale:1060",
+      "sourceFingerprint": "d5b68562ef74c3a1c681b35e4956a7bc624882b100dec5603fec59daac4b5a37",
+      "sourceFacts": {
+        "title": "A View Supposedly Near Arundel, Sussex, with Figures in a Lane",
+        "artist": "George Smith of Chichester, 1714–1776",
+        "date": "mid-18th century",
+        "medium": "Oil on canvas",
+        "museum": "Yale Center for British Art"
+      },
+      "status": "APPROVED",
+      "sourceFactChecked": true,
+      "translationReviewed": true,
+      "editorialReviewApproved": true,
+      "reviewMethod": "AI_SOURCE_BOUND",
+      "reviewedBy": "App Factory AI — source-grounded editorial QA",
+      "reviewEvidence": "docs/ARTDRIFT_YALE_SOURCE_RIGHTS_EDITORIAL_20261130.md",
+      "locales": {
+        "it": {
+          "short": "«A View Supposedly Near Arundel, Sussex, with Figures in a Lane» è un dipinto conservato presso Yale Center for British Art.",
+          "detail": "L’autore riportato è «George Smith of Chichester, 1714–1776»; la datazione registrata è «mid-18th century»."
+        },
+        "en": {
+          "short": "“A View Supposedly Near Arundel, Sussex, with Figures in a Lane” is a painting in the collection of Yale Center for British Art.",
+          "detail": "The credited artist is “George Smith of Chichester, 1714–1776”; the recorded date is “mid-18th century”."
+        },
+        "fr": {
+          "short": "« A View Supposedly Near Arundel, Sussex, with Figures in a Lane » est une peinture conservée par Yale Center for British Art.",
+          "detail": "L’artiste indiqué est « George Smith of Chichester, 1714–1776 » ; la datation enregistrée est « mid-18th century »."
+        },
+        "es": {
+          "short": "«A View Supposedly Near Arundel, Sussex, with Figures in a Lane» es una pintura conservada en Yale Center for British Art.",
+          "detail": "El artista acreditado es «George Smith of Chichester, 1714–1776»; la fecha registrada es «mid-18th century»."
+        },
+        "de": {
+          "short": "„A View Supposedly Near Arundel, Sussex, with Figures in a Lane“ ist ein Gemälde in der Sammlung von Yale Center for British Art.",
+          "detail": "Als Künstler ist „George Smith of Chichester, 1714–1776“ angegeben; die Datierung lautet „mid-18th century“."
+        },
+        "pt": {
+          "short": "“A View Supposedly Near Arundel, Sussex, with Figures in a Lane” é uma pintura da coleção de Yale Center for British Art.",
+          "detail": "O artista creditado é “George Smith of Chichester, 1714–1776”; a datação registada é “mid-18th century”."
+        }
+      }
+    },
+    {
+      "sourceKey": "yale:1064",
+      "sourceFingerprint": "86608c13a9aa0d98ba9b68f25ad910afec78d38a83847f45069082daac9088df",
+      "sourceFacts": {
+        "title": "A Landscape with Distant Classical Ruins, a Bridge, Figures, and Cattle",
+        "artist": "William Smith, 1707–1764",
+        "date": "1752",
+        "medium": "Oil on canvas",
+        "museum": "Yale Center for British Art"
+      },
+      "status": "APPROVED",
+      "sourceFactChecked": true,
+      "translationReviewed": true,
+      "editorialReviewApproved": true,
+      "reviewMethod": "AI_SOURCE_BOUND",
+      "reviewedBy": "App Factory AI — source-grounded editorial QA",
+      "reviewEvidence": "docs/ARTDRIFT_YALE_SOURCE_RIGHTS_EDITORIAL_20261130.md",
+      "locales": {
+        "it": {
+          "short": "«A Landscape with Distant Classical Ruins, a Bridge, Figures, and Cattle» è un dipinto conservato presso Yale Center for British Art.",
+          "detail": "L’autore riportato è «William Smith, 1707–1764»; la datazione registrata è «1752»."
+        },
+        "en": {
+          "short": "“A Landscape with Distant Classical Ruins, a Bridge, Figures, and Cattle” is a painting in the collection of Yale Center for British Art.",
+          "detail": "The credited artist is “William Smith, 1707–1764”; the recorded date is “1752”."
+        },
+        "fr": {
+          "short": "« A Landscape with Distant Classical Ruins, a Bridge, Figures, and Cattle » est une peinture conservée par Yale Center for British Art.",
+          "detail": "L’artiste indiqué est « William Smith, 1707–1764 » ; la datation enregistrée est « 1752 »."
+        },
+        "es": {
+          "short": "«A Landscape with Distant Classical Ruins, a Bridge, Figures, and Cattle» es una pintura conservada en Yale Center for British Art.",
+          "detail": "El artista acreditado es «William Smith, 1707–1764»; la fecha registrada es «1752»."
+        },
+        "de": {
+          "short": "„A Landscape with Distant Classical Ruins, a Bridge, Figures, and Cattle“ ist ein Gemälde in der Sammlung von Yale Center for British Art.",
+          "detail": "Als Künstler ist „William Smith, 1707–1764“ angegeben; die Datierung lautet „1752“."
+        },
+        "pt": {
+          "short": "“A Landscape with Distant Classical Ruins, a Bridge, Figures, and Cattle” é uma pintura da coleção de Yale Center for British Art.",
+          "detail": "O artista creditado é “William Smith, 1707–1764”; a datação registada é “1752”."
+        }
+      }
+    },
+    {
+      "sourceKey": "yale:1065",
+      "sourceFingerprint": "3bf5b90288ee48776eadeb3c144c78515011481f6e7afcd6f5c4877ef98bfc59",
+      "sourceFacts": {
+        "title": "Lord John Hay and Charles Hay, third Marquis of Tweeddale",
+        "artist": "Gilbert Soest, born in Soest, the Netherlands, ca. 1600; active in England; died in London, England, 1681",
+        "date": "1673",
+        "medium": "Oil on canvas",
+        "museum": "Yale Center for British Art"
+      },
+      "status": "APPROVED",
+      "sourceFactChecked": true,
+      "translationReviewed": true,
+      "editorialReviewApproved": true,
+      "reviewMethod": "AI_SOURCE_BOUND",
+      "reviewedBy": "App Factory AI — source-grounded editorial QA",
+      "reviewEvidence": "docs/ARTDRIFT_YALE_SOURCE_RIGHTS_EDITORIAL_20261130.md",
+      "locales": {
+        "it": {
+          "short": "«Lord John Hay and Charles Hay, third Marquis of Tweeddale» è un dipinto conservato presso Yale Center for British Art.",
+          "detail": "L’autore riportato è «Gilbert Soest, born in Soest, the Netherlands, ca. 1600; active in England; died in London, England, 1681»; la datazione registrata è «1673»."
+        },
+        "en": {
+          "short": "“Lord John Hay and Charles Hay, third Marquis of Tweeddale” is a painting in the collection of Yale Center for British Art.",
+          "detail": "The credited artist is “Gilbert Soest, born in Soest, the Netherlands, ca. 1600; active in England; died in London, England, 1681”; the recorded date is “1673”."
+        },
+        "fr": {
+          "short": "« Lord John Hay and Charles Hay, third Marquis of Tweeddale » est une peinture conservée par Yale Center for British Art.",
+          "detail": "L’artiste indiqué est « Gilbert Soest, born in Soest, the Netherlands, ca. 1600; active in England; died in London, England, 1681 » ; la datation enregistrée est « 1673 »."
+        },
+        "es": {
+          "short": "«Lord John Hay and Charles Hay, third Marquis of Tweeddale» es una pintura conservada en Yale Center for British Art.",
+          "detail": "El artista acreditado es «Gilbert Soest, born in Soest, the Netherlands, ca. 1600; active in England; died in London, England, 1681»; la fecha registrada es «1673»."
+        },
+        "de": {
+          "short": "„Lord John Hay and Charles Hay, third Marquis of Tweeddale“ ist ein Gemälde in der Sammlung von Yale Center for British Art.",
+          "detail": "Als Künstler ist „Gilbert Soest, born in Soest, the Netherlands, ca. 1600; active in England; died in London, England, 1681“ angegeben; die Datierung lautet „1673“."
+        },
+        "pt": {
+          "short": "“Lord John Hay and Charles Hay, third Marquis of Tweeddale” é uma pintura da coleção de Yale Center for British Art.",
+          "detail": "O artista creditado é “Gilbert Soest, born in Soest, the Netherlands, ca. 1600; active in England; died in London, England, 1681”; a datação registada é “1673”."
+        }
+      }
+    },
+    {
+      "sourceKey": "yale:10543",
+      "sourceFingerprint": "b77adb15eee8eeeb080ffa4109b89d2942d16ff296d97dca0ffc9da4fedf97ae",
+      "sourceFacts": {
+        "title": "Mineral Objects",
+        "artist": "Paul Nash, born in London, England, 1889; active in England; died in Bournemouth, England, 1946",
+        "date": "1935",
+        "medium": "Oil on canvas",
+        "museum": "Yale Center for British Art"
+      },
+      "status": "APPROVED",
+      "sourceFactChecked": true,
+      "translationReviewed": true,
+      "editorialReviewApproved": true,
+      "reviewMethod": "AI_SOURCE_BOUND",
+      "reviewedBy": "App Factory AI — source-grounded editorial QA",
+      "reviewEvidence": "docs/ARTDRIFT_YALE_SOURCE_RIGHTS_EDITORIAL_20261130.md",
+      "locales": {
+        "it": {
+          "short": "«Mineral Objects» è un dipinto conservato presso Yale Center for British Art.",
+          "detail": "L’autore riportato è «Paul Nash, born in London, England, 1889; active in England; died in Bournemouth, England, 1946»; la datazione registrata è «1935»."
+        },
+        "en": {
+          "short": "“Mineral Objects” is a painting in the collection of Yale Center for British Art.",
+          "detail": "The credited artist is “Paul Nash, born in London, England, 1889; active in England; died in Bournemouth, England, 1946”; the recorded date is “1935”."
+        },
+        "fr": {
+          "short": "« Mineral Objects » est une peinture conservée par Yale Center for British Art.",
+          "detail": "L’artiste indiqué est « Paul Nash, born in London, England, 1889; active in England; died in Bournemouth, England, 1946 » ; la datation enregistrée est « 1935 »."
+        },
+        "es": {
+          "short": "«Mineral Objects» es una pintura conservada en Yale Center for British Art.",
+          "detail": "El artista acreditado es «Paul Nash, born in London, England, 1889; active in England; died in Bournemouth, England, 1946»; la fecha registrada es «1935»."
+        },
+        "de": {
+          "short": "„Mineral Objects“ ist ein Gemälde in der Sammlung von Yale Center for British Art.",
+          "detail": "Als Künstler ist „Paul Nash, born in London, England, 1889; active in England; died in Bournemouth, England, 1946“ angegeben; die Datierung lautet „1935“."
+        },
+        "pt": {
+          "short": "“Mineral Objects” é uma pintura da coleção de Yale Center for British Art.",
+          "detail": "O artista creditado é “Paul Nash, born in London, England, 1889; active in England; died in Bournemouth, England, 1946”; a datação registada é “1935”."
+        }
+      }
+    },
+    {
+      "sourceKey": "yale:10595",
+      "sourceFingerprint": "489d88172e68856e2e571332eaa8dbfcb8ab0e821001de5c5ab14d2b3ba5b6a9",
+      "sourceFacts": {
+        "title": "Cavern, near Naples",
+        "artist": "Joseph Wright of Derby, born in Derby, England, 1734; active in England and Italy; died in Derby, England, 1797",
+        "date": "1774",
+        "medium": "Oil on canvas",
+        "museum": "Yale Center for British Art"
+      },
+      "status": "APPROVED",
+      "sourceFactChecked": true,
+      "translationReviewed": true,
+      "editorialReviewApproved": true,
+      "reviewMethod": "AI_SOURCE_BOUND",
+      "reviewedBy": "App Factory AI — source-grounded editorial QA",
+      "reviewEvidence": "docs/ARTDRIFT_YALE_SOURCE_RIGHTS_EDITORIAL_20261130.md",
+      "locales": {
+        "it": {
+          "short": "«Cavern, near Naples» è un dipinto conservato presso Yale Center for British Art.",
+          "detail": "L’autore riportato è «Joseph Wright of Derby, born in Derby, England, 1734; active in England and Italy; died in Derby, England, 1797»; la datazione registrata è «1774»."
+        },
+        "en": {
+          "short": "“Cavern, near Naples” is a painting in the collection of Yale Center for British Art.",
+          "detail": "The credited artist is “Joseph Wright of Derby, born in Derby, England, 1734; active in England and Italy; died in Derby, England, 1797”; the recorded date is “1774”."
+        },
+        "fr": {
+          "short": "« Cavern, near Naples » est une peinture conservée par Yale Center for British Art.",
+          "detail": "L’artiste indiqué est « Joseph Wright of Derby, born in Derby, England, 1734; active in England and Italy; died in Derby, England, 1797 » ; la datation enregistrée est « 1774 »."
+        },
+        "es": {
+          "short": "«Cavern, near Naples» es una pintura conservada en Yale Center for British Art.",
+          "detail": "El artista acreditado es «Joseph Wright of Derby, born in Derby, England, 1734; active in England and Italy; died in Derby, England, 1797»; la fecha registrada es «1774»."
+        },
+        "de": {
+          "short": "„Cavern, near Naples“ ist ein Gemälde in der Sammlung von Yale Center for British Art.",
+          "detail": "Als Künstler ist „Joseph Wright of Derby, born in Derby, England, 1734; active in England and Italy; died in Derby, England, 1797“ angegeben; die Datierung lautet „1774“."
+        },
+        "pt": {
+          "short": "“Cavern, near Naples” é uma pintura da coleção de Yale Center for British Art.",
+          "detail": "O artista creditado é “Joseph Wright of Derby, born in Derby, England, 1734; active in England and Italy; died in Derby, England, 1797”; a datação registada é “1774”."
+        }
+      }
+    }
+  ]
+}

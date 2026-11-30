@@ -1,0 +1,745 @@
+{
+  "schema": "artdrift.yale.image_rights.v1",
+  "source_actions_run": 46400098335,
+  "fetched_utc": "2026-11-30T10:38:38.936283+00:00",
+  "provider": "yale",
+  "input_source_paintings": 73,
+  "verified_artworks": 40,
+  "verified_images": 40,
+  "six_locale_texts": 240,
+  "source_rights_gate": "Manifest CC0 AND object Public Domain AND per-canvas No Copyright CC0",
+  "source_biography_and_date": "Museum attribution and LIDO creation date verbatim",
+  "image_rights_external_certification": false,
+  "physical_device_qa": false,
+  "rejected": {
+    "HOLD_NOT_PUBLIC_DOMAIN_IMAGE": 6,
+    "HOLD_SOURCE_IMAGE_ERROR": 26,
+    "HOLD_LIDO_IIIF_TITLE_MISMATCH": 1
+  },
+  "records": [
+    {
+      "source_id": "oai:tms.ycba.yale.edu:1000",
+      "source_title": "The Blue Passion Flower, for Robert John Thornton’s Temple of Flora (London, 1799–1812)",
+      "manifest_url": "https://manifests.collections.yale.edu/v2/ycba/obj/1000",
+      "manifest_sha256": "d97c42bb20463f1ea40b89bda23624c51bde2328087ead39bcff178d51922326",
+      "official_cc0_image": "https://images.collections.yale.edu/iiif/2/ycba:68e9e51e-584b-4da7-85e2-003ae7bf810f/full/!480,480/0/default.jpg",
+      "item_rights": "No Copyright (CC0 1.0)",
+      "width": 393,
+      "height": 480,
+      "jpeg_sha256": "ee4d904e116164e90c3933c094bde0d3cc0e8716f452a3c1e1af5cbc41835262",
+      "webp_sha256": "85d39938e49b732656871068a8c518d64ac80adc24da4e5d066886ae319f69ca",
+      "webp_bytes": 22146,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "source_id": "oai:tms.ycba.yale.edu:1001",
+      "source_title": "An Ornithologist, Possibly John Latham",
+      "manifest_url": "https://manifests.collections.yale.edu/v2/ycba/obj/1001",
+      "manifest_sha256": "65bd49042751c9667029df98e27f4841228aa75b6bf413491b19565305a7e3db",
+      "official_cc0_image": "https://images.collections.yale.edu/iiif/2/ycba:c38dc73d-34d2-4153-aa99-721632c6bf73/full/!480,480/0/default.jpg",
+      "item_rights": "No Copyright (CC0 1.0)",
+      "width": 477,
+      "height": 480,
+      "jpeg_sha256": "2a281ee1415f35446a30937cd21bbd4c35ad633538a14ef3be25c93fc212a403",
+      "webp_sha256": "184777f70d34adeece253cd964f9273bb7d4679ef74d1ba21e0f24618f2ffe97",
+      "webp_bytes": 9620,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "source_id": "oai:tms.ycba.yale.edu:1002",
+      "source_title": "A Wooded Landscape",
+      "manifest_url": "https://manifests.collections.yale.edu/v2/ycba/obj/1002",
+      "manifest_sha256": "88c7405188aab597dfa7089f8bda85963a4fa52e70ffe697a8d894b77b4421de",
+      "official_cc0_image": "https://images.collections.yale.edu/iiif/2/ycba:96ac04c2-214b-4d2d-bb9c-608d02984213/full/!480,480/0/default.jpg",
+      "item_rights": "No Copyright (CC0 1.0)",
+      "width": 362,
+      "height": 480,
+      "jpeg_sha256": "9d46a32bd5cfeb211e65a18f73255e2dc9f2a5cfecc3bde923601c2bab6c7adf",
+      "webp_sha256": "4a75cf6cb3463c7247020cee2fc30015bc66efdc8bddc1af45d2d49c0df66925",
+      "webp_bytes": 25074,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "source_id": "oai:tms.ycba.yale.edu:1003",
+      "source_title": "An Unknown Woman",
+      "manifest_url": "https://manifests.collections.yale.edu/v2/ycba/obj/1003",
+      "manifest_sha256": "2ad074076c0c8cdb5693e54cf265b6c8500a3a8d68b9e0d28f04f6cb210aab6a",
+      "official_cc0_image": "https://images.collections.yale.edu/iiif/2/ycba:49eb291f-afb2-4bc2-b891-fb1c2e929f84/full/!480,480/0/default.jpg",
+      "item_rights": "No Copyright (CC0 1.0)",
+      "width": 480,
+      "height": 382,
+      "jpeg_sha256": "74c9b0c706d9b7825e2852ebc9deff9cd437031838b85c7fa6606818eb35365d",
+      "webp_sha256": "e1a628ab03fe41c0e2393264617c71c46e0c78616be56aec5854b2a56ad0a526",
+      "webp_bytes": 9418,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "source_id": "oai:tms.ycba.yale.edu:1004",
+      "source_title": "Mary Robinson (née Darby)",
+      "manifest_url": "https://manifests.collections.yale.edu/v2/ycba/obj/1004",
+      "manifest_sha256": "17e730e5267cea2ce791617bb6da3f73aba4fb9d74020ab047feebe9f7ff8a38",
+      "official_cc0_image": "https://images.collections.yale.edu/iiif/2/ycba:1204b41f-468e-496a-b3e8-28326055b00d/full/!480,480/0/default.jpg",
+      "item_rights": "No Copyright (CC0 1.0)",
+      "width": 365,
+      "height": 480,
+      "jpeg_sha256": "fde40ed9b14b9a27671fbaa58e8a420efb21849023078143178511bfc5678c8f",
+      "webp_sha256": "048f39e4304c89af1e7268e44ef3a9ab9540b4761ae19a3fb3a7c0f218f6ebd9",
+      "webp_bytes": 11058,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "source_id": "oai:tms.ycba.yale.edu:1005",
+      "source_title": "Charles Carroll of Carrollton",
+      "manifest_url": "https://manifests.collections.yale.edu/v2/ycba/obj/1005",
+      "manifest_sha256": "a9831cd046db1f1ee802e217db94e190ef58499954b85e95ff8bfcf25922e943",
+      "official_cc0_image": "https://images.collections.yale.edu/iiif/2/ycba:acdf05f0-2dff-4b62-8abc-b474f240df19/full/!480,480/0/default.jpg",
+      "item_rights": "No Copyright (CC0 1.0)",
+      "width": 395,
+      "height": 480,
+      "jpeg_sha256": "98f2790ed15540534be93892d9fc9ece35a1fabfb7ba4e0df7fe16b2ba7ed678",
+      "webp_sha256": "649d768e17fad17b42ea643ac579be8c903176b2dcc737653915cbb64c41ab74",
+      "webp_bytes": 5066,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "source_id": "oai:tms.ycba.yale.edu:1006",
+      "source_title": "Sir Jeffery Amherst",
+      "manifest_url": "https://manifests.collections.yale.edu/v2/ycba/obj/1006",
+      "manifest_sha256": "896ad2545891910368561d2101eae0374b30893a0141229f0091ed1b66781775",
+      "official_cc0_image": "https://images.collections.yale.edu/iiif/2/ycba:afb9a978-6929-4503-b31a-c3f4e95984f1/full/!480,480/0/default.jpg",
+      "item_rights": "No Copyright (CC0 1.0)",
+      "width": 395,
+      "height": 480,
+      "jpeg_sha256": "047302c5a6529843f2d0935e47f14c4ec9b2e0baa4495f973314f9fe9d4ecc92",
+      "webp_sha256": "4cf4a0bc32a4744880ac2470715f2acc63760f5ecb1af7ecbf2b6b1f5484fb0c",
+      "webp_bytes": 13488,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "source_id": "oai:tms.ycba.yale.edu:1007",
+      "source_title": "Rehearsal of an opera",
+      "manifest_url": "https://manifests.collections.yale.edu/v2/ycba/obj/1007",
+      "manifest_sha256": "904be8927951090b6a43fc63d8c3b4426317454523fcadb0f4a354ef9d6dfd07",
+      "official_cc0_image": "https://images.collections.yale.edu/iiif/2/ycba:ff37826f-06ab-4280-b0eb-9b8e5a4b4487/full/!480,480/0/default.jpg",
+      "item_rights": "No Copyright (CC0 1.0)",
+      "width": 480,
+      "height": 401,
+      "jpeg_sha256": "a35881315bab3f049b7ba13db464565daf8dfd5b17b5360553ae40e320a5679b",
+      "webp_sha256": "b4559a107e3aec5852cb820e1ca394adec64feecc397f6a4ca43a412eb968855",
+      "webp_bytes": 10832,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "source_id": "oai:tms.ycba.yale.edu:1008",
+      "source_title": "Rehearsal of an opera",
+      "manifest_url": "https://manifests.collections.yale.edu/v2/ycba/obj/1008",
+      "manifest_sha256": "b03716994550aeda0333ea6848dd9659f13589298fa6c9e67a4367bdd14ed8e3",
+      "official_cc0_image": "https://images.collections.yale.edu/iiif/2/ycba:e101d201-233e-45bf-8ea6-f558b8c6fc6c/full/!480,480/0/default.jpg",
+      "item_rights": "No Copyright (CC0 1.0)",
+      "width": 480,
+      "height": 382,
+      "jpeg_sha256": "2bc97e72488809b8546cb86a1067d0a8efb827891eab87c56ff19db3bcd1f71a",
+      "webp_sha256": "380a7e468e341b5363fd30758a15481b20c743430a4ff21bf7cbf2e2b24979f5",
+      "webp_bytes": 10342,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "source_id": "oai:tms.ycba.yale.edu:1009",
+      "source_title": "A Scene from 'The Maid of the Mill'",
+      "manifest_url": "https://manifests.collections.yale.edu/v2/ycba/obj/1009",
+      "manifest_sha256": "2b3102c629e8165324a8b94bf067256576c6a37ee6a1c3780f9d95fd02e7eccd",
+      "official_cc0_image": "https://images.collections.yale.edu/iiif/2/ycba:796bc6b2-d71c-4130-b3fb-9adb81a31de3/full/!480,480/0/default.jpg",
+      "item_rights": "No Copyright (CC0 1.0)",
+      "width": 480,
+      "height": 352,
+      "jpeg_sha256": "447433d6e587dfffb557cd929ec85a72cb515afbab410072e1f2865e814159e7",
+      "webp_sha256": "b794808b907e2ae38e6f17015aa66c579b3ca8305b79fe15b84007a2522d90a4",
+      "webp_bytes": 11642,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "source_id": "oai:tms.ycba.yale.edu:101",
+      "source_title": "A Couple, Traditionally Identified as Mr. and Mrs. Hill",
+      "manifest_url": "https://manifests.collections.yale.edu/v2/ycba/obj/101",
+      "manifest_sha256": "4ad2e88a83cb9415b15d6a28af8f0eb971eabff07e03b6a7c12736c7e906ac49",
+      "official_cc0_image": "https://images.collections.yale.edu/iiif/2/ycba:9b063f04-258a-4918-8df8-a6d573443088/full/!480,480/0/default.jpg",
+      "item_rights": "No Copyright (CC0 1.0)",
+      "width": 397,
+      "height": 480,
+      "jpeg_sha256": "570d3fb07c74b8b5d2539493a40d3588151b1ce9b617c9f9e1ea0439ca12dcdb",
+      "webp_sha256": "9767bc90b2c6e1af049d5541ececb81efe481782897c0653183bf6f8bf77f9c8",
+      "webp_bytes": 9064,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "source_id": "oai:tms.ycba.yale.edu:1010",
+      "source_title": "Corfe Castle, Dorset",
+      "manifest_url": "https://manifests.collections.yale.edu/v2/ycba/obj/1010",
+      "manifest_sha256": "6357829b04ea5b43499dbc77c696cf4a0f1c14bad35f05e2d2efdbe82429d57c",
+      "official_cc0_image": "https://images.collections.yale.edu/iiif/2/ycba:7b947bd4-8e7c-40fd-a520-74ed88042599/full/!480,480/0/default.jpg",
+      "item_rights": "No Copyright (CC0 1.0)",
+      "width": 480,
+      "height": 352,
+      "jpeg_sha256": "5e0b17bb9a2e96e5dfd327b48d03dbe5e6348d40a945eb98b92dd8cfb986e933",
+      "webp_sha256": "fc9bcf1646b702e044d73fe4ed96697e6a7f63050df9ece5033370b871c2fe5b",
+      "webp_bytes": 8844,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "source_id": "oai:tms.ycba.yale.edu:1011",
+      "source_title": "The Colosseum",
+      "manifest_url": "https://manifests.collections.yale.edu/v2/ycba/obj/1011",
+      "manifest_sha256": "9d8bd1dbf59ea463cad203efd33668a00f1214832f1277d08150048a5e73bb9e",
+      "official_cc0_image": "https://images.collections.yale.edu/iiif/2/ycba:7d2e55f7-0528-47be-8f6c-575ea33abb72/full/!480,480/0/default.jpg",
+      "item_rights": "No Copyright (CC0 1.0)",
+      "width": 480,
+      "height": 358,
+      "jpeg_sha256": "8ece20fb92a765a9253562ff68f65197769059db093db4ad15fee1385d96ec0b",
+      "webp_sha256": "173b9ec3b9546db15d536c2599fec9a220fa546fd9cc829c623d8ec9b1cbcc51",
+      "webp_bytes": 12290,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "source_id": "oai:tms.ycba.yale.edu:1012",
+      "source_title": "Castel Sant'Angelo, Rome",
+      "manifest_url": "https://manifests.collections.yale.edu/v2/ycba/obj/1012",
+      "manifest_sha256": "4562d58636a3b4d1a7634754490a5711157271b425f660eb8e3a431bac1056f6",
+      "official_cc0_image": "https://images.collections.yale.edu/iiif/2/ycba:fd470c3e-ead0-4878-ac97-d63295753f82/full/!480,480/0/default.jpg",
+      "item_rights": "No Copyright (CC0 1.0)",
+      "width": 480,
+      "height": 355,
+      "jpeg_sha256": "3abbd93b2a5f0ad1c34b17dd61b8300b8912348931e91e4096b57f4368546cb6",
+      "webp_sha256": "93821c2218ba274ac047e8434e3fa9f99c1263dc19a75945bd7da167bf8567b9",
+      "webp_bytes": 8650,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "source_id": "oai:tms.ycba.yale.edu:1013",
+      "source_title": "Portrait of the Artist",
+      "manifest_url": "https://manifests.collections.yale.edu/v2/ycba/obj/1013",
+      "manifest_sha256": "5f2082b9cabeaab2b8d3174e73d2a2425650b38043efa6682deabe7118debd72",
+      "official_cc0_image": "https://images.collections.yale.edu/iiif/2/ycba:dbfb1d4c-3849-421d-a36f-b05484db59e9/full/!480,480/0/default.jpg",
+      "item_rights": "No Copyright (CC0 1.0)",
+      "width": 414,
+      "height": 480,
+      "jpeg_sha256": "227d1ea4ecd98409b7bd9953d48b39b411e12aae09aea2a891d40d3c1f80d96c",
+      "webp_sha256": "d72182e1302ef1373c5963d2f575ff37e5b9d2a274d89db6a04b48bef54d0874",
+      "webp_bytes": 11276,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "source_id": "oai:tms.ycba.yale.edu:1014",
+      "source_title": "Francis, second Earl of Godolphin",
+      "manifest_url": "https://manifests.collections.yale.edu/v2/ycba/obj/1014",
+      "manifest_sha256": "2dc382ab41fb2c264e38e63adbea7265f92c65faf137c2ac154ef4f45de52201",
+      "official_cc0_image": "https://images.collections.yale.edu/iiif/2/ycba:2430bfab-f138-4765-8642-d0227bd36d32/full/!480,480/0/default.jpg",
+      "item_rights": "No Copyright (CC0 1.0)",
+      "width": 381,
+      "height": 480,
+      "jpeg_sha256": "1ebd1149e361bf9cf17b57714ee41dff5332d1c84d1f67d59a4887f8204b7b3a",
+      "webp_sha256": "299312eaf69d5fe5b7d2925f7cffe06339113b90879f90514d4c269f9f460d8d",
+      "webp_bytes": 7022,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "source_id": "oai:tms.ycba.yale.edu:1015",
+      "source_title": "Nathaniel Seymour",
+      "manifest_url": "https://manifests.collections.yale.edu/v2/ycba/obj/1015",
+      "manifest_sha256": "9bea65e050c0b4b52dfb41cab5f885e90f75de1bb373d8aa21fe21c7fa82184a",
+      "official_cc0_image": "https://images.collections.yale.edu/iiif/2/ycba:235aec7d-0153-4bb6-bec3-1d1dd9d0c665/full/!480,480/0/default.jpg",
+      "item_rights": "No Copyright (CC0 1.0)",
+      "width": 396,
+      "height": 480,
+      "jpeg_sha256": "8d7fdfbf3ae173c8e712af0b2c5e1d010775ef9afbbb8eb75ca70e13ed121eaa",
+      "webp_sha256": "e81d8aeb78732a843385b4486b0bca3dc48644493955e160929113195c793878",
+      "webp_bytes": 8724,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "id": "oai:tms.ycba.yale.edu:1016",
+      "status": "HOLD_LIDO_IIIF_TITLE_MISMATCH"
+    },
+    {
+      "id": "oai:tms.ycba.yale.edu:1017",
+      "status": "HOLD_SOURCE_IMAGE_ERROR",
+      "error": "ValueError: Unsuitable image dimensions"
+    },
+    {
+      "id": "oai:tms.ycba.yale.edu:1018",
+      "status": "HOLD_SOURCE_IMAGE_ERROR",
+      "error": "ValueError: Unsuitable image dimensions"
+    },
+    {
+      "id": "oai:tms.ycba.yale.edu:1019",
+      "status": "HOLD_SOURCE_IMAGE_ERROR",
+      "error": "ValueError: Unsuitable image dimensions"
+    },
+    {
+      "id": "oai:tms.ycba.yale.edu:102",
+      "status": "HOLD_SOURCE_IMAGE_ERROR",
+      "error": "ValueError: Unsuitable image dimensions"
+    },
+    {
+      "id": "oai:tms.ycba.yale.edu:1020",
+      "status": "HOLD_SOURCE_IMAGE_ERROR",
+      "error": "ValueError: Unsuitable image dimensions"
+    },
+    {
+      "source_id": "oai:tms.ycba.yale.edu:1021",
+      "source_title": "'The Triumph of Mercy,' from Collins' 'Ode To Mercy'",
+      "manifest_url": "https://manifests.collections.yale.edu/v2/ycba/obj/1021",
+      "manifest_sha256": "090ba5d0606c5dc123065bafb8c25088b4e34e0d3333bc61ba7766e90c4400ab",
+      "official_cc0_image": "https://images.collections.yale.edu/iiif/2/ycba:5331cf72-115b-463a-8064-1822c6e1cffb/full/!480,480/0/default.jpg",
+      "item_rights": "No Copyright (CC0 1.0)",
+      "width": 399,
+      "height": 480,
+      "jpeg_sha256": "43c90ca3e58600c510041541c6fb76b38ecc453de3727fb11822e5c4f2cbe481",
+      "webp_sha256": "70239db6178cb38abb5adf98b85d4cc56aebd93ed8d1ff53c24339a0cd5d1e1b",
+      "webp_bytes": 12796,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "source_id": "oai:tms.ycba.yale.edu:1024",
+      "source_title": "St. Augustine's Gate, Canterbury",
+      "manifest_url": "https://manifests.collections.yale.edu/v2/ycba/obj/1024",
+      "manifest_sha256": "bbe3a82a2c60a3ca05755b659025c008fd246d5d77e21bde225e1a50a5bbe50a",
+      "official_cc0_image": "https://images.collections.yale.edu/iiif/2/ycba:6cbb3221-224a-49b1-a0c5-2106aae11122/full/!480,480/0/default.jpg",
+      "item_rights": "No Copyright (CC0 1.0)",
+      "width": 480,
+      "height": 377,
+      "jpeg_sha256": "b6db1067c643e65f8a728e57411bf7c430cba9cc9fecd510922ba982adc98c7d",
+      "webp_sha256": "2bdd5724f9a216bf68a8bf7b3c462ce89308fb713fa9c74b526bf67c1a6de579",
+      "webp_bytes": 12578,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "source_id": "oai:tms.ycba.yale.edu:1025",
+      "source_title": "St. Mary's Abbey, York",
+      "manifest_url": "https://manifests.collections.yale.edu/v2/ycba/obj/1025",
+      "manifest_sha256": "3f8d6432ed07aa6ebe545010026267f5972a1a0f464d5dec91b1ae102b6ae6e7",
+      "official_cc0_image": "https://images.collections.yale.edu/iiif/2/ycba:1fcd231f-9c14-48c9-b2f3-1a0897a33dae/full/!480,480/0/default.jpg",
+      "item_rights": "No Copyright (CC0 1.0)",
+      "width": 480,
+      "height": 375,
+      "jpeg_sha256": "97c33868f4531521d957542ac4789decd8fbb7e5827718901d899685ac633157",
+      "webp_sha256": "de600b1b0e872f34cf2879871057097c10674b0928ed3dfe351a608f22588095",
+      "webp_bytes": 12306,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "source_id": "oai:tms.ycba.yale.edu:1026",
+      "source_title": "Mary and Joseph Outside the Inn",
+      "manifest_url": "https://manifests.collections.yale.edu/v2/ycba/obj/1026",
+      "manifest_sha256": "e1b931f3d535cf4a4388e269c7435259c2220da2fcd6666a4a027941e7315b1a",
+      "official_cc0_image": "https://images.collections.yale.edu/iiif/2/ycba:2b521a88-fc92-4532-b4d8-c844299ede39/full/!480,480/0/default.jpg",
+      "item_rights": "No Copyright (CC0 1.0)",
+      "width": 480,
+      "height": 388,
+      "jpeg_sha256": "d1cc26bdc0640731945fdd684cb57dae8efe52d2be1db90f9ad4bece5970cf87",
+      "webp_sha256": "a761f2b5bdd676d0de5d6b400cb549b0d5acb17be88d85bc269274a7fc22e12b",
+      "webp_bytes": 22318,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "source_id": "oai:tms.ycba.yale.edu:1027",
+      "source_title": "'The Vicar of Wakefield,' Vol. II, Chap. III: The Return of Olivia",
+      "manifest_url": "https://manifests.collections.yale.edu/v2/ycba/obj/1027",
+      "manifest_sha256": "85bb7034692f0596e508c6d80eeff3ae2b584bb2361e668cd117ca80c4bbe528",
+      "official_cc0_image": "https://images.collections.yale.edu/iiif/2/ycba:3f196e62-f073-45a0-b43c-b2b3c659fddb/full/!480,480/0/default.jpg",
+      "item_rights": "No Copyright (CC0 1.0)",
+      "width": 480,
+      "height": 385,
+      "jpeg_sha256": "458c6eb7548dfe1df3914922a16da8a8aa49939ac084585ec142d74f6876fdce",
+      "webp_sha256": "cae2a5b922b2f33a136d04083b2d7c8203431aec876e99e167393a0a4de94ff9",
+      "webp_bytes": 13814,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "source_id": "oai:tms.ycba.yale.edu:1028",
+      "source_title": "'The Vicar of Wakefield,' Vol. I, Chap. VIII: Dining in the Hayfields' (Surprised by Mr. Thornhill's Chaplain)",
+      "manifest_url": "https://manifests.collections.yale.edu/v2/ycba/obj/1028",
+      "manifest_sha256": "155eb088ce4cf97b7ed48c2b3f905d46291beaf9f7b2cd72d38e14cd876eadc0",
+      "official_cc0_image": "https://images.collections.yale.edu/iiif/2/ycba:3177c96b-d31a-42db-93dd-dbbea5c4f954/full/!480,480/0/default.jpg",
+      "item_rights": "No Copyright (CC0 1.0)",
+      "width": 480,
+      "height": 389,
+      "jpeg_sha256": "d37c5b10d1df711b6a036f89eb528f929f2f4fb2c12996befe687f20bc4d0e61",
+      "webp_sha256": "5fbbc8ebbd9c299c2f23864ea705289b1a8f2826859f7a1358024cedd491f763",
+      "webp_bytes": 19914,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "id": "oai:tms.ycba.yale.edu:1029",
+      "status": "HOLD_SOURCE_IMAGE_ERROR",
+      "error": "ValueError: Unsuitable image dimensions"
+    },
+    {
+      "id": "oai:tms.ycba.yale.edu:1030",
+      "status": "HOLD_SOURCE_IMAGE_ERROR",
+      "error": "ValueError: Unsuitable image dimensions"
+    },
+    {
+      "id": "oai:tms.ycba.yale.edu:1031",
+      "status": "HOLD_SOURCE_IMAGE_ERROR",
+      "error": "ValueError: Unsuitable image dimensions"
+    },
+    {
+      "source_id": "oai:tms.ycba.yale.edu:1032",
+      "source_title": "Landscape with a Lake",
+      "manifest_url": "https://manifests.collections.yale.edu/v2/ycba/obj/1032",
+      "manifest_sha256": "6f3e2c306c9b42751202632efe09938355857f0e8ce38824d58afa286fe518a3",
+      "official_cc0_image": "https://images.collections.yale.edu/iiif/2/ycba:e6f01b4f-1a60-4222-b677-8da0f6ed948d/full/!480,480/0/default.jpg",
+      "item_rights": "No Copyright (CC0 1.0)",
+      "width": 480,
+      "height": 376,
+      "jpeg_sha256": "437185ae327dde3701d5362c163c0a673c78efbde3dd7f6ce271d754cf25c1f8",
+      "webp_sha256": "d49bb69406d5040d0b494ce799c3e569143d99ae6105dca2133c8fc0f4c45563",
+      "webp_bytes": 18358,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "source_id": "oai:tms.ycba.yale.edu:1033",
+      "source_title": "Landscape with a Castle",
+      "manifest_url": "https://manifests.collections.yale.edu/v2/ycba/obj/1033",
+      "manifest_sha256": "eacc0c76bf67fed83c0067766f6b698c8e9754cc7d2e0d6a766cee4514fb1137",
+      "official_cc0_image": "https://images.collections.yale.edu/iiif/2/ycba:09b3e4ff-f933-4398-a8e2-6271721d8783/full/!480,480/0/default.jpg",
+      "item_rights": "No Copyright (CC0 1.0)",
+      "width": 480,
+      "height": 371,
+      "jpeg_sha256": "36bfd20e66b4bad8ee64f4f11294015424592c96be923e2e848a15a6f8bcd817",
+      "webp_sha256": "fd6c1038c6f9cf346bc60579babd2351671f00fe5cad46eb56c4ba3308eb2a29",
+      "webp_bytes": 15108,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "source_id": "oai:tms.ycba.yale.edu:1034",
+      "source_title": "Lord Bulkeley and his Harriers, his Huntsman John Wells and Whipper-In R. Jennings",
+      "manifest_url": "https://manifests.collections.yale.edu/v2/ycba/obj/1034",
+      "manifest_sha256": "746ce0124d478c85a9fe53acad2c7fe593180c5e1ada293333136897ad34b33d",
+      "official_cc0_image": "https://images.collections.yale.edu/iiif/2/ycba:fef3e579-7d0c-417c-991f-f3298152f6ec/full/!480,480/0/default.jpg",
+      "item_rights": "No Copyright (CC0 1.0)",
+      "width": 480,
+      "height": 350,
+      "jpeg_sha256": "1e25d9d89bb3e1b274cf911890a4451000edc1b43f4cf843a2ac45c7b9fab636",
+      "webp_sha256": "71a944c7322d03f6d8e52f436e4911aee63df9d7f1c4a08773642258e4410e65",
+      "webp_bytes": 9600,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "id": "oai:tms.ycba.yale.edu:1035",
+      "status": "HOLD_SOURCE_IMAGE_ERROR",
+      "error": "ValueError: Unsuitable image dimensions"
+    },
+    {
+      "id": "oai:tms.ycba.yale.edu:1036",
+      "status": "HOLD_SOURCE_IMAGE_ERROR",
+      "error": "ValueError: Unsuitable image dimensions"
+    },
+    {
+      "id": "oai:tms.ycba.yale.edu:1037",
+      "status": "HOLD_SOURCE_IMAGE_ERROR",
+      "error": "ValueError: Unsuitable image dimensions"
+    },
+    {
+      "id": "oai:tms.ycba.yale.edu:1038",
+      "status": "HOLD_SOURCE_IMAGE_ERROR",
+      "error": "ValueError: Unsuitable image dimensions"
+    },
+    {
+      "id": "oai:tms.ycba.yale.edu:10382",
+      "status": "HOLD_NOT_PUBLIC_DOMAIN_IMAGE",
+      "object_rights": "© Estate of the Artist"
+    },
+    {
+      "source_id": "oai:tms.ycba.yale.edu:1039",
+      "source_title": "View on the Thames with Westminster Bridge",
+      "manifest_url": "https://manifests.collections.yale.edu/v2/ycba/obj/1039",
+      "manifest_sha256": "8a04e9402b1ec2e2fbd52a246b54da124d86774d8c3b90a35d15d4fda70af7fd",
+      "official_cc0_image": "https://images.collections.yale.edu/iiif/2/ycba:bdaf099b-037f-4a47-86ed-62fb80eb94e3/full/!480,480/0/default.jpg",
+      "item_rights": "No Copyright (CC0 1.0)",
+      "width": 480,
+      "height": 387,
+      "jpeg_sha256": "f48ff12a751b3e48491966ed7fcb56da9ec93c31c5f53b6f7390661a32bbbb9d",
+      "webp_sha256": "346845b9cdd42ebf0fc136d285a5f05826ca2ba3e66eaeb81bf5315722a02b43",
+      "webp_bytes": 10352,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "id": "oai:tms.ycba.yale.edu:1040",
+      "status": "HOLD_SOURCE_IMAGE_ERROR",
+      "error": "ValueError: Unsuitable image dimensions"
+    },
+    {
+      "id": "oai:tms.ycba.yale.edu:1041",
+      "status": "HOLD_SOURCE_IMAGE_ERROR",
+      "error": "ValueError: Unsuitable image dimensions"
+    },
+    {
+      "source_id": "oai:tms.ycba.yale.edu:1042",
+      "source_title": "Shipping in a Choppy Sea",
+      "manifest_url": "https://manifests.collections.yale.edu/v2/ycba/obj/1042",
+      "manifest_sha256": "48ea68b14ca27ba77d9125ee323a4a30d1351d4cd3b2150edf80efd6d9c5195f",
+      "official_cc0_image": "https://images.collections.yale.edu/iiif/2/ycba:093bd895-8310-48d3-836b-73fcc40ae2f8/full/!480,480/0/default.jpg",
+      "item_rights": "No Copyright (CC0 1.0)",
+      "width": 394,
+      "height": 480,
+      "jpeg_sha256": "cd5399f4cbb2d59a2c139816b754c002b270d34a56dd67424e28163e60fdcc13",
+      "webp_sha256": "b6a79eca90f8eeb28cd20f660143e667ea62de8214e67149e0b52329c026769b",
+      "webp_bytes": 9426,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "id": "oai:tms.ycba.yale.edu:1043",
+      "status": "HOLD_SOURCE_IMAGE_ERROR",
+      "error": "ValueError: Unsuitable image dimensions"
+    },
+    {
+      "id": "oai:tms.ycba.yale.edu:1044",
+      "status": "HOLD_SOURCE_IMAGE_ERROR",
+      "error": "ValueError: Unsuitable image dimensions"
+    },
+    {
+      "id": "oai:tms.ycba.yale.edu:1045",
+      "status": "HOLD_SOURCE_IMAGE_ERROR",
+      "error": "ValueError: Unsuitable image dimensions"
+    },
+    {
+      "source_id": "oai:tms.ycba.yale.edu:1046",
+      "source_title": "Captain William Locker",
+      "manifest_url": "https://manifests.collections.yale.edu/v2/ycba/obj/1046",
+      "manifest_sha256": "9630988cdbd89f5476b9fa225bff178300ab12cab5b6516114114d25206c875c",
+      "official_cc0_image": "https://images.collections.yale.edu/iiif/2/ycba:7c7f51a4-0d2e-4033-a959-7a21ea90d563/full/!480,480/0/default.jpg",
+      "item_rights": "No Copyright (CC0 1.0)",
+      "width": 399,
+      "height": 480,
+      "jpeg_sha256": "0f6e0c3eb955f232fada7367ae0714accde5a5ef3f9a7d40aa871ff7e86c1cf9",
+      "webp_sha256": "fd613db91a2b24b14acf2a25199e703381056712ef29f88e5004c1290497d5f4",
+      "webp_bytes": 10582,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "id": "oai:tms.ycba.yale.edu:1047",
+      "status": "HOLD_SOURCE_IMAGE_ERROR",
+      "error": "ValueError: Unsuitable image dimensions"
+    },
+    {
+      "source_id": "oai:tms.ycba.yale.edu:1048",
+      "source_title": "A Woman in a Landscape",
+      "manifest_url": "https://manifests.collections.yale.edu/v2/ycba/obj/1048",
+      "manifest_sha256": "592469c7da5a7046e1688598e0a0f38caf965df57f160fe0bf979a569cac2892",
+      "official_cc0_image": "https://images.collections.yale.edu/iiif/2/ycba:bfd89edd-8933-400b-b654-cf5258c57339/full/!480,480/0/default.jpg",
+      "item_rights": "No Copyright (CC0 1.0)",
+      "width": 364,
+      "height": 480,
+      "jpeg_sha256": "1bcd5abd1db7cd76e18308f1a2e587fac91f6593fb6166c9de249a394dfc8cb8",
+      "webp_sha256": "29774ddd4284873ebe99cab34c48d8fc5063ca87a04a075d4e4aff3ee6313239",
+      "webp_bytes": 11404,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "id": "oai:tms.ycba.yale.edu:1049",
+      "status": "HOLD_NOT_PUBLIC_DOMAIN_IMAGE",
+      "object_rights": "Copyright Undetermined"
+    },
+    {
+      "id": "oai:tms.ycba.yale.edu:105",
+      "status": "HOLD_NOT_PUBLIC_DOMAIN_IMAGE",
+      "object_rights": "© Estate of the Artist"
+    },
+    {
+      "id": "oai:tms.ycba.yale.edu:1050",
+      "status": "HOLD_NOT_PUBLIC_DOMAIN_IMAGE",
+      "object_rights": "Copyright Undetermined"
+    },
+    {
+      "source_id": "oai:tms.ycba.yale.edu:1051",
+      "source_title": "The Wandering Sailor",
+      "manifest_url": "https://manifests.collections.yale.edu/v2/ycba/obj/1051",
+      "manifest_sha256": "1a7cb32b589382deec329f1acfc61f1d070d8a712a634ddeb8170b3623bddfa1",
+      "official_cc0_image": "https://images.collections.yale.edu/iiif/2/ycba:f36b5d63-839d-415d-a955-2a901fa8faaa/full/!480,480/0/default.jpg",
+      "item_rights": "No Copyright (CC0 1.0)",
+      "width": 404,
+      "height": 480,
+      "jpeg_sha256": "8e6d5d3705d8f467bbe53db36a9191837fc51f4ddb850c24b14fee3f04431226",
+      "webp_sha256": "ac89f92b9d15552ef0a729f6c6e1900069d5f203668322abb955d98882bb6c1c",
+      "webp_bytes": 13756,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "source_id": "oai:tms.ycba.yale.edu:1052",
+      "source_title": "The Surrender of the Two Sons of Tipu Sahib, Sultan of Mysore, to Sir David Baird",
+      "manifest_url": "https://manifests.collections.yale.edu/v2/ycba/obj/1052",
+      "manifest_sha256": "954db1bac958c95cb0c927ead81459eb6189833a4769d9eddf66759509515f19",
+      "official_cc0_image": "https://images.collections.yale.edu/iiif/2/ycba:461497a6-9101-4465-9280-23aaf53d7488/full/!480,480/0/default.jpg",
+      "item_rights": "No Copyright (CC0 1.0)",
+      "width": 480,
+      "height": 387,
+      "jpeg_sha256": "b99c703cb2900f72ebdbf8a6022906090364fe1d3ef90bc1084ed44bef8f3ff6",
+      "webp_sha256": "d675bb8888194973bf49cced91f7466fc6ab1f5a6f14431796ff0dd88ee44c6a",
+      "webp_bytes": 15568,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "source_id": "oai:tms.ycba.yale.edu:1053",
+      "source_title": "James Thomson (1700-1748)",
+      "manifest_url": "https://manifests.collections.yale.edu/v2/ycba/obj/1053",
+      "manifest_sha256": "8cc0c6c65f8b6515a784dc7193f12a89a7fa1dd2c12bf63ac133228af65cec5a",
+      "official_cc0_image": "https://images.collections.yale.edu/iiif/2/ycba:927dd249-c66c-4615-a146-ae5e6276f6a9/full/!480,480/0/default.jpg",
+      "item_rights": "No Copyright (CC0 1.0)",
+      "width": 402,
+      "height": 480,
+      "jpeg_sha256": "a2478e1c1f6b3dd18fb153b134fe9e4694fa38ecb44ec1f5935b31dc4533523a",
+      "webp_sha256": "7c6802b7533c2c9de1655fd1121555a27756fb00bf69d2511648b082594a1bbc",
+      "webp_bytes": 6364,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "source_id": "oai:tms.ycba.yale.edu:1054",
+      "source_title": "Windham Quin of Adare, Co. Limerick, Ireland",
+      "manifest_url": "https://manifests.collections.yale.edu/v2/ycba/obj/1054",
+      "manifest_sha256": "549078837f00809e9488cc7215c2b26c6938e81e5151f22cf64621f6a73b97c0",
+      "official_cc0_image": "https://images.collections.yale.edu/iiif/2/ycba:905cf5dc-fbee-4ebd-b84d-06b04de50fab/full/!480,480/0/default.jpg",
+      "item_rights": "No Copyright (CC0 1.0)",
+      "width": 480,
+      "height": 381,
+      "jpeg_sha256": "9563bf80d86113e5e95641b86c02130303bd7cd7f36255aa252024d66a4435c0",
+      "webp_sha256": "862373aad35891ba1c19dbf3275b98bba047f54ca9185836c12b90334ff290ea",
+      "webp_bytes": 13446,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "source_id": "oai:tms.ycba.yale.edu:10543",
+      "source_title": "Mineral Objects",
+      "manifest_url": "https://manifests.collections.yale.edu/v2/ycba/obj/10543",
+      "manifest_sha256": "40c80dbb9a66e56ce549a4e11a477e438c6b4a7e69d0bb7249dbd3524d70f604",
+      "official_cc0_image": "https://images.collections.yale.edu/iiif/2/ycba:b8c80d39-c0df-4563-b227-42933c32dc62/full/!480,480/0/default.jpg",
+      "item_rights": "No Copyright (CC0 1.0)",
+      "width": 480,
+      "height": 395,
+      "jpeg_sha256": "7fe3b78934b6dfa080739c9942f67cbd6a558b6a7871a244e53cb0d9c70cf91a",
+      "webp_sha256": "f58045740ba37f5b84220ed301a7ea78d7072c8997e73c34d228b53e6f5013e3",
+      "webp_bytes": 11818,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "id": "oai:tms.ycba.yale.edu:1055",
+      "status": "HOLD_SOURCE_IMAGE_ERROR",
+      "error": "ValueError: Unsuitable image dimensions"
+    },
+    {
+      "id": "oai:tms.ycba.yale.edu:1056",
+      "status": "HOLD_SOURCE_IMAGE_ERROR",
+      "error": "ValueError: Unsuitable image dimensions"
+    },
+    {
+      "id": "oai:tms.ycba.yale.edu:1057",
+      "status": "HOLD_SOURCE_IMAGE_ERROR",
+      "error": "ValueError: Unsuitable image dimensions"
+    },
+    {
+      "id": "oai:tms.ycba.yale.edu:1058",
+      "status": "HOLD_SOURCE_IMAGE_ERROR",
+      "error": "ValueError: Unsuitable image dimensions"
+    },
+    {
+      "source_id": "oai:tms.ycba.yale.edu:1059",
+      "source_title": "A View Near Arundel, Sussex, with Ruins by Water",
+      "manifest_url": "https://manifests.collections.yale.edu/v2/ycba/obj/1059",
+      "manifest_sha256": "fec604a1a64035e816fa08f4527da2e6a9ef990a0d793562f9d39ad77a052200",
+      "official_cc0_image": "https://images.collections.yale.edu/iiif/2/ycba:a3327cf8-d8ac-4c00-b192-797354225a71/full/!480,480/0/default.jpg",
+      "item_rights": "No Copyright (CC0 1.0)",
+      "width": 480,
+      "height": 386,
+      "jpeg_sha256": "623483b414525f4e029f999aabfbba099464b03744068e52775ca31704fc8599",
+      "webp_sha256": "e81621f2aae0592e4109a1d75b9f104221deeefc04d4df7b6d19517c60d24e34",
+      "webp_bytes": 12872,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "id": "oai:tms.ycba.yale.edu:10594",
+      "status": "HOLD_NOT_PUBLIC_DOMAIN_IMAGE",
+      "object_rights": "© John Walker"
+    },
+    {
+      "source_id": "oai:tms.ycba.yale.edu:10595",
+      "source_title": "Cavern, near Naples",
+      "manifest_url": "https://manifests.collections.yale.edu/v2/ycba/obj/10595",
+      "manifest_sha256": "9f2a677cb41e7a3af9d151637b2d73ffad010cd86ebdc599db2766aeb3f56feb",
+      "official_cc0_image": "https://images.collections.yale.edu/iiif/2/ycba:0264e9ef-252b-48d6-963d-5bdad90f9d8c/full/!480,480/0/default.jpg",
+      "item_rights": "No Copyright (CC0 1.0)",
+      "width": 480,
+      "height": 382,
+      "jpeg_sha256": "0529b4f29405abb427739c7dcf5559c8a8272e277af31283723cdcb2f1382e62",
+      "webp_sha256": "640c837cb944fa53428a82de5d7458740f3451a4ddd30e3acf308491e9df5f2b",
+      "webp_bytes": 12710,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "id": "oai:tms.ycba.yale.edu:10596",
+      "status": "HOLD_SOURCE_IMAGE_ERROR",
+      "error": "ValueError: Unsuitable image dimensions"
+    },
+    {
+      "id": "oai:tms.ycba.yale.edu:106",
+      "status": "HOLD_NOT_PUBLIC_DOMAIN_IMAGE",
+      "object_rights": "© The Artist"
+    },
+    {
+      "source_id": "oai:tms.ycba.yale.edu:1060",
+      "source_title": "A View Supposedly Near Arundel, Sussex, with Figures in a Lane",
+      "manifest_url": "https://manifests.collections.yale.edu/v2/ycba/obj/1060",
+      "manifest_sha256": "0d102d9df8576632fb9905c9e90c2c59fc5fe9713009465db604861e06c28990",
+      "official_cc0_image": "https://images.collections.yale.edu/iiif/2/ycba:3c30e123-c504-4913-a10b-e0cefca4b288/full/!480,480/0/default.jpg",
+      "item_rights": "No Copyright (CC0 1.0)",
+      "width": 480,
+      "height": 379,
+      "jpeg_sha256": "97c3d642c92b9ad0dba580aaf5dde739975bb687619e3686e1e81259079a5f10",
+      "webp_sha256": "537f846b0fcdac6f03b693643aa9d9005b68d6c975651e78947a660c59ba7c2f",
+      "webp_bytes": 15632,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "id": "oai:tms.ycba.yale.edu:1061",
+      "status": "HOLD_SOURCE_IMAGE_ERROR",
+      "error": "ValueError: Unsuitable image dimensions"
+    },
+    {
+      "id": "oai:tms.ycba.yale.edu:1062",
+      "status": "HOLD_SOURCE_IMAGE_ERROR",
+      "error": "ValueError: Unsuitable image dimensions"
+    },
+    {
+      "id": "oai:tms.ycba.yale.edu:1063",
+      "status": "HOLD_SOURCE_IMAGE_ERROR",
+      "error": "ValueError: Unsuitable image dimensions"
+    },
+    {
+      "source_id": "oai:tms.ycba.yale.edu:1064",
+      "source_title": "A Landscape with Distant Classical Ruins, a Bridge, Figures, and Cattle",
+      "manifest_url": "https://manifests.collections.yale.edu/v2/ycba/obj/1064",
+      "manifest_sha256": "69a8698ce899d2043867e182d8dc88584063a85435ed3bd5aaef6690f9312242",
+      "official_cc0_image": "https://images.collections.yale.edu/iiif/2/ycba:5079a57c-8cef-4065-994e-b259eca7606e/full/!480,480/0/default.jpg",
+      "item_rights": "No Copyright (CC0 1.0)",
+      "width": 480,
+      "height": 373,
+      "jpeg_sha256": "af7e6fe4679a1b32516b243972e15d27950374fa9bb1eecabc5e73b81dc50ec3",
+      "webp_sha256": "14efbf89cce282bd5e2ff0c99cd0c6c4d55497fe3ef81db5fc0c1a7b86ab9790",
+      "webp_bytes": 14250,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "source_id": "oai:tms.ycba.yale.edu:1065",
+      "source_title": "Lord John Hay and Charles Hay, third Marquis of Tweeddale",
+      "manifest_url": "https://manifests.collections.yale.edu/v2/ycba/obj/1065",
+      "manifest_sha256": "a5575fd8e23e4a3553ce317f3f0b475829eba708f64971b7166cd35cd160782e",
+      "official_cc0_image": "https://images.collections.yale.edu/iiif/2/ycba:d39b7956-242b-47bf-8cc9-cfeb10392be3/full/!480,480/0/default.jpg",
+      "item_rights": "No Copyright (CC0 1.0)",
+      "width": 398,
+      "height": 480,
+      "jpeg_sha256": "85c5c96688dbd5ce1363f7cc433abe25c5bc681f52004f36ce1562382e9e84fd",
+      "webp_sha256": "6e42303f62d0740cb7751e37b558310cd205b396bc80c027085332b05d71fc47",
+      "webp_bytes": 15920,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    }
+  ]
+}
