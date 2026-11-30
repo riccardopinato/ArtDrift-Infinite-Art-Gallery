@@ -135,6 +135,11 @@ def render(binary):
         raise ValueError("No 32KB verified WebP")
 
 def convert(key,page):
+    # Italy's cultural heritage Code (articles 107-108) can require commercial
+    # reproduction concessions even when the underlying painting and Commons
+    # bitmap are marked public-domain. Hold until museum authorization reviewed.
+    if key in {"brera","uffizi_venus"}:
+        raise ValueError("HOLD_ITALIAN_HERITAGE_COMMERCIAL_REUSE_PERMISSION")
     museum,inventory,title,artist,date,death,official,expected=OBJECTS[key]
     host,prefix=OFFICIAL[key]
     if death>1955 or not secure(official,{host},prefix):
