@@ -8,3 +8,10 @@ const int fastTrackWaltersCount = 100;
 // Count admitted only after exact public-domain, image, dedup and catalogue gates.
 // This is *additive*: preserves Cleveland 300 and Walters 100 immutable packs.
 const int fastTrackYaleCount = 177;
+
+/// Exact new unique Smithsonian painting IDs not already in bundled catalogs.
+/// Source import updates this only after file rights / binary SHA256 QA.
+const int fastTrackSmithsonianNetNewCount = 0;
+
+/// Additional image-backed Smithsonian paintings beyond prior pinned previews.
+const int fastTrackSmithsonianNewPinnedCount = 0;
