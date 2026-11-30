@@ -121,7 +121,7 @@ def main():
         if isinstance(last, dict):
             last = last.get("id")
         if isinstance(last, str):
-            m = re.search(r"/activity-stream/page/(\\d+)$", last)
+            m = re.search(r"/activity-stream/page/(\d+)$", last)
             if m:
                 last_num = int(m.group(1))
                 indices = list(range(last_num, max(0,last_num-args.pages), -1))
