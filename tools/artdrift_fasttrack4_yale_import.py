@@ -224,8 +224,37 @@ def build(seed, output, *, max_workers=5, source_run):
     if len(set(ids)) != len(ids):
         raise ValueError("Source duplicates")
     rows, logs, images = [], [], {}
+    preexisting = Path("assets/museums/catalog_fasttrack_yale_20261130_001.json")
+    prior = Path("docs/evidence/ARTDRIFT_YALE_SOURCE_IMAGE_RIGHTS_20261130.json")
+    original_keys = set()
+    if preexisting.is_file():
+        if not prior.is_file():
+            raise ValueError("Missing prior source-specific image rights audit")
+        past_rows = json.loads(preexisting.read_text())
+        past_audit = json.loads(prior.read_text())
+        verified = {x["source_id"]: x for x in past_audit["records"]
+                    if x["status"] == "SOURCE_IMAGE_VALIDATED"}
+        for row in past_rows:
+            key = "oai:tms.ycba.yale.edu:" + row["museum_native_id"]
+            if (key not in ids or key not in verified or
+                    row["source_identity"] != "yale:" + row["museum_native_id"] or
+                    row["rights_license"] != "CC0" or
+                    row["artwork_type_title"] != "Painting"):
+                raise ValueError("Previous Yale source-ID/rights provenance mismatch")
+            image = Path(row["bootstrap_asset"])
+            if not image.is_file():
+                raise ValueError("Missing original verified Yale image")
+            payload = image.read_bytes()
+            if (not payload.startswith(b"RIFF") or len(payload) > 32000 or
+                    hashlib.sha256(payload).hexdigest() != verified[key]["webp_sha256"]):
+                raise ValueError("Previous YAML source-image SHA256 drift")
+            rows.append(row)
+            images[row["id"]] = payload
+            original_keys.add(key)
+            logs.append(verified[key])
+    remaining = [row for row in candidates if row["source_id"] not in original_keys]
     with ThreadPoolExecutor(max_workers=max_workers) as pool:
-        futures = {pool.submit(acquire_one, row): row for row in candidates}
+        futures = {pool.submit(acquire_one, row): row for row in remaining}
         for fut in as_completed(futures):
             record, webp, log = fut.result()
             logs.append(log)
@@ -235,6 +264,9 @@ def build(seed, output, *, max_workers=5, source_run):
             print("YALE_RIGHTS_IMAGE", log.get("source_id", log.get("id")),
                   log["status"], flush=True)
     rows.sort(key=lambda x: x["id"])
+    if len({x["museum_native_id"] for x in rows}) != len(rows):
+        raise ValueError("Yale source-native duplicate")
+    print("YALE_PRESERVED_PREVIOUSLY_VERIFIED", len(original_keys), flush=True)
     if not rows:
         raise ValueError("No real Yale CC0 photo rights verified")
     output.mkdir(parents=True, exist_ok=True)
@@ -247,6 +279,8 @@ def build(seed, output, *, max_workers=5, source_run):
     report = {
         "schema": "artdrift.yale.image_rights.v1",
         "source_actions_run": source_run,
+        "prior_first_source_run": 46400098335 if original_keys else None,
+        "prior_original_images_preserved": len(original_keys),
         "fetched_utc": datetime.now(timezone.utc).isoformat(),
         "provider": "yale", "input_source_paintings": len(candidates),
         "verified_artworks": len(rows),
