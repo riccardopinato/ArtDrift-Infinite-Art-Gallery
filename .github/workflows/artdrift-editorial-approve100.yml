@@ -1,4 +1,5 @@
 name: Art Drift — publish 100 AI-reviewed source-bound captions to PR branch
+# Editorial v2: localized source attribution and improved museum grammar.
 
 on:
   push:
