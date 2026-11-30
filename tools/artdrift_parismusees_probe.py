@@ -105,6 +105,12 @@ def run(out):
             # Exception messages from HTTP libraries may contain raw header
             # values (including credentials). NEVER serialize their message.
             report["diagnostic_type"]=type(exc).__name__
+            # Only numeric HTTP status codes are safe to publish to CI.
+            # Do not publish exception messages, request URLs or headers.
+            if isinstance(exc,RuntimeError) and str(exc).startswith("GraphQL HTTP status "):
+                code=str(exc).removeprefix("GraphQL HTTP status ")
+                if code in {"400","401","403","404","405","429","500","502","503","504"}:
+                    report["http_status"]=int(code)
     out.parent.mkdir(parents=True,exist_ok=True)
     out.write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n")
     print("PARIS_MUSEES_PROBE",report["status"],
