@@ -1,0 +1,1034 @@
+{
+  "decisions": [
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "aic:100191",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "SOURCE_METADATA_TEMPLATE_NOT_QWEN",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "7030782cdefd86a5e1fa9d6df6a209fdbfd478084c4a4b297fc29c3374f8acbd"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "aic:110776",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "QWEN_REGENERATED",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "2a453f4f6a40d473342757c6006e0a1f92122c742b3657c26e0b98aa38999432"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "aic:94841",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "SOURCE_METADATA_TEMPLATE_NOT_QWEN",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "b6e28b1e6b51437c6a6498977324c5f9074c46a45f3cf6a15d4012b661bcfa9d"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "aic:111649",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "SOURCE_METADATA_TEMPLATE_NOT_QWEN",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "1fecf3a5e7c1ff8aa203cf1a6bbd5e9a6e8bdb25c5ba52cd0c08434c89cb34e2"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "aic:59927",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "QWEN_ORIGINAL_PRESERVED",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "a9ef69f73b3095531131ae8b22b8608082578194dc1dd135b0d49cc7e313d5ee"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "aic:16554",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "QWEN_ORIGINAL_PRESERVED",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "3e3b47f8b0b867642e187f40bde73d3633c7b0554158c7215894fabcabf3a99a"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "aic:16549",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "QWEN_ORIGINAL_PRESERVED",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "8ed7aaeff95c4c94d63608dd1c4100f104c7044fbfd16a051e63dd01fe59f94d"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "aic:16545",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "SOURCE_METADATA_TEMPLATE_NOT_QWEN",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "f8d475c301ec994d1998875aea596e12f9d073d3b455922485148923e141e856"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "aic:16544",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "QWEN_ORIGINAL_PRESERVED",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "662dbe30a76365f32d2e513f62fe523000867580b777cd612dd40144f34c3d99"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "aic:111623",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "QWEN_ORIGINAL_PRESERVED",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "c86c5effb9a3dcfbe7a5cf8a8f9dbe269a34954c6cfd9764b83400c8f9c97c67"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "aic:19333",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "SOURCE_METADATA_TEMPLATE_NOT_QWEN",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "f3b622df2137637600e1e243e529e709a7e4ae3195d9f95f83ebd60ba12a1cf3"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "aic:111632",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "QWEN_ORIGINAL_PRESERVED",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "a9d3b6be144c93ec326197a27ed4a967ba892d7e0a45eacc2f096ccd447973d4"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "aic:156596",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "SOURCE_METADATA_TEMPLATE_NOT_QWEN",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "141798c212d1e031a2dceb37b7cd178ec089fc519c6a78786ff7958f03f394a5"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "aic:15708",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "QWEN_ORIGINAL_PRESERVED",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "a8ad6eb9b31ae8cf8730756c1342b1e403391ee9be9af9f50626a1824725bc37"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "aic:72183",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "SOURCE_METADATA_TEMPLATE_NOT_QWEN",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "e4fca7024b80699bbe5120bbcc9bd3b5a9d7b84e4398c2120b1dbd19a8db93fa"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "aic:88632",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "SOURCE_METADATA_TEMPLATE_NOT_QWEN",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "5bc01017ff5559a245227cc682c41572551be87e4d1c8f0deb30a51ace19b521"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "aic:93554",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "QWEN_ORIGINAL_PRESERVED",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "0fac01d0c9554c8cf2860351b2015a79d03bc31c7a82cd695941125cbb74319e"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "cleveland:108541",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "QWEN_ORIGINAL_PRESERVED",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "c5497e25442c84c9d7c471c61a96de745bb94d3f512bc60e90d776d1bfdf7622"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "cleveland:108555",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "SOURCE_METADATA_TEMPLATE_NOT_QWEN",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "428cb3b84ed9da2c01a5762c0acbe0231c31ee7ec850b8c46c0b739d78283546"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "cleveland:138464",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "SOURCE_METADATA_TEMPLATE_NOT_QWEN",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "ff5b3afa3cfe5b2340d29ea3ff27e409d01b3a5a9103dffe1c3f2c4af982d87e"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "cleveland:145373",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "SOURCE_METADATA_TEMPLATE_NOT_QWEN",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "69fb1221cc6fa58a94b0e9d4111c70c385e8c211324fe42bc224d0799ffd42ee"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "cleveland:143602",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "SOURCE_METADATA_TEMPLATE_NOT_QWEN",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "7676edcfa46244921d20d0886e3bfe5f1a7478fed6aa6479e382e988672edcec"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "cleveland:95287",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "SOURCE_METADATA_TEMPLATE_NOT_QWEN",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "b72c4d7db732d9f4218bb20ad8501fc2601141d2e5b3314fc7669cd9cb73145c"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "cleveland:141168",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "QWEN_ORIGINAL_PRESERVED",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "e85d8626c086c62d794e141a3f6de38056a014936e4daed0879df76775e6a7b5"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "cleveland:138430",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "QWEN_ORIGINAL_PRESERVED",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "497ab3f7e82c1ec075d4a0fb76e578618625a7bca99d481146c43c9505a0c56e"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "cleveland:126769",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "SOURCE_METADATA_TEMPLATE_NOT_QWEN",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "06057105c1ac64d4673043189006115f4545c9768ad0a98317a43b8c35e49baa"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "cleveland:141639",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "QWEN_REGENERATED",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "60de5a413d8ebace8e1ba0a4412ffe9bf96c64bb2fb1ce9a77f826aa0cc372fb"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "cleveland:109507",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "QWEN_ORIGINAL_PRESERVED",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "d64f39a26b261a8ea47f3cea979b2ec6822a113d74ef404a7efc4f5d1156ed8c"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "cleveland:136760",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "QWEN_ORIGINAL_PRESERVED",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "5ebbee4c77539174c98d2e1cf717947a512f8b90a75be5f6082287515db0f597"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "cleveland:109245",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "SOURCE_METADATA_TEMPLATE_NOT_QWEN",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "059f824db844de8ab05209587d7710b039630a589707a8d70005588ecfa6bfa8"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "cleveland:135238",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "QWEN_ORIGINAL_PRESERVED",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "4b5ce2ae49c7374b7dc2e60973f547e8b537fb682c1da261461cf41b1966f958"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "cleveland:109240",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "QWEN_ORIGINAL_PRESERVED",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "4b54d3c140882e90e6f1cc46d1dfb676bba885a2aa526fe7b287146dda2ddc7e"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "cleveland:93014",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "QWEN_ORIGINAL_PRESERVED",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "31f6811f974d3d5fed9effe3d5bb4f5857327962e73987b98472d8a3427cbc55"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "cleveland:130457",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "QWEN_ORIGINAL_PRESERVED",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "b89b82261ff897a088209aae557e77aa9f0cf90e87e599584d91f9baf6922fa7"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "met:51797",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "QWEN_ORIGINAL_PRESERVED",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "b0ad2fee23243088752c696148d6b6c37b6a6e83f559b2055afdf0c3b178a238"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "met:48968",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "QWEN_REGENERATED",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "8107f5a5c4a0bdbf237865045e327bfe70592fdd5d57b4f859d42554728363a1"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "met:10181",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "SOURCE_METADATA_TEMPLATE_NOT_QWEN",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "94e2dbffe527e6e30c2c16307f2fd9ca04b49ddef258b8b9429446536369523b"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "met:11379",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "QWEN_ORIGINAL_PRESERVED",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "ee7154f94ab3a880c532aa86e4554fbd3f22e1e64c6b88684ad0e6a169407748"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "met:11366",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "QWEN_ORIGINAL_PRESERVED",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "27e7b8e66637991a000e84d820b8614c26b3293a4b791411bf239a55223cfbc6"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "met:44895",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "QWEN_REGENERATED",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "a928a84bfc4854dba78d65b09ce7076e11aeb3448e801ea491f96e23d3a4d358"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "met:11934",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "QWEN_ORIGINAL_PRESERVED",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "56dfea60f361662ef504bc83a550bf186c86c9de9e33c414eb3a10d3ce98e51b"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "met:11936",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "QWEN_ORIGINAL_PRESERVED",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "dad5501f56b42d917d26e3977effa28ef2c44ad31247f365ecdb84a1df728d33"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "met:11181",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "QWEN_REGENERATED",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "e8095122e572226aa14be783f2a4256a7dcca8f80b18a1f41bc038b107ffcd88"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "met:15307",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "QWEN_ORIGINAL_PRESERVED",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "a59a0a8fa76ca25f441bdd624c4c6a3a7d8dba5f06291195bb224abceba17a76"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "met:51868",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "SOURCE_METADATA_TEMPLATE_NOT_QWEN",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "01b37a654656495a1185b71d6c58834e0a479cf97066d1b6e2553ca6e6d4f0c4"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "met:12447",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "QWEN_ORIGINAL_PRESERVED",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "808597c8b91efb936f97408686e2ae2648b5c311ead9553787f813403a44b4e3"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "met:13105",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "QWEN_REGENERATED",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "0f16474e54c59e04d580424a25e440b35074c1cf01dbbad90dd80237c090c04f"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "met:51867",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "SOURCE_METADATA_TEMPLATE_NOT_QWEN",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "3124b666dd2f4362b6752b2140d4a55861cc957baef02a30f796a5d79c95faa9"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "met:51776",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "QWEN_REGENERATED",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "268713dd236f01cb5506acf421f73d6d5a611e7a36ae655e9d95b3f8da822bbe"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "met:19523",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "QWEN_ORIGINAL_PRESERVED",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "b1647b68fdbd81bf897572d3a9370acc5b9082bbd0ef68841c7f7f716c1663a7"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "met:15026",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "QWEN_ORIGINAL_PRESERVED",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "1475bd550c25f4a322db3642f7a0c6a0bbeeddb08cc373c35ae221996d194efc"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "nga:320",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "QWEN_REGENERATED",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "9b62f9f35f233f9168c9b91ad285df39a832e0857d3bd501669bbde2b93cf4a9"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "nga:356",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "QWEN_ORIGINAL_PRESERVED",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "4a07ff75c8f9a6adc6821c4cdd9b70e9e6ae14448e538000e370cc73d68e89ba"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "nga:357",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "QWEN_ORIGINAL_PRESERVED",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "4149eb4fb6cd0d948562021e7149c745370f2906445efbe1cbe16c13cd218cb9"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "nga:358",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "QWEN_ORIGINAL_PRESERVED",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "16c4779220d9987510183e159d919ed65bd49b8f9732df8349e8e40eeaa01469"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "nga:203",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "QWEN_REGENERATED",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "d62d55f2596ca6c8ff45bc8eb51b7654eb257b1b46b8d6882363d9e7e9659174"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "nga:213",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "QWEN_ORIGINAL_PRESERVED",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "5727c2070f43eab271535c144d726d6dcd43834bbf609c39f5b4ee07bbd88447"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "nga:569",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "QWEN_REGENERATED",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "72d7fd5f126fbacd44a8b5795ac4c29527e6167192fd047523441e6ad538b83b"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "nga:212",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "QWEN_ORIGINAL_PRESERVED",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "3aa7d2a72f7f089366abdc041be630a7daad243cbd687a67ecce1deac275cd04"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "nga:224",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "QWEN_ORIGINAL_PRESERVED",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "6cc9eb5a0a6a144acca7188308346c4c3f45cc1f8aa6a3764a052cec0abf949b"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "nga:270",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "QWEN_ORIGINAL_PRESERVED",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "41097259be31a2b1169f8f1397d08e9263201b43b1d8f042ab3c465a8054bbd4"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "nga:220",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "QWEN_ORIGINAL_PRESERVED",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "e8976299745bc634803699cc2a5f5c68fc8a460b2083873cefa36896960db6e9"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "nga:560",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "QWEN_ORIGINAL_PRESERVED",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "bfff95604c4c9a468c35cbeda64b23fbb1d9548d4322e32bd42bde00964c2358"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "nga:433",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "QWEN_ORIGINAL_PRESERVED",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "9b6c6e7ea22594c08110b64bb4d1985ea8d7b45fabc357abee700a6e79e0db93"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "nga:281",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "QWEN_ORIGINAL_PRESERVED",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "611a91feb1fd19337af4823b71fe94ad7c34368ebdd6bd4a780d9428dc107541"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "nga:229",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "QWEN_ORIGINAL_PRESERVED",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "aa6c853605d360c4f3fd0364e99ca1131efc181318af9eaa8de84839986b5405"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "nga:405",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "QWEN_ORIGINAL_PRESERVED",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "195dea9a05c8eb27eb3384033f47a1829c9a5e5575d38e934fb4f8879d34346d"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "nga:434",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "SOURCE_METADATA_TEMPLATE_NOT_QWEN",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "0325a7f593cabcd7f0148cf615475192983ffcfea5e1f21588c981e547f90f49"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "rijks:200107832",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "SOURCE_METADATA_TEMPLATE_NOT_QWEN",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "57a5a6a2b48b9678ea67c00bf7735ad526c77f1cebce85492781e14b11de54fb"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "rijks:200107833",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "SOURCE_METADATA_TEMPLATE_NOT_QWEN",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "f4c971b084452f4f2a1e3290c580daf79d6c3faa5d340050aa6668687a9c35a6"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "rijks:200107834",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "SOURCE_METADATA_TEMPLATE_NOT_QWEN",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "339dc4a1205c8e39c9569ecddf27d954ecbd3c0d816d969df2fd85d88d337d2e"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "rijks:200107835",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "QWEN_ORIGINAL_PRESERVED",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "f5f8e4a6bf7de343733f1898c9472ddaa3ba1a040336cd51537b7e95113e77c3"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "rijks:200107845",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "SOURCE_METADATA_TEMPLATE_NOT_QWEN",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "0c5d0f161aeb3d2788504c476ddc4951b779d70ba4d91f06bb55c130e3bd4118"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "rijks:200107836",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "SOURCE_METADATA_TEMPLATE_NOT_QWEN",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "b2f35eeadaadd0658ef7eb788262ec19932354b5f9cd1d6babffd07d87d69f98"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "rijks:200107844",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "SOURCE_METADATA_TEMPLATE_NOT_QWEN",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "e95a00c724fba70008b253230e98b28e3491071874ae51be7c6e1fdee734b6a4"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "rijks:200107837",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "SOURCE_METADATA_TEMPLATE_NOT_QWEN",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "5714fc5c2c5dae5f9897a9cc9fe03f2200b1d355d686bd0f9c00c663c3dfe2fb"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "rijks:200107827",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "SOURCE_METADATA_TEMPLATE_NOT_QWEN",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "cff2cd04e9a656fc7dac89731a25cd2cee18e1cc43d3ced2716c0535ccb922a9"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "rijks:200107838",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "SOURCE_METADATA_TEMPLATE_NOT_QWEN",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "b8ad1c4f7504757d8ef37491765b51b3787166a7105c03a5af56d3f8e5af527e"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "rijks:200107839",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "QWEN_REGENERATED",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "861ec5a9b885c084fbce97ccbc8c704b242a66b244dbf0d831d74ae587b72803"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "rijks:200107841",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "SOURCE_METADATA_TEMPLATE_NOT_QWEN",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "945f6b80c87948279563c086bf3bbc99207cd2e8561eb763dc895f3d721bbd6e"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "rijks:200107824",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "QWEN_REGENERATED",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "2e6d6f1bc2b9b5dc3db8c3a36c531562bc5fac54ce5a6d8080dd0f6b1dd4b9fe"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "rijks:200107843",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "SOURCE_METADATA_TEMPLATE_NOT_QWEN",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "d2973a943a0c364a092582cb6fb4919dda80881468e052710c98b805d20a99d1"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "rijks:200107842",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "SOURCE_METADATA_TEMPLATE_NOT_QWEN",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "8527a95bbde176baa8c15d2105a35fc07880006e65a3c77d31911cd6bf8b4f84"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "rijks:200107829",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "QWEN_ORIGINAL_PRESERVED",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "2edea564e9375a54787096d56b3181427fbd817768daab495fb349392431a855"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "smithsonian:251521864",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "QWEN_ORIGINAL_PRESERVED",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "8cda73dc100ccd7024649e90099b559257a0f3a9766c5ec4a26319d571791488"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "smithsonian:494426643",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "QWEN_ORIGINAL_PRESERVED",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "9992362034bdba28521e26ef410423b087615eb3f280f3927d61d62618553591"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "smithsonian:612072409",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "QWEN_REGENERATED",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "796079f9cb769e57325e285e2601511e0028ed26fd8fd1e5cc16d272024c3401"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "smithsonian:7363881",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "QWEN_ORIGINAL_PRESERVED",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "f984c22b4c2125a04c52d9246c16813b26e52b49c136e829caf80496ebc9bac0"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "smithsonian:292481174",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "QWEN_ORIGINAL_PRESERVED",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "92561c1d4d3036b690c6738282f2beb72b8ebacf3915bcc83278dbb60bb898d3"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "smithsonian:302009916",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "QWEN_REGENERATED",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "f32e8bbc5c1d0053a7865376a226595abe5dd77ae8dcb7e38875eb39dc7bde66"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "smithsonian:363994436",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "QWEN_ORIGINAL_PRESERVED",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "5a8f262a6b6a2e19d3b2ffe14870690597c452a4679e692e5c96f2aa0d97e8b7"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "smithsonian:453887099",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "QWEN_ORIGINAL_PRESERVED",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "0665e648841d13aac6670b9060376482a00b6fd20fe34c1d93978675bde3f434"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "smithsonian:63339",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "QWEN_ORIGINAL_PRESERVED",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "d0306613df9f57736e05b4d4755ca5d911e976b147a71acda42cf4772dc3dd47"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "smithsonian:72732465",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "QWEN_REGENERATED",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "6e25fc62c7d54e58d66f86eff552b82e8f34501b541e472643ef6df7f7daefaa"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "smithsonian:206682331",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "QWEN_ORIGINAL_PRESERVED",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "0d456ab3fcbacbff20f74c7f18e9c12ac5df9c5104db068e1d8a1b3e1543db59"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "smithsonian:392375103",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "QWEN_REGENERATED",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "7220cfce64b4f5bb382684fdadfabe80a8f58e6f603d4d647a62aa20cc3c36d9"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "smithsonian:369903795",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "QWEN_REGENERATED",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "a922a281e5f965f39038315e07a2054f28628f8181464094aa8965324088a224"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "smithsonian:171214548",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "QWEN_ORIGINAL_PRESERVED",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "c3c7f47b2ef2a9ce973b36df2daa75a4c135d5f19a2f7469ac9064aa429139e7"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "smithsonian:159704056",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "QWEN_ORIGINAL_PRESERVED",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "a2fc8f274a8917d4c2390d19485a12f5d0d191dd393b5b069426b85b1494fadd"
+    },
+    {
+      "decision": "APPROVE_SOURCE_ONLY_REWRITTEN",
+      "evidence": "docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md",
+      "id": "smithsonian:99293969",
+      "method": "AI_SOURCE_BOUND",
+      "original_qwen_draft_certified": false,
+      "original_qwen_method": "SOURCE_METADATA_TEMPLATE_NOT_QWEN",
+      "replaces_original_qwen_prose": true,
+      "source_fingerprint": "8c6133154182f0fa5eef7286b38a45faf96760c2402cc9cbbcc4905532fbad73"
+    }
+  ],
+  "editorial_approval_scope": "Literal source-record factual captions ONLY",
+  "independent_human_editor": false,
+  "independent_image_licence_certification": false,
+  "independently_sourced_original_catalog_records": 100,
+  "live_museum_factual_reverification": false,
+  "locale_versions_reviewed": 600,
+  "museum_source_records_reconciled": true,
+  "museums": {
+    "aic": 17,
+    "cleveland": 17,
+    "met": 17,
+    "nga": 17,
+    "rijks": 16,
+    "smithsonian": 16
+  },
+  "new_publication_copy": "AI-curated source-bound factual rewrites; NOT Qwen narrative",
+  "original_model_paths": {
+    "QWEN_ORIGINAL_PRESERVED": 51,
+    "QWEN_REGENERATED": 17,
+    "SOURCE_METADATA_TEMPLATE_NOT_QWEN": 32
+  },
+  "original_qwen_drafts_approved_as_written": 0,
+  "original_qwen_drafts_kept_in_actions_artifact": 100,
+  "professional_historical_certification": false,
+  "qwen_repair_actions_run": 46336035534,
+  "review_schema": "artdrift.editorial.review.v1",
+  "reviewed_medium_terms": 24,
+  "source_factory_sha": "16325e4eb1d4115e6c8e2f855d6e5d95ddc740d1",
+  "source_records_reviewed": 100,
+  "translation_mode": "Reviewed six-language patterns and exhaustive material dictionary; every record regenerated and checked against canonical metadata"
+}

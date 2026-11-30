@@ -1,0 +1,58 @@
+name: Art Drift Qwen 100 — source-only editorial pilot QA
+on:
+  pull_request:
+    paths:
+      - 'data/qwen_pilot/**'
+      - 'tools/artdrift_qwen_pilot.py'
+      - 'tools/test_artdrift_qwen_pilot.py'
+      - 'tools/artdrift_qwen_repair_pass.py'
+      - 'tools/test_artdrift_qwen_repair_pass.py'
+      - 'tools/artdrift_qwen_publish_reviewed.py'
+      - 'tools/test_artdrift_qwen_publish_reviewed.py'
+      - 'tools/artdrift_qwen_editorial_review_100.py'
+      - 'tools/test_artdrift_qwen_editorial_review_100.py'
+      - 'assets/gallery/editorial_approved.json'
+      - '.github/workflows/artdrift-qwen-pilot.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  editorial-preflight:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test source-bound selection and QA
+        run: |
+          python3 -m unittest discover -s tools -p 'test_artdrift_qwen_pilot.py' -v
+          python3 -m unittest discover -s tools -p 'test_artdrift_qwen_repair_pass.py' -v
+          python3 -m unittest discover -s tools -p 'test_artdrift_qwen_publish_reviewed.py' -v
+          python3 -m unittest discover -s tools -p 'test_artdrift_qwen_editorial_review_100.py' -v
+      - name: Verify the exact 100 local-image source records
+        run: python3 tools/artdrift_qwen_pilot.py inspect --out build/artdrift-qwen-pilot
+      - name: Baseline metrics (no inference without a local model)
+        run: python3 tools/artdrift_qwen_pilot.py report --out build/artdrift-qwen-pilot
+      - name: Assert no fake inference/certification
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          directory = Path('build/artdrift-qwen-pilot')
+          inventory = json.loads((directory/'inventory.json').read_text())
+          report = json.loads((directory/'report.json').read_text())
+          assert inventory['total'] == 100
+          assert len(inventory['by_museum_source']) == 6
+          assert report['not_run'] == 100
+          assert report['total_inferred'] == 0
+          assert report['integrated_into_app'] == 0
+          assert not report['image_rights_certified']
+          print('PILOT_SOURCE_QA_PASS_100_SIX_MUSEUMS_ZERO_INFERENCE')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: artdrift-qwen-source-preflight-${{ github.sha }}
+          path: build/artdrift-qwen-pilot/
+          if-no-files-found: error
