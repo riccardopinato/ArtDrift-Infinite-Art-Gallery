@@ -1,4 +1,5 @@
 name: Art Drift Yale — 100 actual OAI identifiers and source-image rights probe
+# Use Yale's current IIIF Consortium-documented valid-TLS manifest host.
 
 on:
   push:
