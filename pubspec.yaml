@@ -32,6 +32,7 @@ flutter:
     - assets/doppleganger.json
     - assets/gallery/thumbs/
     - assets/museums/catalog.json
+    - assets/museums/catalog_fasttrack_smithsonian_paintings_20261130_001.json
     - assets/museums/canvas_visual_color_v1.json
     - assets/museums/canvas_joyful_pixel_scores_v2.json
     - assets/museums/catalog_global.json
