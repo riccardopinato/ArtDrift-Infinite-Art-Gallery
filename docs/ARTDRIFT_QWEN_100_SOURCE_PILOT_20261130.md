@@ -98,6 +98,21 @@ python path/to/App-Factory-Core/reference_engines/semantic_qa/semantic_qa.py --i
 
 This performs only deterministic `OFFLINE_ONLY` preflight; it does not certify translation meaning. The Core engine's optional paid remote mode is **not part of this pilot** and must not be enabled without a separate explicit authorization. The Qwen producer remains an Art-only adapter; future model and prompt benchmarking may reuse this schema and the same central semantic QA component without duplicating implementation.
 
+## GitHub Actions — full 100-record CPU inference run (explicit user request, 2026-11-30)
+
+The manual source-only workflow `artdrift-qwen-pilot.yml` remains a no-inference evidence gate. A **separate, one-time** `artdrift-qwen-inference-100.yml` invokes local Ollama on four GitHub-hosted Ubuntu runners with the official `qwen3:4b` model tag. **This uses GitHub Actions runner resources and downloads open model weights from Ollama; it does not call any billable LLM API.** GitHub may impose runner-time / concurrent-job / public-repository usage policy limits; a started run does not guarantee completion.
+
+- Four independent, non-overlapping shards of 25 original source-native IDs.
+- The model generates the six locale drafts as one strict JSON response per artwork.
+- Source fingerprint and prompt hashes are preserved in each record.
+- Each item is retried once on inference errors, then reported as an error (never replaced by fake text).
+- Per-shard artifacts survive a job-level error; final aggregate rejects missing/duplicate source keys and reports actual success/HOLD/missing counts.
+- `semantic_qa_input.json` is emitted from strictly valid drafts only; the engine's *offline* semantic preflight can be run later without any model/API charges. `REVIEW_PENDING` does not mean accepted.
+- No changes to app `main`, image rights status, artwork geometry or gallery camera.
+- The one-time workflow is branch-pinned and path-gated on its own creation to avoid accidental recurrent inference for unrelated pushes.
+
+Look under the GitHub Actions run called **Art Drift Qwen 100 — ACTUAL CPU inference** for shard and aggregate artifacts. These results are an experiment, not publication-approved copy.
+
 ## Acceptance and evidence separation
 
 | Metric | Measurement |
