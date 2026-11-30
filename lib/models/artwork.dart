@@ -93,6 +93,7 @@ class Artwork {
       museumSource == 'belvedere' ? 'Belvedere, Vienna' :
       museumSource == 'wellcome' ? 'Wellcome Collection, London' :
       museumSource == 'europd' ? museumName :
+      museumSource == 'parismusees' ? museumName :
       'Art Institute of Chicago';
   String get displayedLicense => rightsLicense.isNotEmpty ? rightsLicense :
       museumSource == 'aic' && publicDomain
@@ -382,6 +383,36 @@ class Artwork {
         uri.path.startsWith(prefixes[key]!);
   }
 
+  /// Paris Musées: strictly a real WebP, authenticated official object,
+  /// museum inventory and per-image CC0 credit verified during source import.
+  bool get parisMuseesRightsEvidenceComplete {
+    if (museumSource != 'parismusees' || !publicDomain ||
+        artworkType.toLowerCase() != 'painting' ||
+        !pixelManifestAdditive || !hasBundledPreview ||
+        museumName.trim().isEmpty || museumNativeId.trim().isEmpty ||
+        title.trim().isEmpty || artist.trim().isEmpty ||
+        rightsLicense != 'CC0' ||
+        imageLicenseUrl != 'https://creativecommons.org/publicdomain/zero/1.0/' ||
+        rightsReviewReference !=
+            'docs/evidence/ARTDRIFT_PARISMUSEES_SOURCE_IMAGE_RIGHTS_20261130.json' ||
+        !officialImageUrl(remotePreviewUrl,'parismusees') ||
+        !officialImageUrl(remoteFullUrl,'parismusees') ||
+        remotePreviewUrl != remoteFullUrl ||
+        !commerciallyApproved || !provenanceVerified ||
+        !worldwideDistributionReviewed) return false;
+    final nid=int.tryParse(imageId);
+    final uri=Uri.tryParse(remoteMuseumUrl);
+    if(nid==null || nid<=0 || id!=16000000000+nid ||
+       sourceIdentity!='parismusees:' + imageId + ':' + museumNativeId ||
+       uri==null || uri.scheme!='https' || uri.userInfo.isNotEmpty ||
+       (uri.hasPort && uri.port!=443) ||
+       !const <String>{'parismuseescollections.paris.fr',
+                       'www.parismuseescollections.paris.fr'}.contains(uri.host) ||
+       uri.path!='/node/' + imageId ||
+       rightsEvidenceUrl!=remoteMuseumUrl) return false;
+    return true;
+  }
+
   bool get wallpaperAllowed =>
       museumSource != 'commons' && museumSource != 'staedel' &&
       !isCuratedOfficialNga;
@@ -410,11 +441,16 @@ class Artwork {
       'belvedere': {'upload.wikimedia.org','thumb.wikimedia.org'},
       'wellcome': {'iiif.wellcomecollection.org'},
       'europd': {'upload.wikimedia.org','thumb.wikimedia.org'},
+      'parismusees': {'apicollections.parismusees.paris.fr',
+        'parismuseescollections.paris.fr',
+        'www.parismuseescollections.paris.fr'},
       'commons': {'upload.wikimedia.org', 'thumb.wikimedia.org'},
     };
     if ((museum == 'commons' || museum == 'nationalmuseum' ||
          museum == 'fng' || museum == 'detroit' || museum == 'belvedere' || museum == 'europd') &&
         !uri.path.startsWith('/wikipedia/commons/')) return false;
+    if (museum == 'parismusees' &&
+        !uri.path.startsWith('/sites/default/files/')) return false;
     return hosts[museum]?.contains(uri.host.toLowerCase()) ?? false;
   }
   bool get hasBundledPreview => museumSource == 'aic'
@@ -447,6 +483,7 @@ class Artwork {
     }
     if (museumSource == 'wellcome') return wellcomeRightsEvidenceComplete;
     if (museumSource == 'europd') return europeanMuseumRightsEvidenceComplete;
+    if (museumSource == 'parismusees') return parisMuseesRightsEvidenceComplete;
     if (!const <String>{'met','cleveland','rijks','nga','getty','smithsonian','smk','mia','walters','yale'}
         .contains(museumSource)) return false;
     return artworkType.toLowerCase() == 'painting' &&
@@ -507,6 +544,8 @@ class Artwork {
       'belvedere': {'sammlung.belvedere.at'},
       'wellcome': {'wellcomecollection.org'},
       'europd': {'www.mauritshuis.nl', 'pinacotecabrera.org', 'www.nationalgallery.org.uk', 'www.khm.at', 'www.uffizi.it'},
+      'parismusees': {'parismuseescollections.paris.fr',
+        'www.parismuseescollections.paris.fr'},
       'commons': {'commons.wikimedia.org'},
       'staedel': {'sammlung.staedelmuseum.de'},
     };
@@ -531,6 +570,7 @@ class Artwork {
       'belvedere':'https://sammlung.belvedere.at/',
       'wellcome':'https://wellcomecollection.org/works/',
       'europd':'https://commons.wikimedia.org/',
+      'parismusees':'https://parismuseescollections.paris.fr/',
       'commons':'https://commons.wikimedia.org/',
       'staedel':'https://sammlung.staedelmuseum.de/',
     };
