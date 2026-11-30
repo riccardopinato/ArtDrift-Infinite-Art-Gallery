@@ -1,0 +1,72 @@
+name: Art Drift — Smithsonian paintings 3 museums, real CC0 image gate
+on:
+  push:
+    branches:
+      - feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130
+    paths:
+      - .github/workflows/artdrift-smithsonian-3museums-real-images.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: artdrift-smithsonian-realimages-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify-source-images:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install source image decoder
+        run: pip install Pillow==11.3.0
+      - name: Test authors, CC0 rights, official images, WebP decode and no fakes
+        run: python3 -m unittest discover -s tools -p 'test_artdrift_smithsonian_painting_images.py' -v
+      - name: Validate 33 source painting rows from 3 Smithsonian museums
+        run: |
+          python3 -u tools/artdrift_smithsonian_painting_images.py \
+            --source assets/museums/catalog_new_museums.json \
+            --out build/smithsonian-source-verified --workers 6
+      - name: Verify that only genuine verified image files enter the stage
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import json,hashlib
+          p=Path('build/smithsonian-source-verified')
+          audit=json.loads((p/'smithsonian_image_review.json').read_text())
+          records=json.loads((p/'smithsonian_verified_paintings.json').read_text())
+          assert len(records)==audit['verified_images']
+          assert len({r['id'] for r in records})==len(records)
+          verified={r['app_id']:r for r in audit['records']
+                    if r['status']=='SOURCE_IMAGE_VALIDATED'}
+          for row in records:
+            name='smithsonian_'+str(row['id'])+'.webp'
+            file=p/'thumbs'/name
+            content=file.read_bytes()
+            assert content[:4]==b'RIFF' and content[8:12]==b'WEBP'
+            assert len(content)<=32000
+            assert hashlib.sha256(content).hexdigest()==verified[row['id']]['webp_sha256']
+            assert row['rights_license']=='CC0'
+            assert row['artwork_type_title']=='Painting'
+            assert row['museum_name'] in {
+              'Hirshhorn Museum and Sculpture Garden',
+              'Smithsonian National Museum of African Art',
+              'Smithsonian National Museum of African American History and Culture'
+            }
+          print('SMITHSONIAN_PHYSICAL_WEBP_VALIDATION',len(records),
+                'SOURCE_MUSEUMS',len(audit['museum_counts']),
+                'APP_INTEGRATED',0)
+          PY
+      - name: Retain audit and all genuine source-backed WebP candidates
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: artdrift-smithsonian-3museums-cc0-verified-images
+          path: build/smithsonian-source-verified/
+          if-no-files-found: warn
+          retention-days: 30
