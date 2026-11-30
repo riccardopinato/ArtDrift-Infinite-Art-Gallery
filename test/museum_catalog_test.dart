@@ -8,10 +8,10 @@ import 'package:artdrift/museums/museum_catalog.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  test('previous 385 offline thumbnails remain intact and provenance-verified', () async {
+  test('previous 385 offline thumbnails remain intact, excluding additive Walters/Yale', () async {
     final art = await const MuseumCatalog().bundled();
     final pinned = art.where((a) => a.hasBundledPreview &&
-        a.museumSource != 'walters').toList();
+        a.museumSource != 'walters' && a.museumSource != 'yale').toList();
     expect(pinned.length, 385);
     expect(pinned.map((a) => a.museumSource).toSet(),
       containsAll({'met','cleveland','rijks','nga','smithsonian','getty'}));
