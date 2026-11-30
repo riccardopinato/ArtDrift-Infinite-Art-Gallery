@@ -270,7 +270,9 @@ class _Caption extends StatelessWidget {
                 final nativeId = artwork.museumNativeId.isNotEmpty
                     ? artwork.museumNativeId : artwork.id.toString();
                 final key = '${artwork.museumSource}:$nativeId';
-                final text = snapshot.data?[key]?.textFor(locale);
+                final entry = snapshot.data?[key];
+                final text = (entry != null && entry.matchesArtwork(artwork))
+                    ? entry.textFor(locale) : null;
                 const style = TextStyle(
                   color: Color(0xFFDFDCE1), fontSize: 13, height: 1.48);
                 if (text == null) {
