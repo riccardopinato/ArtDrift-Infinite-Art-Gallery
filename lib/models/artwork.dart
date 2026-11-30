@@ -89,6 +89,7 @@ class Artwork {
       museumSource == 'walters' ? 'The Walters Art Museum' :
       museumSource == 'yale' ? 'Yale Center for British Art' :
       museumSource == 'nationalmuseum' ? 'Nationalmuseum, Stockholm' :
+      museumSource == 'detroit' ? 'Detroit Institute of Arts' :
       'Art Institute of Chicago';
   String get displayedLicense => rightsLicense.isNotEmpty ? rightsLicense :
       museumSource == 'aic' && publicDomain
@@ -245,6 +246,29 @@ class Artwork {
         sourceIdentity == 'fng:' + native;
   }
 
+  /// DIA accession, Commons public-domain file and a bundled preview are
+  /// all mandatory; a Commons category alone cannot make a row visible.
+  bool get detroitRightsEvidenceComplete {
+    if (museumSource != 'detroit' || !publicDomain ||
+        artworkType.toLowerCase() != 'painting' ||
+        !pixelManifestAdditive || !hasBundledPreview ||
+        museumName != 'Detroit Institute of Arts' ||
+        rightsLicense != 'Public Domain' ||
+        imageLicenseUrl != 'https://creativecommons.org/publicdomain/mark/1.0/' ||
+        rightsReviewReference !=
+          'docs/evidence/ARTDRIFT_DETROIT_SOURCE_IMAGE_RIGHTS_20261130.json' ||
+        !officialCommonsFilePage(rightsEvidenceUrl) ||
+        !officialImageUrl(remotePreviewUrl, 'detroit') ||
+        !officialImageUrl(remoteFullUrl, 'detroit') ||
+        !remoteMuseumUrl.startsWith('https://dia.org/collection/') ||
+        title.trim().isEmpty || artist.trim().isEmpty) return false;
+    final commonsId = int.tryParse(imageId);
+    return commonsId != null && commonsId > 0 &&
+        id == 12000000000 + commonsId &&
+        sourceIdentity == 'detroit:' + museumNativeId &&
+        museumNativeId.trim().isNotEmpty;
+  }
+
   bool get wallpaperAllowed =>
       museumSource != 'commons' && museumSource != 'staedel' &&
       !isCuratedOfficialNga;
@@ -270,10 +294,11 @@ class Artwork {
       'yale': {'images.collections.yale.edu'},
       'nationalmuseum': {'upload.wikimedia.org','thumb.wikimedia.org'},
       'fng': {'upload.wikimedia.org','thumb.wikimedia.org'},
+      'detroit': {'upload.wikimedia.org','thumb.wikimedia.org'},
       'commons': {'upload.wikimedia.org', 'thumb.wikimedia.org'},
     };
     if ((museum == 'commons' || museum == 'nationalmuseum' ||
-         museum == 'fng') &&
+         museum == 'fng' || museum == 'detroit') &&
         !uri.path.startsWith('/wikipedia/commons/')) return false;
     return hosts[museum]?.contains(uri.host.toLowerCase()) ?? false;
   }
@@ -298,6 +323,9 @@ class Artwork {
     }
     if (museumSource == 'fng') {
       return fngRightsEvidenceComplete;
+    }
+    if (museumSource == 'detroit') {
+      return detroitRightsEvidenceComplete;
     }
     if (!const <String>{'met','cleveland','rijks','nga','getty','smithsonian','smk','mia','walters','yale'}
         .contains(museumSource)) return false;
@@ -355,6 +383,7 @@ class Artwork {
       'yale': {'manifests.collections.yale.edu', 'britishart.yale.edu'},
       'nationalmuseum': {'commons.wikimedia.org'},
       'fng': {'commons.wikimedia.org'},
+      'detroit': {'dia.org', 'www.dia.org'},
       'commons': {'commons.wikimedia.org'},
       'staedel': {'sammlung.staedelmuseum.de'},
     };
@@ -375,6 +404,7 @@ class Artwork {
       'yale':'https://britishart.yale.edu/',
       'nationalmuseum':'https://www.nationalmuseum.se/en/',
       'fng':'https://www.kansallisgalleria.fi/en/',
+      'detroit':'https://dia.org/',
       'commons':'https://commons.wikimedia.org/',
       'staedel':'https://sammlung.staedelmuseum.de/',
     };
