@@ -5,6 +5,8 @@ on:
       - 'data/qwen_pilot/**'
       - 'tools/artdrift_qwen_pilot.py'
       - 'tools/test_artdrift_qwen_pilot.py'
+      - 'tools/artdrift_qwen_repair_pass.py'
+      - 'tools/test_artdrift_qwen_repair_pass.py'
       - '.github/workflows/artdrift-qwen-pilot.yml'
   workflow_dispatch:
 permissions:
@@ -19,7 +21,9 @@ jobs:
         with:
           python-version: '3.12'
       - name: Test source-bound selection and QA
-        run: python3 -m unittest discover -s tools -p 'test_artdrift_qwen_pilot.py' -v
+        run: |
+          python3 -m unittest discover -s tools -p 'test_artdrift_qwen_pilot.py' -v
+          python3 -m unittest discover -s tools -p 'test_artdrift_qwen_repair_pass.py' -v
       - name: Verify the exact 100 local-image source records
         run: python3 tools/artdrift_qwen_pilot.py inspect --out build/artdrift-qwen-pilot
       - name: Baseline metrics (no inference without a local model)
