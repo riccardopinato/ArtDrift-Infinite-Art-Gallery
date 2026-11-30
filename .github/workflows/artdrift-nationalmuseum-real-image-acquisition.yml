@@ -1,0 +1,66 @@
+name: Art Drift — Nationalmuseum Stockholm 100 real PDM paintings (staged)
+on:
+  push:
+    branches:
+      - feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130
+    paths:
+      - .github/workflows/artdrift-nationalmuseum-real-image-acquisition.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: artdrift-nationalmuseum-source100-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  source-image-gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install exact local image decoder (no AI API)
+        run: pip install Pillow==11.3.0
+      - name: Validate source ID, copyright, host, pixel and dedup gates
+        run: python3 -m unittest discover -s tools -p 'test_artdrift_nationalmuseum_acquire.py' -v
+      - name: Match original museum ID and Commons file, get actual 480px image
+        run: |
+          python3 -u tools/artdrift_nationalmuseum_acquire.py \
+            --target 100 --max-pages 25 --workers 6 \
+            --out build/nationalmuseum/source_verified
+      - name: Independently rehash every decoded museum preview before publication
+        run: |
+          python3 - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          p=Path('build/nationalmuseum/source_verified')
+          pack=json.loads((p/'nationalmuseum_verified_paintings.json').read_text())
+          audit=json.loads((p/'nationalmuseum_source_image_audit.json').read_text())
+          assert audit['verified_webp_paintings']==len(pack)
+          assert len({x['museum_native_id'] for x in pack})==len(pack)
+          evidence={x['source_id']:x for x in audit['records']
+                    if x['status']=='SOURCE_IMAGE_VALIDATED'}
+          for row in pack:
+            id=row['id']
+            assert id==10_000_000_000+int(row['museum_native_id'])
+            assert row['source_identity']=='nationalmuseum:'+row['museum_native_id']
+            assert row['rights_license']=='Public Domain'
+            assert row['artwork_type_title']=='Painting'
+            assert row['pixel_manifest_additive']==True
+            assert row['museum_name']=='Nationalmuseum, Stockholm'
+            binary=(p/'thumbs'/('nationalmuseum_'+str(id)+'.webp')).read_bytes()
+            assert 250<=len(binary)<=32000
+            assert binary[:4]==b'RIFF' and binary[8:12]==b'WEBP'
+            assert hashlib.sha256(binary).hexdigest()==evidence[row['source_identity']]['webp_sha256']
+          print('NATIONALMUSEUM_REAL_IMAGES_AUDIT_OK',len(pack),
+                'SOURCE_ONLY_NOT_APP_COMMITTED',True)
+          PY
+      - name: Preserve all exact source-rights-image SHA256 and real WebPs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: artdrift-nationalmuseum-100-real-images-source-qa
+          path: build/nationalmuseum/source_verified/
+          if-no-files-found: warn
+          retention-days: 30
