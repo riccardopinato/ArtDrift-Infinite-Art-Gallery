@@ -64,6 +64,11 @@ OBJECTS={
   "Jan van Eyck","1434",1441,
   "https://www.nationalgallery.org.uk/paintings/jan-van-eyck-the-arnolfini-portrait",
   "File:Van Eyck - Arnolfini Portrait.jpg"),
+ "uffizi_venus":(
+  "Uffizi Gallery, Florence","878","The Birth of Venus",
+  "Sandro Botticelli","c. 1485",1510,
+  "https://www.uffizi.it/en/artworks/birth-of-venus",
+  "File:La Venere di Botticelli.jpg"),
 }
 OFFICIAL={
  "mauritshuis":("www.mauritshuis.nl","/en/our-collection/artworks/"),
@@ -73,6 +78,7 @@ OFFICIAL={
  "mauritshuis_goldfinch":("www.mauritshuis.nl","/en/our-collection/artworks/"),
  "mauritshuis_view_delft":("www.mauritshuis.nl","/en/our-collection/artworks/"),
  "national_gallery_arnolfini":("www.nationalgallery.org.uk","/paintings/"),
+ "uffizi_venus":("www.uffizi.it","/en/artworks/"),
 }
 
 def secure(url,hosts,prefix=None):
