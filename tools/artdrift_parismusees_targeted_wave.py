@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import argparse
 from collections import Counter
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 import hashlib
 import json
@@ -43,9 +43,22 @@ SEARCH_WORDS_NEXT=("nature morte","bouquet","fleurs","marine",
                    "Paul Signac","Henri Rousseau","Henri Le Sidaner",
                    "Édouard Vuillard","Maurice Denis","Nicolas Poussin")
 
+# Official municipal-museum and Old Master search leads, not proof of artwork rights.
+# These words target distinct Paris collections missed by the first two waves.
+# The same strict fieldMusee, inventory, painting, per-media CC0 and SHA gates
+# remain decisive. Search results alone never add a museum or artwork.
+SEARCH_WORDS_MUSEUMS=(
+    "Cognacq", "Carnavalet", "Cernuschi", "Balzac", "Bourdelle",
+    "Zadkine", "Galliera", "Victor Hugo", "Leclerc", "Jean Moulin",
+    "Restauration", "Révolution", "Régence", "Rococo", "Rocaille",
+    "Watteau", "Boucher", "Nattier", "Lancret", "Oudry",
+    "Roslin", "Drouais", "Girodet", "Vigée Le Brun", "Antoine Coypel",
+)
+
 def search_words_for_wave(wave):
     if wave == 1: return SEARCH_WORDS
     if wave == 2: return SEARCH_WORDS_NEXT
+    if wave == 3: return SEARCH_WORDS_MUSEUMS
     raise ValueError("Unsupported Paris Musées source-search wave")
 
 SEARCH_TEMPLATE='''query ArtDriftParisMuseesCC0PaintingSearch {
@@ -154,6 +167,41 @@ def hydrate(token,ids):
     print("PARISMUSEES_TARGETED_GRAPHQL_RECORDS",len(good),flush=True)
     return good
 
+def official_museum_name(row):
+    field = row.get("fieldMusee")
+    if not isinstance(field, dict): return ""
+    entity = field.get("entity")
+    if not isinstance(entity, dict): return ""
+    return str(entity.get("name") or "").strip()
+
+
+def prioritize_new_museum_candidates(rows, existing_museums):
+    """Round-robin verified rights leads from NEW institutions before older ones.
+
+    Only actual converted objects with independent individual-media CC0 and
+    WebP proof can become catalog records. An unfamiliar museum name is not
+    a licence or an institution-admission decision.
+    """
+    existing = {str(n).strip().casefold() for n in existing_museums}
+    new_museums = {}
+    old = []
+    for row in rows:
+        museum = official_museum_name(row)
+        if museum and museum.casefold() not in existing:
+            new_museums.setdefault(museum.casefold(), []).append(row)
+        else:
+            old.append(row)
+    result = []
+    waiting = sorted(new_museums.items())
+    while waiting:
+        another = []
+        for museum, works in waiting:
+            result.append(works.pop(0))
+            if works: another.append((museum, works))
+        waiting = another
+    return result + old
+
+
 def relevant(row):
     if not official_cc0_media(row):return False
     types=row.get("fieldOeuvreTypesObjet") or []
@@ -193,6 +241,16 @@ def execute(root,target=125,candidate_limit=3200,workers=8,search_wave=1):
     print("PARISMUSEES_TARGETED_VERIFIED_RIGHTS_PAINTING_CANDIDATES",
           len(candidates),flush=True)
     if not candidates:return 0
+    if search_wave == 3:
+        candidates = prioritize_new_museum_candidates(
+            candidates, {work["museum_name"] for work in old})
+        new_museum_leads = {
+            official_museum_name(item) for item in candidates
+            if official_museum_name(item).casefold() not in
+                {work["museum_name"].casefold() for work in old}
+        }
+        print("PARISMUSEES_WAVE3_UNVERIFIED_NEW_MUSEUM_LEADS",
+              len(new_museum_leads), "RIGHTS_AND_PIXELS_STILL_REQUIRED",flush=True)
     # Carry forward the old pack and its independently audited SHA bytes.
     new=[]
     newproof=[]
@@ -202,7 +260,8 @@ def execute(root,target=125,candidate_limit=3200,workers=8,search_wave=1):
     candidates=candidates[:max(target*3,80)]
     with ThreadPoolExecutor(max_workers=max(1,min(8,workers))) as pool:
         futures=[pool.submit(convert,row) for row in candidates]
-        for task in as_completed(futures):
+        # Preserve museum-first priority while downloads execute in parallel.
+        for task in futures:
             try:
                 art,blob,proof=task.result()
                 if len(new)>=target:continue
@@ -236,7 +295,7 @@ def execute(root,target=125,candidate_limit=3200,workers=8,search_wave=1):
         if hashlib.sha256(dest.read_bytes()).digest()!=hashlib.sha256(bits).digest():
             raise ValueError("Source-backed WebP bytes changed after write")
     saved.update({
-        "schema":"artdrift.parismusees.individual_media_cc0.targeted_wave2.v1",
+        "schema":f"artdrift.parismusees.individual_media_cc0.targeted_wave{search_wave}.v1",
         "generated_utc":datetime.now(timezone.utc).isoformat(),
         "auth_token_persisted":False,
         "wave2_search_terms":list(words),
@@ -271,6 +330,6 @@ if __name__=="__main__":
     p.add_argument("--target",type=int,default=125)
     p.add_argument("--candidate-limit",type=int,default=3200)
     p.add_argument("--workers",type=int,default=8)
-    p.add_argument("--search-wave",type=int,choices=(1,2),default=1)
+    p.add_argument("--search-wave",type=int,choices=(1,2,3),default=1)
     a=p.parse_args()
     execute(a.root,a.target,a.candidate_limit,a.workers,a.search_wave)

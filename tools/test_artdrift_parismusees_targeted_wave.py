@@ -2,7 +2,8 @@
 import unittest
 from unittest.mock import patch
 from artdrift_parismusees_targeted_wave import (
-    ids_from_search, hydrate, relevant, source_candidates, search_words_for_wave
+    ids_from_search, hydrate, relevant, source_candidates, search_words_for_wave,
+    official_museum_name, prioritize_new_museum_candidates
 )
 from test_artdrift_parismusees_verified_import import OBJECT,RIGHTS,IMAGE
 
@@ -15,7 +16,49 @@ class ParisMuseesTargetedTests(unittest.TestCase):
         self.assertEqual(len(set(w.casefold() for w in new)),25)
         self.assertFalse(set(w.casefold() for w in old) & set(w.casefold() for w in new))
         with self.assertRaisesRegex(ValueError,"Unsupported"):
-            search_words_for_wave(3)
+            search_words_for_wave(4)
+
+    def test_museum_first_wave_uses_25_fresh_bounded_official_queries(self):
+        old = {w.casefold() for w in (
+            *search_words_for_wave(1), *search_words_for_wave(2))}
+        words = search_words_for_wave(3)
+        self.assertEqual(len(words), 25)
+        self.assertEqual(len({w.casefold() for w in words}), 25)
+        self.assertFalse(old.intersection(w.casefold() for w in words))
+        self.assertTrue({"cognacq", "carnavalet", "cernuschi", "balzac"}
+                        .issubset({w.casefold() for w in words}))
+        seen = []
+        def fake(query, token):
+            seen.append(query)
+            self.assertIn('image_libre_bool_s', query)
+            self.assertIn('type_contenu_chaine_s', query)
+            self.assertNotIn(token, query)
+            return {"searchAPISearch": {"documents": [{"nid_entier_s": 226737}]}}
+        with patch("artdrift_parismusees_targeted_wave.graphql", side_effect=fake):
+            found = source_candidates("test-secret", words=words,
+                                      limit=3200, pages_per_term=1)
+        self.assertEqual(found, ["226737"])
+        self.assertEqual(len(seen), 25)
+
+    def test_new_institution_candidates_are_interleaved_and_not_falsely_approved(self):
+        def row(museum, node):
+            return {"fieldMusee": {"entity": {"name": museum}},
+                    "entityId": str(node), "commercially_approved": False}
+        input_rows = [
+            row("Petit Palais, musée des Beaux-arts de la Ville de Paris", 1),
+            row("Musée Carnavalet, Histoire de Paris", 2),
+            row("Musée Cognacq-Jay, le goût du XVIIIe", 3),
+            row("Musée Carnavalet, Histoire de Paris", 4),
+            row("Musée Cognacq-Jay, le goût du XVIIIe", 5),
+            row("Musée de la Vie romantique", 6),
+        ]
+        ordered = prioritize_new_museum_candidates(
+            input_rows, ["Petit Palais, musée des Beaux-arts de la Ville de Paris",
+                         "Musée de la Vie romantique"])
+        self.assertEqual([x["entityId"] for x in ordered], ["2","3","4","5","1","6"])
+        self.assertTrue(all(x["commercially_approved"] is False for x in ordered))
+        self.assertEqual(official_museum_name({"fieldMusee": None}), "")
+        self.assertEqual(official_museum_name({}), "")
 
     def test_second_wave_queries_distinct_official_painting_leads(self):
         seen=[]
