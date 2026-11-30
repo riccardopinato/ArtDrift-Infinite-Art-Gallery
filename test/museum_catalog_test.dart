@@ -23,7 +23,10 @@ void main() {
       expect(a.museumNativeId, isNotEmpty);
       expect(a.rightsEvidenceUrl,startsWith('https://'));
       final bytes = await rootBundle.load(a.bootstrapAsset);
-      expect(bytes.lengthInBytes, inInclusiveRange(250, 22000));
+      // New source-verified WebPs allow 32 KB while historical previews
+      // retain their stricter 22 KB size ceiling and unchanged SHA/position.
+      expect(bytes.lengthInBytes, inInclusiveRange(
+        250, a.pixelManifestAdditive ? 32000 : 22000));
       totalBytes += bytes.lengthInBytes;
     }
     expect(totalBytes, lessThan(2600000 + 32000 * fastTrackSmithsonianNewPinnedCount));
