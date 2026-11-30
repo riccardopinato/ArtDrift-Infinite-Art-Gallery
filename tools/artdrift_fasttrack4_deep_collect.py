@@ -224,7 +224,7 @@ def getty_diverse_selection(rows, target=100):
         if len(result) >= target:
             break
         label = row.get("source_label", "")
-        group = re.search(r"Ms\.([^,)]{2,65})", label, re.I)
+        group = re.search(r"Ms\.\s*([^,(]{2,65})", label, re.I)
         series = group.group(1).strip().lower() if group else label[:40].lower()
         if quota.get(series, 0) >= 2:
             continue
