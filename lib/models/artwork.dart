@@ -209,6 +209,42 @@ class Artwork {
         sourceIdentity == 'nationalmuseum:' + museumNativeId;
   }
 
+
+  /// Public-domain Finnish Gallery painting, matched to an archived official
+  /// Ateneum/Sinebrychoff accession and a separately licensed Commons bitmap.
+  /// This gate cannot be enabled by source-only metadata or a Commons category.
+  bool get fngRightsEvidenceComplete {
+    if (museumSource != 'fng' || !publicDomain ||
+        artworkType.toLowerCase() != 'painting' ||
+        !pixelManifestAdditive || !hasBundledPreview ||
+        !const <String>{
+          'Ateneum Art Museum, Helsinki',
+          'Sinebrychoff Art Museum, Helsinki',
+        }.contains(museumName) ||
+        !const <String>{'Public Domain', 'CC0'}.contains(rightsLicense) ||
+        title.trim().isEmpty || artist.trim().isEmpty ||
+        rightsReviewReference !=
+          'docs/evidence/ARTDRIFT_FNG_SOURCE_IMAGE_RIGHTS_20261130.json' ||
+        !officialCommonsFilePage(rightsEvidenceUrl) ||
+        remoteMuseumUrl != rightsEvidenceUrl ||
+        !officialImageUrl(remotePreviewUrl, 'fng') ||
+        !officialImageUrl(remoteFullUrl, 'fng') ||
+        remotePreviewUrl != remoteFullUrl ||
+        (rightsLicense == 'CC0' &&
+         imageLicenseUrl != 'https://creativecommons.org/publicdomain/zero/1.0/') ||
+        (rightsLicense == 'Public Domain' &&
+         imageLicenseUrl != 'https://creativecommons.org/publicdomain/mark/1.0/')) {
+      return false;
+    }
+    final commonsId = int.tryParse(imageId);
+    final native = museumNativeId.toUpperCase().replaceAll(
+        RegExp(r'[^A-Z0-9]'), '');
+    return commonsId != null && commonsId > 0 &&
+        id == 11000000000 + commonsId &&
+        native.length >= 4 &&
+        sourceIdentity == 'fng:' + native;
+  }
+
   bool get wallpaperAllowed =>
       museumSource != 'commons' && museumSource != 'staedel' &&
       !isCuratedOfficialNga;
@@ -233,9 +269,11 @@ class Artwork {
       'walters': {'images.thewalters.org', 'art.thewalters.org'},
       'yale': {'images.collections.yale.edu'},
       'nationalmuseum': {'upload.wikimedia.org','thumb.wikimedia.org'},
+      'fng': {'upload.wikimedia.org','thumb.wikimedia.org'},
       'commons': {'upload.wikimedia.org', 'thumb.wikimedia.org'},
     };
-    if ((museum == 'commons' || museum == 'nationalmuseum') &&
+    if ((museum == 'commons' || museum == 'nationalmuseum' ||
+         museum == 'fng') &&
         !uri.path.startsWith('/wikipedia/commons/')) return false;
     return hosts[museum]?.contains(uri.host.toLowerCase()) ?? false;
   }
@@ -257,6 +295,9 @@ class Artwork {
     }
     if (museumSource == 'nationalmuseum') {
       return nationalmuseumRightsEvidenceComplete;
+    }
+    if (museumSource == 'fng') {
+      return fngRightsEvidenceComplete;
     }
     if (!const <String>{'met','cleveland','rijks','nga','getty','smithsonian','smk','mia','walters','yale'}
         .contains(museumSource)) return false;
@@ -313,6 +354,7 @@ class Artwork {
         'purl.thewalters.org'},
       'yale': {'manifests.collections.yale.edu', 'britishart.yale.edu'},
       'nationalmuseum': {'commons.wikimedia.org'},
+      'fng': {'commons.wikimedia.org'},
       'commons': {'commons.wikimedia.org'},
       'staedel': {'sammlung.staedelmuseum.de'},
     };
@@ -332,6 +374,7 @@ class Artwork {
       'walters':'https://art.thewalters.org/',
       'yale':'https://britishart.yale.edu/',
       'nationalmuseum':'https://www.nationalmuseum.se/en/',
+      'fng':'https://www.kansallisgalleria.fi/en/',
       'commons':'https://commons.wikimedia.org/',
       'staedel':'https://sammlung.staedelmuseum.de/',
     };

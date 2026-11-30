@@ -31,7 +31,7 @@ void main(){
  });
  test('No NGA records visible without independent explicit build flag',() async {
   final catalog=await const MuseumCatalog().bundled();
-  expect(catalog.length,4428+fastTrackClevelandCount+fastTrackWaltersCount+fastTrackYaleCount+fastTrackSmithsonianNetNewCount+fastTrackNationalmuseumNetNewCount+(commons?5:0)+(nga?29:0));
+  expect(catalog.length,4428+fastTrackClevelandCount+fastTrackWaltersCount+fastTrackYaleCount+fastTrackSmithsonianNetNewCount+fastTrackNationalmuseumNetNewCount+fastTrackFngNetNewCount+(commons?5:0)+(nga?29:0));
   expect(catalog.where((x)=>x.isCuratedOfficialNga).length,nga?29:0);
   expect(catalog.map((x)=>x.catalogKey).toSet().length,catalog.length);
  });
