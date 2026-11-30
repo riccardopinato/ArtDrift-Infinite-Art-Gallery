@@ -1,4 +1,5 @@
 name: Art Drift Fast Track 4 — exact-head Walters catalog and 600-locale release QA
+# Revalidate source-pinned legacy counts after adding 100 genuine Walters previews.
 
 on:
   push:
