@@ -12,6 +12,7 @@ import json
 import os
 from pathlib import Path
 import re
+import time
 from artdrift_parismusees_probe import graphql
 
 TYPE='''kind name ofType { kind name ofType { kind name ofType {
@@ -72,15 +73,22 @@ def run(out):
         # Paris Musées GraphQL may reject multi-alias introspection:
         # isolate each safe type lookup, and keep the first confirmed schema.
         # At most 35 additional authenticated POSTs in this one-time survey.
-        for name in valid[:35]:
+        for name in valid[:22]:
             query=DETAIL % (DEF % ('only',name))
-            try:
-                result=graphql(query,token)
-                value=result.get('only')
-                if isinstance(value,dict):
-                    known[name]=compact(value,150)
-            except ValueError:
-                print('PARISMUSEES_SCHEMA_FIELD_HOLD',name,flush=True)
+            for attempt in range(2):
+                try:
+                    result=graphql(query,token)
+                    value=result.get('only')
+                    if isinstance(value,dict):
+                        known[name]=compact(value,150)
+                    break
+                except (ValueError,RuntimeError):
+                    if attempt==0:
+                        time.sleep(6)
+                    else:
+                        print('PARISMUSEES_SCHEMA_FIELD_HOLD',name,flush=True)
+            time.sleep(2)
+    time.sleep(3)
     batch(seeds)
     # Go one more level for media/image entities and field relations.
     more=set()
@@ -92,6 +100,7 @@ def run(out):
             ref=info.get('type')
             if ref and ref not in known and len(more)<32:
                 more.add(ref)
+    time.sleep(3)
     batch(more)
     report={'schema':'artdrift.parismusees.authenticated_collection_schema.v1',
            'date':datetime.now(timezone.utc).isoformat(),
