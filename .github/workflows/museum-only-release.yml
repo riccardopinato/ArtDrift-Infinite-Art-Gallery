@@ -482,3 +482,68 @@ jobs:
           path: docs/evidence/ARTDRIFT_WELLCOME_IMAGE_RIGHTS_20261130.json
           if-no-files-found: warn
           retention-days: 30
+
+  europe-four-new-museums-images:
+    name: Import licensed painting images from four distinct European museums
+    needs: [wellcome-london-real-paintings]
+    if: always() && github.event_name == 'pull_request' && github.head_ref == 'feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    permissions:
+      contents: write
+      actions: read
+    concurrency:
+      group: europe-four-new-verified-museums-pr135
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install original bitmap decoder
+        run: python3 -m pip install Pillow==11.3.0
+      - name: Test four independent museum inventories and strict rights gate
+        run: python3 -m unittest discover -s tools -p 'test_artdrift_eu_four_museums.py' -v
+      - name: Acquire only original exact accession Commons PD/CC0 real images
+        run: python3 -u tools/artdrift_eu_four_museums.py --root .
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.50.1'
+          cache: true
+      - name: Run full Flutter analyzer and tests on every old and new artwork
+        run: |
+          flutter pub get
+          flutter analyze --no-fatal-infos
+          flutter test
+      - name: Commit only source-validated new museum real WebPs into PR 135
+        run: |
+          set -euo pipefail
+          if ! test -f docs/evidence/ARTDRIFT_FOUR_EUROPEAN_MUSEUMS_RIGHTS_20261130.json; then
+            echo EUROPE_FOUR_SOURCE_MEDIA_HOLD
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/museums/catalog_fasttrack_eu_four_museums_20261130_001.json \
+            test/support/fasttrack_counts.dart \
+            docs/evidence/ARTDRIFT_FOUR_EUROPEAN_MUSEUMS_RIGHTS_20261130.json
+          shopt -s nullglob
+          pictures=(assets/museums/thumbs/europd_*.webp)
+          if [ "${#pictures[@]}" -gt 0 ]; then git add -- "${pictures[@]}"; fi
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "data(art): licensed painting sources at Brera, Mauritshuis, KHM and National Gallery"
+          git fetch origin "${GITHUB_HEAD_REF}"
+          git rebase "origin/${GITHUB_HEAD_REF}"
+          git push origin "HEAD:${GITHUB_HEAD_REF}"
+      - name: Save per-museum accession and source bitmap SHA256 proof
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: artdrift-four-eu-new-institution-licensed-webp
+          path: docs/evidence/ARTDRIFT_FOUR_EUROPEAN_MUSEUMS_RIGHTS_20261130.json
+          if-no-files-found: warn
+          retention-days: 30
