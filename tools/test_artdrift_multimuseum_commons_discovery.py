@@ -21,7 +21,7 @@ class MuseumBulkDiscoveryTests(unittest.TestCase):
     def test_all_fifty_museums_are_distinct(self):
         self.assertEqual(len(m.MUSEUM_CATEGORIES), 50)
         labels = [x[0] for x in m.MUSEUM_CATEGORIES.values()]
-        self.assertEqual(len(set(labels)), 20)
+        self.assertEqual(len(set(labels)), 50)
         for key, (label, categories) in m.MUSEUM_CATEGORIES.items():
             self.assertTrue(label)
             self.assertGreaterEqual(len(categories), 1)
