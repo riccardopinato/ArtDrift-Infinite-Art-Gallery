@@ -1,0 +1,104 @@
+name: Art Drift Qwen 100 — ACTUAL CPU inference
+
+# Trigger a single bounded launch when this workflow is introduced on
+# the approved experimental branch. Unrelated branch pushes do not rerun it.
+on:
+  push:
+    branches:
+      - feature/artdrift-qwen-editorial-pilot-100-20261130
+    paths:
+      - .github/workflows/artdrift-qwen-inference-100.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: artdrift-qwen100-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  infer:
+    name: Qwen3 4B on CPU — shard ${{ matrix.shard }}/3
+    runs-on: ubuntu-24.04
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: [0, 1, 2, 3]
+    env:
+      OLLAMA_KEEP_ALIVE: -1
+      OLLAMA_MAX_LOADED_MODELS: "1"
+      OLLAMA_NUM_PARALLEL: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate source sample and partitions before downloading weights
+        run: |
+          python3 -m unittest discover -s tools -p 'test_artdrift_qwen_pilot.py' -v
+          python3 -m unittest discover -s tools -p 'test_artdrift_qwen_actions_batch.py' -v
+          python3 tools/artdrift_qwen_pilot.py inspect --out build/artdrift-qwen-pilot
+      - name: Install Ollama (local inference engine, no paid API)
+        run: |
+          curl -fsSL https://ollama.com/install.sh -o /tmp/install-ollama.sh
+          sh /tmp/install-ollama.sh
+          nohup ollama serve > /tmp/ollama.log 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:11434/api/tags > /dev/null; then break; fi
+            sleep 2
+          done
+          curl --fail --silent --show-error http://127.0.0.1:11434/api/tags > /dev/null
+      - name: Pull Qwen3 4B weights to this isolated Actions runner
+        run: |
+          ollama pull qwen3:4b
+          ollama list
+      - name: Inference on 25 disjoint artworks with six locales
+        run: |
+          python3 -u tools/artdrift_qwen_actions_batch.py run \
+            --shard ${{ matrix.shard }} \
+            --model qwen3:4b \
+            --timeout 330 \
+            --out build/artdrift-qwen-pilot
+      - name: Upload source-bound drafts and real metrics even on partial failure
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: artdrift-qwen-100-shard-${{ matrix.shard }}
+          path: build/artdrift-qwen-pilot/
+          if-no-files-found: warn
+          retention-days: 30
+
+  aggregate:
+    name: Join actual model output and flag missing works
+    needs: [infer]
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download independently generated Qwen drafts
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: artdrift-qwen-100-shard-*
+          path: build/qwen-shards
+          merge-multiple: false
+      - name: Reconcile all 100 source IDs into a single evidence bundle
+        run: |
+          python3 tools/artdrift_qwen_actions_batch.py merge \
+            --from-dir build/qwen-shards \
+            --out build/artdrift-qwen-merged
+      - name: Upload aggregate report, accepted-for-review drafts and QA input
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: artdrift-qwen-100-merged-evidence
+          path: build/artdrift-qwen-merged/
+          if-no-files-found: warn
+          retention-days: 30
