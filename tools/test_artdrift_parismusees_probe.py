@@ -32,6 +32,18 @@ class ParisMuseesProbeTests(unittest.TestCase):
         with self.assertRaises(RuntimeError) as cm:
             graphql("query{hello}",secret,fail)
         self.assertNotIn(secret,str(cm.exception))
+    def test_exception_message_cannot_be_written_to_artifact(self):
+        secret="testsecret-123456789012345678901234"
+        with tempfile.TemporaryDirectory() as temp:
+            path=Path(temp)/"report.json"
+            with patch.dict(os.environ,{"PARIS_MUSEES_API_KEY":secret+"\\n"}):
+                with patch("artdrift_parismusees_probe.graphql",
+                           side_effect=ValueError("Invalid header value "+secret)):
+                    self.assertFalse(run(path))
+            output=path.read_text()
+            self.assertNotIn(secret,output)
+            self.assertEqual(json.loads(output)["diagnostic_type"],"ValueError")
+
     def test_no_secret_is_a_report_only_and_not_published(self):
         with tempfile.TemporaryDirectory() as temp:
             path=Path(temp)/"report.json"
