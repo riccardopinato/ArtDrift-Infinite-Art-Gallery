@@ -1,0 +1,95 @@
+name: Art Drift — Yale real CC0 images, 100-work Fast Track admission
+
+# Only manual until the source-run artifact has completed and been inspected.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: artdrift-yale-source-images-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  yale-real-images:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install only image decoder needed for genuine source QA
+        run: |
+          python3 -m pip install 'Pillow>=11,<13'
+      - name: Run rights, identity, locale and source-image tests
+        run: |
+          python3 -m unittest discover -s tools -p 'test_artdrift_fasttrack4_yale_import.py' -v
+      - name: Download genuine 1000-record Yale OAI painting sample
+        uses: actions/download-artifact@v4
+        with:
+          name: artdrift-yale-100-source-paintings-staged
+          run-id: 46401301723
+          github-token: ${{ github.token }}
+          path: build/yale-source
+      - name: Download and decode only public-domain CC0-canvas images
+        run: |
+          python3 -u tools/artdrift_fasttrack4_yale_import.py \
+            --seed build/yale-source/yale_paintings_100_candidates.json \
+            --out build/yale-verified
+      - name: Check exact media identity, rights, and six-locale item counts
+        run: |
+          python3 - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          o=Path("build/yale-verified")
+          rows=json.loads((o/"yale_catalog.json").read_text())
+          editorial=json.loads((o/"yale_editorial.json").read_text())
+          report=json.loads((o/"yale_image_review.json").read_text())
+          assert len(rows)==len(editorial["records"])==report["verified_images"]
+          assert len(rows)==report["verified_artworks"]
+          assert report["six_locale_texts"]==6*len(rows)
+          assert len({x["museum_native_id"] for x in rows})==len(rows)
+          for row in rows:
+            assert row["rights_license"]=="CC0"
+            ident=row["id"]
+            f=o/"thumbs"/f"yale_{ident}.webp"
+            assert f.is_file() and f.stat().st_size<=32000
+            assert f.read_bytes().startswith(b"RIFF")
+            key="yale:"+row["museum_native_id"]
+            assert key in {x["sourceKey"] for x in editorial["records"]}
+          print("REAL_YALE_SOURCE_IMAGES_QA_PASS",len(rows),"images",len(rows)*6,"locales")
+          PY
+      - name: Prepare additive data files and exact original-image QA report
+        run: |
+          mkdir -p assets/museums/thumbs docs/evidence
+          cp build/yale-verified/yale_catalog.json assets/museums/catalog_fasttrack_yale_20261130_001.json
+          cp build/yale-verified/yale_editorial.json assets/gallery/editorial_yale_6lang.json
+          cp build/yale-verified/yale_image_review.json docs/evidence/ARTDRIFT_YALE_SOURCE_IMAGE_RIGHTS_20261130.json
+          cp build/yale-verified/thumbs/yale_*.webp assets/museums/thumbs/
+      - name: Commit only image-backed official CC0 paintings to this PR branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/museums/catalog_fasttrack_yale_20261130_001.json \
+            assets/gallery/editorial_yale_6lang.json \
+            docs/evidence/ARTDRIFT_YALE_SOURCE_IMAGE_RIGHTS_20261130.json \
+            assets/museums/thumbs/yale_*.webp
+          if git diff --cached --quiet; then
+            echo "YALE_VERIFIED_ASSET_PACK_ALREADY_PRESENT"
+          else
+            git commit -m "data(art): genuine verified Yale CC0 museum photos, optimized WebP, six locales"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
+      - name: Preserve source/image/QA evidence, even if push is blocked
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: artdrift-yale-image-backed-CC0-source-and-6-locale-pack
+          path: build/yale-verified/
+          if-no-files-found: warn
+          retention-days: 30
