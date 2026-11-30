@@ -25,6 +25,8 @@ flutter:
   uses-material-design: true
   assets:
     - assets/gallery/catalog.json
+    # Editorial records are empty until human-approved; Qwen drafts never ship.
+    - assets/gallery/editorial_approved.json
     - assets/doppleganger.json
     - assets/gallery/thumbs/
     - assets/museums/catalog.json
