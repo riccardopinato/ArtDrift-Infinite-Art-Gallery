@@ -1,0 +1,168 @@
+name: Art Drift Qwen 100 — repair 49 HOLD and offline semantic QA
+
+# Exactly one automatic run at introduction; future runs require explicit manual
+# dispatch or an intentional edit to this workflow file.
+on:
+  push:
+    branches:
+      - feature/artdrift-qwen-editorial-pilot-100-20261130
+    paths:
+      - .github/workflows/artdrift-qwen-repair-49.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: artdrift-qwen-repair-49-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    name: Audit immutable original output — 49 HOLD, 51 intact
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run offline source/repair validation tests
+        run: |
+          python3 -m unittest discover -s tools -p 'test_artdrift_qwen_pilot.py' -v
+          python3 -m unittest discover -s tools -p 'test_artdrift_qwen_repair_pass.py' -v
+      - name: Download original actual Qwen 100 inference results
+        uses: actions/download-artifact@v4
+        with:
+          name: artdrift-qwen-100-merged-evidence
+          run-id: 46330547498
+          github-token: ${{ github.token }}
+          path: build/qwen-seed
+      - name: Fail closed if original sources, hashes, or HOLD counts disagree
+        run: |
+          python3 tools/artdrift_qwen_repair_pass.py audit \
+            --seed build/qwen-seed --out build/qwen-original-audit
+      - name: Preserve audited original 49-HOLD list
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: artdrift-qwen-100-original-hold-audit
+          path: build/qwen-original-audit/
+          if-no-files-found: warn
+          retention-days: 30
+
+  repair:
+    name: Qwen3 source-grounded correction — partition ${{ matrix.shard }}/3
+    needs: audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: [0, 1, 2, 3]
+    env:
+      OLLAMA_KEEP_ALIVE: -1
+      OLLAMA_MAX_LOADED_MODELS: "1"
+      OLLAMA_NUM_PARALLEL: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch and authenticate first-pass Qwen drafts
+        uses: actions/download-artifact@v4
+        with:
+          name: artdrift-qwen-100-merged-evidence
+          run-id: 46330547498
+          github-token: ${{ github.token }}
+          path: build/qwen-seed
+      - name: Install local-only Ollama engine
+        run: |
+          curl -fsSL https://ollama.com/install.sh -o /tmp/install-ollama.sh
+          sh /tmp/install-ollama.sh
+          nohup ollama serve > /tmp/ollama.log 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:11434/api/tags > /dev/null; then break; fi
+            sleep 2
+          done
+          curl --fail --silent --show-error http://127.0.0.1:11434/api/tags > /dev/null
+      - name: Download pinned Qwen3 4B model to this CPU runner
+        run: |
+          ollama pull qwen3:4b
+      - name: Regenerate only original HOLD drafts and keep old provenance
+        run: |
+          python3 -u tools/artdrift_qwen_repair_pass.py run \
+            --seed build/qwen-seed \
+            --shard ${{ matrix.shard }} \
+            --out build/qwen-repaired-shard \
+            --timeout 330
+      - name: Publish this partition including failures and source-only fallbacks
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: artdrift-qwen-repair-shard-${{ matrix.shard }}
+          path: build/qwen-repaired-shard/
+          if-no-files-found: warn
+          retention-days: 30
+
+  reconcile:
+    name: Reconcile 100 works and run centrally pinned offline semantic QA
+    needs: repair
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Download the four corrected and untouched partitions
+        uses: actions/download-artifact@v4
+        with:
+          pattern: artdrift-qwen-repair-shard-*
+          path: build/qwen-repair-shards
+          merge-multiple: false
+        continue-on-error: true
+      - name: Verify all 100 source IDs and export semantic QA input
+        run: |
+          python3 tools/artdrift_qwen_repair_pass.py merge \
+            --shards build/qwen-repair-shards \
+            --out build/qwen-final-review
+      - name: Acquire central App Factory semantic engine by pinned SHA
+        run: |
+          curl -fL --retry 3 \
+            https://raw.githubusercontent.com/riccardopinato/App-Factory-Core/16325e4eb1d4115e6c8e2f855d6e5d95ddc740d1/reference_engines/semantic_qa/semantic_qa.py \
+            -o /tmp/artdrift-semantic-qa.py
+          grep -F 'ENGINE_VERSION = "1.0.2"' /tmp/artdrift-semantic-qa.py
+      - name: Run 100 works x 5 locale comparisons, strictly offline
+        run: |
+          python3 /tmp/artdrift-semantic-qa.py \
+            --input build/qwen-final-review/semantic_qa_input.json \
+            --report build/qwen-final-review/semantic_qa_report.json \
+            --provider offline --workers 4 --batch-size 100
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path("build/qwen-final-review")
+          x = json.loads((p/"repair_summary.json").read_text())
+          y = json.loads((p/"semantic_qa_report.json").read_text())
+          assert x["all_100_structurally_valid"] and x["structural_review_pending"] == 100
+          assert x["approved_for_app_integration"] == 0
+          assert y["mode"] == "OFFLINE"
+          assert not y["semanticModelActuallyUsed"]
+          assert y["certification"] == "NOT_CERTIFIED"
+          assert y["recordCount"] == 100 and y["comparisonCount"] == 500
+          print("QWEN_100_REPAIR_SOURCE_PREFLIGHT_PASS")
+          print("REPAIR_METHODS", json.dumps(x["methods"], sort_keys=True))
+          print("SEMANTIC_OFFLINE", json.dumps(y["counts"], sort_keys=True))
+          PY
+      - name: Save 100 drafts, repairs, provenance, conservative semantic QA
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: artdrift-qwen-100-repaired-semantic-review-evidence
+          path: build/qwen-final-review/
+          if-no-files-found: warn
+          retention-days: 30
