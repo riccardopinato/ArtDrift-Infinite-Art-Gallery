@@ -28,6 +28,6 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: artdrift-nationalmuseum-stockholm-official-lido-source
-          path: build/nationalmuseum/official_lido_source_audit.json
+          path: build/nationalmuseum/
           if-no-files-found: error
           retention-days: 30
