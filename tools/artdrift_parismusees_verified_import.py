@@ -57,7 +57,10 @@ GRAPHQL_PAGE='''query ArtDriftParisMuseesPaintings {
   }
  }
 }'''
-IMAGE_RE=re.compile(r"^/sites/default/files/[^\s]+$")
+# This title/Adlib pair is independently documented by Paris Musées.
+# It is not counted unless the live manifest CC0 and bitmap tests pass.
+OFFICIAL_SEED_NODE_IDS=("226737",)
+IMAGE_RE=re.compile(r"^/sites/default/files/[^\\s]+$")
 ID_RE=re.compile(r"^[0-9]{2,12}$")
 
 def source_url(url,*,manifest=False):
@@ -87,8 +90,12 @@ def download(url,*,manifest=False,limit=15_000_000):
             if len(binary)>limit or not binary:
                 raise ValueError("Source bitmap/manifest exceeds byte budget")
             return binary
-    except (HTTPError,URLError,TimeoutError):
-        raise ValueError("Official source image unavailable") from None
+    except HTTPError as exc:
+        # Only numeric response code; never log source request headers/body.
+        code=exc.code if exc.code in (400,401,403,404,429,500,502,503,504) else 0
+        raise ValueError("Official source image unavailable HTTP "+str(code)) from None
+    except (URLError,TimeoutError):
+        raise ValueError("Official source image unavailable network") from None
 
 def norm(s):
     if not isinstance(s,str): return ""
@@ -129,14 +136,34 @@ def image_to_webp(binary):
         if w<180 or h<180 or w*h>28_000_000 or not 0.24<=w/h<=4.2:
             raise ValueError("Source image has invalid painting geometry")
         img=raw.convert("RGB")
-        img.thumbnail((480,480),Image.Resampling.LANCZOS)
-        for q in (76,68,60,52,44,36,28):
-            out=BytesIO()
-            img.save(out,format="WEBP",quality=q,method=5)
-            data=out.getvalue()
-            if 250<=len(data)<=32000 and data[:4]==b"RIFF" and data[8:12]==b"WEBP":
-                return data,(w,h)
+        for max_dimension in (480,420,360,300):
+            preview=img.copy()
+            preview.thumbnail((max_dimension,max_dimension),Image.Resampling.LANCZOS)
+            for q in (76,68,60,52,44,36,28):
+                out=BytesIO()
+                preview.save(out,format="WEBP",quality=q,method=5)
+                data=out.getvalue()
+                if 250<=len(data)<=32000 and data[:4]==b"RIFF" and data[8:12]==b"WEBP":
+                    return data,(preview.width,preview.height)
         raise ValueError("WebP image exceeds 32KB app preview cap")
+
+GRAPHQL_SINGLE='''query ArtDriftParisMuseesSeed {
+ nodeById(id:"__NODE__") {
+  entityId entityUuid entityBundle
+  ... on NodeOeuvre {
+   title absolutePath fieldLrefAdlib
+   fieldOeuvreNumInventaire fieldCartelAuteur
+   fieldDateProduction { startYear endYear }
+  }
+ }
+}'''
+
+def official_seed(token,nid):
+    if not ID_RE.fullmatch(nid): raise ValueError("Invalid source node ID")
+    obj=graphql(GRAPHQL_SINGLE.replace("__NODE__",nid),token).get("nodeById")
+    if not isinstance(obj,dict) or obj.get("entityBundle")!="oeuvre":
+        raise ValueError("Official seed not an original museum work")
+    return obj
 
 def list_work_page(token,limit,offset):
     query=GRAPHQL_PAGE.replace("__LIMIT__",str(limit)).replace("__OFFSET__",str(offset))
@@ -257,6 +284,11 @@ HOLD_REASONS={
   "Official object is not a painting":"NON_PAINTING",
   "No explicitly CC0 IIIF canvas with reachable real bitmap":"NO_EXPLICIT_CANVAS_CC0_OR_BITMAP",
   "Official source image unavailable":"SOURCE_URL_UNAVAILABLE",
+  "Official source image unavailable HTTP 403":"SOURCE_HTTP_403",
+  "Official source image unavailable HTTP 404":"SOURCE_HTTP_404",
+  "Official source image unavailable HTTP 400":"SOURCE_HTTP_400",
+  "Official source image unavailable HTTP 429":"SOURCE_HTTP_429",
+  "Official source image unavailable network":"SOURCE_NETWORK",
   "GraphQL inventory and IIIF inventory disagree":"INVENTORY_MISMATCH",
   "Source object and manifest title disagree":"TITLE_MISMATCH",
   "Old artwork creation date not established":"DATE_UNVERIFIED",
@@ -301,6 +333,15 @@ def build(root,target=100,pages=25,page_size=50,workers=4):
     page_size=max(10,min(100,page_size))
     candidates=[]
     seen_nodes=set()
+    for nid in OFFICIAL_SEED_NODE_IDS:
+        try:
+            seed=official_seed(token,nid)
+            if seed.get("fieldLrefAdlib"):
+                candidates.append(seed)
+                seen_nodes.add(nid)
+                print("PARISMUSEES_OFFICIAL_SEED",nid,"adlib",seed.get("fieldLrefAdlib"),flush=True)
+        except (ValueError,RuntimeError) as exc:
+            print("PARISMUSEES_OFFICIAL_SEED_HOLD",nid,type(exc).__name__,flush=True)
     for page in range(pages):
         offset=page*page_size
         # The public API permits max 1,000 calls/day. This lane caps at 40,
@@ -314,7 +355,8 @@ def build(root,target=100,pages=25,page_size=50,workers=4):
                 candidates.append(row)
         print("PARISMUSEES_GRAPHQL_PAGE",page+1,"objects",len(rows),
               "potential",len(candidates),flush=True)
-        if len(rows)<page_size:break
+        # nodeQuery may contain a non-oeuvre node in an otherwise full page.
+        # Do not stop because filtering leaves 49 instead of 50 results.
         time.sleep(0.9)
     if not candidates:
         print("PARISMUSEES_HOLD_NO_OFFICIAL_SOURCE_PAINTING_CANDIDATES",flush=True)
