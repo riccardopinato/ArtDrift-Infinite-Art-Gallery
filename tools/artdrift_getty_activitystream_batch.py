@@ -121,6 +121,9 @@ def main():
                 "collection_length": len(content.get("orderedItems",[]))
                 if isinstance(content,dict) else 0,
                 "object_refs_found":len(links),
+                "activity_sample": [json.dumps(x, ensure_ascii=False)[:1100]
+                                    for x in content.get("orderedItems", [])[:3]]
+                if isinstance(content, dict) else [],
             })
         except Exception as e:
             pages.append({"url":url,"status":"HOLD_ACCESS","error":
