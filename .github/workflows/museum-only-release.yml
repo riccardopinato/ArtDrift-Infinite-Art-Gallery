@@ -548,43 +548,6 @@ jobs:
           if-no-files-found: warn
           retention-days: 30
 
-  parismusees-official-api-probe:
-    name: Paris Musées official API auth and rights schema (secret-safe, read-only)
-    if: github.event_name == 'pull_request' && github.head_ref == 'feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 12
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Validate Paris Musées secret-safe API tests
-        run: python3 -m unittest discover -s tools -p 'test_artdrift_parismusees_probe.py' -v
-      - name: Query official Paris Musées read-only GraphQL API without printing secret
-        env:
-          PARIS_MUSEES_API_KEY: ${{ secrets.PARIS_MUSEES_API_KEY }}
-        run: python3 tools/artdrift_parismusees_probe.py --out build/parismusees/auth_schema_probe.json
-      - name: Verify the HTTP-403 diagnosis itself never exports API credentials
-        run: python3 -m unittest discover -s tools -p 'test_artdrift_parismusees_transport_diagnostic.py' -v
-      - name: Distinguish public API network restrictions from token authorization failure
-        env:
-          PARIS_MUSEES_API_KEY: ${{ secrets.PARIS_MUSEES_API_KEY }}
-        run: python3 tools/artdrift_parismusees_transport_diagnostic.py --out build/parismusees/transport_check.json
-      - name: Retain sanitized API and transport status, no credentials
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: artdrift-parismusees-auth-and-rights-schema
-          path: |
-            build/parismusees/auth_schema_probe.json
-            build/parismusees/transport_check.json
-          if-no-files-found: warn
-          retention-days: 7
-
-
-
   parismusees-verified-images:
     name: 100 Paris Musées official painting images with individual IIIF CC0 proof
     needs: [museum_only]
