@@ -1,0 +1,54 @@
+name: Art Drift — Finnish National Gallery two museums official-image source leads
+on:
+  push:
+    branches:
+      - feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130
+    paths:
+      - .github/workflows/artdrift-finnish-two-museums-source.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  rights-source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      max-parallel: 2
+      fail-fast: false
+      matrix:
+        museum: [ateneum_helsinki, sinebrychoff_helsinki]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate source file CC0 and original museum accession HOLD gates
+        run: python3 -m unittest discover -s tools -p 'test_artdrift_finnish_museums_probe.py' -v
+      - name: Get independent Commons file licenses for two real institutions
+        run: |
+          python3 tools/artdrift_finnish_museums_probe.py \
+            --museum "${{ matrix.museum }}" \
+            --out "build/finnish/${{ matrix.museum }}.json"
+      - name: Fail closed if any source lead is misreported as app artwork
+        env:
+          MUSEUM: ${{ matrix.museum }}
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import os,json
+          result=json.loads((Path("build/finnish")/(os.environ["MUSEUM"]+".json")).read_text())
+          assert result["museum_key"]==os.environ["MUSEUM"]
+          assert result["app_visible_artworks_added"]==0
+          assert result["license_matched_file_candidates"]<=100
+          assert all(x["commercial_release_approved"] is False
+                  and x["museum_record_verified"] is False
+                  for x in result["candidates"])
+          print("FINNISH_HOLD_CANDIDATES",os.environ["MUSEUM"],
+                result["license_matched_file_candidates"])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: artdrift-finnish-${{ matrix.museum }}-pdm-rights-candidates
+          path: build/finnish/
+          if-no-files-found: error
+          retention-days: 30
