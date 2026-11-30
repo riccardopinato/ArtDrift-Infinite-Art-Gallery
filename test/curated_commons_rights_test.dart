@@ -125,7 +125,7 @@ void main() {
 
   test('original 4,428 museum paintings persist alongside admitted CC0 batch', () async {
     final list = await const MuseumCatalog().bundled();
-    expect(list.length, 4428+fastTrackClevelandCount);
+    expect(list.length, 4428+fastTrackClevelandCount+fastTrackWaltersCount);
     expect(list.where((w) => w.isCuratedCommons), isEmpty);
   });
 }
