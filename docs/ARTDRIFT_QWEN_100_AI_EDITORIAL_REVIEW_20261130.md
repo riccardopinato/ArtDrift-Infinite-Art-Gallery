@@ -1,6 +1,6 @@
 # Art Drift — 100 artworks / 600 locale entries, source-grounded AI editorial review
 
-**Status:** Source-bounded IA editorial acceptance for publication of *new factual copy*, not professional/historical/rights certification.  
+**Status:** 100/100 source-bound AI factual captions and 600/600 locale entries imported into the dedicated PR branch; ready for exact-head CI and merge, not a professional/historical/rights certification.  
 **Date:** 2026-11-30. **App scope:** ART_ONLY. **Factory baseline:** `16325e4eb1d4115e6c8e2f855d6e5d95ddc740d1`.  
 **Original generation:** [GitHub Actions 46330547498](https://github.com/riccardopinato/ArtDrift-Infinite-Art-Gallery/actions/runs/46330547498).  
 **Corrective generation:** [GitHub Actions 46336035534](https://github.com/riccardopinato/ArtDrift-Infinite-Art-Gallery/actions/runs/46336035534).  
