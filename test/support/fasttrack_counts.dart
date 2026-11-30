@@ -11,7 +11,7 @@ const int fastTrackYaleCount = 177;
 
 /// Exact new unique Smithsonian painting IDs not already in bundled catalogs.
 /// Source import updates this only after file rights / binary SHA256 QA.
-const int fastTrackSmithsonianNetNewCount = 0;
+const int fastTrackSmithsonianNetNewCount = 27;
 
 /// Additional image-backed Smithsonian paintings beyond prior pinned previews.
-const int fastTrackSmithsonianNewPinnedCount = 0;
+const int fastTrackSmithsonianNewPinnedCount = 27;
