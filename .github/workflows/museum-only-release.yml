@@ -90,3 +90,67 @@ jobs:
           assert c.execute('SELECT COUNT(*) FROM artdrift_publishable_modern_art').fetchone()[0]==0
           print('MUSEUM_ONLY_LOCAL_D1_PASS')
           PY
+
+  modern-source-discover-50:
+    name: Commons museum-source research shard ${{ matrix.shard }}
+    if: github.event_name == 'pull_request' && github.head_ref == 'feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate source-only/rights HOLD invariants
+        run: |
+          python3 -m unittest discover -s tools -p 'test_artdrift_modern_museum_commons_lanes.py' -v
+      - name: Research 5 independent institutions from the pinned 50-key source list
+        run: |
+          python3 - <<'PY'
+          import subprocess
+          from pathlib import Path
+          from tools.artdrift_multimuseum_commons_discovery import MUSEUM_CATEGORIES
+          keys = list(MUSEUM_CATEGORIES)
+          shard = int("${{ matrix.shard }}")
+          assert len(keys) == 50 and 0 <= shard < 10
+          for key in keys[shard*5:(shard+1)*5]:
+              subprocess.run(["python3", "tools/artdrift_modern_museum_commons_lanes.py",
+                  "--museum", key, "--target", "100",
+                  "--out", f"build/modern50/{key}.json"], check=True)
+          PY
+      - name: Preserve actual retrieved source responses, never claim app integration
+        uses: actions/upload-artifact@v4
+        with:
+          name: modern-museum50-shard-${{ matrix.shard }}
+          path: build/modern50/*.json
+          retention-days: 30
+          if-no-files-found: error
+  modern-source-report-50:
+    name: Deduplicated 50-museum source report (not an app release)
+    needs: modern-source-discover-50
+    if: github.event_name == 'pull_request' && github.head_ref == 'feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: modern-museum50-shard-*
+          path: build/modern50-all
+          merge-multiple: true
+      - name: Verify all 50 lanes and reconcile unique Commons IDs
+        run: |
+          python3 tools/artdrift_modern_museum_batch_report.py --root build/modern50-all --out build/artdrift-modern50-source-report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: artdrift-modern50-consolidated-source-rights-HOLD
+          path: build/artdrift-modern50-source-report.json
+          retention-days: 30
