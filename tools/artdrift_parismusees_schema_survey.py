@@ -21,7 +21,7 @@ INTROSPECT='''{ __schema {queryType{name}} oeuvre:__type(name:"NodeOeuvre") {
   name kind fields { FIELDS } } }'''.replace('FIELDS',FIELDS)
 DETAIL='''{ %s }'''
 DEF='''%s:__type(name:"%s") { name kind fields {
-  name type { TYPE } args {name type{TYPE}} } enumValues{name}
+  name type { TYPE } }
 }'''.replace('TYPE',TYPE)
 SEE=('fieldMusee','fieldVisuels','fieldHdVisuel','fieldOeuvreNumInventaire',
      'fieldOeuvreAuteurs','fieldOeuvreTypesObjet','fieldDateProduction',
@@ -69,15 +69,18 @@ def run(out):
             seeds.add(fields[key]['type'])
     def batch(names):
         valid=[x for x in sorted(names) if re.fullmatch(r'[A-Za-z][A-Za-z0-9_]{0,80}',x)]
-        for start in range(0,len(valid),6):
-            sub=valid[start:start+6]
-            query=DETAIL % (' '.join(DEF % ('t'+str(i),name)
-                                   for i,name in enumerate(sub)))
-            result=graphql(query,token)
-            for i,name in enumerate(sub):
-                value=result.get('t'+str(i))
+        # Paris Musées GraphQL may reject multi-alias introspection:
+        # isolate each safe type lookup, and keep the first confirmed schema.
+        # At most 35 additional authenticated POSTs in this one-time survey.
+        for name in valid[:35]:
+            query=DETAIL % (DEF % ('only',name))
+            try:
+                result=graphql(query,token)
+                value=result.get('only')
                 if isinstance(value,dict):
                     known[name]=compact(value,150)
+            except ValueError:
+                print('PARISMUSEES_SCHEMA_FIELD_HOLD',name,flush=True)
     batch(seeds)
     # Go one more level for media/image entities and field relations.
     more=set()
