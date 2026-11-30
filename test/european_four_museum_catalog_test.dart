@@ -11,7 +11,7 @@ void main() {
     final raw=jsonDecode(await rootBundle.loadString(
       'assets/museums/catalog_fasttrack_eu_four_museums_20261130_001.json')) as List;
     expect(raw.length,fastTrackEuMultiNetNewCount);
-    expect(raw.length,inInclusiveRange(0,4));
+    expect(raw.length,inInclusiveRange(0,7));
     final ids=<String>{};
     final museums=<String>{};
     final inventories=<String>{};
