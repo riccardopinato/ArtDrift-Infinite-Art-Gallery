@@ -1,0 +1,99 @@
+name: Art Drift — 30 additional museums in 5 continents (rights HOLD)
+
+on:
+  push:
+    branches:
+      - feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130
+    paths:
+      - .github/workflows/artdrift-30-more-museums-source-diversity.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: artdrift-museum30-source-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  source-candidates:
+    name: 100 paintings research — ${{ matrix.museum }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      max-parallel: 6
+      fail-fast: false
+      matrix:
+        museum:
+          - brooklyn_newyork
+          - frick_newyork
+          - norton_simon
+          - lacma_losangeles
+          - national_gallery_canada
+          - national_gallery_australia
+          - national_gallery_victoria
+          - gallery_south_australia
+          - auckland_gallery
+          - tokyo_national_museum
+          - national_western_art_tokyo
+          - national_gallery_singapore
+          - masp_saopaulo
+          - bellas_artes_buenosaires
+          - modern_art_newdelhi
+          - iziko_cape_town
+          - pinacoteca_brera
+          - galleria_borghese
+          - capodimonte_naples
+          - vatican_museums
+          - van_gogh_amsterdam
+          - mauritshuis_hague
+          - boijmans_rotterdam
+          - gemaldegalerie_berlin
+          - dresden_old_masters
+          - kunsthalle_hamburg
+          - staedel_frankfurt
+          - kunsthaus_zurich
+          - fine_arts_brussels
+          - courtauld_london
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Gate all fifty museums and source image rights tests
+        run: python3 -m unittest discover -s tools -p 'test_artdrift_multimuseum_commons_discovery.py' -v
+      - name: Collect source-only 100-file batch in chosen museum
+        run: |
+          python3 -u tools/artdrift_multimuseum_commons_discovery.py \
+            --museum "${{ matrix.museum }}" --target 100 \
+            --out build/museum30/
+      - name: Fail closed if license/provenance of research is misreported
+        env:
+          MUSEUM: ${{ matrix.museum }}
+        run: |
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          pack=json.loads((Path('build/museum30')/
+            (os.environ['MUSEUM']+'_hold_candidates.json')).read_text())
+          records=pack['candidates']
+          assert 0<=len(records)<=100
+          assert pack['museum_key']==os.environ['MUSEUM']
+          assert pack['app_visible_artworks_added']==0
+          assert pack['licensed_images_downloaded']==0
+          assert len({r['source_id'] for r in records})==len(records)
+          assert all(r['status'].startswith('HOLD_') and
+              not r['image_pixels_verified'] and
+              not r['museum_object_crosschecked'] and
+              not r['commercial_release_approved'] for r in records)
+          print('MUSEUM_SOURCE_ONLY',os.environ['MUSEUM'],
+                'candidates',len(records),'integrated',0)
+          PY
+      - name: Retain original source-file licensing facts (not app images)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: artdrift-museum30-${{ matrix.museum }}-source-hold
+          path: build/museum30/
+          if-no-files-found: warn
+          retention-days: 30
