@@ -16,15 +16,43 @@
         {
           "record_index": 19725,
           "source_fields": {
-            "title": [],
+            "title": [
+              "Landscape",
+              "Landskap",
+              "Maisema (Keuruu)"
+            ],
             "creator": [
               "Lundahl, Amélie"
             ],
-            "date": [],
-            "type": [],
+            "date": [
+              "ajoittamaton",
+              "http://kansallisgalleria.fi/E52.Time-Span_1993_12_06"
+            ],
+            "type": [
+              "artwork",
+              "maalaus"
+            ],
             "identifier": [
               "A-1993-375"
             ]
+          },
+          "original_record_field_names": [
+            "creator",
+            "date",
+            "format",
+            "identifier",
+            "publisher",
+            "relation",
+            "subject",
+            "title",
+            "type"
+          ],
+          "field_type_shapes": {
+            "title": "list",
+            "creator": "list",
+            "date": "list",
+            "type": "list",
+            "identifier": "list"
           },
           "id_exactly_verified": true
         }
@@ -44,15 +72,40 @@
         {
           "record_index": 18302,
           "source_fields": {
-            "title": [],
+            "title": [
+              "Venelaituri"
+            ],
             "creator": [
               "Thomé, Verner"
             ],
-            "date": [],
-            "type": [],
+            "date": [
+              "1917",
+              "http://kansallisgalleria.fi/E52.Time-Span_1995_08_15"
+            ],
+            "type": [
+              "artwork",
+              "maalaus"
+            ],
             "identifier": [
               "A-1995-103"
             ]
+          },
+          "original_record_field_names": [
+            "creator",
+            "date",
+            "format",
+            "identifier",
+            "publisher",
+            "relation",
+            "title",
+            "type"
+          ],
+          "field_type_shapes": {
+            "title": "list",
+            "creator": "list",
+            "date": "list",
+            "type": "list",
+            "identifier": "list"
           },
           "id_exactly_verified": true
         }
@@ -72,15 +125,42 @@
         {
           "record_index": 36052,
           "source_fields": {
-            "title": [],
+            "title": [
+              "Landscape from Gotland (at city wall in Visby)",
+              "Landskap från Gotland (vid stadsmuren i Visby)",
+              "Maisema Gotlannista (Visbyn muureilla)"
+            ],
             "creator": [
               "Lundahl, Amélie"
             ],
-            "date": [],
-            "type": [],
+            "date": [
+              "1888",
+              "2013"
+            ],
+            "type": [
+              "artwork",
+              "maalaus"
+            ],
             "identifier": [
               "A-2013-302"
             ]
+          },
+          "original_record_field_names": [
+            "creator",
+            "date",
+            "format",
+            "identifier",
+            "publisher",
+            "relation",
+            "title",
+            "type"
+          ],
+          "field_type_shapes": {
+            "title": "list",
+            "creator": "list",
+            "date": "list",
+            "type": "list",
+            "identifier": "list"
           },
           "id_exactly_verified": true
         }
@@ -100,15 +180,41 @@
         {
           "record_index": 7394,
           "source_fields": {
-            "title": [],
+            "title": [
+              "Burning Steamship",
+              "Brinnande ångfartyg",
+              "Palava höyrylaiva"
+            ],
             "creator": [
               "Larson, Marcus"
             ],
-            "date": [],
-            "type": [],
+            "date": [
+              "1857"
+            ],
+            "type": [
+              "artwork",
+              "maalaus"
+            ],
             "identifier": [
               "A I 291"
             ]
+          },
+          "original_record_field_names": [
+            "creator",
+            "date",
+            "format",
+            "identifier",
+            "publisher",
+            "relation",
+            "title",
+            "type"
+          ],
+          "field_type_shapes": {
+            "title": "list",
+            "creator": "list",
+            "date": "list",
+            "type": "list",
+            "identifier": "list"
           },
           "id_exactly_verified": true
         }
@@ -128,15 +234,42 @@
         {
           "record_index": 32713,
           "source_fields": {
-            "title": [],
+            "title": [
+              "Fänrik Stål och studenten, skiss",
+              "Vänrikki Stool ja ylioppilas, luonnos"
+            ],
             "creator": [
               "Ekman, Robert Wilhelm"
             ],
-            "date": [],
-            "type": [],
+            "date": [
+              "1852",
+              "http://kansallisgalleria.fi/E52.Time-Span_1873_05_20"
+            ],
+            "type": [
+              "artwork",
+              "maalaus"
+            ],
             "identifier": [
               "A I 457:321"
             ]
+          },
+          "original_record_field_names": [
+            "creator",
+            "date",
+            "format",
+            "identifier",
+            "publisher",
+            "relation",
+            "subject",
+            "title",
+            "type"
+          ],
+          "field_type_shapes": {
+            "title": "list",
+            "creator": "list",
+            "date": "list",
+            "type": "list",
+            "identifier": "list"
           },
           "id_exactly_verified": true
         }
@@ -156,15 +289,40 @@
         {
           "record_index": 5714,
           "source_fields": {
-            "title": [],
+            "title": [
+              "Vuoristoa ja vesiputous"
+            ],
             "creator": [
               "Larson, Marcus"
             ],
-            "date": [],
-            "type": [],
+            "date": [
+              "1851",
+              "http://kansallisgalleria.fi/E52.Time-Span_1896_11_11"
+            ],
+            "type": [
+              "artwork",
+              "maalaus"
+            ],
             "identifier": [
               "A I 603"
             ]
+          },
+          "original_record_field_names": [
+            "creator",
+            "date",
+            "format",
+            "identifier",
+            "publisher",
+            "relation",
+            "title",
+            "type"
+          ],
+          "field_type_shapes": {
+            "title": "list",
+            "creator": "list",
+            "date": "list",
+            "type": "list",
+            "identifier": "list"
           },
           "id_exactly_verified": true
         }
@@ -184,15 +342,42 @@
         {
           "record_index": 7303,
           "source_fields": {
-            "title": [],
+            "title": [
+              "Landscape from Matinaho in Ylitornio",
+              "Landskap från Matinaho i Övertorneå",
+              "Maisema Ylä-Tornion Matinahosta"
+            ],
             "creator": [
               "Knutson, Johan"
             ],
-            "date": [],
-            "type": [],
+            "date": [
+              "1870-luku",
+              "http://kansallisgalleria.fi/E52.Time-Span_1899_11_13"
+            ],
+            "type": [
+              "artwork",
+              "maalaus"
+            ],
             "identifier": [
               "A I 638:6"
             ]
+          },
+          "original_record_field_names": [
+            "creator",
+            "date",
+            "format",
+            "identifier",
+            "publisher",
+            "relation",
+            "title",
+            "type"
+          ],
+          "field_type_shapes": {
+            "title": "list",
+            "creator": "list",
+            "date": "list",
+            "type": "list",
+            "identifier": "list"
           },
           "id_exactly_verified": true
         }
@@ -212,15 +397,43 @@
         {
           "record_index": 5025,
           "source_fields": {
-            "title": [],
+            "title": [
+              "Landscape from the Surroundings of Göteborg",
+              "Landskap från Göteborgstrakten",
+              "Maisema Göteborgin tienoilta"
+            ],
             "creator": [
               "Lindholm, Berndt"
             ],
-            "date": [],
-            "type": [],
+            "date": [
+              "1873",
+              "http://kansallisgalleria.fi/E52.Time-Span_1915_01_12"
+            ],
+            "type": [
+              "artwork",
+              "maalaus"
+            ],
             "identifier": [
               "A II 1042"
             ]
+          },
+          "original_record_field_names": [
+            "creator",
+            "date",
+            "format",
+            "identifier",
+            "publisher",
+            "relation",
+            "subject",
+            "title",
+            "type"
+          ],
+          "field_type_shapes": {
+            "title": "list",
+            "creator": "list",
+            "date": "list",
+            "type": "list",
+            "identifier": "list"
           },
           "id_exactly_verified": true
         }
@@ -240,15 +453,43 @@
         {
           "record_index": 3646,
           "source_fields": {
-            "title": [],
+            "title": [
+              "Little Girl in Front of an Open Chest of Drawers",
+              "Interiör från hemmet på Elfängen, dottern vid en utdragen byrålåda ; Lillan vid byrålådan",
+              "Pienokainen lipaston edessä"
+            ],
             "creator": [
               "Arosenius, Ivar"
             ],
-            "date": [],
-            "type": [],
+            "date": [
+              "1907",
+              "http://kansallisgalleria.fi/E52.Time-Span_1926_12_10"
+            ],
+            "type": [
+              "artwork",
+              "maalaus"
+            ],
             "identifier": [
               "A II 1680"
             ]
+          },
+          "original_record_field_names": [
+            "creator",
+            "date",
+            "format",
+            "identifier",
+            "publisher",
+            "relation",
+            "subject",
+            "title",
+            "type"
+          ],
+          "field_type_shapes": {
+            "title": "list",
+            "creator": "list",
+            "date": "list",
+            "type": "list",
+            "identifier": "list"
           },
           "id_exactly_verified": true
         }
@@ -268,15 +509,42 @@
         {
           "record_index": 17141,
           "source_fields": {
-            "title": [],
+            "title": [
+              "In the Borély Park",
+              "I Borély-parken",
+              "Borélyn puistossa"
+            ],
             "creator": [
               "Thomé, Verner"
             ],
-            "date": [],
-            "type": [],
+            "date": [
+              "1909"
+            ],
+            "type": [
+              "artwork",
+              "maalaus"
+            ],
             "identifier": [
               "A II 884"
             ]
+          },
+          "original_record_field_names": [
+            "creator",
+            "date",
+            "format",
+            "identifier",
+            "publisher",
+            "relation",
+            "subject",
+            "title",
+            "type"
+          ],
+          "field_type_shapes": {
+            "title": "list",
+            "creator": "list",
+            "date": "list",
+            "type": "list",
+            "identifier": "list"
           },
           "id_exactly_verified": true
         }
@@ -296,15 +564,42 @@
         {
           "record_index": 34016,
           "source_fields": {
-            "title": [],
+            "title": [
+              "Ett gammalt sto",
+              "Vanha tamma"
+            ],
             "creator": [
               "Kreuger, Nils"
             ],
-            "date": [],
-            "type": [],
+            "date": [
+              "1909",
+              "http://kansallisgalleria.fi/E52.Time-Span_1910_04_20"
+            ],
+            "type": [
+              "artwork",
+              "maalaus"
+            ],
             "identifier": [
               "A II 896"
             ]
+          },
+          "original_record_field_names": [
+            "creator",
+            "date",
+            "format",
+            "identifier",
+            "publisher",
+            "relation",
+            "subject",
+            "title",
+            "type"
+          ],
+          "field_type_shapes": {
+            "title": "list",
+            "creator": "list",
+            "date": "list",
+            "type": "list",
+            "identifier": "list"
           },
           "id_exactly_verified": true
         }
@@ -324,15 +619,40 @@
         {
           "record_index": 33281,
           "source_fields": {
-            "title": [],
+            "title": [
+              "Palava höyrylaiva"
+            ],
             "creator": [
               "Larson, Marcus"
             ],
-            "date": [],
-            "type": [],
+            "date": [
+              "ajoittamaton",
+              "http://kansallisgalleria.fi/E52.Time-Span_1945_02_13"
+            ],
+            "type": [
+              "artwork",
+              "maalaus"
+            ],
             "identifier": [
               "A III 2557"
             ]
+          },
+          "original_record_field_names": [
+            "creator",
+            "date",
+            "format",
+            "identifier",
+            "publisher",
+            "relation",
+            "title",
+            "type"
+          ],
+          "field_type_shapes": {
+            "title": "list",
+            "creator": "list",
+            "date": "list",
+            "type": "list",
+            "identifier": "list"
           },
           "id_exactly_verified": true
         }
@@ -352,15 +672,42 @@
         {
           "record_index": 34031,
           "source_fields": {
-            "title": [],
+            "title": [
+              "Park Scene from Paris",
+              "Parkbild från Paris",
+              "Puistokuva Pariisista"
+            ],
             "creator": [
               "Thomé, Verner"
             ],
-            "date": [],
-            "type": [],
+            "date": [
+              "1906",
+              "http://kansallisgalleria.fi/E52.Time-Span_joulukuussa_1945"
+            ],
+            "type": [
+              "artwork",
+              "maalaus"
+            ],
             "identifier": [
               "A III 2632"
             ]
+          },
+          "original_record_field_names": [
+            "creator",
+            "date",
+            "format",
+            "identifier",
+            "publisher",
+            "relation",
+            "title",
+            "type"
+          ],
+          "field_type_shapes": {
+            "title": "list",
+            "creator": "list",
+            "date": "list",
+            "type": "list",
+            "identifier": "list"
           },
           "id_exactly_verified": true
         }
@@ -380,15 +727,40 @@
         {
           "record_index": 3423,
           "source_fields": {
-            "title": [],
+            "title": [
+              "Kaksi leikkivää poikaa"
+            ],
             "creator": [
               "Thomé, Verner"
             ],
-            "date": [],
-            "type": [],
+            "date": [
+              "n. 1910",
+              "http://kansallisgalleria.fi/E52.Time-Span_1953_09_18"
+            ],
+            "type": [
+              "artwork",
+              "maalaus"
+            ],
             "identifier": [
               "A IV 2869:35"
             ]
+          },
+          "original_record_field_names": [
+            "creator",
+            "date",
+            "format",
+            "identifier",
+            "publisher",
+            "relation",
+            "title",
+            "type"
+          ],
+          "field_type_shapes": {
+            "title": "list",
+            "creator": "list",
+            "date": "list",
+            "type": "list",
+            "identifier": "list"
           },
           "id_exactly_verified": true
         }
@@ -408,15 +780,40 @@
         {
           "record_index": 27927,
           "source_fields": {
-            "title": [],
+            "title": [
+              "Naisia puistossa"
+            ],
             "creator": [
               "Monticelli, Adolphe"
             ],
-            "date": [],
-            "type": [],
+            "date": [
+              "ajoittamaton",
+              "http://kansallisgalleria.fi/E52.Time-Span_1963_04_04"
+            ],
+            "type": [
+              "artwork",
+              "maalaus"
+            ],
             "identifier": [
               "A IV 3552"
             ]
+          },
+          "original_record_field_names": [
+            "creator",
+            "date",
+            "format",
+            "identifier",
+            "publisher",
+            "relation",
+            "title",
+            "type"
+          ],
+          "field_type_shapes": {
+            "title": "list",
+            "creator": "list",
+            "date": "list",
+            "type": "list",
+            "identifier": "list"
           },
           "id_exactly_verified": true
         }
@@ -436,15 +833,42 @@
         {
           "record_index": 7580,
           "source_fields": {
-            "title": [],
+            "title": [
+              "Sittande pojke på stranden",
+              "Rannalla istuva poika"
+            ],
             "creator": [
               "Lundahl, Amélie"
             ],
-            "date": [],
-            "type": [],
+            "date": [
+              "1880-luku",
+              "http://kansallisgalleria.fi/E52.Time-Span_1970_09_28"
+            ],
+            "type": [
+              "artwork",
+              "maalaus"
+            ],
             "identifier": [
               "A IV 3897"
             ]
+          },
+          "original_record_field_names": [
+            "creator",
+            "date",
+            "format",
+            "identifier",
+            "publisher",
+            "relation",
+            "subject",
+            "title",
+            "type"
+          ],
+          "field_type_shapes": {
+            "title": "list",
+            "creator": "list",
+            "date": "list",
+            "type": "list",
+            "identifier": "list"
           },
           "id_exactly_verified": true
         }
@@ -464,15 +888,43 @@
         {
           "record_index": 31391,
           "source_fields": {
-            "title": [],
+            "title": [
+              "River in Moonlight",
+              "Månsken över floden",
+              "Kuutamo joella"
+            ],
             "creator": [
               "Neer, Aert van der"
             ],
-            "date": [],
-            "type": [],
+            "date": [
+              "1640-luku ?",
+              "http://kansallisgalleria.fi/E52.Time-Span_1921_01_21"
+            ],
+            "type": [
+              "artwork",
+              "maalaus"
+            ],
             "identifier": [
               "S 118"
             ]
+          },
+          "original_record_field_names": [
+            "creator",
+            "date",
+            "format",
+            "identifier",
+            "publisher",
+            "relation",
+            "subject",
+            "title",
+            "type"
+          ],
+          "field_type_shapes": {
+            "title": "list",
+            "creator": "list",
+            "date": "list",
+            "type": "list",
+            "identifier": "list"
           },
           "id_exactly_verified": true
         }
