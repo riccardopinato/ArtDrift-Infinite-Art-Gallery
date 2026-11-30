@@ -101,6 +101,31 @@ class QwenEditorialPilotTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Metadata drift"):
                 pilot.inspect_manifest(path=path)
 
+    def test_shared_semantic_engine_adapter_preserves_five_pairs(self):
+        work = self.manifest["artworks"][0]
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            prompt = pilot.prompt_for(work)
+            import hashlib
+            pilot.atomic_json(pilot.record_path(out, work), {
+                "schema_version": pilot.SCHEMA,
+                "source_key": work["source_key"],
+                "source_fingerprint": pilot.source_fingerprint(work),
+                "prompt_sha256": hashlib.sha256(prompt.encode("utf-8")).hexdigest(),
+                "model": "qwen3:4b",
+                "status": "REVIEW_PENDING",
+                "draft": self.good_response(work),
+                "metrics": {},
+            })
+            result = pilot.export_semantic_input(self.manifest, out)
+            self.assertEqual(len(result["records"]), 1)
+            self.assertEqual(len(result["targetLocales"]), 5)
+            self.assertEqual(result["sourceLocale"], "en")
+            self.assertEqual(result["adapter"], "artdrift_qwen_source_grounded_v1")
+            self.assertTrue(result["records"][0]["context"][
+                "english_pivot_is_ai_draft_not_verified_source"])
+            self.assertTrue((out / "semantic_qa_input.json").is_file())
+
     def test_generate_rejects_non_qwen_provider_before_network(self):
         with self.assertRaisesRegex(ValueError, "Qwen model required"):
             pilot.ollama_generate("test", "remote-paid-provider", 1)
