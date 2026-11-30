@@ -14,6 +14,13 @@ Map<String, dynamic> approvedFixture() {
   return {
     'sourceKey': 'aic:12345',
     'sourceFingerprint': List.filled(64, 'a').join(),
+    'sourceFacts': {
+      'title': 'Test artwork',
+      'artist': 'Test artist',
+      'date': '1800',
+      'medium': 'Oil on canvas',
+      'museum': 'Art Institute of Chicago',
+    },
     'status': 'APPROVED',
     'sourceFactChecked': true,
     'translationReviewed': true,
@@ -31,6 +38,29 @@ String encodePack(List<Map<String, dynamic>> records) => jsonEncode({
 });
 
 void main() {
+  test('AI-curated source-bound six-locale records are displayed honestly', () {
+    final entry = approvedFixture()
+      ..['reviewMethod'] = 'AI_SOURCE_BOUND'
+      ..['reviewedBy'] = 'App Factory AI — source-grounded editorial QA'
+      ..['reviewEvidence'] = 'docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md';
+    final pack = jsonEncode({
+      'schemaVersion': 1,
+      'reviewMode': 'CURATED_AI',
+      'records': [entry],
+    });
+    final parsed = ArtEditorialCatalog.parse(pack);
+    expect(parsed.length, 1);
+    expect(parsed['aic:12345']!.sourceFacts['title'], 'Test artwork');
+    final unreviewed = approvedFixture()
+      ..['reviewMethod'] = 'AI_SOURCE_BOUND'
+      ..['reviewedBy'] = 'Anonymous model'
+      ..['reviewEvidence'] = 'docs/ARTDRIFT_QWEN_100_AI_EDITORIAL_REVIEW_20261130.md';
+    expect(ArtEditorialCatalog.parse(jsonEncode({
+      'schemaVersion': 1, 'reviewMode': 'CURATED_AI',
+      'records': [unreviewed],
+    })), isEmpty);
+  });
+
   test('empty approved pack leaves original captions intact', () {
     final actual = ArtEditorialCatalog.parse(encodePack([]));
     expect(actual, isEmpty);
@@ -75,6 +105,9 @@ void main() {
     expect(ArtEditorialCatalog.parse(encodePack([bad])), isEmpty);
     final valid = approvedFixture();
     expect(ArtEditorialCatalog.parse(encodePack([valid, valid])), isEmpty);
+    final missingFact = approvedFixture();
+    (missingFact['sourceFacts'] as Map<String, String>).remove('title');
+    expect(ArtEditorialCatalog.parse(encodePack([missingFact])), isEmpty);
     final invalid = approvedFixture()..['sourceKey'] = 'unknown:123';
     expect(ArtEditorialCatalog.parse(encodePack([invalid])), isEmpty);
   });
