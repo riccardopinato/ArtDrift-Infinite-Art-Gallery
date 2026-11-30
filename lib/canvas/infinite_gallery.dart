@@ -108,6 +108,24 @@ class _InfiniteGalleryState extends State<InfiniteGallery> {
         ),
       );
     }
+    // Web offline packs use same-origin URLs, not Flutter asset names.
+    // Previously a manifest-backed Web painting rendered as a text plaque
+    // because assetFor() intentionally returns null on Web.
+    final webThumbnail = ArtOfflineThumbnailIndex.instance.urlFor(art);
+    if (webThumbnail != null) {
+      return Image.network(
+        webThumbnail,
+        fit: widget.preserveOriginalAspect ? BoxFit.contain : BoxFit.cover,
+        filterQuality: FilterQuality.low,
+        cacheWidth: 240,
+        gaplessPlayback: true,
+        errorBuilder: (_, error, stack) => const ColoredBox(
+          color: Color(0xFF24232A),
+          child: Center(child: Icon(Icons.image_not_supported_outlined,
+              color: Colors.white30, size: 22)),
+        ),
+      );
+    }
     // Do not substitute another painting when a museum refuses an image.
     return ColoredBox(
       color: const Color(0xFF24232A),
