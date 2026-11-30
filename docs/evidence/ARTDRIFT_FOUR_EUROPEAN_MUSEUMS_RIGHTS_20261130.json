@@ -1,0 +1,60 @@
+{
+  "schema": "artdrift.europe.four_museum_verified.v1",
+  "generated_utc": "2026-11-30T21:36:58.702056+00:00",
+  "verified_paintings": 1,
+  "distinct_museums": 1,
+  "records": [
+    {
+      "museum_key": "khm_vienna",
+      "museum_name": "Kunsthistorisches Museum, Vienna",
+      "inventory": "GG_1026",
+      "official_object_url": "https://www.khm.at/objektdb/detail/323/",
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_d._%C3%84.,_Kunsthistorisches_Museum_Wien,_Gem%C3%A4ldegalerie_-_Turmbau_zu_Babel_-_GG_1026_-_Kunsthistorisches_Museum.jpg",
+      "commons_file_id": 91935609,
+      "commons_file_title": "File:Pieter Bruegel d. Ä., Kunsthistorisches Museum Wien, Gemäldegalerie - Turmbau zu Babel - GG 1026 - Kunsthistorisches Museum.jpg",
+      "artist_death_year": 1569,
+      "image_license": "Public Domain",
+      "downloaded_bitmap_sha256": "5050eb47f48d7e7b1bec3209a27f56a5b1b1bc94c95cce5a1b100333b4bcc162",
+      "webp_sha256": "6e85714e90edb58cc191dafc61f1a7ba843a7ceba815d1fcd2ed9f86207cc33e",
+      "webp_bytes": 30104,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    }
+  ],
+  "held": [
+    {
+      "museum": "mauritshuis",
+      "error": "ValueError",
+      "details": "HOLD_MUSEUM_IMAGES_NONCOMMERCIAL_RIGHTS_REVIEW"
+    },
+    {
+      "museum": "brera",
+      "error": "ValueError",
+      "details": "HOLD_ITALIAN_HERITAGE_COMMERCIAL_REUSE_PERMISSION"
+    },
+    {
+      "museum": "national_gallery_london",
+      "error": "ValueError",
+      "details": "HOLD_MUSEUM_IMAGES_NONCOMMERCIAL_RIGHTS_REVIEW"
+    },
+    {
+      "museum": "mauritshuis_goldfinch",
+      "error": "ValueError",
+      "details": "HOLD_MUSEUM_IMAGES_NONCOMMERCIAL_RIGHTS_REVIEW"
+    },
+    {
+      "museum": "mauritshuis_view_delft",
+      "error": "ValueError",
+      "details": "HOLD_MUSEUM_IMAGES_NONCOMMERCIAL_RIGHTS_REVIEW"
+    },
+    {
+      "museum": "national_gallery_arnolfini",
+      "error": "ValueError",
+      "details": "HOLD_MUSEUM_IMAGES_NONCOMMERCIAL_RIGHTS_REVIEW"
+    },
+    {
+      "museum": "uffizi_venus",
+      "error": "ValueError",
+      "details": "HOLD_ITALIAN_HERITAGE_COMMERCIAL_REUSE_PERMISSION"
+    }
+  ]
+}

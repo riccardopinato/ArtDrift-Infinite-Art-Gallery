@@ -34,5 +34,5 @@ const int fastTrackBelvedereNetNewCount = 2;
 const int fastTrackBelvedereNewPinnedCount = 2;
 const int fastTrackWellcomeNetNewCount = 16;
 const int fastTrackWellcomePinnedCount = 16;
-const int fastTrackEuMultiNetNewCount = 0;
-const int fastTrackEuMultiPinnedCount = 0;
+const int fastTrackEuMultiNetNewCount = 1;
+const int fastTrackEuMultiPinnedCount = 1;
