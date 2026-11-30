@@ -179,7 +179,8 @@ def commons_candidate(page,official):
     preview=info.get("thumburl") or info.get("url")
     source_image=info.get("url")
     page_url=info.get("descriptionurl")
-    if not (isinstance(preview,str) and safe(preview,"upload.wikimedia.org") and
+    if not (isinstance(preview,str) and (safe(preview,"upload.wikimedia.org") or
+            safe(preview,"thumb.wikimedia.org")) and
             isinstance(source_image,str) and safe(source_image,"upload.wikimedia.org") and
             isinstance(page_url,str) and safe(page_url,"commons.wikimedia.org") and
             "/wiki/File:" in page_url and
@@ -250,7 +251,7 @@ def discover(official,max_pages=25,target=100,fetch=commons_query):
                                 for x in (preview,original,pageurl)],
                             "image_paths": [urlsplit(str(x)).path[:90]
                                 for x in (preview,original,pageurl)],
-                            "image_url_approved": safe(preview,"upload.wikimedia.org"),
+                            "image_url_approved": (safe(preview,"upload.wikimedia.org") or safe(preview,"thumb.wikimedia.org")),
                             "source_url_approved": safe(original,"upload.wikimedia.org"),
                             "description_approved":safe(pageurl,"commons.wikimedia.org"),
                             "file_page_prefix":"/wiki/File:" in str(pageurl),
@@ -289,11 +290,11 @@ def discover(official,max_pages=25,target=100,fetch=commons_query):
 
 
 def image_bytes(url):
-    if not safe(url,"upload.wikimedia.org") or not urlsplit(url).path.startswith("/wikipedia/commons/"):
+    if not (safe(url,"upload.wikimedia.org") or safe(url,"thumb.wikimedia.org")) or not urlsplit(url).path.startswith("/wikipedia/commons/"):
         raise ValueError("Untrusted image source")
     request=Request(url,headers={"User-Agent":UA,"Accept":"image/jpeg,image/png,image/webp,image/tiff"})
     with urlopen(request,timeout=24) as response:
-        if response.status!=200 or not safe(response.geturl(),"upload.wikimedia.org"):
+        if response.status!=200 or not (safe(response.geturl(),"upload.wikimedia.org") or safe(response.geturl(),"thumb.wikimedia.org")):
             raise ValueError("Image redirect/status not official Commons")
         data=response.read(7_500_001)
         if len(data)>7_500_000:

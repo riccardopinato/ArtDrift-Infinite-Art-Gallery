@@ -19,9 +19,9 @@ Map<String, dynamic> verifiedNationalmuseum() => {
   'remote_museum_url':
       'https://commons.wikimedia.org/wiki/File:Birds_-_Nationalmuseum_-_19008.tif',
   'remote_preview_url':
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/a/b/image.tif/480px-image.tif.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/b/image.tif/480px-image.tif.jpg',
   'remote_full_url':
-      'https://upload.wikimedia.org/wikipedia/commons/thumb/a/b/image.tif/480px-image.tif.jpg',
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/b/image.tif/480px-image.tif.jpg',
   'bootstrap_asset': 'assets/museums/thumbs/nationalmuseum_10000019008.webp',
 };
 
@@ -31,7 +31,7 @@ void main() {
     expect(work.displayable, true);
     expect(work.hasBundledPreview, true);
     expect(work.displayedMuseum, 'Nationalmuseum, Stockholm');
-    expect(work.imageUrl(), contains('upload.wikimedia.org'));
+    expect(work.imageUrl(), contains('thumb.wikimedia.org'));
     expect(work.museumUrl, startsWith('https://commons.wikimedia.org/wiki/File:'));
     expect(Artwork.fromJson(work.toJson()).nationalmuseumRightsEvidenceComplete,
       true);
@@ -61,6 +61,12 @@ void main() {
       'nationalmuseum'), true);
     expect(Artwork.officialImageUrl(
       'https://upload.wikimedia.org/wikipedia/en/a/b/c.jpg',
+      'nationalmuseum'), false);
+    expect(Artwork.officialImageUrl(
+      'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/b/c.jpg',
+      'nationalmuseum'), true);
+    expect(Artwork.officialImageUrl(
+      'https://thumb.wikimedia.org.attacker.invalid/wikipedia/commons/c.jpg',
       'nationalmuseum'), false);
   });
 }

@@ -40,7 +40,7 @@ EXISTING=[
 def checked_url(url):
     try:
         p=urlsplit(url)
-        return (p.scheme=="https" and p.hostname=="upload.wikimedia.org"
+        return (p.scheme=="https" and p.hostname in {"upload.wikimedia.org","thumb.wikimedia.org"}
                 and p.username is None and p.password is None and
                 p.port in (None,443) and p.path.startswith("/wikipedia/commons/"))
     except (TypeError,ValueError):

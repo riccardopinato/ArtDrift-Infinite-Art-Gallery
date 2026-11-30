@@ -232,7 +232,7 @@ class Artwork {
       'mia': {'api.artsmia.org'},
       'walters': {'images.thewalters.org', 'art.thewalters.org'},
       'yale': {'images.collections.yale.edu'},
-      'nationalmuseum': {'upload.wikimedia.org'},
+      'nationalmuseum': {'upload.wikimedia.org','thumb.wikimedia.org'},
       'commons': {'upload.wikimedia.org', 'thumb.wikimedia.org'},
     };
     if ((museum == 'commons' || museum == 'nationalmuseum') &&

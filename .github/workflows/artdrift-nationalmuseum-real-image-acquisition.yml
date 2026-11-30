@@ -12,7 +12,7 @@ permissions:
   contents: read
 concurrency:
   group: artdrift-nationalmuseum-source100-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   source-image-gate:
     runs-on: ubuntu-24.04
@@ -29,7 +29,7 @@ jobs:
       - name: Match original museum ID and Commons file, get actual 480px image
         run: |
           python3 -u tools/artdrift_nationalmuseum_acquire.py \
-            --target 100 --max-pages 25 --workers 6 \
+            --target 100 --max-pages 8 --workers 6 \
             --out build/nationalmuseum/source_verified
       - name: Independently rehash every decoded museum preview before publication
         run: |

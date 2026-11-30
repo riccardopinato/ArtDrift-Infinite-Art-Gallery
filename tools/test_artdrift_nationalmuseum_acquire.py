@@ -22,7 +22,7 @@ def page(license_="Public Domain"):
     return {"title":"File:Birds - Nationalmuseum - 19008.tif",
             "pageid":101,
             "imageinfo":[{
-                "thumburl":"https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/file.tif/480px-file.tif.jpg",
+                "thumburl":"https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/file.tif/480px-file.tif.jpg",
                 "url":"https://upload.wikimedia.org/wikipedia/commons/a/ab/file.tif",
                 "descriptionurl":"https://commons.wikimedia.org/wiki/File:Birds_-_Nationalmuseum_-_19008.tif",
                 "extmetadata":{"LicenseShortName":{"value":license_},
@@ -38,6 +38,13 @@ class NationalmuseumAcquisitionTests(unittest.TestCase):
         self.assertEqual(found["museum_work_accession"],"NM 2004")
         self.assertIsNone(m.commons_candidate(page("CC BY-NC 4.0"),{"19008":example()}))
         self.assertIsNone(m.commons_candidate(page(),{"99999":example()}))
+
+    def test_official_wikimedia_thumbnail_cdn_allowed_but_rogue_host_blocked(self):
+        obj=page()
+        self.assertIsNotNone(m.commons_candidate(obj,{"19008":example()}))
+        obj["imageinfo"][0]["thumburl"]=(
+            "https://thumb.wikimedia.org.attacker.invalid/a.jpg")
+        self.assertIsNone(m.commons_candidate(obj,{"19008":example()}))
 
     def test_unrelated_commons_file_names_never_match_source_id(self):
         for name in [
