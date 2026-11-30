@@ -1,7 +1,7 @@
 # Art Drift — real integrated museum coverage
 Date: 2026-11-30. Repository: `riccardopinato/ArtDrift-Infinite-Art-Gallery`, **PR #135 (Draft, not merged)**.
 
-This is a museum-by-museum inventory of **actual catalogue records in the branch**, not the 50 institution *research categories*. The 4,500 original records are preserved; 300 Cleveland, 100 Walters, 177 Yale and 27 Smithsonian new records are additional. Verified source identity is not the same as offline image availability.
+This is a museum-by-museum inventory of **actual catalogue records in the branch**, not the 50 institution *research categories*. The 4,500 original records are preserved; 300 Cleveland, 100 Walters, 177 Yale, 30 Smithsonian and 99 Nationalmuseum image-backed records are additional. Verified source identity is not the same as offline image availability.
 
 | Institution currently represented | Actual catalogue works |
 | --- | ---: |
@@ -18,8 +18,10 @@ This is a museum-by-museum inventory of **actual catalogue records in the branch
 | Art Institute of Chicago | 72 |
 | Hirshhorn Museum and Sculpture Garden | 24 |
 | Smithsonian National Museum of African American History and Culture | 3 |
+| Smithsonian National Museum of African Art | 3 |
+| Nationalmuseum, Stockholm | 99 |
 | J. Paul Getty Museum | 1 |
-| **Total: 14 distinct institutions** | **5,104 works** |
+| **Total: 16 distinct institutions** | **5,206 works** |
 
 ## Reconciliation sources
 
@@ -29,13 +31,15 @@ This is a museum-by-museum inventory of **actual catalogue records in the branch
 - `assets/museums/catalog_fasttrack_cleveland_20261129_001.json`, `002.json`, `003.json` — 300 additive Cleveland works in three independently gated packs.
 - `assets/museums/catalog_fasttrack_walters_20261130_001.json` — 100 Walters images.
 - `assets/museums/catalog_fasttrack_yale_20261130_001.json` — 177 Yale Center for British Art image-backed paintings.
-- `assets/museums/catalog_fasttrack_smithsonian_paintings_20261130_001.json` — 27 net-new image-backed paintings (Hirshhorn 24; Smithsonian National Museum of African American History and Culture 3).
+- `assets/museums/catalog_fasttrack_smithsonian_paintings_20261130_001.json` — 30 net-new image-backed paintings (Hirshhorn 24; Smithsonian National Museum of African American History and Culture 3; Smithsonian National Museum of African Art 3).
 
-All source-file counts above were inspected directly from the actual PR catalogue JSON and reconcile to 5,104. This does **not** certify that every remote-only image currently loads over the network or grants commercial rights; additional rights/media gates still apply.
+- `assets/museums/catalog_fasttrack_nationalmuseum_20261130_001.json` — 99 genuine image-backed public-domain paintings from Nationalmuseum, Stockholm; source-linked SHA256 evidence in `docs/evidence/ARTDRIFT_NATIONALMUSEUM_SOURCE_IMAGE_RIGHTS_20261130.json`.
+
+All source-file counts above were inspected directly from the actual PR catalogue JSON and reconcile to 5,206. This does **not** certify that every remote-only image currently loads over the network or grants commercial rights; additional rights/media gates still apply.
 
 ## Museum diversification objective
 
-**50 distinct integrated museum collections** is the museum-breadth target. Today **14 are named in the real PR catalogue**; another **36 must be added** to reach it. The parallel 50-museum research produced **1,191 source records / 1,190 distinct Commons file IDs**, from **27 museum-category queries with candidates**; that research adds **zero institutions** until museum-object identity, copyright and real image binaries are independently verified. Source HOLD report: `docs/evidence/ARTDRIFT_50_MUSEUMS_SOURCE_HOLD_20261130.json`.
+**50 distinct integrated museum collections** is the museum-breadth target. Today **16 are named in the real PR catalogue**; another **34 must be added** to reach it. The parallel 50-museum research produced **1,191 source records / 1,190 distinct Commons file IDs**, from **27 museum-category queries with candidates**; that research adds **zero institutions** until museum-object identity, copyright and real image binaries are independently verified. Source HOLD report: `docs/evidence/ARTDRIFT_50_MUSEUMS_SOURCE_HOLD_20261130.json`.
 
 Highest *source-candidate* lanes for new institutional coverage (not admitted artwork) are Auckland Art Gallery, Art Gallery of South Australia, Detroit Institute of Arts, Kunsthistorisches Museum, Mauritshuis, National Gallery London, Art Gallery of Ontario, Yale University Art Gallery. Restrictive official image terms must be considered separately from Commons file records. **Yale University Art Gallery is NOT Yale Center for British Art.**
 
