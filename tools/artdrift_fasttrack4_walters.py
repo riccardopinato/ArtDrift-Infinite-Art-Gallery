@@ -77,7 +77,14 @@ def official_raw_csv(filename):
     if filename not in ("art.csv", "media.csv", "creators.csv"):
         raise ValueError("Unapproved source file")
     raw = get(BASE + "/" + filename)
-    return list(csv.DictReader(StringIO(raw.decode("utf-8-sig")))), hashlib.sha256(raw).hexdigest()
+    # Several official CSV rows have explicit null cells. Normalize them at
+    # the ingestion boundary rather than turning a single incomplete credit
+    # into a full-batch failure or an invented artist.
+    parsed = csv.DictReader(StringIO(raw.decode("utf-8-sig")))
+    records = [{k: v if isinstance(v, str) else ""
+                for k, v in record.items() if isinstance(k, str)}
+               for record in parsed]
+    return records, hashlib.sha256(raw).hexdigest()
 
 
 def official_image(url):
