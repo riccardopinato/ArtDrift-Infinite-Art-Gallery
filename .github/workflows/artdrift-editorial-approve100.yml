@@ -1,0 +1,97 @@
+name: Art Drift — publish 100 AI-reviewed source-bound captions to PR branch
+
+on:
+  push:
+    branches:
+      - feature/artdrift-qwen-editorial-pilot-100-20261130
+    paths:
+      - .github/workflows/artdrift-editorial-approve100.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: artdrift-editorial-approve100-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  source-bounded-acceptance:
+    name: Generate and commit reviewed 100 x 6 locale pack
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify the original 100 works and the six-locale translation vocabulary
+        run: |
+          python3 -m unittest discover -s tools -p 'test_artdrift_qwen_editorial_review_100.py' -v
+          python3 tools/artdrift_qwen_pilot.py inspect --out build/artdrift-editorial-100-preflight
+      - name: Download authentic repaired Qwen 100 artifact for provenance comparison
+        uses: actions/download-artifact@v4
+        with:
+          name: artdrift-qwen-100-repaired-semantic-review-evidence
+          run-id: 46336035534
+          github-token: ${{ github.token }}
+          path: build/qwen-review-source
+      - name: Regenerate all 100 correct source-based captions in six languages
+        run: |
+          mkdir -p docs/evidence
+          python3 tools/artdrift_qwen_editorial_review_100.py \
+            --repaired-dir build/qwen-review-source \
+            --out assets/gallery/editorial_approved.json \
+            --report docs/evidence/ARTDRIFT_QWEN_100_AI_EDITORIAL_EVIDENCE_20261130.json
+      - name: Fail closed if factual-source approval or locale coverage incomplete
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          pack = json.loads(Path("assets/gallery/editorial_approved.json").read_text())
+          report = json.loads(Path("docs/evidence/ARTDRIFT_QWEN_100_AI_EDITORIAL_EVIDENCE_20261130.json").read_text())
+          assert pack["reviewMode"] == "CURATED_AI"
+          assert len(pack["records"]) == 100
+          assert report["source_records_reviewed"] == 100
+          assert report["locale_versions_reviewed"] == 600
+          assert report["original_qwen_drafts_approved_as_written"] == 0
+          assert not report["independent_image_licence_certification"]
+          assert not report["independent_human_editor"]
+          keys = [x["sourceKey"] for x in pack["records"]]
+          assert len(set(keys)) == 100
+          for record in pack["records"]:
+              assert record["reviewMethod"] == "AI_SOURCE_BOUND"
+              assert all(record[name] is True for name in (
+                  "sourceFactChecked", "translationReviewed", "editorialReviewApproved"))
+              assert set(record["locales"]) == {"it", "en", "fr", "es", "de", "pt"}
+              assert all(set(fields) == {"short", "detail"}
+                         for fields in record["locales"].values())
+              assert set(record["sourceFacts"]) == {
+                  "title", "artist", "date", "medium", "museum"}
+          print("ARTDRIFT_100_AI_REVIEW_SOURCE_AND_TRANSLATION_ACCEPTED")
+          PY
+      - name: Commit reviewed content in the dedicated PR branch only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/gallery/editorial_approved.json \
+            docs/evidence/ARTDRIFT_QWEN_100_AI_EDITORIAL_EVIDENCE_20261130.json
+          if git diff --cached --quiet; then
+            echo "REVIEWED_ARTWORK_PACK_ALREADY_CURRENT"
+          else
+            git commit -m "data(art): approve and integrate 100 AI-reviewed source-only artworks in six languages"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
+      - name: Preserve audit evidence even if pushing to the PR branch is blocked
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: artdrift-editorial-reviewed-100-pack-and-audit
+          path: |
+            assets/gallery/editorial_approved.json
+            docs/evidence/ARTDRIFT_QWEN_100_AI_EDITORIAL_EVIDENCE_20261130.json
+          if-no-files-found: warn
+          retention-days: 30
