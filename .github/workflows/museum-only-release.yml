@@ -627,8 +627,8 @@ jobs:
       contents: write
       actions: read
     concurrency:
-      group: parismusees-targeted-wave2-pr135
-      cancel-in-progress: true
+      group: parismusees-targeted-wave2-pr135-verified
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
         with:
