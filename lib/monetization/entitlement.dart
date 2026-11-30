@@ -19,8 +19,12 @@ class ArtDriftEntitlement {
 
 abstract final class ProAccess {
   static const storeCatalogConfigured = false;
+  // There is no configured AdMob SDK/publisher account in this build.
+  // This is an actual provider-readiness flag, NOT a Free-plan preference.
+  static const adProviderConfigured = false;
   static const ArtDriftEntitlement current = ArtDriftEntitlement(
     plan: ArtDriftPlan.free, source: ArtDriftEntitlementSource.localDefault);
   static bool get mayOfferPurchase => storeCatalogConfigured;
-  static bool get mayRequestAds => !current.suppressAds;
+  static bool get mayRequestAds =>
+      adProviderConfigured && !current.suppressAds;
 }
