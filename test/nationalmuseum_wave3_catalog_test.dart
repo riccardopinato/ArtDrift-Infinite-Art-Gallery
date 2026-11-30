@@ -23,6 +23,13 @@ void main() {
       expect(work.displayable,isTrue);
       expect(work.nationalmuseumRightsEvidenceComplete,isTrue);
       expect(work.hasBundledPreview,isTrue);
+      // A downloaded source image may be larger than its actual 32KB
+      // bundled WebP. Width/height must describe the embedded pixels,
+      // not the upstream Commons bitmap.
+      final dimensions = (item as Map<String, dynamic>)['thumbnail']
+          as Map<String, dynamic>;
+      expect(dimensions['width'], inInclusiveRange(90, 480));
+      expect(dimensions['height'], inInclusiveRange(90, 480));
       expect(priorIds.contains(work.museumNativeId),isFalse);
       expect(newIds.add(work.museumNativeId),isTrue);
       final bitmap=await rootBundle.load(work.bootstrapAsset);

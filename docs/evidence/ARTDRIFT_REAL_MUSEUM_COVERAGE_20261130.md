@@ -1,6 +1,6 @@
 # Art Drift — real integrated museum coverage
 
-Snapshot 2026-11-30, source head `9f1437e99bca99ee11efe5a6a292e73970258cc1`. PR #135 is **Draft and not merged**. This report is an evidence-backed snapshot, not an always-live counter.
+Snapshot 2026-11-30, source head `cacbbfbf4dc28f8a421953ebc56758c8bd1f63df`. PR #135 is **Draft and not merged**. This report is an evidence-backed snapshot, not an always-live counter.
 
 ## Real catalog works, by institution
 
@@ -49,7 +49,7 @@ Earlier verified baseline: **5,222 works across 18 institutions**, retaining the
 | Kunsthistorisches Museum (`catalog_fasttrack_eu_four_museums_20261130_001.json`) | 1 | 1 |
 | **New since prior evidence** | **229** | **6** |
 
-Formula: `5,222 + 30 + 99 + 77 + 4 + 2 + 16 + 1 = 5,451`. The catalog tests assert the matching pack total and preserve the original 72 gallery works in order. Nationalmuseum increases from 99 to 228 works while remaining one institution.
+Formula: `5,222 + 30 + 99 + 77 + 4 + 2 + 16 + 1 = 5,451`. The catalog tests assert the matching pack total and preserve the original 72 gallery works in order. Nationalmuseum increases from 99 to 228 works while remaining one institution. The third-wave 99 exact source-image SHA256 records were published in `9f1437e`; the subsequent successful CI commit `cacbbfb` reconciled the catalogue thumbnail dimensions against the actual 32KB WebP bitmaps without modifying original images or license records.
 
 Relevant provenance: `docs/evidence/ARTDRIFT_PARISMUSEES_SOURCE_IMAGE_RIGHTS_20261130.json`, Nationalmuseum wave-2 source rights and **`docs/evidence/ARTDRIFT_NATIONALMUSEUM_WAVE3_SOURCE_IMAGE_RIGHTS_20261130.json` (99 independent source IDs and 99 WebP SHA-256 digests)**, Detroit/Belvedere/Wellcome/European source-rights files, `test/museum_catalog_test.dart`, `test/nationalmuseum_wave3_catalog_test.dart`, `tools/test_artdrift_nationalmuseum_wave3_published.py`, and `test/support/fasttrack_counts.dart`.
 
