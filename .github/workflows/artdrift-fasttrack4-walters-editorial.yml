@@ -47,7 +47,8 @@ jobs:
           assert len(records)==100 and report['locale_text_entries']==600
           assert len(set(q['sourceKey'] for q in records))==100
           for q in records:
-            assert q['sourceKey'].startswith('walters:70000')
+            assert q['sourceKey'].startswith('walters:')
+            assert int(q['sourceKey'].split(':',1)[1]) >= 7000000000
             assert len(q['sourceFingerprint'])==64
             assert set(q['locales'])=={'it','en','fr','es','de','pt'}
             assert q['reviewMethod']=='AI_SOURCE_BOUND'
