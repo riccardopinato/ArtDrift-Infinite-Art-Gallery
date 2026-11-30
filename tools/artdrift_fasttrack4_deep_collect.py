@@ -193,7 +193,7 @@ def getty_recent_page_numbers(root, *, pages=50):
     return range(n, max(0, n - pages), -1)
 
 
-def collect_getty(target=100, pages=50):
+def collect_getty(target=100, pages=100):
     ids, pages_ok, errors = set(), [], []
     try:
         index, index_ev = get_json(GETTY + "/activity-stream", "getty")
@@ -214,7 +214,7 @@ def collect_getty(target=100, pages=50):
             errors.append({"page": page, "error": type(exc).__name__ + ": " + str(exc)[:160]})
             if len(errors) >= 5:
                 break
-        if len(ids) >= target * 3:
+        if len(ids) >= target * 6:
             break
     records = []
     selected = sorted(ids)[:max(target * 6, 100)]
