@@ -3,7 +3,7 @@
 
 Categories and Commons licenses are discovery clues, NOT verified museum
 ownership, object copyright or image authenticity. Every candidate stays HOLD.
-18 independent museum lanes, up to 100 file candidates per lane. No scraping,
+50 independent museum configurations, up to 100 file candidates per lane. No scraping,
 access-control bypass, paid API, copied prose, downloads or app catalog writes.
 """
 from __future__ import annotations
@@ -66,6 +66,73 @@ MUSEUM_CATEGORIES = {
     "artgallery_ontario": ("Art Gallery of Ontario, Toronto",
                            ("Category:Paintings in the Art Gallery of Ontario",)),
 }
+
+
+# The second wave reaches 50 independent institutions on five continents.
+# These are discovery category hypotheses; an empty/incorrect category is HOLD,
+# never a fabricated museum artwork or a bypass of object/media copyright.
+MUSEUM_CATEGORIES.update({
+    "brooklyn_newyork": ("Brooklyn Museum, New York",
+                        ("Category:Paintings in the Brooklyn Museum",)),
+    "frick_newyork": ("The Frick Collection, New York",
+                     ("Category:Paintings in the Frick Collection",)),
+    "norton_simon": ("Norton Simon Museum, Pasadena",
+                     ("Category:Paintings in the Norton Simon Museum",)),
+    "lacma_losangeles": ("Los Angeles County Museum of Art",
+                         ("Category:Paintings in the Los Angeles County Museum of Art",)),
+    "national_gallery_canada": ("National Gallery of Canada, Ottawa",
+                                ("Category:Paintings in the National Gallery of Canada",)),
+    "national_gallery_australia": ("National Gallery of Australia, Canberra",
+                                   ("Category:Paintings in the National Gallery of Australia",)),
+    "national_gallery_victoria": ("National Gallery of Victoria, Melbourne",
+                                  ("Category:Paintings in the National Gallery of Victoria",)),
+    "gallery_south_australia": ("Art Gallery of South Australia, Adelaide",
+                                ("Category:Paintings in the Art Gallery of South Australia",)),
+    "auckland_gallery": ("Auckland Art Gallery, Auckland",
+                         ("Category:Paintings in the Auckland Art Gallery",)),
+    "tokyo_national_museum": ("Tokyo National Museum",
+                              ("Category:Paintings in the Tokyo National Museum",)),
+    "national_western_art_tokyo": ("National Museum of Western Art, Tokyo",
+                                   ("Category:Paintings in the National Museum of Western Art",)),
+    "national_gallery_singapore": ("National Gallery Singapore",
+                                   ("Category:Paintings in the National Gallery Singapore",)),
+    "masp_saopaulo": ("São Paulo Museum of Art, São Paulo",
+                      ("Category:Paintings in the São Paulo Museum of Art",)),
+    "bellas_artes_buenosaires": ("Museo Nacional de Bellas Artes, Buenos Aires",
+                                 ("Category:Paintings in the Museo Nacional de Bellas Artes (Buenos Aires)",)),
+    "modern_art_newdelhi": ("National Gallery of Modern Art, New Delhi",
+                            ("Category:Paintings in the National Gallery of Modern Art, New Delhi",)),
+    "iziko_cape_town": ("Iziko South African National Gallery, Cape Town",
+                        ("Category:Paintings in the South African National Gallery",)),
+    "pinacoteca_brera": ("Pinacoteca di Brera, Milan",
+                         ("Category:Paintings in the Pinacoteca di Brera",)),
+    "galleria_borghese": ("Galleria Borghese, Rome",
+                          ("Category:Paintings in the Galleria Borghese",)),
+    "capodimonte_naples": ("Museo di Capodimonte, Naples",
+                          ("Category:Paintings in the Museo di Capodimonte",)),
+    "vatican_museums": ("Vatican Museums, Vatican City",
+                        ("Category:Paintings in the Vatican Museums",)),
+    "van_gogh_amsterdam": ("Van Gogh Museum, Amsterdam",
+                           ("Category:Paintings in the Van Gogh Museum",)),
+    "mauritshuis_hague": ("Mauritshuis, The Hague",
+                          ("Category:Paintings in the Mauritshuis",)),
+    "boijmans_rotterdam": ("Museum Boijmans Van Beuningen, Rotterdam",
+                           ("Category:Paintings in the Museum Boijmans Van Beuningen",)),
+    "gemaldegalerie_berlin": ("Gemäldegalerie, Berlin",
+                              ("Category:Paintings in the Gemäldegalerie Berlin",)),
+    "dresden_old_masters": ("Gemäldegalerie Alte Meister, Dresden",
+                            ("Category:Paintings in the Gemäldegalerie Alte Meister",)),
+    "kunsthalle_hamburg": ("Hamburger Kunsthalle, Hamburg",
+                           ("Category:Paintings in the Hamburger Kunsthalle",)),
+    "staedel_frankfurt": ("Städel Museum, Frankfurt",
+                          ("Category:Paintings in the Städel Museum",)),
+    "kunsthaus_zurich": ("Kunsthaus Zürich",
+                         ("Category:Paintings in the Kunsthaus Zürich",)),
+    "fine_arts_brussels": ("Royal Museums of Fine Arts of Belgium, Brussels",
+                           ("Category:Paintings in the Royal Museums of Fine Arts of Belgium",)),
+    "courtauld_london": ("The Courtauld Gallery, London",
+                         ("Category:Paintings in the Courtauld Gallery",)),
+})
 
 def safe_https(url: str, hosts: set[str]) -> bool:
     try:
