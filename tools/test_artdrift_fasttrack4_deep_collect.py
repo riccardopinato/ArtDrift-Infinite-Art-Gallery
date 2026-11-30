@@ -16,6 +16,29 @@ class DeepCollectorTest(unittest.TestCase):
             collect.getty_recent_page_numbers({"last": {
                 "id": "https://not-getty.example/page/12345"}})
 
+    def test_stratified_getty_pages_are_bounded_and_cover_several_eras(self):
+        index = {"last": {"id": (
+            "https://data.getty.edu/museum/collection/activity-stream/page/10000")}}
+        pages = collect.getty_recent_page_numbers(index, pages=99)
+        self.assertLessEqual(len(pages), 99)
+        self.assertEqual(len(pages), len(set(pages)))
+        self.assertIn(10000, pages)
+        self.assertTrue(any(x < 2000 for x in pages))
+
+    def test_manuscript_folios_capped_and_standalone_preferred(self):
+        records = [
+          {"source_id": "painting", "source_label": "Irises (Paintings)"},
+          {"source_id": "folio-a", "source_label": "Initial B, Ms. Ludwig IV 5 (fol. 10)"},
+          {"source_id": "folio-b", "source_label": "Initial C, Ms. Ludwig IV 5 (fol. 11)"},
+          {"source_id": "folio-c", "source_label": "Initial D, Ms. Ludwig IV 5 (fol. 12)"},
+          {"source_id": "folio-d", "source_label": "Folio, Ms. Ludwig IV 9 (fol. 13)"},
+        ]
+        rows, evidence = collect.getty_diverse_selection(records, target=5)
+        self.assertEqual(rows[0]["source_id"], "painting")
+        self.assertEqual(len(rows), 4)
+        self.assertEqual(evidence["selected_standalone"], 1)
+        self.assertEqual(evidence["selected_manuscript_folios"], 3)
+
     def test_extract_only_official_getty_object_urls(self):
         uid = "c88b3df0-de91-4f5b-a9ef-7b2b9a6d8abb"
         url = "https://data.getty.edu/museum/collection/object/" + uid
