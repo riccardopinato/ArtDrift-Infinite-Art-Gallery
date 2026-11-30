@@ -14,7 +14,7 @@ void main() {
     await ArtOfflineThumbnailIndex.instance.initialize();
     final source = CatalogService(); addTearDown(source.close);
     final catalog = await source.load();
-    expect(catalog.length, 4500+fastTrackClevelandCount+fastTrackWaltersCount+fastTrackYaleCount+fastTrackSmithsonianNetNewCount+fastTrackNationalmuseumNetNewCount+fastTrackFngNetNewCount+fastTrackDetroitNetNewCount);
+    expect(catalog.length, 4500+fastTrackClevelandCount+fastTrackWaltersCount+fastTrackYaleCount+fastTrackSmithsonianNetNewCount+fastTrackNationalmuseumNetNewCount+fastTrackFngNetNewCount+fastTrackDetroitNetNewCount+fastTrackBelvedereNetNewCount);
     final scores = await ArtJoyfulPalette.load(catalog);
     expect(scores.length, 4500);
     expect(scores.containsKey(catalog.first.catalogKey), true);
