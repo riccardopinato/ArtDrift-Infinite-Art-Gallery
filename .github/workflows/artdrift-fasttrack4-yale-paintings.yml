@@ -1,4 +1,4 @@
-name: Art Drift Fast Track 4 — Yale 650 OAI IDs to 100 real paintings
+name: Art Drift Fast Track 4 — Yale 1000 OAI IDs to 100 real paintings
 
 on:
   push:
@@ -23,10 +23,10 @@ jobs:
       - name: Validate OAI native-id and painting-only rights HOLD contract
         run: |
           python3 -m unittest discover -s tools -p 'test_artdrift_fasttrack4_yale_paintings.py' -v
-      - name: Collect up to 100 unique paintings from bounded 650 official OAI LIDO records
+      - name: Collect up to 100 unique paintings from bounded 1000 official OAI LIDO records
         run: |
           python3 -u tools/artdrift_fasttrack4_yale_paintings.py \
-            --target 100 --scan-ids 650 --workers 5 \
+            --target 100 --scan-ids 1000 --workers 6 \
             --out build/yale/yale_paintings_100_candidates.json
       - name: Fail closed if downloaded IIIF image or review is falsely declared
         run: |
@@ -34,7 +34,7 @@ jobs:
           import json
           from pathlib import Path
           x = json.loads(Path("build/yale/yale_paintings_100_candidates.json").read_text())
-          assert x["source_ids_crawled"] <= 650
+          assert x["source_ids_crawled"] <= 1000
           assert x["painting_candidates_selected"] <= 100
           assert x["artworks_added_to_app"] == 0
           assert x["images_verified"] == 0
