@@ -20,6 +20,7 @@ class MuseumCatalog {
       // Independent official Nationalmuseum LIDO + Commons image rights pack.
       // Empty until exact museum ID and decoded image source gates pass.
       'assets/museums/catalog_fasttrack_nationalmuseum_20261130_001.json',
+      'assets/museums/catalog_fasttrack_nationalmuseum_20261130_002.json',
       // Actual accession- and image-rights-verified Finnish institution pack.
       'assets/museums/catalog_fasttrack_fng_20261130_001.json',
       'assets/museums/catalog_fasttrack_detroit_20261130_001.json',
