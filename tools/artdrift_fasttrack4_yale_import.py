@@ -269,8 +269,10 @@ def build(seed, output, *, max_workers=5, source_run):
     rows.sort(key=lambda x: x["id"])
     if len({x["museum_native_id"] for x in rows}) != len(rows):
         raise ValueError("Yale source-native duplicate")
-    if len(rows) > 100:
-        raise ValueError("Yale expansion exceeded source-approved 100-item target")
+    # One cumulative PR can contain several independently verified 100-ID
+    # source batches. Do not silently clamp the museum to its first cohort.
+    if len(rows) > 500:
+        raise ValueError("Yale cumulative expansion exceeded bounded 500-item target")
     print("YALE_PRESERVED_PREVIOUSLY_VERIFIED", len(original_keys), flush=True)
     if not rows:
         raise ValueError("No real Yale CC0 photo rights verified")
