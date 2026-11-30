@@ -40,7 +40,7 @@ def parse_identifiers(raw):
     return list(dict.fromkeys(values)), (token.text.strip() if token is not None and token.text else None)
 
 
-def harvest_ids(limit=650, *, max_pages=9):
+def harvest_ids(limit=1000, *, max_pages=12):
     tokens, seen, pages, key = set(), set(), [], None
     for index in range(max_pages):
         q = {"verb": "ListIdentifiers"}
