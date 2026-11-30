@@ -7,6 +7,15 @@ import artdrift_fasttrack4_deep_collect as collect
 
 
 class DeepCollectorTest(unittest.TestCase):
+    def test_getty_uses_published_last_page_not_initial_people_pages(self):
+        index = {"last": {"id": (
+            "https://data.getty.edu/museum/collection/activity-stream/page/12345")}}
+        self.assertEqual(list(collect.getty_recent_page_numbers(
+            index, pages=3)), [12345, 12344, 12343])
+        with self.assertRaises(ValueError):
+            collect.getty_recent_page_numbers({"last": {
+                "id": "https://not-getty.example/page/12345"}})
+
     def test_extract_only_official_getty_object_urls(self):
         uid = "c88b3df0-de91-4f5b-a9ef-7b2b9a6d8abb"
         url = "https://data.getty.edu/museum/collection/object/" + uid
