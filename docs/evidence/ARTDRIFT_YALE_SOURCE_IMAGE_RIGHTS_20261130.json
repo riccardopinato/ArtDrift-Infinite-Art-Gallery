@@ -1,20 +1,23 @@
 {
   "schema": "artdrift.yale.image_rights.v1",
-  "source_actions_run": 46400098335,
-  "fetched_utc": "2026-11-30T10:38:38.936283+00:00",
+  "source_actions_run": 46401301723,
+  "prior_first_source_run": 46400098335,
+  "prior_original_images_preserved": 40,
+  "preserved_prior_source_ids_outside_new_100_cap": 2,
+  "fetched_utc": "2026-11-30T10:45:23.574920+00:00",
   "provider": "yale",
-  "input_source_paintings": 73,
-  "verified_artworks": 40,
-  "verified_images": 40,
-  "six_locale_texts": 240,
+  "input_source_paintings": 100,
+  "verified_artworks": 60,
+  "verified_images": 60,
+  "six_locale_texts": 360,
   "source_rights_gate": "Manifest CC0 AND object Public Domain AND per-canvas No Copyright CC0",
   "source_biography_and_date": "Museum attribution and LIDO creation date verbatim",
   "image_rights_external_certification": false,
   "physical_device_qa": false,
   "rejected": {
-    "HOLD_NOT_PUBLIC_DOMAIN_IMAGE": 6,
-    "HOLD_SOURCE_IMAGE_ERROR": 26,
-    "HOLD_LIDO_IIIF_TITLE_MISMATCH": 1
+    "HOLD_NOT_PUBLIC_DOMAIN_IMAGE": 4,
+    "HOLD_LIDO_IIIF_TITLE_MISMATCH": 1,
+    "HOLD_SOURCE_IMAGE_ERROR": 37
   },
   "records": [
     {
@@ -446,11 +449,6 @@
       "error": "ValueError: Unsuitable image dimensions"
     },
     {
-      "id": "oai:tms.ycba.yale.edu:10382",
-      "status": "HOLD_NOT_PUBLIC_DOMAIN_IMAGE",
-      "object_rights": "© Estate of the Artist"
-    },
-    {
       "source_id": "oai:tms.ycba.yale.edu:1039",
       "source_title": "View on the Thames with Westminster Bridge",
       "manifest_url": "https://manifests.collections.yale.edu/v2/ycba/obj/1039",
@@ -656,11 +654,6 @@
       "status": "SOURCE_IMAGE_VALIDATED"
     },
     {
-      "id": "oai:tms.ycba.yale.edu:10594",
-      "status": "HOLD_NOT_PUBLIC_DOMAIN_IMAGE",
-      "object_rights": "© John Walker"
-    },
-    {
       "source_id": "oai:tms.ycba.yale.edu:10595",
       "source_title": "Cavern, near Naples",
       "manifest_url": "https://manifests.collections.yale.edu/v2/ycba/obj/10595",
@@ -673,11 +666,6 @@
       "webp_sha256": "640c837cb944fa53428a82de5d7458740f3451a4ddd30e3acf308491e9df5f2b",
       "webp_bytes": 12710,
       "status": "SOURCE_IMAGE_VALIDATED"
-    },
-    {
-      "id": "oai:tms.ycba.yale.edu:10596",
-      "status": "HOLD_SOURCE_IMAGE_ERROR",
-      "error": "ValueError: Unsuitable image dimensions"
     },
     {
       "id": "oai:tms.ycba.yale.edu:106",
@@ -740,6 +728,346 @@
       "webp_sha256": "6e42303f62d0740cb7751e37b558310cd205b396bc80c027085332b05d71fc47",
       "webp_bytes": 15920,
       "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "id": "oai:tms.ycba.yale.edu:1067",
+      "status": "HOLD_SOURCE_IMAGE_ERROR",
+      "error": "ValueError: Unsuitable image dimensions"
+    },
+    {
+      "id": "oai:tms.ycba.yale.edu:1068",
+      "status": "HOLD_SOURCE_IMAGE_ERROR",
+      "error": "ValueError: Unsuitable image dimensions"
+    },
+    {
+      "source_id": "oai:tms.ycba.yale.edu:1069",
+      "source_title": "Fishing Smack and Other Vessels in a Strong Breeze",
+      "manifest_url": "https://manifests.collections.yale.edu/v2/ycba/obj/1069",
+      "manifest_sha256": "c5808254c8b7013aa02eb52b20c27879ba613210a26a61afae562449ac68665c",
+      "official_cc0_image": "https://images.collections.yale.edu/iiif/2/ycba:61be69f6-f7c0-4ee7-9bc1-a58c2a564dcb/full/!480,480/0/default.jpg",
+      "item_rights": "No Copyright (CC0 1.0)",
+      "width": 480,
+      "height": 360,
+      "jpeg_sha256": "ba9bd758bfecbd625c3b21b95f8e7a1c6af01f49ba1edaccf704c65d4f6a8290",
+      "webp_sha256": "b52c1f698ec28a00982a828ca126e065921afd315229a6d493c19706e998cac3",
+      "webp_bytes": 7404,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "source_id": "oai:tms.ycba.yale.edu:107",
+      "source_title": "Elihu Yale with Members of his Family and an Enslaved Child",
+      "manifest_url": "https://manifests.collections.yale.edu/v2/ycba/obj/107",
+      "manifest_sha256": "6d97c9febf5abdc15fdb60e943a62f52812babaf5f7a3543adbd525218a49c89",
+      "official_cc0_image": "https://images.collections.yale.edu/iiif/2/ycba:8d26031e-ad9b-4bb0-94c4-be66f45f660d/full/!480,480/0/default.jpg",
+      "item_rights": "No Copyright (CC0 1.0)",
+      "width": 480,
+      "height": 409,
+      "jpeg_sha256": "3b920a51de7b3b12b26e24dbb804b1af09d70ddc73b50d55447ed2abfcd2caf1",
+      "webp_sha256": "28d96fb82d2833995baa3dfe2b814cfcf68997009b409415ef069297ab7fe448",
+      "webp_bytes": 13162,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "source_id": "oai:tms.ycba.yale.edu:1070",
+      "source_title": "Colonel Alexander Popham, of Littlecote, Wiltshire",
+      "manifest_url": "https://manifests.collections.yale.edu/v2/ycba/obj/1070",
+      "manifest_sha256": "1ecd72f2da4e0cb13009ce49080f0ce5498f8051e5dd7e25f8ecd28e8993f0e8",
+      "official_cc0_image": "https://images.collections.yale.edu/iiif/2/ycba:63f4f036-ec1a-4a1f-a651-2bbbfad8768e/full/!480,480/0/default.jpg",
+      "item_rights": "No Copyright (CC0 1.0)",
+      "width": 366,
+      "height": 480,
+      "jpeg_sha256": "bf469e01b5f48157c571139ecea9c1e08d685c60b1963211d96cd079de3f5d50",
+      "webp_sha256": "1d9fb6f11b549379765548d0d2cd5bc5bdac9531d0c7496cc713e262e374931d",
+      "webp_bytes": 6180,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "source_id": "oai:tms.ycba.yale.edu:1071",
+      "source_title": "Sheep Washing at Postwick Grove, Norwich",
+      "manifest_url": "https://manifests.collections.yale.edu/v2/ycba/obj/1071",
+      "manifest_sha256": "48523050166d90943619d26fdb6cbd55cd327194904d897c90bddcda6cc4dfc6",
+      "official_cc0_image": "https://images.collections.yale.edu/iiif/2/ycba:876e58fc-9a9d-450f-b835-030d9fc344bc/full/!480,480/0/default.jpg",
+      "item_rights": "No Copyright (CC0 1.0)",
+      "width": 480,
+      "height": 377,
+      "jpeg_sha256": "45e7c300ad2d0194dc7ea01bced22f4cbcc13ef87042961a43d0959f8cea588b",
+      "webp_sha256": "5eb390d3642c98a704e37be2e4e672fe84d1e1f8adbaae722401d37601a372a2",
+      "webp_bytes": 15288,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "source_id": "oai:tms.ycba.yale.edu:1072",
+      "source_title": "Interior of an Academy: The Critics",
+      "manifest_url": "https://manifests.collections.yale.edu/v2/ycba/obj/1072",
+      "manifest_sha256": "c6a659c1a340f81bc89726520f0e6405c105446fde802f6711942a02865e88f1",
+      "official_cc0_image": "https://images.collections.yale.edu/iiif/2/ycba:3dd54836-0b48-4faf-a77f-4a4df8bb95a2/full/!480,480/0/default.jpg",
+      "item_rights": "No Copyright (CC0 1.0)",
+      "width": 369,
+      "height": 480,
+      "jpeg_sha256": "66e8f2d9304f0aeb6e86ec35989d4d717d0dbdbe233a5ba4df89fab32501bc2d",
+      "webp_sha256": "24314e5cf64513068ec1407a9c1a6faa67e28b65e7f84993b0f44cee7e211ed6",
+      "webp_bytes": 14850,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "source_id": "oai:tms.ycba.yale.edu:1073",
+      "source_title": "An Unfinished Study of Venus and Adonis",
+      "manifest_url": "https://manifests.collections.yale.edu/v2/ycba/obj/1073",
+      "manifest_sha256": "9431a4cba141972c602f4247d4a3da7cc9f8d3f93f6ccfe3c5ee20ee8939ca84",
+      "official_cc0_image": "https://images.collections.yale.edu/iiif/2/ycba:5bbd1490-10df-4149-834a-60c14b9a4a5d/full/!480,480/0/default.jpg",
+      "item_rights": "No Copyright (CC0 1.0)",
+      "width": 480,
+      "height": 382,
+      "jpeg_sha256": "78c7fa2e6d6df58144e5cf805aebe3396bad054b65f50c73e47f62ec819a26be",
+      "webp_sha256": "312b2dbe12365d73c2c6ef6f9b7dd5a1faafab43f8d806918c2a56f0bcb6c618",
+      "webp_bytes": 19538,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "id": "oai:tms.ycba.yale.edu:1074",
+      "status": "HOLD_SOURCE_IMAGE_ERROR",
+      "error": "ValueError: Unsuitable image dimensions"
+    },
+    {
+      "id": "oai:tms.ycba.yale.edu:1075",
+      "status": "HOLD_SOURCE_IMAGE_ERROR",
+      "error": "ValueError: Unsuitable image dimensions"
+    },
+    {
+      "id": "oai:tms.ycba.yale.edu:1076",
+      "status": "HOLD_SOURCE_IMAGE_ERROR",
+      "error": "ValueError: Unsuitable image dimensions"
+    },
+    {
+      "id": "oai:tms.ycba.yale.edu:1077",
+      "status": "HOLD_SOURCE_IMAGE_ERROR",
+      "error": "ValueError: Unsuitable image dimensions"
+    },
+    {
+      "id": "oai:tms.ycba.yale.edu:1078",
+      "status": "HOLD_SOURCE_IMAGE_ERROR",
+      "error": "ValueError: Unsuitable image dimensions"
+    },
+    {
+      "id": "oai:tms.ycba.yale.edu:1079",
+      "status": "HOLD_SOURCE_IMAGE_ERROR",
+      "error": "ValueError: Unsuitable image dimensions"
+    },
+    {
+      "source_id": "oai:tms.ycba.yale.edu:108",
+      "source_title": "Vegetable Seller, Covent Garden",
+      "manifest_url": "https://manifests.collections.yale.edu/v2/ycba/obj/108",
+      "manifest_sha256": "d8cfe8ea3430a441179853b73697ff0caae9b43c25ac327120b4cfd1320ad55f",
+      "official_cc0_image": "https://images.collections.yale.edu/iiif/2/ycba:e78ad41b-e9cc-46fb-b84a-9a5a94117465/full/!480,480/0/default.jpg",
+      "item_rights": "No Copyright (CC0 1.0)",
+      "width": 364,
+      "height": 480,
+      "jpeg_sha256": "f5ca106fefbe1f0d097ca88c2b1b9de953c1f25c38bef51c1d5d0d304ca1a95c",
+      "webp_sha256": "368fad66feadc4f838d67fca325f607699ebab37747cbdf3560da9b65f6bbed9",
+      "webp_bytes": 11406,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "source_id": "oai:tms.ycba.yale.edu:1080",
+      "source_title": "Colonel Isaac Barré",
+      "manifest_url": "https://manifests.collections.yale.edu/v2/ycba/obj/1080",
+      "manifest_sha256": "9ac9cb0a28571693f3baff3397601337bad169d5e824d55b9b00750f80f2ba22",
+      "official_cc0_image": "https://images.collections.yale.edu/iiif/2/ycba:4a4e286a-b3cb-4841-99dd-bdb139c2fea2/full/!480,480/0/default.jpg",
+      "item_rights": "No Copyright (CC0 1.0)",
+      "width": 397,
+      "height": 480,
+      "jpeg_sha256": "8bc279acad51c8380ca77f10713398d0f2e23153495310b1d08f15ef3d74142b",
+      "webp_sha256": "c2047c25b6bf300e7b09a7a1428131e03614698ec0a446107d4278daeffbf465",
+      "webp_bytes": 6662,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "source_id": "oai:tms.ycba.yale.edu:1081",
+      "source_title": "Captain John MacBride",
+      "manifest_url": "https://manifests.collections.yale.edu/v2/ycba/obj/1081",
+      "manifest_sha256": "370386daa43ad1fe0baffd67b9b809f78131181b631a0c8cae3dabe74477a50d",
+      "official_cc0_image": "https://images.collections.yale.edu/iiif/2/ycba:a69e14a1-345d-4148-a75e-bcf4c1a9a028/full/!480,480/0/default.jpg",
+      "item_rights": "No Copyright (CC0 1.0)",
+      "width": 403,
+      "height": 480,
+      "jpeg_sha256": "25e31606d2ccbaeb63dcd60057deaa80080f75caf9c38a8077123aecff6fe7f9",
+      "webp_sha256": "fee4014e23e70478cc49b87308ee4eb399b901a87d7d3237c683fdd6be833640",
+      "webp_bytes": 8296,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "source_id": "oai:tms.ycba.yale.edu:1082",
+      "source_title": "Reapers",
+      "manifest_url": "https://manifests.collections.yale.edu/v2/ycba/obj/1082",
+      "manifest_sha256": "c078f804a68cd537bf195983500d62073a31611aa3c53bf176535019a77db439",
+      "official_cc0_image": "https://images.collections.yale.edu/iiif/2/ycba:82acf09e-8fc1-4c47-a08c-0dd57131d3bb/full/!480,480/0/default.jpg",
+      "item_rights": "No Copyright (CC0 1.0)",
+      "width": 480,
+      "height": 350,
+      "jpeg_sha256": "cc5fcb40b346ff0e0c2fb6010cfc06870802eb3dee43e0720cb7ecfd0ccefbc0",
+      "webp_sha256": "16a7079b151473804787ac2a5434f624b4710b79d4af00d67a7427072d0cb981",
+      "webp_bytes": 13948,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "source_id": "oai:tms.ycba.yale.edu:1083",
+      "source_title": "Water Spaniel",
+      "manifest_url": "https://manifests.collections.yale.edu/v2/ycba/obj/1083",
+      "manifest_sha256": "db7f3fe7b7eb76507cbf1ee60d1ed7fb24c947af2d442645fde28376a64b8a06",
+      "official_cc0_image": "https://images.collections.yale.edu/iiif/2/ycba:adf893ea-dd41-45ac-ace1-7226452d801b/full/!480,480/0/default.jpg",
+      "item_rights": "No Copyright (CC0 1.0)",
+      "width": 480,
+      "height": 364,
+      "jpeg_sha256": "2df5fe03b144f46f47d20fd4168a6703aae388696492e783b4d7db38b54d2358",
+      "webp_sha256": "26a50ee5a15d86a705b107ae98ed3bf50f79eb5b6a572a8ce8a12e2445e08945",
+      "webp_bytes": 5102,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "source_id": "oai:tms.ycba.yale.edu:1084",
+      "source_title": "Margaret Newton (née Coningsby), Countess of Coningsby in the Costume of the Charlton Hunt",
+      "manifest_url": "https://manifests.collections.yale.edu/v2/ycba/obj/1084",
+      "manifest_sha256": "c2f788654365e44e0fe66c6903c7774e4675e36dfffa315c65214292efd5bf9f",
+      "official_cc0_image": "https://images.collections.yale.edu/iiif/2/ycba:54d88f31-9f41-48c0-b2b5-acef053f3b1e/full/!480,480/0/default.jpg",
+      "item_rights": "No Copyright (CC0 1.0)",
+      "width": 480,
+      "height": 412,
+      "jpeg_sha256": "2649249f90926ab027b069ab7ee72501a27dfd8ac6cbf70bb3829332da954e86",
+      "webp_sha256": "5c5612a893cf8052fd1b6ffd6c64c2d1791c57c037d93aa74acfba5286d1c873",
+      "webp_bytes": 9266,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "source_id": "oai:tms.ycba.yale.edu:1085",
+      "source_title": "An English Sloop and a Frigate in a Light Breeze",
+      "manifest_url": "https://manifests.collections.yale.edu/v2/ycba/obj/1085",
+      "manifest_sha256": "863843592f2fcbef001b72cd555755f5040512f303b073b7760f378b7bc8c48f",
+      "official_cc0_image": "https://images.collections.yale.edu/iiif/2/ycba:84f2f710-adcf-45b8-8695-a3592789a8b4/full/!480,480/0/default.jpg",
+      "item_rights": "No Copyright (CC0 1.0)",
+      "width": 480,
+      "height": 364,
+      "jpeg_sha256": "7476763c7300f39a16dc02eb9df3eb5e64ddba27f745ff1ebc12a467beda6790",
+      "webp_sha256": "1bab7d0e53a76b33297efa422bada9fdbea5885d94019ef7d4e08f9dd3822fe9",
+      "webp_bytes": 9430,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "source_id": "oai:tms.ycba.yale.edu:1086",
+      "source_title": "An English Sloop Becalmed near the Shore",
+      "manifest_url": "https://manifests.collections.yale.edu/v2/ycba/obj/1086",
+      "manifest_sha256": "9d003a0599b125dd10a2db5f5dfbab3bf5a2110b2011f266a80e2c42946318fc",
+      "official_cc0_image": "https://images.collections.yale.edu/iiif/2/ycba:55ed871c-c138-4ce5-bfcf-c88fde1bf8bf/full/!480,480/0/default.jpg",
+      "item_rights": "No Copyright (CC0 1.0)",
+      "width": 480,
+      "height": 353,
+      "jpeg_sha256": "6bd1ac3ebf74b2588e1051227c72c0b33152d1e8111b332a650b3b6780b5d710",
+      "webp_sha256": "6941f3704e26d9d09e7ef6947a442871d7db206989108668d97acdc83bef9608",
+      "webp_bytes": 9178,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "source_id": "oai:tms.ycba.yale.edu:1087",
+      "source_title": "A Tilt Forge",
+      "manifest_url": "https://manifests.collections.yale.edu/v2/ycba/obj/1087",
+      "manifest_sha256": "99e5e71e616ebcddff7d6c379ff1523bc1e7141649d267f741b55b17890e69ca",
+      "official_cc0_image": "https://images.collections.yale.edu/iiif/2/ycba:eb803a20-0f2f-4fe8-93ba-4e953cdfd582/full/!480,480/0/default.jpg",
+      "item_rights": "No Copyright (CC0 1.0)",
+      "width": 480,
+      "height": 363,
+      "jpeg_sha256": "a85b92fa3b466b8bd323e021042a8b97c6b3cb21df90f4f9d395dc5b5bc0f7db",
+      "webp_sha256": "6206125abce582a055d0794d278c682125a53baf031b906c5c727961da4fbeef",
+      "webp_bytes": 15488,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "source_id": "oai:tms.ycba.yale.edu:1088",
+      "source_title": "A Bridge Over the River Wye",
+      "manifest_url": "https://manifests.collections.yale.edu/v2/ycba/obj/1088",
+      "manifest_sha256": "086fc7cdec67419276a5442c20a0fdd7ab6a598c72b90acb63c661ccdf194804",
+      "official_cc0_image": "https://images.collections.yale.edu/iiif/2/ycba:1eaf4ec6-0716-4d5a-b1b3-913a7e8bda15/full/!480,480/0/default.jpg",
+      "item_rights": "No Copyright (CC0 1.0)",
+      "width": 480,
+      "height": 363,
+      "jpeg_sha256": "b23259479cb07b5f7d2187c3a8ec6a4904b329354ace407f3e4ed60a841edea0",
+      "webp_sha256": "6da0e452fc8753231dc0cf8d1655990b8ca6cff563ec612ef1df8602fbfd30a6",
+      "webp_bytes": 8664,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "id": "oai:tms.ycba.yale.edu:1089",
+      "status": "HOLD_SOURCE_IMAGE_ERROR",
+      "error": "ValueError: Unsuitable image dimensions"
+    },
+    {
+      "source_id": "oai:tms.ycba.yale.edu:109",
+      "source_title": "Frances Brydges (née Clinton), Lady Chandos",
+      "manifest_url": "https://manifests.collections.yale.edu/v2/ycba/obj/109",
+      "manifest_sha256": "9af44cfe6f9e28d5d0d098709eada609fe03584f3af1e383097ffd2cc0f93568",
+      "official_cc0_image": "https://images.collections.yale.edu/iiif/2/ycba:07cf8f66-6622-4a9a-b6e6-d30d7fff46c6/full/!480,480/0/default.jpg",
+      "item_rights": "No Copyright (CC0 1.0)",
+      "width": 358,
+      "height": 480,
+      "jpeg_sha256": "4d57285cb30f67de82ca98e062708e0d3498d481551a7f329b1ad904f26f2450",
+      "webp_sha256": "3fa1de8d806273ed45dcd312de28b248c1b24c339d0f48e1eb0fa716745ac8c1",
+      "webp_bytes": 26716,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "source_id": "oai:tms.ycba.yale.edu:1090",
+      "source_title": "St. Paul before Agrippa",
+      "manifest_url": "https://manifests.collections.yale.edu/v2/ycba/obj/1090",
+      "manifest_sha256": "354cb28ec9fce275f745c27448e630b149787701d32f7b84c6e4a9877a5f4206",
+      "official_cc0_image": "https://images.collections.yale.edu/iiif/2/ycba:e9f151d6-e04f-4363-bada-448d924cf512/full/!480,480/0/default.jpg",
+      "item_rights": "No Copyright (CC0 1.0)",
+      "width": 438,
+      "height": 480,
+      "jpeg_sha256": "b2036d310402beb8e077a817518ba7df1278ff914dded266f2b861f2816c2070",
+      "webp_sha256": "bc837c2e0ade08ca4243edb7376cb08e535a47c201b6278bb4edbb8c5859e7a6",
+      "webp_bytes": 22488,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "source_id": "oai:tms.ycba.yale.edu:1091",
+      "source_title": "The Reverend Jemmet Browne at a meet of foxhounds",
+      "manifest_url": "https://manifests.collections.yale.edu/v2/ycba/obj/1091",
+      "manifest_sha256": "c40d0eec5067123cc9a6126879e0c2e5c71100f7f6f25f562f9622247a9248b5",
+      "official_cc0_image": "https://images.collections.yale.edu/iiif/2/ycba:13553bfc-f722-43bb-8148-1db8c8c77272/full/!480,480/0/default.jpg",
+      "item_rights": "No Copyright (CC0 1.0)",
+      "width": 480,
+      "height": 379,
+      "jpeg_sha256": "c6ab8fc84908ff2a661e8105c792067e629281e0dd2d2d27f37f41aa3efa4a15",
+      "webp_sha256": "c0ebc3761477a48013fee873750f3208851494685efa88af25d4287aae235828",
+      "webp_bytes": 11066,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "id": "oai:tms.ycba.yale.edu:1092",
+      "status": "HOLD_SOURCE_IMAGE_ERROR",
+      "error": "ValueError: Unsuitable image dimensions"
+    },
+    {
+      "source_id": "oai:tms.ycba.yale.edu:1093",
+      "source_title": "Landscape with a Shepherd",
+      "manifest_url": "https://manifests.collections.yale.edu/v2/ycba/obj/1093",
+      "manifest_sha256": "a6cc24f01c52f43718ead7a19f7d40bc8b224fe0e6e10267efdbc59d24f3f9d4",
+      "official_cc0_image": "https://images.collections.yale.edu/iiif/2/ycba:4baf43d7-507a-442c-8b46-941db4b2d45a/full/!480,480/0/default.jpg",
+      "item_rights": "No Copyright (CC0 1.0)",
+      "width": 480,
+      "height": 363,
+      "jpeg_sha256": "8a94d68656a6af6d21d2eaa8d6e085812fcc0e7573223e45e900dbe5fe9f92dd",
+      "webp_sha256": "f99f0e8a0c6ab81c6482deb179a6b6caec570cb931f69065208b69f9a925368f",
+      "webp_bytes": 13032,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "id": "oai:tms.ycba.yale.edu:1094",
+      "status": "HOLD_SOURCE_IMAGE_ERROR",
+      "error": "ValueError: Unsuitable image dimensions"
+    },
+    {
+      "id": "oai:tms.ycba.yale.edu:1095",
+      "status": "HOLD_SOURCE_IMAGE_ERROR",
+      "error": "ValueError: Unsuitable image dimensions"
     }
   ]
 }

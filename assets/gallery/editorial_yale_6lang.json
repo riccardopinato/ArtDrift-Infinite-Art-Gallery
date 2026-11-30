@@ -47,6 +47,138 @@
       }
     },
     {
+      "sourceKey": "yale:107",
+      "sourceFingerprint": "84bc9df5b18e85fa58ab405cc476fa8e5a81b4ab096bfd3e6b36447a96942c1e",
+      "sourceFacts": {
+        "title": "Elihu Yale with Members of his Family and an Enslaved Child",
+        "artist": "John Verelst, born in The Netherlands, ca. 1672; active in England; died in London, England, 1734",
+        "date": "ca. 1719",
+        "medium": "Oil on canvas",
+        "museum": "Yale Center for British Art"
+      },
+      "status": "APPROVED",
+      "sourceFactChecked": true,
+      "translationReviewed": true,
+      "editorialReviewApproved": true,
+      "reviewMethod": "AI_SOURCE_BOUND",
+      "reviewedBy": "App Factory AI — source-grounded editorial QA",
+      "reviewEvidence": "docs/ARTDRIFT_YALE_SOURCE_RIGHTS_EDITORIAL_20261130.md",
+      "locales": {
+        "it": {
+          "short": "«Elihu Yale with Members of his Family and an Enslaved Child» è un dipinto conservato presso Yale Center for British Art.",
+          "detail": "L’autore riportato è «John Verelst, born in The Netherlands, ca. 1672; active in England; died in London, England, 1734»; la datazione registrata è «ca. 1719»."
+        },
+        "en": {
+          "short": "“Elihu Yale with Members of his Family and an Enslaved Child” is a painting in the collection of Yale Center for British Art.",
+          "detail": "The credited artist is “John Verelst, born in The Netherlands, ca. 1672; active in England; died in London, England, 1734”; the recorded date is “ca. 1719”."
+        },
+        "fr": {
+          "short": "« Elihu Yale with Members of his Family and an Enslaved Child » est une peinture conservée par Yale Center for British Art.",
+          "detail": "L’artiste indiqué est « John Verelst, born in The Netherlands, ca. 1672; active in England; died in London, England, 1734 » ; la datation enregistrée est « ca. 1719 »."
+        },
+        "es": {
+          "short": "«Elihu Yale with Members of his Family and an Enslaved Child» es una pintura conservada en Yale Center for British Art.",
+          "detail": "El artista acreditado es «John Verelst, born in The Netherlands, ca. 1672; active in England; died in London, England, 1734»; la fecha registrada es «ca. 1719»."
+        },
+        "de": {
+          "short": "„Elihu Yale with Members of his Family and an Enslaved Child“ ist ein Gemälde in der Sammlung von Yale Center for British Art.",
+          "detail": "Als Künstler ist „John Verelst, born in The Netherlands, ca. 1672; active in England; died in London, England, 1734“ angegeben; die Datierung lautet „ca. 1719“."
+        },
+        "pt": {
+          "short": "“Elihu Yale with Members of his Family and an Enslaved Child” é uma pintura da coleção de Yale Center for British Art.",
+          "detail": "O artista creditado é “John Verelst, born in The Netherlands, ca. 1672; active in England; died in London, England, 1734”; a datação registada é “ca. 1719”."
+        }
+      }
+    },
+    {
+      "sourceKey": "yale:108",
+      "sourceFingerprint": "5dc18e7453685d974f177cbc486f12fa683f0c89fe3e5f8cfbb2e5be83652c17",
+      "sourceFacts": {
+        "title": "Vegetable Seller, Covent Garden",
+        "artist": "Pieter Angillis, born in Dunkirk, France, 1685; active in France, Germany, Belgium, England, and Italy; died in Rennes, France 1734",
+        "date": "ca. 1726",
+        "medium": "Oil on panel",
+        "museum": "Yale Center for British Art"
+      },
+      "status": "APPROVED",
+      "sourceFactChecked": true,
+      "translationReviewed": true,
+      "editorialReviewApproved": true,
+      "reviewMethod": "AI_SOURCE_BOUND",
+      "reviewedBy": "App Factory AI — source-grounded editorial QA",
+      "reviewEvidence": "docs/ARTDRIFT_YALE_SOURCE_RIGHTS_EDITORIAL_20261130.md",
+      "locales": {
+        "it": {
+          "short": "«Vegetable Seller, Covent Garden» è un dipinto conservato presso Yale Center for British Art.",
+          "detail": "L’autore riportato è «Pieter Angillis, born in Dunkirk, France, 1685; active in France, Germany, Belgium, England, and Italy; died in Rennes, France 1734»; la datazione registrata è «ca. 1726»."
+        },
+        "en": {
+          "short": "“Vegetable Seller, Covent Garden” is a painting in the collection of Yale Center for British Art.",
+          "detail": "The credited artist is “Pieter Angillis, born in Dunkirk, France, 1685; active in France, Germany, Belgium, England, and Italy; died in Rennes, France 1734”; the recorded date is “ca. 1726”."
+        },
+        "fr": {
+          "short": "« Vegetable Seller, Covent Garden » est une peinture conservée par Yale Center for British Art.",
+          "detail": "L’artiste indiqué est « Pieter Angillis, born in Dunkirk, France, 1685; active in France, Germany, Belgium, England, and Italy; died in Rennes, France 1734 » ; la datation enregistrée est « ca. 1726 »."
+        },
+        "es": {
+          "short": "«Vegetable Seller, Covent Garden» es una pintura conservada en Yale Center for British Art.",
+          "detail": "El artista acreditado es «Pieter Angillis, born in Dunkirk, France, 1685; active in France, Germany, Belgium, England, and Italy; died in Rennes, France 1734»; la fecha registrada es «ca. 1726»."
+        },
+        "de": {
+          "short": "„Vegetable Seller, Covent Garden“ ist ein Gemälde in der Sammlung von Yale Center for British Art.",
+          "detail": "Als Künstler ist „Pieter Angillis, born in Dunkirk, France, 1685; active in France, Germany, Belgium, England, and Italy; died in Rennes, France 1734“ angegeben; die Datierung lautet „ca. 1726“."
+        },
+        "pt": {
+          "short": "“Vegetable Seller, Covent Garden” é uma pintura da coleção de Yale Center for British Art.",
+          "detail": "O artista creditado é “Pieter Angillis, born in Dunkirk, France, 1685; active in France, Germany, Belgium, England, and Italy; died in Rennes, France 1734”; a datação registada é “ca. 1726”."
+        }
+      }
+    },
+    {
+      "sourceKey": "yale:109",
+      "sourceFingerprint": "5f90d4000097d9a35f8525e2cd58d9903d1b56333570efecdd0b9ffa47ee9544",
+      "sourceFacts": {
+        "title": "Frances Brydges (née Clinton), Lady Chandos",
+        "artist": "George Gower, ca. 1538–1596",
+        "date": "1579",
+        "medium": "Oil on panel",
+        "museum": "Yale Center for British Art"
+      },
+      "status": "APPROVED",
+      "sourceFactChecked": true,
+      "translationReviewed": true,
+      "editorialReviewApproved": true,
+      "reviewMethod": "AI_SOURCE_BOUND",
+      "reviewedBy": "App Factory AI — source-grounded editorial QA",
+      "reviewEvidence": "docs/ARTDRIFT_YALE_SOURCE_RIGHTS_EDITORIAL_20261130.md",
+      "locales": {
+        "it": {
+          "short": "«Frances Brydges (née Clinton), Lady Chandos» è un dipinto conservato presso Yale Center for British Art.",
+          "detail": "L’autore riportato è «George Gower, ca. 1538–1596»; la datazione registrata è «1579»."
+        },
+        "en": {
+          "short": "“Frances Brydges (née Clinton), Lady Chandos” is a painting in the collection of Yale Center for British Art.",
+          "detail": "The credited artist is “George Gower, ca. 1538–1596”; the recorded date is “1579”."
+        },
+        "fr": {
+          "short": "« Frances Brydges (née Clinton), Lady Chandos » est une peinture conservée par Yale Center for British Art.",
+          "detail": "L’artiste indiqué est « George Gower, ca. 1538–1596 » ; la datation enregistrée est « 1579 »."
+        },
+        "es": {
+          "short": "«Frances Brydges (née Clinton), Lady Chandos» es una pintura conservada en Yale Center for British Art.",
+          "detail": "El artista acreditado es «George Gower, ca. 1538–1596»; la fecha registrada es «1579»."
+        },
+        "de": {
+          "short": "„Frances Brydges (née Clinton), Lady Chandos“ ist ein Gemälde in der Sammlung von Yale Center for British Art.",
+          "detail": "Als Künstler ist „George Gower, ca. 1538–1596“ angegeben; die Datierung lautet „1579“."
+        },
+        "pt": {
+          "short": "“Frances Brydges (née Clinton), Lady Chandos” é uma pintura da coleção de Yale Center for British Art.",
+          "detail": "O artista creditado é “George Gower, ca. 1538–1596”; a datação registada é “1579”."
+        }
+      }
+    },
+    {
       "sourceKey": "yale:1000",
       "sourceFingerprint": "8de578f2489eb0fc0dfe8c0abab657b786942f59f6982ba3db30b4a508afc56a",
       "sourceFacts": {
@@ -1671,6 +1803,754 @@
         "pt": {
           "short": "“Lord John Hay and Charles Hay, third Marquis of Tweeddale” é uma pintura da coleção de Yale Center for British Art.",
           "detail": "O artista creditado é “Gilbert Soest, born in Soest, the Netherlands, ca. 1600; active in England; died in London, England, 1681”; a datação registada é “1673”."
+        }
+      }
+    },
+    {
+      "sourceKey": "yale:1069",
+      "sourceFingerprint": "7db0db132d6547a502abcd3a49065ade481ef2cff447ec3303d7a354eca541ec",
+      "sourceFacts": {
+        "title": "Fishing Smack and Other Vessels in a Strong Breeze",
+        "artist": "Joseph Stannard, 1797–1830",
+        "date": "1830",
+        "medium": "Oil on panel",
+        "museum": "Yale Center for British Art"
+      },
+      "status": "APPROVED",
+      "sourceFactChecked": true,
+      "translationReviewed": true,
+      "editorialReviewApproved": true,
+      "reviewMethod": "AI_SOURCE_BOUND",
+      "reviewedBy": "App Factory AI — source-grounded editorial QA",
+      "reviewEvidence": "docs/ARTDRIFT_YALE_SOURCE_RIGHTS_EDITORIAL_20261130.md",
+      "locales": {
+        "it": {
+          "short": "«Fishing Smack and Other Vessels in a Strong Breeze» è un dipinto conservato presso Yale Center for British Art.",
+          "detail": "L’autore riportato è «Joseph Stannard, 1797–1830»; la datazione registrata è «1830»."
+        },
+        "en": {
+          "short": "“Fishing Smack and Other Vessels in a Strong Breeze” is a painting in the collection of Yale Center for British Art.",
+          "detail": "The credited artist is “Joseph Stannard, 1797–1830”; the recorded date is “1830”."
+        },
+        "fr": {
+          "short": "« Fishing Smack and Other Vessels in a Strong Breeze » est une peinture conservée par Yale Center for British Art.",
+          "detail": "L’artiste indiqué est « Joseph Stannard, 1797–1830 » ; la datation enregistrée est « 1830 »."
+        },
+        "es": {
+          "short": "«Fishing Smack and Other Vessels in a Strong Breeze» es una pintura conservada en Yale Center for British Art.",
+          "detail": "El artista acreditado es «Joseph Stannard, 1797–1830»; la fecha registrada es «1830»."
+        },
+        "de": {
+          "short": "„Fishing Smack and Other Vessels in a Strong Breeze“ ist ein Gemälde in der Sammlung von Yale Center for British Art.",
+          "detail": "Als Künstler ist „Joseph Stannard, 1797–1830“ angegeben; die Datierung lautet „1830“."
+        },
+        "pt": {
+          "short": "“Fishing Smack and Other Vessels in a Strong Breeze” é uma pintura da coleção de Yale Center for British Art.",
+          "detail": "O artista creditado é “Joseph Stannard, 1797–1830”; a datação registada é “1830”."
+        }
+      }
+    },
+    {
+      "sourceKey": "yale:1070",
+      "sourceFingerprint": "d5aa284d43753a97c24616175760148ad2dff5a8f356376a9110119c7395a2cc",
+      "sourceFacts": {
+        "title": "Colonel Alexander Popham, of Littlecote, Wiltshire",
+        "artist": "Abraham Staphorst, ca. 1638–1696",
+        "date": "between 1660 and 1665",
+        "medium": "Oil on panel",
+        "museum": "Yale Center for British Art"
+      },
+      "status": "APPROVED",
+      "sourceFactChecked": true,
+      "translationReviewed": true,
+      "editorialReviewApproved": true,
+      "reviewMethod": "AI_SOURCE_BOUND",
+      "reviewedBy": "App Factory AI — source-grounded editorial QA",
+      "reviewEvidence": "docs/ARTDRIFT_YALE_SOURCE_RIGHTS_EDITORIAL_20261130.md",
+      "locales": {
+        "it": {
+          "short": "«Colonel Alexander Popham, of Littlecote, Wiltshire» è un dipinto conservato presso Yale Center for British Art.",
+          "detail": "L’autore riportato è «Abraham Staphorst, ca. 1638–1696»; la datazione registrata è «between 1660 and 1665»."
+        },
+        "en": {
+          "short": "“Colonel Alexander Popham, of Littlecote, Wiltshire” is a painting in the collection of Yale Center for British Art.",
+          "detail": "The credited artist is “Abraham Staphorst, ca. 1638–1696”; the recorded date is “between 1660 and 1665”."
+        },
+        "fr": {
+          "short": "« Colonel Alexander Popham, of Littlecote, Wiltshire » est une peinture conservée par Yale Center for British Art.",
+          "detail": "L’artiste indiqué est « Abraham Staphorst, ca. 1638–1696 » ; la datation enregistrée est « between 1660 and 1665 »."
+        },
+        "es": {
+          "short": "«Colonel Alexander Popham, of Littlecote, Wiltshire» es una pintura conservada en Yale Center for British Art.",
+          "detail": "El artista acreditado es «Abraham Staphorst, ca. 1638–1696»; la fecha registrada es «between 1660 and 1665»."
+        },
+        "de": {
+          "short": "„Colonel Alexander Popham, of Littlecote, Wiltshire“ ist ein Gemälde in der Sammlung von Yale Center for British Art.",
+          "detail": "Als Künstler ist „Abraham Staphorst, ca. 1638–1696“ angegeben; die Datierung lautet „between 1660 and 1665“."
+        },
+        "pt": {
+          "short": "“Colonel Alexander Popham, of Littlecote, Wiltshire” é uma pintura da coleção de Yale Center for British Art.",
+          "detail": "O artista creditado é “Abraham Staphorst, ca. 1638–1696”; a datação registada é “between 1660 and 1665”."
+        }
+      }
+    },
+    {
+      "sourceKey": "yale:1071",
+      "sourceFingerprint": "8962a0f8a915ce539bb9515870cee63f97e1360576214ba55d7a5c4d119b32f0",
+      "sourceFacts": {
+        "title": "Sheep Washing at Postwick Grove, Norwich",
+        "artist": "James Stark, 1794–1859",
+        "date": "ca. 1822",
+        "medium": "Oil on panel",
+        "museum": "Yale Center for British Art"
+      },
+      "status": "APPROVED",
+      "sourceFactChecked": true,
+      "translationReviewed": true,
+      "editorialReviewApproved": true,
+      "reviewMethod": "AI_SOURCE_BOUND",
+      "reviewedBy": "App Factory AI — source-grounded editorial QA",
+      "reviewEvidence": "docs/ARTDRIFT_YALE_SOURCE_RIGHTS_EDITORIAL_20261130.md",
+      "locales": {
+        "it": {
+          "short": "«Sheep Washing at Postwick Grove, Norwich» è un dipinto conservato presso Yale Center for British Art.",
+          "detail": "L’autore riportato è «James Stark, 1794–1859»; la datazione registrata è «ca. 1822»."
+        },
+        "en": {
+          "short": "“Sheep Washing at Postwick Grove, Norwich” is a painting in the collection of Yale Center for British Art.",
+          "detail": "The credited artist is “James Stark, 1794–1859”; the recorded date is “ca. 1822”."
+        },
+        "fr": {
+          "short": "« Sheep Washing at Postwick Grove, Norwich » est une peinture conservée par Yale Center for British Art.",
+          "detail": "L’artiste indiqué est « James Stark, 1794–1859 » ; la datation enregistrée est « ca. 1822 »."
+        },
+        "es": {
+          "short": "«Sheep Washing at Postwick Grove, Norwich» es una pintura conservada en Yale Center for British Art.",
+          "detail": "El artista acreditado es «James Stark, 1794–1859»; la fecha registrada es «ca. 1822»."
+        },
+        "de": {
+          "short": "„Sheep Washing at Postwick Grove, Norwich“ ist ein Gemälde in der Sammlung von Yale Center for British Art.",
+          "detail": "Als Künstler ist „James Stark, 1794–1859“ angegeben; die Datierung lautet „ca. 1822“."
+        },
+        "pt": {
+          "short": "“Sheep Washing at Postwick Grove, Norwich” é uma pintura da coleção de Yale Center for British Art.",
+          "detail": "O artista creditado é “James Stark, 1794–1859”; a datação registada é “ca. 1822”."
+        }
+      }
+    },
+    {
+      "sourceKey": "yale:1072",
+      "sourceFingerprint": "f3a3331e80f645eaf87d5659408e3dca11519fee82fd0cef318d1252d3577ef5",
+      "sourceFacts": {
+        "title": "Interior of an Academy: The Critics",
+        "artist": "William Stewart, active 1847–1856",
+        "date": "1848",
+        "medium": "Oil on canvas",
+        "museum": "Yale Center for British Art"
+      },
+      "status": "APPROVED",
+      "sourceFactChecked": true,
+      "translationReviewed": true,
+      "editorialReviewApproved": true,
+      "reviewMethod": "AI_SOURCE_BOUND",
+      "reviewedBy": "App Factory AI — source-grounded editorial QA",
+      "reviewEvidence": "docs/ARTDRIFT_YALE_SOURCE_RIGHTS_EDITORIAL_20261130.md",
+      "locales": {
+        "it": {
+          "short": "«Interior of an Academy: The Critics» è un dipinto conservato presso Yale Center for British Art.",
+          "detail": "L’autore riportato è «William Stewart, active 1847–1856»; la datazione registrata è «1848»."
+        },
+        "en": {
+          "short": "“Interior of an Academy: The Critics” is a painting in the collection of Yale Center for British Art.",
+          "detail": "The credited artist is “William Stewart, active 1847–1856”; the recorded date is “1848”."
+        },
+        "fr": {
+          "short": "« Interior of an Academy: The Critics » est une peinture conservée par Yale Center for British Art.",
+          "detail": "L’artiste indiqué est « William Stewart, active 1847–1856 » ; la datation enregistrée est « 1848 »."
+        },
+        "es": {
+          "short": "«Interior of an Academy: The Critics» es una pintura conservada en Yale Center for British Art.",
+          "detail": "El artista acreditado es «William Stewart, active 1847–1856»; la fecha registrada es «1848»."
+        },
+        "de": {
+          "short": "„Interior of an Academy: The Critics“ ist ein Gemälde in der Sammlung von Yale Center for British Art.",
+          "detail": "Als Künstler ist „William Stewart, active 1847–1856“ angegeben; die Datierung lautet „1848“."
+        },
+        "pt": {
+          "short": "“Interior of an Academy: The Critics” é uma pintura da coleção de Yale Center for British Art.",
+          "detail": "O artista creditado é “William Stewart, active 1847–1856”; a datação registada é “1848”."
+        }
+      }
+    },
+    {
+      "sourceKey": "yale:1073",
+      "sourceFingerprint": "7ec87a7d54d3b3eee916693cf0dd580ae310d52ad1176e7792cce065c19ab525",
+      "sourceFacts": {
+        "title": "An Unfinished Study of Venus and Adonis",
+        "artist": "Thomas Stothard, 1755–1834",
+        "date": "between 1800 and 1820",
+        "medium": "Oil on canvas",
+        "museum": "Yale Center for British Art"
+      },
+      "status": "APPROVED",
+      "sourceFactChecked": true,
+      "translationReviewed": true,
+      "editorialReviewApproved": true,
+      "reviewMethod": "AI_SOURCE_BOUND",
+      "reviewedBy": "App Factory AI — source-grounded editorial QA",
+      "reviewEvidence": "docs/ARTDRIFT_YALE_SOURCE_RIGHTS_EDITORIAL_20261130.md",
+      "locales": {
+        "it": {
+          "short": "«An Unfinished Study of Venus and Adonis» è un dipinto conservato presso Yale Center for British Art.",
+          "detail": "L’autore riportato è «Thomas Stothard, 1755–1834»; la datazione registrata è «between 1800 and 1820»."
+        },
+        "en": {
+          "short": "“An Unfinished Study of Venus and Adonis” is a painting in the collection of Yale Center for British Art.",
+          "detail": "The credited artist is “Thomas Stothard, 1755–1834”; the recorded date is “between 1800 and 1820”."
+        },
+        "fr": {
+          "short": "« An Unfinished Study of Venus and Adonis » est une peinture conservée par Yale Center for British Art.",
+          "detail": "L’artiste indiqué est « Thomas Stothard, 1755–1834 » ; la datation enregistrée est « between 1800 and 1820 »."
+        },
+        "es": {
+          "short": "«An Unfinished Study of Venus and Adonis» es una pintura conservada en Yale Center for British Art.",
+          "detail": "El artista acreditado es «Thomas Stothard, 1755–1834»; la fecha registrada es «between 1800 and 1820»."
+        },
+        "de": {
+          "short": "„An Unfinished Study of Venus and Adonis“ ist ein Gemälde in der Sammlung von Yale Center for British Art.",
+          "detail": "Als Künstler ist „Thomas Stothard, 1755–1834“ angegeben; die Datierung lautet „between 1800 and 1820“."
+        },
+        "pt": {
+          "short": "“An Unfinished Study of Venus and Adonis” é uma pintura da coleção de Yale Center for British Art.",
+          "detail": "O artista creditado é “Thomas Stothard, 1755–1834”; a datação registada é “between 1800 and 1820”."
+        }
+      }
+    },
+    {
+      "sourceKey": "yale:1080",
+      "sourceFingerprint": "a9d940ee664056f3f891d03136c74dee5c2b44ff55b2b07481adc443ddec26a4",
+      "sourceFacts": {
+        "title": "Colonel Isaac Barré",
+        "artist": "Gilbert Stuart, born in Saunderstown, Rhode Island, 1755; active in England, Ireland, Scotland and the United States; died in Boston, Massachusetts, 1828.",
+        "date": "ca. 1785",
+        "medium": "Oil on canvas",
+        "museum": "Yale Center for British Art"
+      },
+      "status": "APPROVED",
+      "sourceFactChecked": true,
+      "translationReviewed": true,
+      "editorialReviewApproved": true,
+      "reviewMethod": "AI_SOURCE_BOUND",
+      "reviewedBy": "App Factory AI — source-grounded editorial QA",
+      "reviewEvidence": "docs/ARTDRIFT_YALE_SOURCE_RIGHTS_EDITORIAL_20261130.md",
+      "locales": {
+        "it": {
+          "short": "«Colonel Isaac Barré» è un dipinto conservato presso Yale Center for British Art.",
+          "detail": "L’autore riportato è «Gilbert Stuart, born in Saunderstown, Rhode Island, 1755; active in England, Ireland, Scotland and the United States; died in Boston, Massachusetts, 1828.»; la datazione registrata è «ca. 1785»."
+        },
+        "en": {
+          "short": "“Colonel Isaac Barré” is a painting in the collection of Yale Center for British Art.",
+          "detail": "The credited artist is “Gilbert Stuart, born in Saunderstown, Rhode Island, 1755; active in England, Ireland, Scotland and the United States; died in Boston, Massachusetts, 1828.”; the recorded date is “ca. 1785”."
+        },
+        "fr": {
+          "short": "« Colonel Isaac Barré » est une peinture conservée par Yale Center for British Art.",
+          "detail": "L’artiste indiqué est « Gilbert Stuart, born in Saunderstown, Rhode Island, 1755; active in England, Ireland, Scotland and the United States; died in Boston, Massachusetts, 1828. » ; la datation enregistrée est « ca. 1785 »."
+        },
+        "es": {
+          "short": "«Colonel Isaac Barré» es una pintura conservada en Yale Center for British Art.",
+          "detail": "El artista acreditado es «Gilbert Stuart, born in Saunderstown, Rhode Island, 1755; active in England, Ireland, Scotland and the United States; died in Boston, Massachusetts, 1828.»; la fecha registrada es «ca. 1785»."
+        },
+        "de": {
+          "short": "„Colonel Isaac Barré“ ist ein Gemälde in der Sammlung von Yale Center for British Art.",
+          "detail": "Als Künstler ist „Gilbert Stuart, born in Saunderstown, Rhode Island, 1755; active in England, Ireland, Scotland and the United States; died in Boston, Massachusetts, 1828.“ angegeben; die Datierung lautet „ca. 1785“."
+        },
+        "pt": {
+          "short": "“Colonel Isaac Barré” é uma pintura da coleção de Yale Center for British Art.",
+          "detail": "O artista creditado é “Gilbert Stuart, born in Saunderstown, Rhode Island, 1755; active in England, Ireland, Scotland and the United States; died in Boston, Massachusetts, 1828.”; a datação registada é “ca. 1785”."
+        }
+      }
+    },
+    {
+      "sourceKey": "yale:1081",
+      "sourceFingerprint": "a0747c67421464fbc1c422dd7e39d47e8081b973263f6b0c01afa7e73c5649d4",
+      "sourceFacts": {
+        "title": "Captain John MacBride",
+        "artist": "Gilbert Stuart, born in Saunderstown, Rhode Island, 1755; active in England, Ireland, Scotland and the United States; died in Boston, Massachusetts, 1828.",
+        "date": "1788",
+        "medium": "Oil on canvas",
+        "museum": "Yale Center for British Art"
+      },
+      "status": "APPROVED",
+      "sourceFactChecked": true,
+      "translationReviewed": true,
+      "editorialReviewApproved": true,
+      "reviewMethod": "AI_SOURCE_BOUND",
+      "reviewedBy": "App Factory AI — source-grounded editorial QA",
+      "reviewEvidence": "docs/ARTDRIFT_YALE_SOURCE_RIGHTS_EDITORIAL_20261130.md",
+      "locales": {
+        "it": {
+          "short": "«Captain John MacBride» è un dipinto conservato presso Yale Center for British Art.",
+          "detail": "L’autore riportato è «Gilbert Stuart, born in Saunderstown, Rhode Island, 1755; active in England, Ireland, Scotland and the United States; died in Boston, Massachusetts, 1828.»; la datazione registrata è «1788»."
+        },
+        "en": {
+          "short": "“Captain John MacBride” is a painting in the collection of Yale Center for British Art.",
+          "detail": "The credited artist is “Gilbert Stuart, born in Saunderstown, Rhode Island, 1755; active in England, Ireland, Scotland and the United States; died in Boston, Massachusetts, 1828.”; the recorded date is “1788”."
+        },
+        "fr": {
+          "short": "« Captain John MacBride » est une peinture conservée par Yale Center for British Art.",
+          "detail": "L’artiste indiqué est « Gilbert Stuart, born in Saunderstown, Rhode Island, 1755; active in England, Ireland, Scotland and the United States; died in Boston, Massachusetts, 1828. » ; la datation enregistrée est « 1788 »."
+        },
+        "es": {
+          "short": "«Captain John MacBride» es una pintura conservada en Yale Center for British Art.",
+          "detail": "El artista acreditado es «Gilbert Stuart, born in Saunderstown, Rhode Island, 1755; active in England, Ireland, Scotland and the United States; died in Boston, Massachusetts, 1828.»; la fecha registrada es «1788»."
+        },
+        "de": {
+          "short": "„Captain John MacBride“ ist ein Gemälde in der Sammlung von Yale Center for British Art.",
+          "detail": "Als Künstler ist „Gilbert Stuart, born in Saunderstown, Rhode Island, 1755; active in England, Ireland, Scotland and the United States; died in Boston, Massachusetts, 1828.“ angegeben; die Datierung lautet „1788“."
+        },
+        "pt": {
+          "short": "“Captain John MacBride” é uma pintura da coleção de Yale Center for British Art.",
+          "detail": "O artista creditado é “Gilbert Stuart, born in Saunderstown, Rhode Island, 1755; active in England, Ireland, Scotland and the United States; died in Boston, Massachusetts, 1828.”; a datação registada é “1788”."
+        }
+      }
+    },
+    {
+      "sourceKey": "yale:1082",
+      "sourceFingerprint": "241cd48801a336222f146acb4cfcf82b1c64810697421da7f59a49ce17824c98",
+      "sourceFacts": {
+        "title": "Reapers",
+        "artist": "George Stubbs, born in Liverpool, England, 1724; active in England; died in London, England, 1806",
+        "date": "1795",
+        "medium": "Enamel on Wedgwood biscuit earthenware",
+        "museum": "Yale Center for British Art"
+      },
+      "status": "APPROVED",
+      "sourceFactChecked": true,
+      "translationReviewed": true,
+      "editorialReviewApproved": true,
+      "reviewMethod": "AI_SOURCE_BOUND",
+      "reviewedBy": "App Factory AI — source-grounded editorial QA",
+      "reviewEvidence": "docs/ARTDRIFT_YALE_SOURCE_RIGHTS_EDITORIAL_20261130.md",
+      "locales": {
+        "it": {
+          "short": "«Reapers» è un dipinto conservato presso Yale Center for British Art.",
+          "detail": "L’autore riportato è «George Stubbs, born in Liverpool, England, 1724; active in England; died in London, England, 1806»; la datazione registrata è «1795»."
+        },
+        "en": {
+          "short": "“Reapers” is a painting in the collection of Yale Center for British Art.",
+          "detail": "The credited artist is “George Stubbs, born in Liverpool, England, 1724; active in England; died in London, England, 1806”; the recorded date is “1795”."
+        },
+        "fr": {
+          "short": "« Reapers » est une peinture conservée par Yale Center for British Art.",
+          "detail": "L’artiste indiqué est « George Stubbs, born in Liverpool, England, 1724; active in England; died in London, England, 1806 » ; la datation enregistrée est « 1795 »."
+        },
+        "es": {
+          "short": "«Reapers» es una pintura conservada en Yale Center for British Art.",
+          "detail": "El artista acreditado es «George Stubbs, born in Liverpool, England, 1724; active in England; died in London, England, 1806»; la fecha registrada es «1795»."
+        },
+        "de": {
+          "short": "„Reapers“ ist ein Gemälde in der Sammlung von Yale Center for British Art.",
+          "detail": "Als Künstler ist „George Stubbs, born in Liverpool, England, 1724; active in England; died in London, England, 1806“ angegeben; die Datierung lautet „1795“."
+        },
+        "pt": {
+          "short": "“Reapers” é uma pintura da coleção de Yale Center for British Art.",
+          "detail": "O artista creditado é “George Stubbs, born in Liverpool, England, 1724; active in England; died in London, England, 1806”; a datação registada é “1795”."
+        }
+      }
+    },
+    {
+      "sourceKey": "yale:1083",
+      "sourceFingerprint": "24c41b9af66e76b593c8416d1182200e1dbfda7ba31bf02359098458ec52c4ad",
+      "sourceFacts": {
+        "title": "Water Spaniel",
+        "artist": "George Stubbs, born in Liverpool, England, 1724; active in England; died in London, England, 1806",
+        "date": "1769",
+        "medium": "Oil on canvas",
+        "museum": "Yale Center for British Art"
+      },
+      "status": "APPROVED",
+      "sourceFactChecked": true,
+      "translationReviewed": true,
+      "editorialReviewApproved": true,
+      "reviewMethod": "AI_SOURCE_BOUND",
+      "reviewedBy": "App Factory AI — source-grounded editorial QA",
+      "reviewEvidence": "docs/ARTDRIFT_YALE_SOURCE_RIGHTS_EDITORIAL_20261130.md",
+      "locales": {
+        "it": {
+          "short": "«Water Spaniel» è un dipinto conservato presso Yale Center for British Art.",
+          "detail": "L’autore riportato è «George Stubbs, born in Liverpool, England, 1724; active in England; died in London, England, 1806»; la datazione registrata è «1769»."
+        },
+        "en": {
+          "short": "“Water Spaniel” is a painting in the collection of Yale Center for British Art.",
+          "detail": "The credited artist is “George Stubbs, born in Liverpool, England, 1724; active in England; died in London, England, 1806”; the recorded date is “1769”."
+        },
+        "fr": {
+          "short": "« Water Spaniel » est une peinture conservée par Yale Center for British Art.",
+          "detail": "L’artiste indiqué est « George Stubbs, born in Liverpool, England, 1724; active in England; died in London, England, 1806 » ; la datation enregistrée est « 1769 »."
+        },
+        "es": {
+          "short": "«Water Spaniel» es una pintura conservada en Yale Center for British Art.",
+          "detail": "El artista acreditado es «George Stubbs, born in Liverpool, England, 1724; active in England; died in London, England, 1806»; la fecha registrada es «1769»."
+        },
+        "de": {
+          "short": "„Water Spaniel“ ist ein Gemälde in der Sammlung von Yale Center for British Art.",
+          "detail": "Als Künstler ist „George Stubbs, born in Liverpool, England, 1724; active in England; died in London, England, 1806“ angegeben; die Datierung lautet „1769“."
+        },
+        "pt": {
+          "short": "“Water Spaniel” é uma pintura da coleção de Yale Center for British Art.",
+          "detail": "O artista creditado é “George Stubbs, born in Liverpool, England, 1724; active in England; died in London, England, 1806”; a datação registada é “1769”."
+        }
+      }
+    },
+    {
+      "sourceKey": "yale:1084",
+      "sourceFingerprint": "fcfd981a5ee94f19aaec33144b9d9e3c76f00a712f0fb9d7af1cb6902b4a0323",
+      "sourceFacts": {
+        "title": "Margaret Newton (née Coningsby), Countess of Coningsby in the Costume of the Charlton Hunt",
+        "artist": "George Stubbs, born in Liverpool, England, 1724; active in England; died in London, England, 1806",
+        "date": "ca. 1760",
+        "medium": "Oil on canvas",
+        "museum": "Yale Center for British Art"
+      },
+      "status": "APPROVED",
+      "sourceFactChecked": true,
+      "translationReviewed": true,
+      "editorialReviewApproved": true,
+      "reviewMethod": "AI_SOURCE_BOUND",
+      "reviewedBy": "App Factory AI — source-grounded editorial QA",
+      "reviewEvidence": "docs/ARTDRIFT_YALE_SOURCE_RIGHTS_EDITORIAL_20261130.md",
+      "locales": {
+        "it": {
+          "short": "«Margaret Newton (née Coningsby), Countess of Coningsby in the Costume of the Charlton Hunt» è un dipinto conservato presso Yale Center for British Art.",
+          "detail": "L’autore riportato è «George Stubbs, born in Liverpool, England, 1724; active in England; died in London, England, 1806»; la datazione registrata è «ca. 1760»."
+        },
+        "en": {
+          "short": "“Margaret Newton (née Coningsby), Countess of Coningsby in the Costume of the Charlton Hunt” is a painting in the collection of Yale Center for British Art.",
+          "detail": "The credited artist is “George Stubbs, born in Liverpool, England, 1724; active in England; died in London, England, 1806”; the recorded date is “ca. 1760”."
+        },
+        "fr": {
+          "short": "« Margaret Newton (née Coningsby), Countess of Coningsby in the Costume of the Charlton Hunt » est une peinture conservée par Yale Center for British Art.",
+          "detail": "L’artiste indiqué est « George Stubbs, born in Liverpool, England, 1724; active in England; died in London, England, 1806 » ; la datation enregistrée est « ca. 1760 »."
+        },
+        "es": {
+          "short": "«Margaret Newton (née Coningsby), Countess of Coningsby in the Costume of the Charlton Hunt» es una pintura conservada en Yale Center for British Art.",
+          "detail": "El artista acreditado es «George Stubbs, born in Liverpool, England, 1724; active in England; died in London, England, 1806»; la fecha registrada es «ca. 1760»."
+        },
+        "de": {
+          "short": "„Margaret Newton (née Coningsby), Countess of Coningsby in the Costume of the Charlton Hunt“ ist ein Gemälde in der Sammlung von Yale Center for British Art.",
+          "detail": "Als Künstler ist „George Stubbs, born in Liverpool, England, 1724; active in England; died in London, England, 1806“ angegeben; die Datierung lautet „ca. 1760“."
+        },
+        "pt": {
+          "short": "“Margaret Newton (née Coningsby), Countess of Coningsby in the Costume of the Charlton Hunt” é uma pintura da coleção de Yale Center for British Art.",
+          "detail": "O artista creditado é “George Stubbs, born in Liverpool, England, 1724; active in England; died in London, England, 1806”; a datação registada é “ca. 1760”."
+        }
+      }
+    },
+    {
+      "sourceKey": "yale:1085",
+      "sourceFingerprint": "543f2674ebd925dea2858c8930d981a3d5b07487e5238192cd7affbbcde5b6ff",
+      "sourceFacts": {
+        "title": "An English Sloop and a Frigate in a Light Breeze",
+        "artist": "Francis Swaine, 1730–1782",
+        "date": "undated, exhibited between 1762 and 1782",
+        "medium": "Oil on canvas",
+        "museum": "Yale Center for British Art"
+      },
+      "status": "APPROVED",
+      "sourceFactChecked": true,
+      "translationReviewed": true,
+      "editorialReviewApproved": true,
+      "reviewMethod": "AI_SOURCE_BOUND",
+      "reviewedBy": "App Factory AI — source-grounded editorial QA",
+      "reviewEvidence": "docs/ARTDRIFT_YALE_SOURCE_RIGHTS_EDITORIAL_20261130.md",
+      "locales": {
+        "it": {
+          "short": "«An English Sloop and a Frigate in a Light Breeze» è un dipinto conservato presso Yale Center for British Art.",
+          "detail": "L’autore riportato è «Francis Swaine, 1730–1782»; la datazione registrata è «undated, exhibited between 1762 and 1782»."
+        },
+        "en": {
+          "short": "“An English Sloop and a Frigate in a Light Breeze” is a painting in the collection of Yale Center for British Art.",
+          "detail": "The credited artist is “Francis Swaine, 1730–1782”; the recorded date is “undated, exhibited between 1762 and 1782”."
+        },
+        "fr": {
+          "short": "« An English Sloop and a Frigate in a Light Breeze » est une peinture conservée par Yale Center for British Art.",
+          "detail": "L’artiste indiqué est « Francis Swaine, 1730–1782 » ; la datation enregistrée est « undated, exhibited between 1762 and 1782 »."
+        },
+        "es": {
+          "short": "«An English Sloop and a Frigate in a Light Breeze» es una pintura conservada en Yale Center for British Art.",
+          "detail": "El artista acreditado es «Francis Swaine, 1730–1782»; la fecha registrada es «undated, exhibited between 1762 and 1782»."
+        },
+        "de": {
+          "short": "„An English Sloop and a Frigate in a Light Breeze“ ist ein Gemälde in der Sammlung von Yale Center for British Art.",
+          "detail": "Als Künstler ist „Francis Swaine, 1730–1782“ angegeben; die Datierung lautet „undated, exhibited between 1762 and 1782“."
+        },
+        "pt": {
+          "short": "“An English Sloop and a Frigate in a Light Breeze” é uma pintura da coleção de Yale Center for British Art.",
+          "detail": "O artista creditado é “Francis Swaine, 1730–1782”; a datação registada é “undated, exhibited between 1762 and 1782”."
+        }
+      }
+    },
+    {
+      "sourceKey": "yale:1086",
+      "sourceFingerprint": "ba6f8d29c0e5fa6e949c4bf6e639d108b9dff5064cbaedd7118ba41d5d9e2567",
+      "sourceFacts": {
+        "title": "An English Sloop Becalmed near the Shore",
+        "artist": "Francis Swaine, 1730–1782",
+        "date": "mid-18th century",
+        "medium": "Oil on canvas",
+        "museum": "Yale Center for British Art"
+      },
+      "status": "APPROVED",
+      "sourceFactChecked": true,
+      "translationReviewed": true,
+      "editorialReviewApproved": true,
+      "reviewMethod": "AI_SOURCE_BOUND",
+      "reviewedBy": "App Factory AI — source-grounded editorial QA",
+      "reviewEvidence": "docs/ARTDRIFT_YALE_SOURCE_RIGHTS_EDITORIAL_20261130.md",
+      "locales": {
+        "it": {
+          "short": "«An English Sloop Becalmed near the Shore» è un dipinto conservato presso Yale Center for British Art.",
+          "detail": "L’autore riportato è «Francis Swaine, 1730–1782»; la datazione registrata è «mid-18th century»."
+        },
+        "en": {
+          "short": "“An English Sloop Becalmed near the Shore” is a painting in the collection of Yale Center for British Art.",
+          "detail": "The credited artist is “Francis Swaine, 1730–1782”; the recorded date is “mid-18th century”."
+        },
+        "fr": {
+          "short": "« An English Sloop Becalmed near the Shore » est une peinture conservée par Yale Center for British Art.",
+          "detail": "L’artiste indiqué est « Francis Swaine, 1730–1782 » ; la datation enregistrée est « mid-18th century »."
+        },
+        "es": {
+          "short": "«An English Sloop Becalmed near the Shore» es una pintura conservada en Yale Center for British Art.",
+          "detail": "El artista acreditado es «Francis Swaine, 1730–1782»; la fecha registrada es «mid-18th century»."
+        },
+        "de": {
+          "short": "„An English Sloop Becalmed near the Shore“ ist ein Gemälde in der Sammlung von Yale Center for British Art.",
+          "detail": "Als Künstler ist „Francis Swaine, 1730–1782“ angegeben; die Datierung lautet „mid-18th century“."
+        },
+        "pt": {
+          "short": "“An English Sloop Becalmed near the Shore” é uma pintura da coleção de Yale Center for British Art.",
+          "detail": "O artista creditado é “Francis Swaine, 1730–1782”; a datação registada é “mid-18th century”."
+        }
+      }
+    },
+    {
+      "sourceKey": "yale:1087",
+      "sourceFingerprint": "edbbabb2c389e383ad11ea206fdae00e32e9357a4f1ce1ba9d4d707212c03261",
+      "sourceFacts": {
+        "title": "A Tilt Forge",
+        "artist": "Godfrey Sykes, 1824–1866",
+        "date": "1856-1859",
+        "medium": "Oil on canvas",
+        "museum": "Yale Center for British Art"
+      },
+      "status": "APPROVED",
+      "sourceFactChecked": true,
+      "translationReviewed": true,
+      "editorialReviewApproved": true,
+      "reviewMethod": "AI_SOURCE_BOUND",
+      "reviewedBy": "App Factory AI — source-grounded editorial QA",
+      "reviewEvidence": "docs/ARTDRIFT_YALE_SOURCE_RIGHTS_EDITORIAL_20261130.md",
+      "locales": {
+        "it": {
+          "short": "«A Tilt Forge» è un dipinto conservato presso Yale Center for British Art.",
+          "detail": "L’autore riportato è «Godfrey Sykes, 1824–1866»; la datazione registrata è «1856-1859»."
+        },
+        "en": {
+          "short": "“A Tilt Forge” is a painting in the collection of Yale Center for British Art.",
+          "detail": "The credited artist is “Godfrey Sykes, 1824–1866”; the recorded date is “1856-1859”."
+        },
+        "fr": {
+          "short": "« A Tilt Forge » est une peinture conservée par Yale Center for British Art.",
+          "detail": "L’artiste indiqué est « Godfrey Sykes, 1824–1866 » ; la datation enregistrée est « 1856-1859 »."
+        },
+        "es": {
+          "short": "«A Tilt Forge» es una pintura conservada en Yale Center for British Art.",
+          "detail": "El artista acreditado es «Godfrey Sykes, 1824–1866»; la fecha registrada es «1856-1859»."
+        },
+        "de": {
+          "short": "„A Tilt Forge“ ist ein Gemälde in der Sammlung von Yale Center for British Art.",
+          "detail": "Als Künstler ist „Godfrey Sykes, 1824–1866“ angegeben; die Datierung lautet „1856-1859“."
+        },
+        "pt": {
+          "short": "“A Tilt Forge” é uma pintura da coleção de Yale Center for British Art.",
+          "detail": "O artista creditado é “Godfrey Sykes, 1824–1866”; a datação registada é “1856-1859”."
+        }
+      }
+    },
+    {
+      "sourceKey": "yale:1088",
+      "sourceFingerprint": "e941a7dd6fbfb41ff04a1dcd05453d5c7d51edd1c2ccdd8b1f2ee40bcceec761",
+      "sourceFacts": {
+        "title": "A Bridge Over the River Wye",
+        "artist": "John Taylor of Bath, 1735–1806",
+        "date": "1776",
+        "medium": "Oil on copper",
+        "museum": "Yale Center for British Art"
+      },
+      "status": "APPROVED",
+      "sourceFactChecked": true,
+      "translationReviewed": true,
+      "editorialReviewApproved": true,
+      "reviewMethod": "AI_SOURCE_BOUND",
+      "reviewedBy": "App Factory AI — source-grounded editorial QA",
+      "reviewEvidence": "docs/ARTDRIFT_YALE_SOURCE_RIGHTS_EDITORIAL_20261130.md",
+      "locales": {
+        "it": {
+          "short": "«A Bridge Over the River Wye» è un dipinto conservato presso Yale Center for British Art.",
+          "detail": "L’autore riportato è «John Taylor of Bath, 1735–1806»; la datazione registrata è «1776»."
+        },
+        "en": {
+          "short": "“A Bridge Over the River Wye” is a painting in the collection of Yale Center for British Art.",
+          "detail": "The credited artist is “John Taylor of Bath, 1735–1806”; the recorded date is “1776”."
+        },
+        "fr": {
+          "short": "« A Bridge Over the River Wye » est une peinture conservée par Yale Center for British Art.",
+          "detail": "L’artiste indiqué est « John Taylor of Bath, 1735–1806 » ; la datation enregistrée est « 1776 »."
+        },
+        "es": {
+          "short": "«A Bridge Over the River Wye» es una pintura conservada en Yale Center for British Art.",
+          "detail": "El artista acreditado es «John Taylor of Bath, 1735–1806»; la fecha registrada es «1776»."
+        },
+        "de": {
+          "short": "„A Bridge Over the River Wye“ ist ein Gemälde in der Sammlung von Yale Center for British Art.",
+          "detail": "Als Künstler ist „John Taylor of Bath, 1735–1806“ angegeben; die Datierung lautet „1776“."
+        },
+        "pt": {
+          "short": "“A Bridge Over the River Wye” é uma pintura da coleção de Yale Center for British Art.",
+          "detail": "O artista creditado é “John Taylor of Bath, 1735–1806”; a datação registada é “1776”."
+        }
+      }
+    },
+    {
+      "sourceKey": "yale:1090",
+      "sourceFingerprint": "66f92a5dd27d5c7a179d14ca48e4624d43f3741bf62dae94961b3fa054ec08c3",
+      "sourceFacts": {
+        "title": "St. Paul before Agrippa",
+        "artist": "Sir James Thornhill, 1675–1734",
+        "date": "ca. 1710",
+        "medium": "Oil on canvas",
+        "museum": "Yale Center for British Art"
+      },
+      "status": "APPROVED",
+      "sourceFactChecked": true,
+      "translationReviewed": true,
+      "editorialReviewApproved": true,
+      "reviewMethod": "AI_SOURCE_BOUND",
+      "reviewedBy": "App Factory AI — source-grounded editorial QA",
+      "reviewEvidence": "docs/ARTDRIFT_YALE_SOURCE_RIGHTS_EDITORIAL_20261130.md",
+      "locales": {
+        "it": {
+          "short": "«St. Paul before Agrippa» è un dipinto conservato presso Yale Center for British Art.",
+          "detail": "L’autore riportato è «Sir James Thornhill, 1675–1734»; la datazione registrata è «ca. 1710»."
+        },
+        "en": {
+          "short": "“St. Paul before Agrippa” is a painting in the collection of Yale Center for British Art.",
+          "detail": "The credited artist is “Sir James Thornhill, 1675–1734”; the recorded date is “ca. 1710”."
+        },
+        "fr": {
+          "short": "« St. Paul before Agrippa » est une peinture conservée par Yale Center for British Art.",
+          "detail": "L’artiste indiqué est « Sir James Thornhill, 1675–1734 » ; la datation enregistrée est « ca. 1710 »."
+        },
+        "es": {
+          "short": "«St. Paul before Agrippa» es una pintura conservada en Yale Center for British Art.",
+          "detail": "El artista acreditado es «Sir James Thornhill, 1675–1734»; la fecha registrada es «ca. 1710»."
+        },
+        "de": {
+          "short": "„St. Paul before Agrippa“ ist ein Gemälde in der Sammlung von Yale Center for British Art.",
+          "detail": "Als Künstler ist „Sir James Thornhill, 1675–1734“ angegeben; die Datierung lautet „ca. 1710“."
+        },
+        "pt": {
+          "short": "“St. Paul before Agrippa” é uma pintura da coleção de Yale Center for British Art.",
+          "detail": "O artista creditado é “Sir James Thornhill, 1675–1734”; a datação registada é “ca. 1710”."
+        }
+      }
+    },
+    {
+      "sourceKey": "yale:1091",
+      "sourceFingerprint": "04acc2ab66c490e116eff8a9c066388b290936e1277dd5aa3d8be6f5b8353358",
+      "sourceFacts": {
+        "title": "The Reverend Jemmet Browne at a meet of foxhounds",
+        "artist": "Peter Tillemans, 1684–1734",
+        "date": "1730 to 1732",
+        "medium": "Oil on canvas",
+        "museum": "Yale Center for British Art"
+      },
+      "status": "APPROVED",
+      "sourceFactChecked": true,
+      "translationReviewed": true,
+      "editorialReviewApproved": true,
+      "reviewMethod": "AI_SOURCE_BOUND",
+      "reviewedBy": "App Factory AI — source-grounded editorial QA",
+      "reviewEvidence": "docs/ARTDRIFT_YALE_SOURCE_RIGHTS_EDITORIAL_20261130.md",
+      "locales": {
+        "it": {
+          "short": "«The Reverend Jemmet Browne at a meet of foxhounds» è un dipinto conservato presso Yale Center for British Art.",
+          "detail": "L’autore riportato è «Peter Tillemans, 1684–1734»; la datazione registrata è «1730 to 1732»."
+        },
+        "en": {
+          "short": "“The Reverend Jemmet Browne at a meet of foxhounds” is a painting in the collection of Yale Center for British Art.",
+          "detail": "The credited artist is “Peter Tillemans, 1684–1734”; the recorded date is “1730 to 1732”."
+        },
+        "fr": {
+          "short": "« The Reverend Jemmet Browne at a meet of foxhounds » est une peinture conservée par Yale Center for British Art.",
+          "detail": "L’artiste indiqué est « Peter Tillemans, 1684–1734 » ; la datation enregistrée est « 1730 to 1732 »."
+        },
+        "es": {
+          "short": "«The Reverend Jemmet Browne at a meet of foxhounds» es una pintura conservada en Yale Center for British Art.",
+          "detail": "El artista acreditado es «Peter Tillemans, 1684–1734»; la fecha registrada es «1730 to 1732»."
+        },
+        "de": {
+          "short": "„The Reverend Jemmet Browne at a meet of foxhounds“ ist ein Gemälde in der Sammlung von Yale Center for British Art.",
+          "detail": "Als Künstler ist „Peter Tillemans, 1684–1734“ angegeben; die Datierung lautet „1730 to 1732“."
+        },
+        "pt": {
+          "short": "“The Reverend Jemmet Browne at a meet of foxhounds” é uma pintura da coleção de Yale Center for British Art.",
+          "detail": "O artista creditado é “Peter Tillemans, 1684–1734”; a datação registada é “1730 to 1732”."
+        }
+      }
+    },
+    {
+      "sourceKey": "yale:1093",
+      "sourceFingerprint": "1f65f93e860f61986d6d34f1564167ce45a5fe5c3698810d61b8773a2f89464c",
+      "sourceFacts": {
+        "title": "Landscape with a Shepherd",
+        "artist": "Charles Towne, 1763–1840",
+        "date": "ca. 1800",
+        "medium": "Oil on canvas",
+        "museum": "Yale Center for British Art"
+      },
+      "status": "APPROVED",
+      "sourceFactChecked": true,
+      "translationReviewed": true,
+      "editorialReviewApproved": true,
+      "reviewMethod": "AI_SOURCE_BOUND",
+      "reviewedBy": "App Factory AI — source-grounded editorial QA",
+      "reviewEvidence": "docs/ARTDRIFT_YALE_SOURCE_RIGHTS_EDITORIAL_20261130.md",
+      "locales": {
+        "it": {
+          "short": "«Landscape with a Shepherd» è un dipinto conservato presso Yale Center for British Art.",
+          "detail": "L’autore riportato è «Charles Towne, 1763–1840»; la datazione registrata è «ca. 1800»."
+        },
+        "en": {
+          "short": "“Landscape with a Shepherd” is a painting in the collection of Yale Center for British Art.",
+          "detail": "The credited artist is “Charles Towne, 1763–1840”; the recorded date is “ca. 1800”."
+        },
+        "fr": {
+          "short": "« Landscape with a Shepherd » est une peinture conservée par Yale Center for British Art.",
+          "detail": "L’artiste indiqué est « Charles Towne, 1763–1840 » ; la datation enregistrée est « ca. 1800 »."
+        },
+        "es": {
+          "short": "«Landscape with a Shepherd» es una pintura conservada en Yale Center for British Art.",
+          "detail": "El artista acreditado es «Charles Towne, 1763–1840»; la fecha registrada es «ca. 1800»."
+        },
+        "de": {
+          "short": "„Landscape with a Shepherd“ ist ein Gemälde in der Sammlung von Yale Center for British Art.",
+          "detail": "Als Künstler ist „Charles Towne, 1763–1840“ angegeben; die Datierung lautet „ca. 1800“."
+        },
+        "pt": {
+          "short": "“Landscape with a Shepherd” é uma pintura da coleção de Yale Center for British Art.",
+          "detail": "O artista creditado é “Charles Towne, 1763–1840”; a datação registada é “ca. 1800”."
         }
       }
     },
