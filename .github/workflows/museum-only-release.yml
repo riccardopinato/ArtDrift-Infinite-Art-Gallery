@@ -399,6 +399,17 @@ jobs:
         with:
           ref: ${{ github.head_ref }}
           fetch-depth: 0
+      - name: Gate third Stockholm API acquisition to source or cumulative-test changes
+        id: source_scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git diff-tree --no-commit-id --name-only -r HEAD | grep -Eq '^tools/artdrift_nationalmuseum_(wave3|acquire|integrate)\.py$|^test/nationalmuseum_wave2_catalog_test\.dart$'; then
+            echo "acquire=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "acquire=false" >> "$GITHUB_OUTPUT"
+            echo NATIONALMUSEUM_WAVE3_UNCHANGED_SKIP_SOURCE_API
+          fi
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -409,18 +420,22 @@ jobs:
           python3 -m unittest discover -s tools -p 'test_artdrift_nationalmuseum_acquire.py' -v
           python3 -m unittest discover -s tools -p 'test_artdrift_nationalmuseum_integrate.py' -v
       - name: Acquire up to 100 unique third-wave Nationalmuseum paintings
+        if: steps.source_scope.outputs.acquire == 'true'
         run: python3 -u tools/artdrift_nationalmuseum_wave3.py --root . --out build/nationalmuseum/wave3
       - uses: subosito/flutter-action@v2
+        if: steps.source_scope.outputs.acquire == 'true'
         with:
           channel: stable
           flutter-version: '3.50.1'
           cache: true
       - name: Reconcile historic 4500 palette and all added museum artwork packs
+        if: steps.source_scope.outputs.acquire == 'true'
         run: |
           flutter pub get
           flutter analyze --no-fatal-infos
           flutter test
       - name: Append third real image-backed public-domain batch to PR 135 only
+        if: steps.source_scope.outputs.acquire == 'true'
         run: |
           set -euo pipefail
           if ! test -f docs/evidence/ARTDRIFT_NATIONALMUSEUM_WAVE3_SOURCE_IMAGE_RIGHTS_20261130.json; then
@@ -441,7 +456,7 @@ jobs:
           git rebase "origin/${GITHUB_HEAD_REF}"
           git push origin "HEAD:${GITHUB_HEAD_REF}"
       - name: Retain original image provenance and pixel audit
-        if: always()
+        if: always() && steps.source_scope.outputs.acquire == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: artdrift-nationalmuseum-third-wave-real-image-source

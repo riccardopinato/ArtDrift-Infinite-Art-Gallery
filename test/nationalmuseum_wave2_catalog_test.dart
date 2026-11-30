@@ -12,6 +12,11 @@ void main() {
       'assets/museums/catalog_fasttrack_nationalmuseum_20261130_001.json')) as List;
     final next = jsonDecode(await rootBundle.loadString(
       'assets/museums/catalog_fasttrack_nationalmuseum_20261130_002.json')) as List;
+    // The third source-reviewed batch is additive; wave 2 must not assume
+    // Nationalmuseum stops at 99+30 after a valid later import.
+    final third = jsonDecode(await rootBundle.loadString(
+      'assets/museums/catalog_fasttrack_nationalmuseum_20261130_003.json')) as List;
+    expect(third.length, fastTrackNationalmuseumWave3NetNewCount);
     expect(prior.length,fastTrackNationalmuseumNetNewCount);
     expect(next.length,fastTrackNationalmuseumWave2NetNewCount);
     expect(next.length,inInclusiveRange(0,100));
@@ -31,6 +36,6 @@ void main() {
     }
     final catalog=await const MuseumCatalog().bundled();
     expect(catalog.where((a)=>a.museumSource=='nationalmuseum').length,
-        prior.length+next.length);
+        prior.length+next.length+third.length);
   });
 }
