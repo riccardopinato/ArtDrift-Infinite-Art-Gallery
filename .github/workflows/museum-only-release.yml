@@ -547,3 +547,30 @@ jobs:
           path: docs/evidence/ARTDRIFT_FOUR_EUROPEAN_MUSEUMS_RIGHTS_20261130.json
           if-no-files-found: warn
           retention-days: 30
+
+  parismusees-official-api-probe:
+    name: Paris Musées official API auth and rights schema (secret-safe, read-only)
+    if: github.event_name == 'pull_request' && github.head_ref == 'feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate Paris Musées secret-safe API tests
+        run: python3 -m unittest discover -s tools -p 'test_artdrift_parismusees_probe.py' -v
+      - name: Query official Paris Musées read-only GraphQL API without printing secret
+        env:
+          PARIS_MUSEES_API_KEY: ${{ secrets.PARIS_MUSEES_API_KEY }}
+        run: python3 tools/artdrift_parismusees_probe.py --out build/parismusees/auth_schema_probe.json
+      - name: Retain sanitized object schema and auth access result, no credentials
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: artdrift-parismusees-auth-and-rights-schema
+          path: build/parismusees/auth_schema_probe.json
+          if-no-files-found: warn
+          retention-days: 7
