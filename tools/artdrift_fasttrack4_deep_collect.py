@@ -1,0 +1,287 @@
+#!/usr/bin/env python3
+"""Fast Track 4: official Getty/Yale records + Commons Belvedere candidates.
+
+This is SOURCE DISCOVERY, not import. Up to 100 independently keyed objects
+per provider, each quarantined in HOLD_PENDING_IMAGE_RIGHTS_OR_DELIVERY.
+Capped HTTPS GETs only; no auth bypass, login, APIs requiring payment,
+automated publication or speculative licensing. Separate provider artifacts
+enable later exact-source image decoding and the six-locale editorial pass.
+"""
+from __future__ import annotations
+
+import argparse
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import datetime, timezone
+import hashlib
+import json
+from pathlib import Path
+import re
+import time
+from urllib.parse import urlencode, urlsplit
+from urllib.request import Request, urlopen
+import xml.etree.ElementTree as ET
+
+UA = "ArtDrift-Museum-FastTrack/2026-11-30 (public sources; contact via GitHub)"
+CC0 = "https://creativecommons.org/publicdomain/zero/1.0/"
+GETTY = "https://data.getty.edu/museum/collection"
+YALE = "https://harvester-bl.britishart.yale.edu/oaicatmuseum/OAIHandler"
+COMMONS = "https://commons.wikimedia.org/w/api.php"
+MUSEUMS = {"getty", "yale", "belvedere"}
+ALLOWED_HOSTS = {
+    "getty": {"data.getty.edu"},
+    "yale": {"harvester-bl.britishart.yale.edu"},
+    "belvedere": {"commons.wikimedia.org"},
+}
+MAX_BYTES = 5_000_000
+
+
+def fetch(url, provider, *, timeout=24):
+    parsed = urlsplit(url)
+    if (parsed.scheme != "https" or parsed.hostname not in ALLOWED_HOSTS[provider]
+            or parsed.username or parsed.password or parsed.fragment):
+        raise ValueError("Invalid/nonapproved HTTPS upstream " + url[:120])
+    request = Request(url, headers={"User-Agent": UA, "Accept": "application/json, application/xml, text/xml;q=0.8"})
+    with urlopen(request, timeout=timeout) as response:
+        if response.status != 200:
+            raise OSError("HTTP " + str(response.status))
+        raw = response.read(MAX_BYTES + 1)
+        if len(raw) > MAX_BYTES:
+            raise ValueError("Upstream payload exceeded byte cap")
+        effective = urlsplit(response.geturl())
+        if effective.scheme != "https" or effective.hostname not in ALLOWED_HOSTS[provider]:
+            raise ValueError("Unsafe redirect to nonapproved host")
+        return raw, {"url": url, "effective": response.geturl(),
+                     "bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest(),
+                     "http_status": response.status}
+
+
+def get_json(url, provider):
+    raw, evidence = fetch(url, provider)
+    return json.loads(raw), evidence
+
+
+def source_link_ids(value, *, depth=0):
+    """Conservative source-native object IDs from structured ActivityStream."""
+    if depth > 7:
+        return set()
+    found = set()
+    if isinstance(value, dict):
+        for k, v in value.items():
+            if k in {"id", "object", "target"} and isinstance(v, str):
+                if re.fullmatch(r"https://data\.getty\.edu/museum/collection/object/[0-9a-f-]{36}", v):
+                    found.add(v)
+            if isinstance(v, (list, dict)):
+                found.update(source_link_ids(v, depth=depth + 1))
+            elif k in {"object", "target"} and isinstance(v, str):
+                if re.fullmatch(r"https://data\.getty\.edu/museum/collection/object/[0-9a-f-]{36}", v):
+                    found.add(v)
+    elif isinstance(value, list):
+        for child in value:
+            found.update(source_link_ids(child, depth=depth + 1))
+    return found
+
+
+def rights_of_visuals(obj):
+    """Getty: data CC0 does not imply per-image CC0."""
+    matches = []
+    stack = [obj.get("representation", []), obj.get("shows", []), obj.get("subject_of", [])]
+    processed = 0
+    while stack and processed < 250:
+        node = stack.pop()
+        processed += 1
+        if isinstance(node, list):
+            stack.extend(node)
+        elif isinstance(node, dict):
+            if node.get("type") == "VisualItem":
+                rights = node.get("subject_to", [])
+                licenses = [
+                    c.get("id") for v in rights if isinstance(v, dict)
+                    for c in v.get("classified_as", []) if isinstance(c, dict)
+                ]
+                if CC0 in licenses:
+                    matches.append({"id": node.get("id"), "rights": CC0})
+            for k in ("digitally_shown_by", "representation", "shows", "subject_of", "subject_to"):
+                stack.append(node.get(k, []))
+    return matches
+
+
+def label_painting(obj):
+    labels = " ".join(
+        str(x.get("_label", "")) for x in obj.get("classified_as", [])
+        if isinstance(x, dict)).lower()
+    return "painting" in labels
+
+
+def getty_record(url):
+    try:
+        data, ev = get_json(url, "getty")
+        if data.get("type") != "HumanMadeObject" or data.get("id") != url:
+            return {"status": "HOLD_NOT_A_SOURCE_OBJECT", "id": url}
+        medium_rights = rights_of_visuals(data)
+        # Work classification is independent from image licenses.
+        return {"source_id": url, "source_label": data.get("_label", "")[:300],
+                "source_type_painting": label_painting(data),
+                "cc0_visual_items": medium_rights,
+                "source_sha256": ev["sha256"],
+                "status": "HOLD_PENDING_IMAGE_AND_RIGHTS_VERIFICATION",
+                "image_downloaded": False, "metadata_source_url": url}
+    except Exception as exc:
+        return {"source_id": url, "status": "HOLD_SOURCE_ERROR",
+                "error": type(exc).__name__ + ": " + str(exc)[:180]}
+
+
+def collect_getty(target=100, pages=50):
+    ids, pages_ok, errors = set(), [], []
+    for page in range(1, pages + 1):
+        url = f"{GETTY}/activity-stream/page/{page}"
+        try:
+            data, ev = get_json(url, "getty")
+            found = source_link_ids(data)
+            ids.update(found)
+            pages_ok.append({"page": page, "hash": ev["sha256"],
+                             "object_ids": len(found)})
+        except Exception as exc:
+            errors.append({"page": page, "error": type(exc).__name__ + ": " + str(exc)[:160]})
+            if len(errors) >= 5:
+                break
+        if len(ids) >= target * 3:
+            break
+    records = []
+    selected = sorted(ids)[:max(target * 3, 100)]
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        futures = {pool.submit(getty_record, u): u for u in selected}
+        for task in as_completed(futures):
+            records.append(task.result())
+    records.sort(key=lambda x: x.get("source_id", ""))
+    valid = [x for x in records if x.get("source_type_painting") and x.get("cc0_visual_items")]
+    return valid[:target], {
+        "activity_pages_read": pages_ok, "activity_page_errors": errors,
+        "distinct_source_object_urls": len(ids),
+        "object_records_attempted": len(records),
+        "painting_with_explicit_cc0_visual_item": len(valid),
+        "example_hold": next((x for x in records if x["status"] == "HOLD_SOURCE_ERROR"), None),
+    }
+
+
+def collect_yale(target=100):
+    """Use lightweight OAI identifiers; metadata/image rights separately HOLD."""
+    calls = []
+    for prefix in ("lido", "oai_dc"):
+        query = urlencode({"verb": "ListIdentifiers", "metadataPrefix": prefix})
+        url = YALE + "?" + query
+        try:
+            raw, ev = fetch(url, "yale", timeout=45)
+            root = ET.fromstring(raw)
+            ns = "{http://www.openarchives.org/OAI/2.0/}"
+            ids = [e.text.strip() for e in root.findall(".//"+ns+"header/"+ns+"identifier")
+                   if e.text and e.text.strip()]
+            token = root.find(".//"+ns+"resumptionToken")
+            calls.append({"prefix": prefix, "status": "RESPONSE", "sha256": ev["sha256"],
+                          "identifiers": len(ids),
+                          "resumption_token_received": bool(token is not None and token.text)})
+            if ids:
+                return [
+                    {"source_id": identifier, "metadata_prefix": prefix,
+                     "artwork_type_verified": False, "image_license_verified": False,
+                     "status": "HOLD_SOURCE_DETAILS_AND_IMAGE_RIGHTS"}
+                    for identifier in dict.fromkeys(ids[:target])
+                ], {"calls": calls}
+        except Exception as exc:
+            calls.append({"prefix": prefix, "status": "HOLD_ACCESS",
+                          "error": type(exc).__name__ + ": " + str(exc)[:180]})
+    return [], {"calls": calls}
+
+
+def exact_open_license(info):
+    meta = info.get("extmetadata", {})
+    if not isinstance(meta, dict):
+        return False
+    license_value = str(meta.get("LicenseShortName", {}).get("value", "")).strip().lower()
+    restricted = str(meta.get("Copyrighted", {}).get("value", "")).lower()
+    return license_value in {"cc0", "public domain"} and restricted in {"false", "0", ""}
+
+
+def collect_belvedere(target=100):
+    """Commons candidates are not museum inventory; require official cross-check."""
+    categories = (
+        "Category:Paintings in the Belvedere (Vienna)",
+        "Category:Paintings in the Österreichische Galerie Belvedere",
+    )
+    candidates, calls, seen = [], [], set()
+    for category in categories:
+        params = {
+            "action": "query", "format": "json", "generator": "categorymembers",
+            "gcmtitle": category, "gcmtype": "file", "gcmlimit": 100,
+            "prop": "imageinfo", "iiprop": "url|extmetadata",
+            "iiextmetadatafilter": "LicenseShortName|Copyrighted|Artist|Credit",
+        }
+        try:
+            data, ev = get_json(COMMONS + "?" + urlencode(params), "belvedere")
+            pages = data.get("query", {}).get("pages", {})
+            calls.append({"category": category, "status": "RESPONSE",
+                          "pages": len(pages), "sha256": ev["sha256"]})
+            for page in pages.values():
+                title = page.get("title", "")
+                info = (page.get("imageinfo") or [{}])[0]
+                url = info.get("url", "")
+                if not exact_open_license(info) or not url.startswith("https://"):
+                    continue
+                pageid = page.get("pageid")
+                if not isinstance(pageid, int) or pageid in seen:
+                    continue
+                seen.add(pageid)
+                candidates.append({
+                    "source_id": "commons:" + str(pageid),
+                    "commons_page": "https://commons.wikimedia.org/?curid=" + str(pageid),
+                    "image_url": url,
+                    "license_evidence": info.get("extmetadata", {}),
+                    "collection_claim": category,
+                    "museum_object_metadata_verified": False,
+                    "image_pixels_decoded": False,
+                    "status": "HOLD_OFFICIAL_MUSEUM_OBJECT_AND_IMAGE_REVIEW",
+                })
+        except Exception as exc:
+            calls.append({"category": category, "status": "HOLD_ACCESS",
+                          "error": type(exc).__name__ + ": " + str(exc)[:180]})
+    return candidates[:target], {"calls": calls, "commons_cc0_source_candidates": len(candidates)}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--provider", choices=sorted(MUSEUMS), required=True)
+    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--target", type=int, default=100)
+    args = parser.parse_args()
+    if not 1 <= args.target <= 100:
+        raise ValueError("Target must be <=100")
+    if args.provider == "getty":
+        rows, evidence = collect_getty(args.target)
+    elif args.provider == "yale":
+        rows, evidence = collect_yale(args.target)
+    else:
+        rows, evidence = collect_belvedere(args.target)
+    ids = [r["source_id"] for r in rows]
+    if len(ids) != len(set(ids)) or len(rows) > args.target:
+        raise AssertionError("Overlapping source IDs or oversized wave")
+    if any(not x["status"].startswith("HOLD_") for x in rows):
+        raise AssertionError("Research-only batch cannot contain APPROVED")
+    payload = {
+        "schema": "artdrift.fasttrack4.deep.v1",
+        "provider": args.provider, "created_utc": datetime.now(timezone.utc).isoformat(),
+        "target": args.target, "source_candidates": len(rows),
+        "visible_artworks_integrated": 0, "licensed_images_downloaded": 0,
+        "six_locale_descriptions_generated": 0,
+        "source_evidence": evidence,
+        "candidates": rows,
+        "conclusion": "HOLD — image rights, on-device delivery, artist/date and 6 locales remain independently gated",
+    }
+    args.out.mkdir(parents=True, exist_ok=True)
+    path = args.out / (args.provider + "_candidate_wave.json")
+    path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n")
+    print("FASTTRACK4_DEEP", args.provider, "source_candidates", len(rows),
+          "integrated", 0, "recorded", str(path), flush=True)
+
+
+if __name__ == "__main__":
+    main()
