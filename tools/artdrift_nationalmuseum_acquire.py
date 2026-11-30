@@ -335,7 +335,8 @@ def render_image(data):
                 break
         if not webp or webp[:4]!=b"RIFF" or webp[8:12]!=b"WEBP":
             raise ValueError("Could not encode 32KB verified WebP")
-    return webp,(w,h)
+    # The source bitmap and encoded 32KB local preview can have different sizes.
+    return webp,(w,h),(img.width,img.height)
 
 
 def acquire_one(candidate,downloader=image_bytes):
@@ -344,7 +345,7 @@ def acquire_one(candidate,downloader=image_bytes):
         preview=candidate["commons_preview_url"]
         try:
             raw=downloader(preview)
-            webp,(w,h)=render_image(raw)
+            webp,(w,h),(tw,th)=render_image(raw)
         except (ValueError,RuntimeError,OSError) as first_error:
             # Fallback ONLY to the exact already-rights-verified Commons file.
             # TIFF originals are potentially huge and never fetched here.
@@ -355,7 +356,7 @@ def acquire_one(candidate,downloader=image_bytes):
                 raise
             try:
                 raw=downloader(original)
-                webp,(w,h)=render_image(raw)
+                webp,(w,h),(tw,th)=render_image(raw)
                 preview=original
             except (ValueError,RuntimeError,OSError):
                 raise first_error
@@ -379,7 +380,7 @@ def acquire_one(candidate,downloader=image_bytes):
             "remote_museum_url":candidate["commons_file_page"],
             "credit_line":"Nationalmuseum Stockholm; image donated to Wikimedia Commons (Public Domain)",
             "bootstrap_asset":f"assets/museums/thumbs/nationalmuseum_{app_id}.webp",
-            "thumbnail":{"width":w,"height":h},
+            "thumbnail":{"width":tw,"height":th},
         }
         evidence={
             "source_id":"nationalmuseum:"+ident,
@@ -395,6 +396,7 @@ def acquire_one(candidate,downloader=image_bytes):
             "image_bytes_sha256":hashlib.sha256(raw).hexdigest(),
             "webp_sha256":hashlib.sha256(webp).hexdigest(),
             "webp_bytes":len(webp),"original_width":w,"original_height":h,
+            "webp_width":tw,"webp_height":th,
         }
         return row,webp,evidence
     except Exception as exc:

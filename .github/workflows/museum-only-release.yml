@@ -404,7 +404,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if git diff-tree --no-commit-id --name-only -r HEAD | grep -Eq '^tools/artdrift_nationalmuseum_(wave3|acquire|integrate)\.py$|^test/nationalmuseum_wave2_catalog_test\.dart$'; then
+          if git diff-tree --no-commit-id --name-only -r HEAD | grep -Eq '^tools/artdrift_nationalmuseum_(wave3|acquire|integrate|reconcile_dimensions)\.py$|^test/nationalmuseum_wave2_catalog_test\.dart$'; then
             echo "acquire=true" >> "$GITHUB_OUTPUT"
           else
             echo "acquire=false" >> "$GITHUB_OUTPUT"
@@ -422,6 +422,9 @@ jobs:
       - name: Acquire up to 100 unique third-wave Nationalmuseum paintings
         if: steps.source_scope.outputs.acquire == 'true'
         run: python3 -u tools/artdrift_nationalmuseum_wave3.py --root . --out build/nationalmuseum/wave3
+      - name: Reconcile 99 physically hashed WebP dimensions without changing image bits
+        if: steps.source_scope.outputs.acquire == 'true'
+        run: python3 tools/artdrift_nationalmuseum_reconcile_dimensions.py --root .
       - uses: subosito/flutter-action@v2
         if: steps.source_scope.outputs.acquire == 'true'
         with:

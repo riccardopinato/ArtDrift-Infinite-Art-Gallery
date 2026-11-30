@@ -71,7 +71,7 @@ class NationalmuseumAcquisitionTests(unittest.TestCase):
 
     def test_parallel_webp_is_real_and_hashed_without_image_fabrication(self):
         b=io.BytesIO()
-        Image.new("RGB",(400,350),color=(10,20,30)).save(b,format="JPEG")
+        Image.new("RGB",(960,700),color=(10,20,30)).save(b,format="JPEG")
         raw=b.getvalue()
         found=m.commons_candidate(page(),{"19008":example()})
         row,blob,audit=m.acquire_one(found,downloader=lambda _:raw)
@@ -82,6 +82,11 @@ class NationalmuseumAcquisitionTests(unittest.TestCase):
         self.assertEqual(row["id"],10000019008)
         self.assertTrue(blob.startswith(b"RIFF"))
         self.assertLessEqual(len(blob),32000)
+        self.assertEqual(row["thumbnail"], {"width":480,"height":350})
+        self.assertEqual(audit["original_width"],960)
+        self.assertEqual(audit["original_height"],700)
+        self.assertEqual(audit["webp_width"],480)
+        self.assertEqual(audit["webp_height"],350)
 
     def test_fake_image_is_not_admitted(self):
         found=m.commons_candidate(page(),{"19008":example()})
