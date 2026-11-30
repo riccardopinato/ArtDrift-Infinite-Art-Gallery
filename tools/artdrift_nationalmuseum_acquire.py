@@ -220,7 +220,9 @@ def discover(official,max_pages=25,target=100,fetch=commons_query,excluded_ids=f
             doc=fetch(url)
         except Exception as exc:
             evidence.append({"page":page_index,"status":"HOLD_API",
-                             "error_type":type(exc).__name__})
+                             "error_type":type(exc).__name__,
+                          "http_status":getattr(exc,"code",None),
+                          "reason_code":str(exc)[:180] if isinstance(exc,(ValueError,RuntimeError)) else None})
             break
         pages=(doc.get("query") or {}).get("pages") or {}
         if not isinstance(pages,dict):
@@ -339,10 +341,27 @@ def render_image(data):
 def acquire_one(candidate,downloader=image_bytes):
     ident=candidate["museum_native_id"]
     try:
-        raw=downloader(candidate["commons_preview_url"])
-        webp,(w,h)=render_image(raw)
+        preview=candidate["commons_preview_url"]
+        try:
+            raw=downloader(preview)
+            webp,(w,h)=render_image(raw)
+        except (ValueError,RuntimeError,OSError) as first_error:
+            # Fallback ONLY to the exact already-rights-verified Commons file.
+            # TIFF originals are potentially huge and never fetched here.
+            original=candidate["commons_source_image_url"]
+            suffix=urlsplit(original).path.lower()
+            if (original==preview or not suffix.endswith((".jpg",".jpeg",".png",".webp"))
+                    or not safe(original,"upload.wikimedia.org")):
+                raise
+            try:
+                raw=downloader(original)
+                webp,(w,h)=render_image(raw)
+                preview=original
+            except (ValueError,RuntimeError,OSError):
+                raise first_error
+        
         app_id=ROOT_ID+int(ident)
-        image_url=candidate["commons_preview_url"]
+        image_url=preview
         row={
             "id":app_id, "museum_source":"nationalmuseum",
             "museum_native_id":ident,"source_identity":"nationalmuseum:"+ident,
