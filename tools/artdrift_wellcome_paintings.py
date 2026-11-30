@@ -118,19 +118,29 @@ def webp(data):
 
 def convert(image):
     src=image.get("source") or {}
-    if not isinstance(src,dict) or not is_painting(src):
-        raise ValueError("Not an independently catalogued painting")
+    if not isinstance(src,dict):
+        raise ValueError("Not an official Wellcome collection work")
+    kind,location=license_of(image)
+    if kind not in {"Public Domain","CC0"}:
+        raise ValueError("Image-specific public domain rights not recorded")
     source_id=src.get("id")
     media_id=image.get("id")
     if (not isinstance(source_id,str) or not re.fullmatch(r"[a-z0-9]{6,24}",source_id)
        or not isinstance(media_id,str) or not re.fullmatch(r"[a-zA-Z0-9_-]{4,45}",media_id)):
         raise ValueError("No exact Wellcome work/image identity")
+    # Image summaries can omit complete work date/genre/artist fields.
+    # Read the individual OFFICIAL work record for independent source proof.
+    if not is_painting(src) or work_year(src) is None or not src.get("contributors"):
+        source_url="https://api.wellcomecollection.org/catalogue/v2/works/"+source_id
+        detail=json_source(source_url+"?"+urlencode({"include":"genres,production,contributors"}))
+        if detail.get("id") != source_id:
+            raise ValueError("Image and museum object source ID mismatch")
+        src=detail
+    if not is_painting(src):
+        raise ValueError("Official work is not a painting")
     year=work_year(src)
     if year is None or year>1849 or year<1400:
         raise ValueError("Creation date not old enough for copyright confidence")
-    kind,location=license_of(image)
-    if kind not in {"Public Domain","CC0"}:
-        raise ValueError("Image-specific public domain rights not recorded")
     title=str(src.get("title","")).strip()
     if not title or len(title)>400: raise ValueError("Missing or unusable title")
     artists=[str(x.get("agent",{}).get("label","")).strip() for x in src.get("contributors",[])
