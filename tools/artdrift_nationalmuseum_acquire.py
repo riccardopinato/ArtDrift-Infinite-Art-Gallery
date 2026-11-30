@@ -203,7 +203,8 @@ def discover(official,max_pages=25,target=100,fetch=commons_query):
     if not 1<=target<=100 or not 1<=max_pages<=40:
         raise ValueError("Unbounded source batch")
     found,seen={},set()
-    continuation=None
+    continuation={}
+    previous_tokens=set()
     evidence=[]
     for page_index in range(max_pages):
         params={"action":"query","format":"json",
@@ -212,7 +213,7 @@ def discover(official,max_pages=25,target=100,fetch=commons_query):
                 "iiprop":"url|extmetadata|size","iiurlwidth":"480",
                 "iiextmetadatafilter":"LicenseShortName|Copyrighted"}
         if continuation:
-            params["gcmcontinue"]=continuation
+            params.update(continuation)
         url=API+"?"+urlencode(params)
         try:
             doc=fetch(url)
@@ -237,11 +238,23 @@ def discover(official,max_pages=25,target=100,fetch=commons_query):
                     museum_matched+=1
                     if len(examples)<7:
                         info=(page.get("imageinfo") or [{}])[0]
+                        preview=info.get("thumburl") or info.get("url")
+                        original=info.get("url")
+                        pageurl=info.get("descriptionurl")
                         examples.append({"title":title[:145],
                             "license":meta(info,"LicenseShortName"),
                             "copyrighted":meta(info,"Copyrighted"),
                             "preview":bool(info.get("thumburl")),
-                            "official_id":file_match.group(1)})
+                            "official_id":file_match.group(1),
+                            "image_hosts": [urlsplit(str(x)).hostname
+                                for x in (preview,original,pageurl)],
+                            "image_paths": [urlsplit(str(x)).path[:90]
+                                for x in (preview,original,pageurl)],
+                            "image_url_approved": safe(preview,"upload.wikimedia.org"),
+                            "source_url_approved": safe(original,"upload.wikimedia.org"),
+                            "description_approved":safe(pageurl,"commons.wikimedia.org"),
+                            "file_page_prefix":"/wiki/File:" in str(pageurl),
+                            "thumbnail_source":info.get("thumburl") is not None})
                 info=(page.get("imageinfo") or [{}])[0]
                 license_hist[meta(info,"LicenseShortName")]+=1
             item=commons_candidate(page,official)
@@ -261,9 +274,14 @@ def discover(official,max_pages=25,target=100,fetch=commons_query):
         print("NATIONALMUSEUM_COMMONS_PAGE",page_index,"files",len(pages),
               "file_id_titles",filename_ids,"lido_id_matches",museum_matched,
               "admitted",count,"continuation",sorted((doc.get("continue") or {})),flush=True)
-        continuation=(doc.get("continue") or {}).get("gcmcontinue")
-        if not isinstance(continuation,str) or len(continuation)>800:
+        next_tokens=(doc.get("continue") or {})
+        continuation={k:v for k,v in next_tokens.items()
+                       if k in {"gcmcontinue","iicontinue","continue"}
+                       and isinstance(v,str) and len(v)<=800}
+        digest=json.dumps(continuation,sort_keys=True)
+        if not continuation or digest in previous_tokens:
             break
+        previous_tokens.add(digest)
         if len(found)>=target:
             break
         time.sleep(0.25)
