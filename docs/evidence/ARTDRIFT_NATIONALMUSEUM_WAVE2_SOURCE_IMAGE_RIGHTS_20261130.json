@@ -1,0 +1,2409 @@
+{
+  "schema": "artdrift.nationalmuseum.integrated_images.v1",
+  "source_repo_sha": "84ab04e38fb82b459134f6755fa48710c00d43df",
+  "source_image_audit": {
+    "schema": "artdrift.nationalmuseum.lido_commons_verified.v1",
+    "source_commit": "84ab04e38fb82b459134f6755fa48710c00d43df",
+    "source_archive": "valid_items_transform_1677.tgz",
+    "source_archive_sha256": "f0fef7e5b5f36458cb737973789db5993139357c2a5d481715ce4ab43cea1268",
+    "lido_pdm_paintings_with_conservative_creation_year": 1924,
+    "commons_pages": [
+      {
+        "page": 0,
+        "response_files": 100,
+        "exact_source_file_titles": 98,
+        "exact_source_museum_ID_matches": 40,
+        "source_file_license_names": {
+          "Public domain": 49,
+          "": 49
+        },
+        "sample_exact_museum_matches": [
+          {
+            "title": "File:30th November. Sketch (Gustaf Cederström) - Nationalmuseum - 22259.tif",
+            "license": "Public domain",
+            "copyrighted": "False",
+            "preview": true,
+            "official_id": "22259",
+            "image_hosts": [
+              "thumb.wikimedia.org",
+              "upload.wikimedia.org",
+              "commons.wikimedia.org"
+            ],
+            "image_paths": [
+              "/wikipedia/commons/thumb/1/15/30th_November._Sketch_%28Gustaf_Cederstr%C3%B6m%29_-_Nationa",
+              "/wikipedia/commons/1/15/30th_November._Sketch_%28Gustaf_Cederstr%C3%B6m%29_-_Nationalmuseu",
+              "/wiki/File:30th_November._Sketch_(Gustaf_Cederstr%C3%B6m)_-_Nationalmuseum_-_22259.tif"
+            ],
+            "image_url_approved": true,
+            "source_url_approved": true,
+            "description_approved": true,
+            "file_page_prefix": true,
+            "thumbnail_source": true
+          },
+          {
+            "title": "File:A Bavarian Peasant Girl (Hanna Pauli) - Nationalmuseum - 20186.tif",
+            "license": "Public domain",
+            "copyrighted": "False",
+            "preview": true,
+            "official_id": "20186",
+            "image_hosts": [
+              "thumb.wikimedia.org",
+              "upload.wikimedia.org",
+              "commons.wikimedia.org"
+            ],
+            "image_paths": [
+              "/wikipedia/commons/thumb/e/e9/A_Bavarian_Peasant_Girl_%28Hanna_Pauli%29_-_Nationalmuseum_-",
+              "/wikipedia/commons/e/e9/A_Bavarian_Peasant_Girl_%28Hanna_Pauli%29_-_Nationalmuseum_-_20186",
+              "/wiki/File:A_Bavarian_Peasant_Girl_(Hanna_Pauli)_-_Nationalmuseum_-_20186.tif"
+            ],
+            "image_url_approved": true,
+            "source_url_approved": true,
+            "description_approved": true,
+            "file_page_prefix": true,
+            "thumbnail_source": true
+          },
+          {
+            "title": "File:A Bite! (Carl Larsson) - Nationalmuseum - 23910.tif",
+            "license": "Public domain",
+            "copyrighted": "False",
+            "preview": true,
+            "official_id": "23910",
+            "image_hosts": [
+              "thumb.wikimedia.org",
+              "upload.wikimedia.org",
+              "commons.wikimedia.org"
+            ],
+            "image_paths": [
+              "/wikipedia/commons/thumb/1/10/A_Bite%21_%28Carl_Larsson%29_-_Nationalmuseum_-_23910.tif/lo",
+              "/wikipedia/commons/1/10/A_Bite%21_%28Carl_Larsson%29_-_Nationalmuseum_-_23910.tif",
+              "/wiki/File:A_Bite!_(Carl_Larsson)_-_Nationalmuseum_-_23910.tif"
+            ],
+            "image_url_approved": true,
+            "source_url_approved": true,
+            "description_approved": true,
+            "file_page_prefix": true,
+            "thumbnail_source": true
+          },
+          {
+            "title": "File:A Boy Playing the Lute ( Hearing , One of a Series of the Five Senses) (Hendrick Terbrugghen) - Nationalmuseum - 18490.tif",
+            "license": "Public domain",
+            "copyrighted": "False",
+            "preview": true,
+            "official_id": "18490",
+            "image_hosts": [
+              "thumb.wikimedia.org",
+              "upload.wikimedia.org",
+              "commons.wikimedia.org"
+            ],
+            "image_paths": [
+              "/wikipedia/commons/thumb/4/4b/A_Boy_Playing_the_Lute_%28_Hearing_%2C_One_of_a_Series_of_th",
+              "/wikipedia/commons/4/4b/A_Boy_Playing_the_Lute_%28_Hearing_%2C_One_of_a_Series_of_the_Five",
+              "/wiki/File:A_Boy_Playing_the_Lute_(_Hearing_,_One_of_a_Series_of_the_Five_Senses)_(Hendric"
+            ],
+            "image_url_approved": true,
+            "source_url_approved": true,
+            "description_approved": true,
+            "file_page_prefix": true,
+            "thumbnail_source": true
+          },
+          {
+            "title": "File:A Boy Reading (Per Krafft d.ä.) - Nationalmuseum - 17988.tif",
+            "license": "Public domain",
+            "copyrighted": "False",
+            "preview": true,
+            "official_id": "17988",
+            "image_hosts": [
+              "thumb.wikimedia.org",
+              "upload.wikimedia.org",
+              "commons.wikimedia.org"
+            ],
+            "image_paths": [
+              "/wikipedia/commons/thumb/7/7b/A_Boy_Reading_%28Per_Krafft_d.%C3%A4.%29_-_Nationalmuseum_-_",
+              "/wikipedia/commons/7/7b/A_Boy_Reading_%28Per_Krafft_d.%C3%A4.%29_-_Nationalmuseum_-_17988.",
+              "/wiki/File:A_Boy_Reading_(Per_Krafft_d.%C3%A4.)_-_Nationalmuseum_-_17988.tif"
+            ],
+            "image_url_approved": true,
+            "source_url_approved": true,
+            "description_approved": true,
+            "file_page_prefix": true,
+            "thumbnail_source": true
+          },
+          {
+            "title": "File:A Card Game (Gabriel Metsu) - Nationalmuseum - 17513.tif",
+            "license": "Public domain",
+            "copyrighted": "False",
+            "preview": true,
+            "official_id": "17513",
+            "image_hosts": [
+              "thumb.wikimedia.org",
+              "upload.wikimedia.org",
+              "commons.wikimedia.org"
+            ],
+            "image_paths": [
+              "/wikipedia/commons/thumb/5/5c/A_Card_Game_%28Gabriel_Metsu%29_-_Nationalmuseum_-_17513.tif",
+              "/wikipedia/commons/5/5c/A_Card_Game_%28Gabriel_Metsu%29_-_Nationalmuseum_-_17513.tif",
+              "/wiki/File:A_Card_Game_(Gabriel_Metsu)_-_Nationalmuseum_-_17513.tif"
+            ],
+            "image_url_approved": true,
+            "source_url_approved": true,
+            "description_approved": true,
+            "file_page_prefix": true,
+            "thumbnail_source": true
+          },
+          {
+            "title": "File:A Cat and a Chaffinch. Five animal studies in one frame, NM 2223-2227 (Bruno Liljefors) - Nationalmuseum - 19285.tif",
+            "license": "Public domain",
+            "copyrighted": "False",
+            "preview": true,
+            "official_id": "19285",
+            "image_hosts": [
+              "thumb.wikimedia.org",
+              "upload.wikimedia.org",
+              "commons.wikimedia.org"
+            ],
+            "image_paths": [
+              "/wikipedia/commons/thumb/5/5c/A_Cat_and_a_Chaffinch._Five_animal_studies_in_one_frame%2C_N",
+              "/wikipedia/commons/5/5c/A_Cat_and_a_Chaffinch._Five_animal_studies_in_one_frame%2C_NM_2223",
+              "/wiki/File:A_Cat_and_a_Chaffinch._Five_animal_studies_in_one_frame,_NM_2223-2227_(Bruno_Li"
+            ],
+            "image_url_approved": true,
+            "source_url_approved": true,
+            "description_approved": true,
+            "file_page_prefix": true,
+            "thumbnail_source": true
+          }
+        ],
+        "api_response_keys": [
+          "continue",
+          "query"
+        ],
+        "api_continuation_keys": [
+          "continue",
+          "iicontinue"
+        ],
+        "exact_source_rights_matched": 0,
+        "status": "SOURCE_RESPONSE"
+      },
+      {
+        "page": 1,
+        "response_files": 100,
+        "exact_source_file_titles": 98,
+        "exact_source_museum_ID_matches": 40,
+        "source_file_license_names": {
+          "": 49,
+          "Public domain": 49
+        },
+        "sample_exact_museum_matches": [
+          {
+            "title": "File:30th November. Sketch (Gustaf Cederström) - Nationalmuseum - 22259.tif",
+            "license": "",
+            "copyrighted": "",
+            "preview": false,
+            "official_id": "22259",
+            "image_hosts": [
+              null,
+              null,
+              null
+            ],
+            "image_paths": [
+              "None",
+              "None",
+              "None"
+            ],
+            "image_url_approved": false,
+            "source_url_approved": false,
+            "description_approved": false,
+            "file_page_prefix": false,
+            "thumbnail_source": false
+          },
+          {
+            "title": "File:A Bavarian Peasant Girl (Hanna Pauli) - Nationalmuseum - 20186.tif",
+            "license": "",
+            "copyrighted": "",
+            "preview": false,
+            "official_id": "20186",
+            "image_hosts": [
+              null,
+              null,
+              null
+            ],
+            "image_paths": [
+              "None",
+              "None",
+              "None"
+            ],
+            "image_url_approved": false,
+            "source_url_approved": false,
+            "description_approved": false,
+            "file_page_prefix": false,
+            "thumbnail_source": false
+          },
+          {
+            "title": "File:A Bite! (Carl Larsson) - Nationalmuseum - 23910.tif",
+            "license": "",
+            "copyrighted": "",
+            "preview": false,
+            "official_id": "23910",
+            "image_hosts": [
+              null,
+              null,
+              null
+            ],
+            "image_paths": [
+              "None",
+              "None",
+              "None"
+            ],
+            "image_url_approved": false,
+            "source_url_approved": false,
+            "description_approved": false,
+            "file_page_prefix": false,
+            "thumbnail_source": false
+          },
+          {
+            "title": "File:A Boy Playing the Lute ( Hearing , One of a Series of the Five Senses) (Hendrick Terbrugghen) - Nationalmuseum - 18490.tif",
+            "license": "",
+            "copyrighted": "",
+            "preview": false,
+            "official_id": "18490",
+            "image_hosts": [
+              null,
+              null,
+              null
+            ],
+            "image_paths": [
+              "None",
+              "None",
+              "None"
+            ],
+            "image_url_approved": false,
+            "source_url_approved": false,
+            "description_approved": false,
+            "file_page_prefix": false,
+            "thumbnail_source": false
+          },
+          {
+            "title": "File:A Boy Reading (Per Krafft d.ä.) - Nationalmuseum - 17988.tif",
+            "license": "",
+            "copyrighted": "",
+            "preview": false,
+            "official_id": "17988",
+            "image_hosts": [
+              null,
+              null,
+              null
+            ],
+            "image_paths": [
+              "None",
+              "None",
+              "None"
+            ],
+            "image_url_approved": false,
+            "source_url_approved": false,
+            "description_approved": false,
+            "file_page_prefix": false,
+            "thumbnail_source": false
+          },
+          {
+            "title": "File:A Card Game (Gabriel Metsu) - Nationalmuseum - 17513.tif",
+            "license": "",
+            "copyrighted": "",
+            "preview": false,
+            "official_id": "17513",
+            "image_hosts": [
+              null,
+              null,
+              null
+            ],
+            "image_paths": [
+              "None",
+              "None",
+              "None"
+            ],
+            "image_url_approved": false,
+            "source_url_approved": false,
+            "description_approved": false,
+            "file_page_prefix": false,
+            "thumbnail_source": false
+          },
+          {
+            "title": "File:A Cat and a Chaffinch. Five animal studies in one frame, NM 2223-2227 (Bruno Liljefors) - Nationalmuseum - 19285.tif",
+            "license": "",
+            "copyrighted": "",
+            "preview": false,
+            "official_id": "19285",
+            "image_hosts": [
+              null,
+              null,
+              null
+            ],
+            "image_paths": [
+              "None",
+              "None",
+              "None"
+            ],
+            "image_url_approved": false,
+            "source_url_approved": false,
+            "description_approved": false,
+            "file_page_prefix": false,
+            "thumbnail_source": false
+          }
+        ],
+        "api_response_keys": [
+          "batchcomplete",
+          "continue",
+          "query"
+        ],
+        "api_continuation_keys": [
+          "continue",
+          "gcmcontinue"
+        ],
+        "exact_source_rights_matched": 0,
+        "status": "SOURCE_RESPONSE"
+      },
+      {
+        "page": 2,
+        "response_files": 100,
+        "exact_source_file_titles": 87,
+        "exact_source_museum_ID_matches": 26,
+        "source_file_license_names": {
+          "Public domain": 50,
+          "": 37
+        },
+        "sample_exact_museum_matches": [
+          {
+            "title": "File:A Vanitas Still-Life with a Skull, a Book and Roses (Jan Davidsz. de Heem) - Nationalmuseum - 23891.tif",
+            "license": "Public domain",
+            "copyrighted": "False",
+            "preview": true,
+            "official_id": "23891",
+            "image_hosts": [
+              "thumb.wikimedia.org",
+              "upload.wikimedia.org",
+              "commons.wikimedia.org"
+            ],
+            "image_paths": [
+              "/wikipedia/commons/thumb/4/4d/A_Vanitas_Still-Life_with_a_Skull%2C_a_Book_and_Roses_%28Jan",
+              "/wikipedia/commons/4/4d/A_Vanitas_Still-Life_with_a_Skull%2C_a_Book_and_Roses_%28Jan_David",
+              "/wiki/File:A_Vanitas_Still-Life_with_a_Skull,_a_Book_and_Roses_(Jan_Davidsz._de_Heem)_-_Na"
+            ],
+            "image_url_approved": true,
+            "source_url_approved": true,
+            "description_approved": true,
+            "file_page_prefix": true,
+            "thumbnail_source": true
+          },
+          {
+            "title": "File:A Venetian Covered Market (Oscar Björck) - Nationalmuseum - 18408.tif",
+            "license": "Public domain",
+            "copyrighted": "False",
+            "preview": true,
+            "official_id": "18408",
+            "image_hosts": [
+              "thumb.wikimedia.org",
+              "upload.wikimedia.org",
+              "commons.wikimedia.org"
+            ],
+            "image_paths": [
+              "/wikipedia/commons/thumb/0/02/A_Venetian_Covered_Market_%28Oscar_Bj%C3%B6rck%29_-_National",
+              "/wikipedia/commons/0/02/A_Venetian_Covered_Market_%28Oscar_Bj%C3%B6rck%29_-_Nationalmuseum",
+              "/wiki/File:A_Venetian_Covered_Market_(Oscar_Bj%C3%B6rck)_-_Nationalmuseum_-_18408.tif"
+            ],
+            "image_url_approved": true,
+            "source_url_approved": true,
+            "description_approved": true,
+            "file_page_prefix": true,
+            "thumbnail_source": true
+          },
+          {
+            "title": "File:A Värend Wedding (Bengt Nordenberg) - Nationalmuseum - 18300.tif",
+            "license": "Public domain",
+            "copyrighted": "False",
+            "preview": true,
+            "official_id": "18300",
+            "image_hosts": [
+              "thumb.wikimedia.org",
+              "upload.wikimedia.org",
+              "commons.wikimedia.org"
+            ],
+            "image_paths": [
+              "/wikipedia/commons/thumb/b/bd/A_V%C3%A4rend_Wedding_%28Bengt_Nordenberg%29_-_Nationalmuseu",
+              "/wikipedia/commons/b/bd/A_V%C3%A4rend_Wedding_%28Bengt_Nordenberg%29_-_Nationalmuseum_-_18",
+              "/wiki/File:A_V%C3%A4rend_Wedding_(Bengt_Nordenberg)_-_Nationalmuseum_-_18300.tif"
+            ],
+            "image_url_approved": true,
+            "source_url_approved": true,
+            "description_approved": true,
+            "file_page_prefix": true,
+            "thumbnail_source": true
+          },
+          {
+            "title": "File:A Waterfall. Study (Johan Christian Dahl) - Nationalmuseum - 19979.tif",
+            "license": "Public domain",
+            "copyrighted": "False",
+            "preview": true,
+            "official_id": "19979",
+            "image_hosts": [
+              "thumb.wikimedia.org",
+              "upload.wikimedia.org",
+              "commons.wikimedia.org"
+            ],
+            "image_paths": [
+              "/wikipedia/commons/thumb/3/3b/A_Waterfall._Study_%28Johan_Christian_Dahl%29_-_Nationalmuse",
+              "/wikipedia/commons/3/3b/A_Waterfall._Study_%28Johan_Christian_Dahl%29_-_Nationalmuseum_-_1",
+              "/wiki/File:A_Waterfall._Study_(Johan_Christian_Dahl)_-_Nationalmuseum_-_19979.tif"
+            ],
+            "image_url_approved": true,
+            "source_url_approved": true,
+            "description_approved": true,
+            "file_page_prefix": true,
+            "thumbnail_source": true
+          },
+          {
+            "title": "File:A Wedding Party from Vingåker (Wilhelm Wallander) - Nationalmuseum - 18656.tif",
+            "license": "Public domain",
+            "copyrighted": "False",
+            "preview": true,
+            "official_id": "18656",
+            "image_hosts": [
+              "thumb.wikimedia.org",
+              "upload.wikimedia.org",
+              "commons.wikimedia.org"
+            ],
+            "image_paths": [
+              "/wikipedia/commons/thumb/b/b0/A_Wedding_Party_from_Ving%C3%A5ker_%28Wilhelm_Wallander%29_-",
+              "/wikipedia/commons/b/b0/A_Wedding_Party_from_Ving%C3%A5ker_%28Wilhelm_Wallander%29_-_Natio",
+              "/wiki/File:A_Wedding_Party_from_Ving%C3%A5ker_(Wilhelm_Wallander)_-_Nationalmuseum_-_18656"
+            ],
+            "image_url_approved": true,
+            "source_url_approved": true,
+            "description_approved": true,
+            "file_page_prefix": true,
+            "thumbnail_source": true
+          },
+          {
+            "title": "File:A Winter Morning after a Snowfall in Dalarna (Anshelm Schultzberg) - Nationalmuseum - 18455.tif",
+            "license": "Public domain",
+            "copyrighted": "False",
+            "preview": true,
+            "official_id": "18455",
+            "image_hosts": [
+              "thumb.wikimedia.org",
+              "upload.wikimedia.org",
+              "commons.wikimedia.org"
+            ],
+            "image_paths": [
+              "/wikipedia/commons/thumb/c/c4/A_Winter_Morning_after_a_Snowfall_in_Dalarna_%28Anshelm_Schu",
+              "/wikipedia/commons/c/c4/A_Winter_Morning_after_a_Snowfall_in_Dalarna_%28Anshelm_Schultzber",
+              "/wiki/File:A_Winter_Morning_after_a_Snowfall_in_Dalarna_(Anshelm_Schultzberg)_-_Nationalmu"
+            ],
+            "image_url_approved": true,
+            "source_url_approved": true,
+            "description_approved": true,
+            "file_page_prefix": true,
+            "thumbnail_source": true
+          },
+          {
+            "title": "File:A Winter Scene. Motif from Southern Stockholm (Axel Lindman) - Nationalmuseum - 19947.tif",
+            "license": "Public domain",
+            "copyrighted": "False",
+            "preview": true,
+            "official_id": "19947",
+            "image_hosts": [
+              "thumb.wikimedia.org",
+              "upload.wikimedia.org",
+              "commons.wikimedia.org"
+            ],
+            "image_paths": [
+              "/wikipedia/commons/thumb/3/3a/A_Winter_Scene._Motif_from_Southern_Stockholm_%28Axel_Lindma",
+              "/wikipedia/commons/3/3a/A_Winter_Scene._Motif_from_Southern_Stockholm_%28Axel_Lindman%29_-",
+              "/wiki/File:A_Winter_Scene._Motif_from_Southern_Stockholm_(Axel_Lindman)_-_Nationalmuseum_-"
+            ],
+            "image_url_approved": true,
+            "source_url_approved": true,
+            "description_approved": true,
+            "file_page_prefix": true,
+            "thumbnail_source": true
+          }
+        ],
+        "api_response_keys": [
+          "continue",
+          "query"
+        ],
+        "api_continuation_keys": [
+          "continue",
+          "gcmcontinue",
+          "iicontinue"
+        ],
+        "exact_source_rights_matched": 0,
+        "status": "SOURCE_RESPONSE"
+      },
+      {
+        "page": 3,
+        "response_files": 100,
+        "exact_source_file_titles": 87,
+        "exact_source_museum_ID_matches": 26,
+        "source_file_license_names": {
+          "": 50,
+          "Public domain": 37
+        },
+        "sample_exact_museum_matches": [
+          {
+            "title": "File:A Vanitas Still-Life with a Skull, a Book and Roses (Jan Davidsz. de Heem) - Nationalmuseum - 23891.tif",
+            "license": "",
+            "copyrighted": "",
+            "preview": false,
+            "official_id": "23891",
+            "image_hosts": [
+              null,
+              null,
+              null
+            ],
+            "image_paths": [
+              "None",
+              "None",
+              "None"
+            ],
+            "image_url_approved": false,
+            "source_url_approved": false,
+            "description_approved": false,
+            "file_page_prefix": false,
+            "thumbnail_source": false
+          },
+          {
+            "title": "File:A Venetian Covered Market (Oscar Björck) - Nationalmuseum - 18408.tif",
+            "license": "",
+            "copyrighted": "",
+            "preview": false,
+            "official_id": "18408",
+            "image_hosts": [
+              null,
+              null,
+              null
+            ],
+            "image_paths": [
+              "None",
+              "None",
+              "None"
+            ],
+            "image_url_approved": false,
+            "source_url_approved": false,
+            "description_approved": false,
+            "file_page_prefix": false,
+            "thumbnail_source": false
+          },
+          {
+            "title": "File:A Värend Wedding (Bengt Nordenberg) - Nationalmuseum - 18300.tif",
+            "license": "",
+            "copyrighted": "",
+            "preview": false,
+            "official_id": "18300",
+            "image_hosts": [
+              null,
+              null,
+              null
+            ],
+            "image_paths": [
+              "None",
+              "None",
+              "None"
+            ],
+            "image_url_approved": false,
+            "source_url_approved": false,
+            "description_approved": false,
+            "file_page_prefix": false,
+            "thumbnail_source": false
+          },
+          {
+            "title": "File:A Waterfall. Study (Johan Christian Dahl) - Nationalmuseum - 19979.tif",
+            "license": "",
+            "copyrighted": "",
+            "preview": false,
+            "official_id": "19979",
+            "image_hosts": [
+              null,
+              null,
+              null
+            ],
+            "image_paths": [
+              "None",
+              "None",
+              "None"
+            ],
+            "image_url_approved": false,
+            "source_url_approved": false,
+            "description_approved": false,
+            "file_page_prefix": false,
+            "thumbnail_source": false
+          },
+          {
+            "title": "File:A Wedding Party from Vingåker (Wilhelm Wallander) - Nationalmuseum - 18656.tif",
+            "license": "",
+            "copyrighted": "",
+            "preview": false,
+            "official_id": "18656",
+            "image_hosts": [
+              null,
+              null,
+              null
+            ],
+            "image_paths": [
+              "None",
+              "None",
+              "None"
+            ],
+            "image_url_approved": false,
+            "source_url_approved": false,
+            "description_approved": false,
+            "file_page_prefix": false,
+            "thumbnail_source": false
+          },
+          {
+            "title": "File:A Winter Morning after a Snowfall in Dalarna (Anshelm Schultzberg) - Nationalmuseum - 18455.tif",
+            "license": "",
+            "copyrighted": "",
+            "preview": false,
+            "official_id": "18455",
+            "image_hosts": [
+              null,
+              null,
+              null
+            ],
+            "image_paths": [
+              "None",
+              "None",
+              "None"
+            ],
+            "image_url_approved": false,
+            "source_url_approved": false,
+            "description_approved": false,
+            "file_page_prefix": false,
+            "thumbnail_source": false
+          },
+          {
+            "title": "File:A Winter Scene. Motif from Southern Stockholm (Axel Lindman) - Nationalmuseum - 19947.tif",
+            "license": "",
+            "copyrighted": "",
+            "preview": false,
+            "official_id": "19947",
+            "image_hosts": [
+              null,
+              null,
+              null
+            ],
+            "image_paths": [
+              "None",
+              "None",
+              "None"
+            ],
+            "image_url_approved": false,
+            "source_url_approved": false,
+            "description_approved": false,
+            "file_page_prefix": false,
+            "thumbnail_source": false
+          }
+        ],
+        "api_response_keys": [
+          "batchcomplete",
+          "continue",
+          "query"
+        ],
+        "api_continuation_keys": [
+          "continue",
+          "gcmcontinue"
+        ],
+        "exact_source_rights_matched": 0,
+        "status": "SOURCE_RESPONSE"
+      },
+      {
+        "page": 4,
+        "response_files": 100,
+        "exact_source_file_titles": 97,
+        "exact_source_museum_ID_matches": 24,
+        "source_file_license_names": {
+          "Public domain": 47,
+          "": 50
+        },
+        "sample_exact_museum_matches": [
+          {
+            "title": "File:Adolf, 1526-1586, hertig av Holstein-Gottorp - Nationalmuseum - 15979.tif",
+            "license": "Public domain",
+            "copyrighted": "False",
+            "preview": true,
+            "official_id": "15979",
+            "image_hosts": [
+              "thumb.wikimedia.org",
+              "upload.wikimedia.org",
+              "commons.wikimedia.org"
+            ],
+            "image_paths": [
+              "/wikipedia/commons/thumb/9/97/Adolf%2C_1526-1586%2C_hertig_av_Holstein-Gottorp_-_Nationalm",
+              "/wikipedia/commons/9/97/Adolf%2C_1526-1586%2C_hertig_av_Holstein-Gottorp_-_Nationalmuseum_",
+              "/wiki/File:Adolf,_1526-1586,_hertig_av_Holstein-Gottorp_-_Nationalmuseum_-_15979.tif"
+            ],
+            "image_url_approved": true,
+            "source_url_approved": true,
+            "description_approved": true,
+            "file_page_prefix": true,
+            "thumbnail_source": true
+          },
+          {
+            "title": "File:Adoration of the Shepherds (Carl Bloch) - Nationalmuseum - 18355.tif",
+            "license": "Public domain",
+            "copyrighted": "False",
+            "preview": true,
+            "official_id": "18355",
+            "image_hosts": [
+              "thumb.wikimedia.org",
+              "upload.wikimedia.org",
+              "commons.wikimedia.org"
+            ],
+            "image_paths": [
+              "/wikipedia/commons/thumb/0/00/Adoration_of_the_Shepherds_%28Carl_Bloch%29_-_Nationalmuseum",
+              "/wikipedia/commons/0/00/Adoration_of_the_Shepherds_%28Carl_Bloch%29_-_Nationalmuseum_-_183",
+              "/wiki/File:Adoration_of_the_Shepherds_(Carl_Bloch)_-_Nationalmuseum_-_18355.tif"
+            ],
+            "image_url_approved": true,
+            "source_url_approved": true,
+            "description_approved": true,
+            "file_page_prefix": true,
+            "thumbnail_source": true
+          },
+          {
+            "title": "File:After the Bath (Anders Zorn) - Nationalmuseum - 18956.tif",
+            "license": "Public domain",
+            "copyrighted": "False",
+            "preview": true,
+            "official_id": "18956",
+            "image_hosts": [
+              "thumb.wikimedia.org",
+              "upload.wikimedia.org",
+              "commons.wikimedia.org"
+            ],
+            "image_paths": [
+              "/wikipedia/commons/thumb/b/b1/After_the_Bath_%28Anders_Zorn%29_-_Nationalmuseum_-_18956.ti",
+              "/wikipedia/commons/b/b1/After_the_Bath_%28Anders_Zorn%29_-_Nationalmuseum_-_18956.tif",
+              "/wiki/File:After_the_Bath_(Anders_Zorn)_-_Nationalmuseum_-_18956.tif"
+            ],
+            "image_url_approved": true,
+            "source_url_approved": true,
+            "description_approved": true,
+            "file_page_prefix": true,
+            "thumbnail_source": true
+          },
+          {
+            "title": "File:Aktstudie (Amalia Lindegren) - Nationalmuseum - 132628.tif",
+            "license": "Public domain",
+            "copyrighted": "False",
+            "preview": true,
+            "official_id": "132628",
+            "image_hosts": [
+              "thumb.wikimedia.org",
+              "upload.wikimedia.org",
+              "commons.wikimedia.org"
+            ],
+            "image_paths": [
+              "/wikipedia/commons/thumb/0/03/Aktstudie_%28Amalia_Lindegren%29_-_Nationalmuseum_-_132628.t",
+              "/wikipedia/commons/0/03/Aktstudie_%28Amalia_Lindegren%29_-_Nationalmuseum_-_132628.tif",
+              "/wiki/File:Aktstudie_(Amalia_Lindegren)_-_Nationalmuseum_-_132628.tif"
+            ],
+            "image_url_approved": true,
+            "source_url_approved": true,
+            "description_approved": true,
+            "file_page_prefix": true,
+            "thumbnail_source": true
+          },
+          {
+            "title": "File:Allan Österlind, the Artist (Ernst Josephson) - Nationalmuseum - 18462.tif",
+            "license": "",
+            "copyrighted": "",
+            "preview": false,
+            "official_id": "18462",
+            "image_hosts": [
+              null,
+              null,
+              null
+            ],
+            "image_paths": [
+              "None",
+              "None",
+              "None"
+            ],
+            "image_url_approved": false,
+            "source_url_approved": false,
+            "description_approved": false,
+            "file_page_prefix": false,
+            "thumbnail_source": false
+          },
+          {
+            "title": "File:Allegori Fidelitas (David Klöcker Ehrenstrahl) - Nationalmuseum - 15985.tif",
+            "license": "",
+            "copyrighted": "",
+            "preview": false,
+            "official_id": "15985",
+            "image_hosts": [
+              null,
+              null,
+              null
+            ],
+            "image_paths": [
+              "None",
+              "None",
+              "None"
+            ],
+            "image_url_approved": false,
+            "source_url_approved": false,
+            "description_approved": false,
+            "file_page_prefix": false,
+            "thumbnail_source": false
+          },
+          {
+            "title": "File:Allegori Justitia (David Klöcker Ehrenstrahl) - Nationalmuseum - 15986.tif",
+            "license": "",
+            "copyrighted": "",
+            "preview": false,
+            "official_id": "15986",
+            "image_hosts": [
+              null,
+              null,
+              null
+            ],
+            "image_paths": [
+              "None",
+              "None",
+              "None"
+            ],
+            "image_url_approved": false,
+            "source_url_approved": false,
+            "description_approved": false,
+            "file_page_prefix": false,
+            "thumbnail_source": false
+          }
+        ],
+        "api_response_keys": [
+          "continue",
+          "query"
+        ],
+        "api_continuation_keys": [
+          "continue",
+          "gcmcontinue",
+          "iicontinue"
+        ],
+        "exact_source_rights_matched": 0,
+        "status": "SOURCE_RESPONSE"
+      },
+      {
+        "page": 5,
+        "response_files": 100,
+        "exact_source_file_titles": 97,
+        "exact_source_museum_ID_matches": 24,
+        "source_file_license_names": {
+          "": 47,
+          "Public domain": 50
+        },
+        "sample_exact_museum_matches": [
+          {
+            "title": "File:Adolf, 1526-1586, hertig av Holstein-Gottorp - Nationalmuseum - 15979.tif",
+            "license": "",
+            "copyrighted": "",
+            "preview": false,
+            "official_id": "15979",
+            "image_hosts": [
+              null,
+              null,
+              null
+            ],
+            "image_paths": [
+              "None",
+              "None",
+              "None"
+            ],
+            "image_url_approved": false,
+            "source_url_approved": false,
+            "description_approved": false,
+            "file_page_prefix": false,
+            "thumbnail_source": false
+          },
+          {
+            "title": "File:Adoration of the Shepherds (Carl Bloch) - Nationalmuseum - 18355.tif",
+            "license": "",
+            "copyrighted": "",
+            "preview": false,
+            "official_id": "18355",
+            "image_hosts": [
+              null,
+              null,
+              null
+            ],
+            "image_paths": [
+              "None",
+              "None",
+              "None"
+            ],
+            "image_url_approved": false,
+            "source_url_approved": false,
+            "description_approved": false,
+            "file_page_prefix": false,
+            "thumbnail_source": false
+          },
+          {
+            "title": "File:After the Bath (Anders Zorn) - Nationalmuseum - 18956.tif",
+            "license": "",
+            "copyrighted": "",
+            "preview": false,
+            "official_id": "18956",
+            "image_hosts": [
+              null,
+              null,
+              null
+            ],
+            "image_paths": [
+              "None",
+              "None",
+              "None"
+            ],
+            "image_url_approved": false,
+            "source_url_approved": false,
+            "description_approved": false,
+            "file_page_prefix": false,
+            "thumbnail_source": false
+          },
+          {
+            "title": "File:Aktstudie (Amalia Lindegren) - Nationalmuseum - 132628.tif",
+            "license": "",
+            "copyrighted": "",
+            "preview": false,
+            "official_id": "132628",
+            "image_hosts": [
+              null,
+              null,
+              null
+            ],
+            "image_paths": [
+              "None",
+              "None",
+              "None"
+            ],
+            "image_url_approved": false,
+            "source_url_approved": false,
+            "description_approved": false,
+            "file_page_prefix": false,
+            "thumbnail_source": false
+          },
+          {
+            "title": "File:Allan Österlind, the Artist (Ernst Josephson) - Nationalmuseum - 18462.tif",
+            "license": "Public domain",
+            "copyrighted": "False",
+            "preview": true,
+            "official_id": "18462",
+            "image_hosts": [
+              "thumb.wikimedia.org",
+              "upload.wikimedia.org",
+              "commons.wikimedia.org"
+            ],
+            "image_paths": [
+              "/wikipedia/commons/thumb/b/bf/Allan_%C3%96sterlind%2C_the_Artist_%28Ernst_Josephson%29_-_N",
+              "/wikipedia/commons/b/bf/Allan_%C3%96sterlind%2C_the_Artist_%28Ernst_Josephson%29_-_Nationa",
+              "/wiki/File:Allan_%C3%96sterlind,_the_Artist_(Ernst_Josephson)_-_Nationalmuseum_-_18462.tif"
+            ],
+            "image_url_approved": true,
+            "source_url_approved": true,
+            "description_approved": true,
+            "file_page_prefix": true,
+            "thumbnail_source": true
+          },
+          {
+            "title": "File:Allegori Fidelitas (David Klöcker Ehrenstrahl) - Nationalmuseum - 15985.tif",
+            "license": "Public domain",
+            "copyrighted": "False",
+            "preview": true,
+            "official_id": "15985",
+            "image_hosts": [
+              "thumb.wikimedia.org",
+              "upload.wikimedia.org",
+              "commons.wikimedia.org"
+            ],
+            "image_paths": [
+              "/wikipedia/commons/thumb/3/37/Allegori_Fidelitas_%28David_Kl%C3%B6cker_Ehrenstrahl%29_-_Na",
+              "/wikipedia/commons/3/37/Allegori_Fidelitas_%28David_Kl%C3%B6cker_Ehrenstrahl%29_-_National",
+              "/wiki/File:Allegori_Fidelitas_(David_Kl%C3%B6cker_Ehrenstrahl)_-_Nationalmuseum_-_15985.ti"
+            ],
+            "image_url_approved": true,
+            "source_url_approved": true,
+            "description_approved": true,
+            "file_page_prefix": true,
+            "thumbnail_source": true
+          },
+          {
+            "title": "File:Allegori Justitia (David Klöcker Ehrenstrahl) - Nationalmuseum - 15986.tif",
+            "license": "Public domain",
+            "copyrighted": "False",
+            "preview": true,
+            "official_id": "15986",
+            "image_hosts": [
+              "thumb.wikimedia.org",
+              "upload.wikimedia.org",
+              "commons.wikimedia.org"
+            ],
+            "image_paths": [
+              "/wikipedia/commons/thumb/7/78/Allegori_Justitia_%28David_Kl%C3%B6cker_Ehrenstrahl%29_-_Nat",
+              "/wikipedia/commons/7/78/Allegori_Justitia_%28David_Kl%C3%B6cker_Ehrenstrahl%29_-_Nationalm",
+              "/wiki/File:Allegori_Justitia_(David_Kl%C3%B6cker_Ehrenstrahl)_-_Nationalmuseum_-_15986.tif"
+            ],
+            "image_url_approved": true,
+            "source_url_approved": true,
+            "description_approved": true,
+            "file_page_prefix": true,
+            "thumbnail_source": true
+          }
+        ],
+        "api_response_keys": [
+          "batchcomplete",
+          "continue",
+          "query"
+        ],
+        "api_continuation_keys": [
+          "continue",
+          "gcmcontinue"
+        ],
+        "exact_source_rights_matched": 1,
+        "status": "SOURCE_RESPONSE"
+      },
+      {
+        "page": 6,
+        "response_files": 100,
+        "exact_source_file_titles": 92,
+        "exact_source_museum_ID_matches": 16,
+        "source_file_license_names": {
+          "Public domain": 47,
+          "": 45
+        },
+        "sample_exact_museum_matches": [
+          {
+            "title": "File:Amalia, 1581-1645, prinsessa av Nassau Oranien, pfalzgrevinna av Landsberg - Nationalmuseum - 15762.tif",
+            "license": "Public domain",
+            "copyrighted": "False",
+            "preview": true,
+            "official_id": "15762",
+            "image_hosts": [
+              "thumb.wikimedia.org",
+              "upload.wikimedia.org",
+              "commons.wikimedia.org"
+            ],
+            "image_paths": [
+              "/wikipedia/commons/thumb/3/3f/Amalia%2C_1581-1645%2C_prinsessa_av_Nassau_Oranien%2C_pfalzg",
+              "/wikipedia/commons/3/3f/Amalia%2C_1581-1645%2C_prinsessa_av_Nassau_Oranien%2C_pfalzgrevinn",
+              "/wiki/File:Amalia,_1581-1645,_prinsessa_av_Nassau_Oranien,_pfalzgrevinna_av_Landsberg_-_Na"
+            ],
+            "image_url_approved": true,
+            "source_url_approved": true,
+            "description_approved": true,
+            "file_page_prefix": true,
+            "thumbnail_source": true
+          },
+          {
+            "title": "File:Amors tillbedjan (Alexander Roslin) - Nationalmuseum - 29331.tif",
+            "license": "Public domain",
+            "copyrighted": "False",
+            "preview": true,
+            "official_id": "29331",
+            "image_hosts": [
+              "thumb.wikimedia.org",
+              "upload.wikimedia.org",
+              "commons.wikimedia.org"
+            ],
+            "image_paths": [
+              "/wikipedia/commons/thumb/4/4e/Amors_tillbedjan_%28Alexander_Roslin%29_-_Nationalmuseum_-_2",
+              "/wikipedia/commons/4/4e/Amors_tillbedjan_%28Alexander_Roslin%29_-_Nationalmuseum_-_29331.t",
+              "/wiki/File:Amors_tillbedjan_(Alexander_Roslin)_-_Nationalmuseum_-_29331.tif"
+            ],
+            "image_url_approved": true,
+            "source_url_approved": true,
+            "description_approved": true,
+            "file_page_prefix": true,
+            "thumbnail_source": true
+          },
+          {
+            "title": "File:An Italian Woman Spinning Flax (Uno Troili) - Nationalmuseum - 18100.tif",
+            "license": "Public domain",
+            "copyrighted": "False",
+            "preview": true,
+            "official_id": "18100",
+            "image_hosts": [
+              "thumb.wikimedia.org",
+              "upload.wikimedia.org",
+              "commons.wikimedia.org"
+            ],
+            "image_paths": [
+              "/wikipedia/commons/thumb/3/36/An_Italian_Woman_Spinning_Flax_%28Uno_Troili%29_-_Nationalmu",
+              "/wikipedia/commons/3/36/An_Italian_Woman_Spinning_Flax_%28Uno_Troili%29_-_Nationalmuseum_-",
+              "/wiki/File:An_Italian_Woman_Spinning_Flax_(Uno_Troili)_-_Nationalmuseum_-_18100.tif"
+            ],
+            "image_url_approved": true,
+            "source_url_approved": true,
+            "description_approved": true,
+            "file_page_prefix": true,
+            "thumbnail_source": true
+          },
+          {
+            "title": "File:Ananasväxt (David von Cöln) - Nationalmuseum - 15143.tif",
+            "license": "Public domain",
+            "copyrighted": "False",
+            "preview": true,
+            "official_id": "15143",
+            "image_hosts": [
+              "thumb.wikimedia.org",
+              "upload.wikimedia.org",
+              "commons.wikimedia.org"
+            ],
+            "image_paths": [
+              "/wikipedia/commons/thumb/e/e7/Ananasv%C3%A4xt_%28David_von_C%C3%B6ln%29_-_Nationalmuseum_-",
+              "/wikipedia/commons/e/e7/Ananasv%C3%A4xt_%28David_von_C%C3%B6ln%29_-_Nationalmuseum_-_15143",
+              "/wiki/File:Ananasv%C3%A4xt_(David_von_C%C3%B6ln)_-_Nationalmuseum_-_15143.tif"
+            ],
+            "image_url_approved": true,
+            "source_url_approved": true,
+            "description_approved": true,
+            "file_page_prefix": true,
+            "thumbnail_source": true
+          },
+          {
+            "title": "File:Anders Fryxell, 1795-1881 (Amalia Lindegren) - Nationalmuseum - 19301.tif",
+            "license": "Public domain",
+            "copyrighted": "False",
+            "preview": true,
+            "official_id": "19301",
+            "image_hosts": [
+              "thumb.wikimedia.org",
+              "upload.wikimedia.org",
+              "commons.wikimedia.org"
+            ],
+            "image_paths": [
+              "/wikipedia/commons/thumb/c/cd/Anders_Fryxell%2C_1795-1881_%28Amalia_Lindegren%29_-_Nationa",
+              "/wikipedia/commons/c/cd/Anders_Fryxell%2C_1795-1881_%28Amalia_Lindegren%29_-_Nationalmuseu",
+              "/wiki/File:Anders_Fryxell,_1795-1881_(Amalia_Lindegren)_-_Nationalmuseum_-_19301.tif"
+            ],
+            "image_url_approved": true,
+            "source_url_approved": true,
+            "description_approved": true,
+            "file_page_prefix": true,
+            "thumbnail_source": true
+          },
+          {
+            "title": "File:Anders Johan von Höpken, 1712-1789 (Carl Fredrich Brander) - Nationalmuseum - 16197.tif",
+            "license": "Public domain",
+            "copyrighted": "False",
+            "preview": true,
+            "official_id": "16197",
+            "image_hosts": [
+              "thumb.wikimedia.org",
+              "upload.wikimedia.org",
+              "commons.wikimedia.org"
+            ],
+            "image_paths": [
+              "/wikipedia/commons/thumb/e/e4/Anders_Johan_von_H%C3%B6pken%2C_1712-1789_%28Carl_Fredrich_B",
+              "/wikipedia/commons/e/e4/Anders_Johan_von_H%C3%B6pken%2C_1712-1789_%28Carl_Fredrich_Brander",
+              "/wiki/File:Anders_Johan_von_H%C3%B6pken,_1712-1789_(Carl_Fredrich_Brander)_-_Nationalmuseu"
+            ],
+            "image_url_approved": true,
+            "source_url_approved": true,
+            "description_approved": true,
+            "file_page_prefix": true,
+            "thumbnail_source": true
+          },
+          {
+            "title": "File:Anders Nordenhielm, 1633-1694 (David Klöcker Ehrenstrahl) - Nationalmuseum - 15658.tif",
+            "license": "Public domain",
+            "copyrighted": "False",
+            "preview": true,
+            "official_id": "15658",
+            "image_hosts": [
+              "thumb.wikimedia.org",
+              "upload.wikimedia.org",
+              "commons.wikimedia.org"
+            ],
+            "image_paths": [
+              "/wikipedia/commons/thumb/6/6e/Anders_Nordenhielm%2C_1633-1694_%28David_Kl%C3%B6cker_Ehrens",
+              "/wikipedia/commons/6/6e/Anders_Nordenhielm%2C_1633-1694_%28David_Kl%C3%B6cker_Ehrenstrahl%",
+              "/wiki/File:Anders_Nordenhielm,_1633-1694_(David_Kl%C3%B6cker_Ehrenstrahl)_-_Nationalmuseum"
+            ],
+            "image_url_approved": true,
+            "source_url_approved": true,
+            "description_approved": true,
+            "file_page_prefix": true,
+            "thumbnail_source": true
+          }
+        ],
+        "api_response_keys": [
+          "continue",
+          "query"
+        ],
+        "api_continuation_keys": [
+          "continue",
+          "gcmcontinue",
+          "iicontinue"
+        ],
+        "exact_source_rights_matched": 0,
+        "status": "SOURCE_RESPONSE"
+      },
+      {
+        "page": 7,
+        "response_files": 100,
+        "exact_source_file_titles": 92,
+        "exact_source_museum_ID_matches": 16,
+        "source_file_license_names": {
+          "": 47,
+          "Public domain": 45
+        },
+        "sample_exact_museum_matches": [
+          {
+            "title": "File:Amalia, 1581-1645, prinsessa av Nassau Oranien, pfalzgrevinna av Landsberg - Nationalmuseum - 15762.tif",
+            "license": "",
+            "copyrighted": "",
+            "preview": false,
+            "official_id": "15762",
+            "image_hosts": [
+              null,
+              null,
+              null
+            ],
+            "image_paths": [
+              "None",
+              "None",
+              "None"
+            ],
+            "image_url_approved": false,
+            "source_url_approved": false,
+            "description_approved": false,
+            "file_page_prefix": false,
+            "thumbnail_source": false
+          },
+          {
+            "title": "File:Amors tillbedjan (Alexander Roslin) - Nationalmuseum - 29331.tif",
+            "license": "",
+            "copyrighted": "",
+            "preview": false,
+            "official_id": "29331",
+            "image_hosts": [
+              null,
+              null,
+              null
+            ],
+            "image_paths": [
+              "None",
+              "None",
+              "None"
+            ],
+            "image_url_approved": false,
+            "source_url_approved": false,
+            "description_approved": false,
+            "file_page_prefix": false,
+            "thumbnail_source": false
+          },
+          {
+            "title": "File:An Italian Woman Spinning Flax (Uno Troili) - Nationalmuseum - 18100.tif",
+            "license": "",
+            "copyrighted": "",
+            "preview": false,
+            "official_id": "18100",
+            "image_hosts": [
+              null,
+              null,
+              null
+            ],
+            "image_paths": [
+              "None",
+              "None",
+              "None"
+            ],
+            "image_url_approved": false,
+            "source_url_approved": false,
+            "description_approved": false,
+            "file_page_prefix": false,
+            "thumbnail_source": false
+          },
+          {
+            "title": "File:Ananasväxt (David von Cöln) - Nationalmuseum - 15143.tif",
+            "license": "",
+            "copyrighted": "",
+            "preview": false,
+            "official_id": "15143",
+            "image_hosts": [
+              null,
+              null,
+              null
+            ],
+            "image_paths": [
+              "None",
+              "None",
+              "None"
+            ],
+            "image_url_approved": false,
+            "source_url_approved": false,
+            "description_approved": false,
+            "file_page_prefix": false,
+            "thumbnail_source": false
+          },
+          {
+            "title": "File:Anders Fryxell, 1795-1881 (Amalia Lindegren) - Nationalmuseum - 19301.tif",
+            "license": "",
+            "copyrighted": "",
+            "preview": false,
+            "official_id": "19301",
+            "image_hosts": [
+              null,
+              null,
+              null
+            ],
+            "image_paths": [
+              "None",
+              "None",
+              "None"
+            ],
+            "image_url_approved": false,
+            "source_url_approved": false,
+            "description_approved": false,
+            "file_page_prefix": false,
+            "thumbnail_source": false
+          },
+          {
+            "title": "File:Anders Johan von Höpken, 1712-1789 (Carl Fredrich Brander) - Nationalmuseum - 16197.tif",
+            "license": "",
+            "copyrighted": "",
+            "preview": false,
+            "official_id": "16197",
+            "image_hosts": [
+              null,
+              null,
+              null
+            ],
+            "image_paths": [
+              "None",
+              "None",
+              "None"
+            ],
+            "image_url_approved": false,
+            "source_url_approved": false,
+            "description_approved": false,
+            "file_page_prefix": false,
+            "thumbnail_source": false
+          },
+          {
+            "title": "File:Anders Nordenhielm, 1633-1694 (David Klöcker Ehrenstrahl) - Nationalmuseum - 15658.tif",
+            "license": "",
+            "copyrighted": "",
+            "preview": false,
+            "official_id": "15658",
+            "image_hosts": [
+              null,
+              null,
+              null
+            ],
+            "image_paths": [
+              "None",
+              "None",
+              "None"
+            ],
+            "image_url_approved": false,
+            "source_url_approved": false,
+            "description_approved": false,
+            "file_page_prefix": false,
+            "thumbnail_source": false
+          }
+        ],
+        "api_response_keys": [
+          "batchcomplete",
+          "continue",
+          "query"
+        ],
+        "api_continuation_keys": [
+          "continue",
+          "gcmcontinue"
+        ],
+        "exact_source_rights_matched": 5,
+        "status": "SOURCE_RESPONSE"
+      },
+      {
+        "page": 8,
+        "response_files": 100,
+        "exact_source_file_titles": 94,
+        "exact_source_museum_ID_matches": 25,
+        "source_file_license_names": {
+          "Public domain": 49,
+          "": 45
+        },
+        "sample_exact_museum_matches": [
+          {
+            "title": "File:Anna Stuart, 1665-1714, drottning av England (William Wissing) - Nationalmuseum - 15864.tif",
+            "license": "Public domain",
+            "copyrighted": "False",
+            "preview": true,
+            "official_id": "15864",
+            "image_hosts": [
+              "thumb.wikimedia.org",
+              "upload.wikimedia.org",
+              "commons.wikimedia.org"
+            ],
+            "image_paths": [
+              "/wikipedia/commons/thumb/e/e0/Anna_Stuart%2C_1665-1714%2C_drottning_av_England_%28William_",
+              "/wikipedia/commons/e/e0/Anna_Stuart%2C_1665-1714%2C_drottning_av_England_%28William_Wissin",
+              "/wiki/File:Anna_Stuart,_1665-1714,_drottning_av_England_(William_Wissing)_-_Nationalmuseum"
+            ],
+            "image_url_approved": true,
+            "source_url_approved": true,
+            "description_approved": true,
+            "file_page_prefix": true,
+            "thumbnail_source": true
+          },
+          {
+            "title": "File:Anna van Ens?, g.m. holländske ministerresidenten i Helsingör, Karl von Cracow - Nationalmuseum - 40115.tif",
+            "license": "Public domain",
+            "copyrighted": "False",
+            "preview": true,
+            "official_id": "40115",
+            "image_hosts": [
+              "thumb.wikimedia.org",
+              "upload.wikimedia.org",
+              "commons.wikimedia.org"
+            ],
+            "image_paths": [
+              "/wikipedia/commons/thumb/5/5f/Anna_van_Ens%3F%2C_g.m._holl%C3%A4ndske_ministerresidenten_i",
+              "/wikipedia/commons/5/5f/Anna_van_Ens%3F%2C_g.m._holl%C3%A4ndske_ministerresidenten_i_Helsi",
+              "/wiki/File:Anna_van_Ens%3F,_g.m._holl%C3%A4ndske_ministerresidenten_i_Helsing%C3%B6r,_Karl"
+            ],
+            "image_url_approved": true,
+            "source_url_approved": true,
+            "description_approved": true,
+            "file_page_prefix": true,
+            "thumbnail_source": true
+          },
+          {
+            "title": "File:Anna, 1529-1591, prinsessa av Hessen-Kassel, pfalzgrevinna av Zweibrücken - Nationalmuseum - 15765.tif",
+            "license": "Public domain",
+            "copyrighted": "False",
+            "preview": true,
+            "official_id": "15765",
+            "image_hosts": [
+              "thumb.wikimedia.org",
+              "upload.wikimedia.org",
+              "commons.wikimedia.org"
+            ],
+            "image_paths": [
+              "/wikipedia/commons/thumb/9/9b/Anna%2C_1529-1591%2C_prinsessa_av_Hessen-Kassel%2C_pfalzgrev",
+              "/wikipedia/commons/9/9b/Anna%2C_1529-1591%2C_prinsessa_av_Hessen-Kassel%2C_pfalzgrevinna_a",
+              "/wiki/File:Anna,_1529-1591,_prinsessa_av_Hessen-Kassel,_pfalzgrevinna_av_Zweibr%C3%BCcken_"
+            ],
+            "image_url_approved": true,
+            "source_url_approved": true,
+            "description_approved": true,
+            "file_page_prefix": true,
+            "thumbnail_source": true
+          },
+          {
+            "title": "File:Ansgar Preaching Christianity - Nationalmuseum - 21052.tif",
+            "license": "Public domain",
+            "copyrighted": "False",
+            "preview": true,
+            "official_id": "21052",
+            "image_hosts": [
+              "thumb.wikimedia.org",
+              "upload.wikimedia.org",
+              "commons.wikimedia.org"
+            ],
+            "image_paths": [
+              "/wikipedia/commons/thumb/1/10/Ansgar_Preaching_Christianity_-_Nationalmuseum_-_21052.tif/l",
+              "/wikipedia/commons/1/10/Ansgar_Preaching_Christianity_-_Nationalmuseum_-_21052.tif",
+              "/wiki/File:Ansgar_Preaching_Christianity_-_Nationalmuseum_-_21052.tif"
+            ],
+            "image_url_approved": true,
+            "source_url_approved": true,
+            "description_approved": true,
+            "file_page_prefix": true,
+            "thumbnail_source": true
+          },
+          {
+            "title": "File:Apollo and Clythia (Charles-Joseph Natoire) - Nationalmuseum - 17860.tif",
+            "license": "Public domain",
+            "copyrighted": "False",
+            "preview": true,
+            "official_id": "17860",
+            "image_hosts": [
+              "thumb.wikimedia.org",
+              "upload.wikimedia.org",
+              "commons.wikimedia.org"
+            ],
+            "image_paths": [
+              "/wikipedia/commons/thumb/8/8d/Apollo_and_Clythia_%28Charles-Joseph_Natoire%29_-_Nationalmu",
+              "/wikipedia/commons/8/8d/Apollo_and_Clythia_%28Charles-Joseph_Natoire%29_-_Nationalmuseum_-",
+              "/wiki/File:Apollo_and_Clythia_(Charles-Joseph_Natoire)_-_Nationalmuseum_-_17860.tif"
+            ],
+            "image_url_approved": true,
+            "source_url_approved": true,
+            "description_approved": true,
+            "file_page_prefix": true,
+            "thumbnail_source": true
+          },
+          {
+            "title": "File:Apostle Paul (Jan Lievens) - Nationalmuseum - 132629.tif",
+            "license": "Public domain",
+            "copyrighted": "False",
+            "preview": true,
+            "official_id": "132629",
+            "image_hosts": [
+              "thumb.wikimedia.org",
+              "upload.wikimedia.org",
+              "commons.wikimedia.org"
+            ],
+            "image_paths": [
+              "/wikipedia/commons/thumb/a/a7/Apostle_Paul_%28Jan_Lievens%29_-_Nationalmuseum_-_132629.tif",
+              "/wikipedia/commons/a/a7/Apostle_Paul_%28Jan_Lievens%29_-_Nationalmuseum_-_132629.tif",
+              "/wiki/File:Apostle_Paul_(Jan_Lievens)_-_Nationalmuseum_-_132629.tif"
+            ],
+            "image_url_approved": true,
+            "source_url_approved": true,
+            "description_approved": true,
+            "file_page_prefix": true,
+            "thumbnail_source": true
+          },
+          {
+            "title": "File:Apple Tree in Blossom (Carl Fredrik Hill) - Nationalmuseum - 18868.tif",
+            "license": "Public domain",
+            "copyrighted": "False",
+            "preview": true,
+            "official_id": "18868",
+            "image_hosts": [
+              "thumb.wikimedia.org",
+              "upload.wikimedia.org",
+              "commons.wikimedia.org"
+            ],
+            "image_paths": [
+              "/wikipedia/commons/thumb/a/a1/Apple_Tree_in_Blossom_%28Carl_Fredrik_Hill%29_-_Nationalmuse",
+              "/wikipedia/commons/a/a1/Apple_Tree_in_Blossom_%28Carl_Fredrik_Hill%29_-_Nationalmuseum_-_1",
+              "/wiki/File:Apple_Tree_in_Blossom_(Carl_Fredrik_Hill)_-_Nationalmuseum_-_18868.tif"
+            ],
+            "image_url_approved": true,
+            "source_url_approved": true,
+            "description_approved": true,
+            "file_page_prefix": true,
+            "thumbnail_source": true
+          }
+        ],
+        "api_response_keys": [
+          "continue",
+          "query"
+        ],
+        "api_continuation_keys": [
+          "continue",
+          "gcmcontinue",
+          "iicontinue"
+        ],
+        "exact_source_rights_matched": 14,
+        "status": "SOURCE_RESPONSE"
+      },
+      {
+        "page": 9,
+        "response_files": 100,
+        "exact_source_file_titles": 94,
+        "exact_source_museum_ID_matches": 25,
+        "source_file_license_names": {
+          "": 49,
+          "Public domain": 45
+        },
+        "sample_exact_museum_matches": [
+          {
+            "title": "File:Anna Stuart, 1665-1714, drottning av England (William Wissing) - Nationalmuseum - 15864.tif",
+            "license": "",
+            "copyrighted": "",
+            "preview": false,
+            "official_id": "15864",
+            "image_hosts": [
+              null,
+              null,
+              null
+            ],
+            "image_paths": [
+              "None",
+              "None",
+              "None"
+            ],
+            "image_url_approved": false,
+            "source_url_approved": false,
+            "description_approved": false,
+            "file_page_prefix": false,
+            "thumbnail_source": false
+          },
+          {
+            "title": "File:Anna van Ens?, g.m. holländske ministerresidenten i Helsingör, Karl von Cracow - Nationalmuseum - 40115.tif",
+            "license": "",
+            "copyrighted": "",
+            "preview": false,
+            "official_id": "40115",
+            "image_hosts": [
+              null,
+              null,
+              null
+            ],
+            "image_paths": [
+              "None",
+              "None",
+              "None"
+            ],
+            "image_url_approved": false,
+            "source_url_approved": false,
+            "description_approved": false,
+            "file_page_prefix": false,
+            "thumbnail_source": false
+          },
+          {
+            "title": "File:Anna, 1529-1591, prinsessa av Hessen-Kassel, pfalzgrevinna av Zweibrücken - Nationalmuseum - 15765.tif",
+            "license": "",
+            "copyrighted": "",
+            "preview": false,
+            "official_id": "15765",
+            "image_hosts": [
+              null,
+              null,
+              null
+            ],
+            "image_paths": [
+              "None",
+              "None",
+              "None"
+            ],
+            "image_url_approved": false,
+            "source_url_approved": false,
+            "description_approved": false,
+            "file_page_prefix": false,
+            "thumbnail_source": false
+          },
+          {
+            "title": "File:Ansgar Preaching Christianity - Nationalmuseum - 21052.tif",
+            "license": "",
+            "copyrighted": "",
+            "preview": false,
+            "official_id": "21052",
+            "image_hosts": [
+              null,
+              null,
+              null
+            ],
+            "image_paths": [
+              "None",
+              "None",
+              "None"
+            ],
+            "image_url_approved": false,
+            "source_url_approved": false,
+            "description_approved": false,
+            "file_page_prefix": false,
+            "thumbnail_source": false
+          },
+          {
+            "title": "File:Apollo and Clythia (Charles-Joseph Natoire) - Nationalmuseum - 17860.tif",
+            "license": "",
+            "copyrighted": "",
+            "preview": false,
+            "official_id": "17860",
+            "image_hosts": [
+              null,
+              null,
+              null
+            ],
+            "image_paths": [
+              "None",
+              "None",
+              "None"
+            ],
+            "image_url_approved": false,
+            "source_url_approved": false,
+            "description_approved": false,
+            "file_page_prefix": false,
+            "thumbnail_source": false
+          },
+          {
+            "title": "File:Apostle Paul (Jan Lievens) - Nationalmuseum - 132629.tif",
+            "license": "",
+            "copyrighted": "",
+            "preview": false,
+            "official_id": "132629",
+            "image_hosts": [
+              null,
+              null,
+              null
+            ],
+            "image_paths": [
+              "None",
+              "None",
+              "None"
+            ],
+            "image_url_approved": false,
+            "source_url_approved": false,
+            "description_approved": false,
+            "file_page_prefix": false,
+            "thumbnail_source": false
+          },
+          {
+            "title": "File:Apple Tree in Blossom (Carl Fredrik Hill) - Nationalmuseum - 18868.tif",
+            "license": "",
+            "copyrighted": "",
+            "preview": false,
+            "official_id": "18868",
+            "image_hosts": [
+              null,
+              null,
+              null
+            ],
+            "image_paths": [
+              "None",
+              "None",
+              "None"
+            ],
+            "image_url_approved": false,
+            "source_url_approved": false,
+            "description_approved": false,
+            "file_page_prefix": false,
+            "thumbnail_source": false
+          }
+        ],
+        "api_response_keys": [
+          "batchcomplete",
+          "continue",
+          "query"
+        ],
+        "api_continuation_keys": [
+          "continue",
+          "gcmcontinue"
+        ],
+        "exact_source_rights_matched": 11,
+        "status": "SOURCE_RESPONSE"
+      },
+      {
+        "page": 10,
+        "status": "HOLD_API",
+        "error_type": "HTTPError"
+      }
+    ],
+    "source_lido_commons_matched": 31,
+    "verified_webp_paintings": 30,
+    "source_statuses": {
+      "HOLD_IMAGE_ERROR": 1,
+      "SOURCE_IMAGE_VALIDATED": 30
+    },
+    "records": [
+      {
+        "source_id": "nationalmuseum:132629",
+        "status": "SOURCE_IMAGE_VALIDATED",
+        "commons_pageid": 52113173,
+        "commons_file": "File:Apostle Paul (Jan Lievens) - Nationalmuseum - 132629.tif",
+        "official_lido_member": "16-09-29_23:16:57/Item_7206095.xml",
+        "official_lido_sha256": "0237f34fd8f1b0f752566cf347d8acfd081663a1b6cb330d5a8da47702cf2eb8",
+        "official_lido_creation_latest_year": 1629,
+        "official_museum_accession": "NM 7087",
+        "image_file_license": "Public domain",
+        "image_license_evidence": "https://commons.wikimedia.org/wiki/File:Apostle_Paul_(Jan_Lievens)_-_Nationalmuseum_-_132629.tif",
+        "museum_original_image_policy": "https://www.nationalmuseum.se/en/explore-art-and-design/images",
+        "image_bytes_sha256": "250afa38a3230bf33a6b27fe3754265ae17ffb31d5b55fec694b3dc9ab5d5107",
+        "webp_sha256": "12657c070b3ed5402289ade2d5243dadc5b1689e9e7f9b249cd1ba31079e91e1",
+        "webp_bytes": 9314,
+        "original_width": 500,
+        "original_height": 551
+      },
+      {
+        "source_id": "nationalmuseum:14697",
+        "status": "SOURCE_IMAGE_VALIDATED",
+        "commons_pageid": 64096890,
+        "commons_file": "File:Anna Jablonowska, gift Leszczynski (Johan Starbus) - Nationalmuseum - 14697.tif",
+        "official_lido_member": "16-09-29_23:16:57/Item_7201072.xml",
+        "official_lido_sha256": "88779529322cb8ffbb38c18699021a1ebd8b663e54442d4a6d4ba597d634581e",
+        "official_lido_creation_latest_year": 1712,
+        "official_museum_accession": "NMGrh 28",
+        "image_file_license": "Public domain",
+        "image_license_evidence": "https://commons.wikimedia.org/wiki/File:Anna_Jablonowska,_gift_Leszczynski_(Johan_Starbus)_-_Nationalmuseum_-_14697.tif",
+        "museum_original_image_policy": "https://www.nationalmuseum.se/en/explore-art-and-design/images",
+        "image_bytes_sha256": "ba2464cec7a667b13d18956f0a850d33c19894ba42104c5247e9a201fecbd7fc",
+        "webp_sha256": "cabe570e0f7c222d99126ea26884ebefdc7a452b2d29881441f25e520ce4c06b",
+        "webp_bytes": 7706,
+        "original_width": 500,
+        "original_height": 623
+      },
+      {
+        "source_id": "nationalmuseum:14698",
+        "status": "SOURCE_IMAGE_VALIDATED",
+        "commons_pageid": 64081722,
+        "commons_file": "File:Anna Leszczynska, 1699-1717, prinsessa av Polen (Johan Starbus) - Nationalmuseum - 14698.tif",
+        "official_lido_member": "16-09-29_23:16:57/Item_7201073.xml",
+        "official_lido_sha256": "0a022febc94224c59090fdd1d68e20ad56738f54e567663053b77a05042de7bf",
+        "official_lido_creation_latest_year": 1712,
+        "official_museum_accession": "NMGrh 29",
+        "image_file_license": "Public domain",
+        "image_license_evidence": "https://commons.wikimedia.org/wiki/File:Anna_Leszczynska,_1699-1717,_prinsessa_av_Polen_(Johan_Starbus)_-_Nationalmuseum_-_14698.tif",
+        "museum_original_image_policy": "https://www.nationalmuseum.se/en/explore-art-and-design/images",
+        "image_bytes_sha256": "9ddba136d01fb2dbff2b81c9e8b2d60c4af69009c703b3eab08ad33c23f81ec7",
+        "webp_sha256": "d8170d4a940e3ec4394adc67083f4817bbb6c88146efaf9fa20541ebd0671a78",
+        "webp_bytes": 10192,
+        "original_width": 500,
+        "original_height": 651
+      },
+      {
+        "source_id": "nationalmuseum:14708",
+        "status": "SOURCE_IMAGE_VALIDATED",
+        "commons_pageid": 64086015,
+        "commons_file": "File:August, 1577-1656, hertig av Sachsen-Lauenburg - Nationalmuseum - 14708.tif",
+        "official_lido_member": "16-09-29_23:16:57/Item_7201083.xml",
+        "official_lido_sha256": "376cc5500519e25fb1bfc6f5d761b7ec2e7e4cc704ef306e451586d53cb8183a",
+        "official_lido_creation_latest_year": 1653,
+        "official_museum_accession": "NMGrh 39",
+        "image_file_license": "Public domain",
+        "image_license_evidence": "https://commons.wikimedia.org/wiki/File:August,_1577-1656,_hertig_av_Sachsen-Lauenburg_-_Nationalmuseum_-_14708.tif",
+        "museum_original_image_policy": "https://www.nationalmuseum.se/en/explore-art-and-design/images",
+        "image_bytes_sha256": "aecc9245b14102f696cd55a1f341cbf6dcb9ae0d8786358be253741d776eb673",
+        "webp_sha256": "87c05767d73fbb1b47350174ad07807d83182c3d1e5603c43e6d04ad28e73ef2",
+        "webp_bytes": 9280,
+        "original_width": 500,
+        "original_height": 676
+      },
+      {
+        "source_id": "nationalmuseum:15009",
+        "status": "SOURCE_IMAGE_VALIDATED",
+        "commons_pageid": 64095755,
+        "commons_file": "File:Arvid Knutsson Posse, 1689-1754 (Georg Engelhard Schröder) - Nationalmuseum - 15009.tif",
+        "official_lido_member": "16-09-29_23:16:57/Item_7201381.xml",
+        "official_lido_sha256": "d0dfb92818864f3d89fceede9f0ca44253fbb21581bafa42cd280a526f04abca",
+        "official_lido_creation_latest_year": 1728,
+        "official_museum_accession": "NMGrh 340",
+        "image_file_license": "Public domain",
+        "image_license_evidence": "https://commons.wikimedia.org/wiki/File:Arvid_Knutsson_Posse,_1689-1754_(Georg_Engelhard_Schr%C3%B6der)_-_Nationalmuseum_-_15009.tif",
+        "museum_original_image_policy": "https://www.nationalmuseum.se/en/explore-art-and-design/images",
+        "image_bytes_sha256": "675b5816c56031eb849cd4e848c53b031f045ef9a92fa8f554267275fe768174",
+        "webp_sha256": "45b906c19d0965f325d71d333851831a4c9eb46008a39dac9bdf2dcb28253490",
+        "webp_bytes": 15936,
+        "original_width": 500,
+        "original_height": 640
+      },
+      {
+        "source_id": "nationalmuseum:15152",
+        "status": "SOURCE_IMAGE_VALIDATED",
+        "commons_pageid": 64090712,
+        "commons_file": "File:Anna Jablonowska, gift med greve Rafael Leszczynsky (Johan Starbus) - Nationalmuseum - 15152.tif",
+        "official_lido_member": "16-09-29_23:16:57/Item_7201518.xml",
+        "official_lido_sha256": "987a4d8302f94474788e594715a5d1a79c752a2d350e34be88d967b414d03464",
+        "official_lido_creation_latest_year": 1712,
+        "official_museum_accession": "NMGrh 482",
+        "image_file_license": "Public domain",
+        "image_license_evidence": "https://commons.wikimedia.org/wiki/File:Anna_Jablonowska,_gift_med_greve_Rafael_Leszczynsky_(Johan_Starbus)_-_Nationalmuseum_-_15152.tif",
+        "museum_original_image_policy": "https://www.nationalmuseum.se/en/explore-art-and-design/images",
+        "image_bytes_sha256": "f570c9feb6262b3db847a294df352c2427742f5d27669e421b1a797545ed936f",
+        "webp_sha256": "19c23a2b312c436781636ebc67b5dbd1b93b83c1d45810f280480dcd08d03e85",
+        "webp_bytes": 10618,
+        "original_width": 500,
+        "original_height": 604
+      },
+      {
+        "source_id": "nationalmuseum:15519",
+        "status": "SOURCE_IMAGE_VALIDATED",
+        "commons_pageid": 64093990,
+        "commons_file": "File:Augusta Dorotea, 1749-1810, prinsessa av Braunschweig-Wolfenbüttel (Anna Rosina Lisiewska) - Nationalmuseum - 15519.tif",
+        "official_lido_member": "16-09-29_23:16:57/Item_7201821.xml",
+        "official_lido_sha256": "3c7d69e951cc5f830b4fd5915743a16e41defef9b6b6c241097025f33e696508",
+        "official_lido_creation_latest_year": 1770,
+        "official_museum_accession": "NMGrh 849",
+        "image_file_license": "Public domain",
+        "image_license_evidence": "https://commons.wikimedia.org/wiki/File:Augusta_Dorotea,_1749-1810,_prinsessa_av_Braunschweig-Wolfenb%C3%BCttel_(Anna_Rosina_Lisiewska)_-_Nationalmuseum_-_15519.tif",
+        "museum_original_image_policy": "https://www.nationalmuseum.se/en/explore-art-and-design/images",
+        "image_bytes_sha256": "8650dfc5a3ab85af5c42befc54c19802e816e32fc02de0821a65951a09fa83e7",
+        "webp_sha256": "edf5dab9a91a26dfb1e2de6bf3ffb6c715895c5820cc8cc8f48ba4260b192e0b",
+        "webp_bytes": 13474,
+        "original_width": 500,
+        "original_height": 629
+      },
+      {
+        "source_id": "nationalmuseum:15765",
+        "status": "SOURCE_IMAGE_VALIDATED",
+        "commons_pageid": 64093237,
+        "commons_file": "File:Anna, 1529-1591, prinsessa av Hessen-Kassel, pfalzgrevinna av Zweibrücken - Nationalmuseum - 15765.tif",
+        "official_lido_member": "16-09-29_23:16:57/Item_7202060.xml",
+        "official_lido_sha256": "35222045e8bf26e04942febfb90fe38df6d52409fe9e0ebd84d5016924a6e8d2",
+        "official_lido_creation_latest_year": 1569,
+        "official_museum_accession": "NMGrh 1095",
+        "image_file_license": "Public domain",
+        "image_license_evidence": "https://commons.wikimedia.org/wiki/File:Anna,_1529-1591,_prinsessa_av_Hessen-Kassel,_pfalzgrevinna_av_Zweibr%C3%BCcken_-_Nationalmuseum_-_15765.tif",
+        "museum_original_image_policy": "https://www.nationalmuseum.se/en/explore-art-and-design/images",
+        "image_bytes_sha256": "31b5982a12ba7efadd6452f54d4e989a62ca96ca2fc6c5762e2279f8d5c6e0c4",
+        "webp_sha256": "ab479615756590290e7ad67ddc7b8072d4a3a9519342c47f5cdaae319bc3e9a9",
+        "webp_bytes": 9958,
+        "original_width": 500,
+        "original_height": 873
+      },
+      {
+        "source_id": "nationalmuseum:15864",
+        "status": "SOURCE_IMAGE_VALIDATED",
+        "commons_pageid": 64077858,
+        "commons_file": "File:Anna Stuart, 1665-1714, drottning av England (William Wissing) - Nationalmuseum - 15864.tif",
+        "official_lido_member": "16-09-29_23:16:57/Item_7202156.xml",
+        "official_lido_sha256": "13ccc02d3d79caa0c360d4bdc4808fd0689e3d3284c66af93a6d921af70c6e29",
+        "official_lido_creation_latest_year": 1684,
+        "official_museum_accession": "NMGrh 1194",
+        "image_file_license": "Public domain",
+        "image_license_evidence": "https://commons.wikimedia.org/wiki/File:Anna_Stuart,_1665-1714,_drottning_av_England_(William_Wissing)_-_Nationalmuseum_-_15864.tif",
+        "museum_original_image_policy": "https://www.nationalmuseum.se/en/explore-art-and-design/images",
+        "image_bytes_sha256": "9d8a8b7b26ce20c55ed931098b70fb757dd5c8860a5ae2ea7eca52694b399041",
+        "webp_sha256": "8e273780cd35122b990b37002041985f1871343375fb9c222096c47abde18595",
+        "webp_bytes": 13686,
+        "original_width": 500,
+        "original_height": 629
+      },
+      {
+        "source_id": "nationalmuseum:15900",
+        "status": "SOURCE_IMAGE_VALIDATED",
+        "commons_pageid": 64078417,
+        "commons_file": "File:Arkadiskt landskap (Drottning Ulrika Eleonora d.ä.) - Nationalmuseum - 15900.tif",
+        "official_lido_member": "16-09-29_23:16:57/Item_7202191.xml",
+        "official_lido_sha256": "3a61933d8dc2ec862b327dcfbdb44610088d42bf30303e26140816c4f074b260",
+        "official_lido_creation_latest_year": 1682,
+        "official_museum_accession": "NMGrh 1230",
+        "image_file_license": "Public domain",
+        "image_license_evidence": "https://commons.wikimedia.org/wiki/File:Arkadiskt_landskap_(Drottning_Ulrika_Eleonora_d.%C3%A4.)_-_Nationalmuseum_-_15900.tif",
+        "museum_original_image_policy": "https://www.nationalmuseum.se/en/explore-art-and-design/images",
+        "image_bytes_sha256": "dda0fec421c914813fa4669075df5c0e4f14551ea2aa3bc5330fafc5f21b6373",
+        "webp_sha256": "7ca0ca2d577ed421bed619e63a268e85385ef736314e182c4b0fb6e27d224e32",
+        "webp_bytes": 16286,
+        "original_width": 500,
+        "original_height": 384
+      },
+      {
+        "source_id": "nationalmuseum:15962",
+        "status": "SOURCE_IMAGE_VALIDATED",
+        "commons_pageid": 52113214,
+        "commons_file": "File:Anna Leszczynska, 1699-1717, prinsessa av Polen (Johan Starbus) - Nationalmuseum - 15962.tif",
+        "official_lido_member": "16-09-29_23:16:57/Item_7202239.xml",
+        "official_lido_sha256": "c3809c94da340821330fef3314272c3bc655a0c4c032137522b4a3e4c313446a",
+        "official_lido_creation_latest_year": 1712,
+        "official_museum_accession": "NMGrh 1292",
+        "image_file_license": "Public domain",
+        "image_license_evidence": "https://commons.wikimedia.org/wiki/File:Anna_Leszczynska,_1699-1717,_prinsessa_av_Polen_(Johan_Starbus)_-_Nationalmuseum_-_15962.tif",
+        "museum_original_image_policy": "https://www.nationalmuseum.se/en/explore-art-and-design/images",
+        "image_bytes_sha256": "d6f572e1716dcebf69801d342e55259080ab095ce7afe24fbe6749b486d9aabe",
+        "webp_sha256": "0cb31a7f35ca23296b5df4cde237c12cb54562cae20a1ba9757fa9ded26ef356",
+        "webp_bytes": 13606,
+        "original_width": 500,
+        "original_height": 597
+      },
+      {
+        "source_id": "nationalmuseum:174863",
+        "status": "HOLD_IMAGE_ERROR",
+        "error_type": "ValueError"
+      },
+      {
+        "source_id": "nationalmuseum:177758",
+        "status": "SOURCE_IMAGE_VALIDATED",
+        "commons_pageid": 64093579,
+        "commons_file": "File:Aron Johansson (1860-1936), arkitekt, akvarellist, ledamot av Konstakademien, g.m. 1 - Nationalmuseum - 177758.tif",
+        "official_lido_member": "16-09-29_23:16:57/Item_7206359.xml",
+        "official_lido_sha256": "df06e0ce730b4362f07005b3af8d172d95733b04e6b662bee18f5dfe241a2760",
+        "official_lido_creation_latest_year": 1886,
+        "official_museum_accession": "NMGrh 5067",
+        "image_file_license": "Public domain",
+        "image_license_evidence": "https://commons.wikimedia.org/wiki/File:Aron_Johansson_(1860-1936),_arkitekt,_akvarellist,_ledamot_av_Konstakademien,_g.m._1_-_Nationalmuseum_-_177758.tif",
+        "museum_original_image_policy": "https://www.nationalmuseum.se/en/explore-art-and-design/images",
+        "image_bytes_sha256": "4192a37c4bd822fb26923bdc4cf8fd382cccad4d6c95a1e050bb1ad815c0a4a7",
+        "webp_sha256": "2c80a2a80a6815fb7564c68d17ea4f2810d83d1b62775c182b80e496ac095a7d",
+        "webp_bytes": 16494,
+        "original_width": 500,
+        "original_height": 679
+      },
+      {
+        "source_id": "nationalmuseum:17860",
+        "status": "SOURCE_IMAGE_VALIDATED",
+        "commons_pageid": 52132682,
+        "commons_file": "File:Apollo and Clythia (Charles-Joseph Natoire) - Nationalmuseum - 17860.tif",
+        "official_lido_member": "16-09-29_23:16:57/Item_7203070.xml",
+        "official_lido_sha256": "a9df4d8eedc56b499f15a54aa704d748f184140a3fbae80f4668b8c20103b18d",
+        "official_lido_creation_latest_year": 1745,
+        "official_museum_accession": "NM 857",
+        "image_file_license": "Public domain",
+        "image_license_evidence": "https://commons.wikimedia.org/wiki/File:Apollo_and_Clythia_(Charles-Joseph_Natoire)_-_Nationalmuseum_-_17860.tif",
+        "museum_original_image_policy": "https://www.nationalmuseum.se/en/explore-art-and-design/images",
+        "image_bytes_sha256": "f6fc4cdd89cd6e18a98fb138a1f849ab9e87d8b8036a07a1cf69bf48371dda32",
+        "webp_sha256": "0636bac11ceecf0edf376a0ec199b10e877782a257bfb7e5a2ad73071d4ca474",
+        "webp_bytes": 30964,
+        "original_width": 500,
+        "original_height": 477
+      },
+      {
+        "source_id": "nationalmuseum:18037",
+        "status": "SOURCE_IMAGE_VALIDATED",
+        "commons_pageid": 52113666,
+        "commons_file": "File:Ariadne Lying on the Shore of Naxos (Adolf Ulrik Wertmüller) - Nationalmuseum - 18037.tif",
+        "official_lido_member": "16-09-29_23:16:57/Item_7203181.xml",
+        "official_lido_sha256": "9798bb1aa5351105bf8b351060bcad9e1ca08da0334ce726528e35f5be4c31eb",
+        "official_lido_creation_latest_year": 1783,
+        "official_museum_accession": "NM 1034",
+        "image_file_license": "Public domain",
+        "image_license_evidence": "https://commons.wikimedia.org/wiki/File:Ariadne_Lying_on_the_Shore_of_Naxos_(Adolf_Ulrik_Wertm%C3%BCller)_-_Nationalmuseum_-_18037.tif",
+        "museum_original_image_policy": "https://www.nationalmuseum.se/en/explore-art-and-design/images",
+        "image_bytes_sha256": "8ba7324ec5c0f02754721a683501126cfc5340ec4a02a4bea4b8ca74d0a323e4",
+        "webp_sha256": "6ebf27ae922b497e56576b952832d9116e6b671253bca3e7fdfbf94a06346ad0",
+        "webp_bytes": 16076,
+        "original_width": 500,
+        "original_height": 403
+      },
+      {
+        "source_id": "nationalmuseum:18790",
+        "status": "SOURCE_IMAGE_VALIDATED",
+        "commons_pageid": 52113630,
+        "commons_file": "File:Apple Tree in Flower. Motif from Barbizon (Axel Lindman) - Nationalmuseum - 18790.tif",
+        "official_lido_member": "16-09-29_23:16:57/Item_7203615.xml",
+        "official_lido_sha256": "85b2a9d459cd96963d575e5b638f05337768c519e12fa5e6e3bc0b32cc0eb5c3",
+        "official_lido_creation_latest_year": 1877,
+        "official_museum_accession": "NM 1786",
+        "image_file_license": "Public domain",
+        "image_license_evidence": "https://commons.wikimedia.org/wiki/File:Apple_Tree_in_Flower._Motif_from_Barbizon_(Axel_Lindman)_-_Nationalmuseum_-_18790.tif",
+        "museum_original_image_policy": "https://www.nationalmuseum.se/en/explore-art-and-design/images",
+        "image_bytes_sha256": "395436ac49766fc2d4d74a5e8b8d190c7042c460796fa99e11f218a2e7831371",
+        "webp_sha256": "7b9e1102be0bbfbcb18d5df851261117cb7b3815aa8e8c3d514972f5a1e05152",
+        "webp_bytes": 13580,
+        "original_width": 500,
+        "original_height": 298
+      },
+      {
+        "source_id": "nationalmuseum:18868",
+        "status": "SOURCE_IMAGE_VALIDATED",
+        "commons_pageid": 52113604,
+        "commons_file": "File:Apple Tree in Blossom (Carl Fredrik Hill) - Nationalmuseum - 18868.tif",
+        "official_lido_member": "16-09-29_23:16:57/Item_7203646.xml",
+        "official_lido_sha256": "7dedc8050d6a02bd7ff6f0cc62714e472da839a2379d6ab74db3114fa3a2c334",
+        "official_lido_creation_latest_year": 1877,
+        "official_museum_accession": "NM 1864",
+        "image_file_license": "Public domain",
+        "image_license_evidence": "https://commons.wikimedia.org/wiki/File:Apple_Tree_in_Blossom_(Carl_Fredrik_Hill)_-_Nationalmuseum_-_18868.tif",
+        "museum_original_image_policy": "https://www.nationalmuseum.se/en/explore-art-and-design/images",
+        "image_bytes_sha256": "bda447b3df5410b5e48a6910a35eca7c18e1020e2c9759d0198712af07514a7d",
+        "webp_sha256": "0543878cdc2bc0684b260e1e68952450603e7290f777f4c8c32042889146c6f7",
+        "webp_bytes": 30480,
+        "original_width": 500,
+        "original_height": 406
+      },
+      {
+        "source_id": "nationalmuseum:19189",
+        "status": "SOURCE_IMAGE_VALIDATED",
+        "commons_pageid": 52114737,
+        "commons_file": "File:At the Seashore (Ernst Josephson) - Nationalmuseum - 19189.tif",
+        "official_lido_member": "16-09-29_23:16:57/Item_7203814.xml",
+        "official_lido_sha256": "0538d5359cd2ff1224408e951e22578add916e81f1759dfcd243336ebf71934b",
+        "official_lido_creation_latest_year": 1894,
+        "official_museum_accession": "NM 2129",
+        "image_file_license": "Public domain",
+        "image_license_evidence": "https://commons.wikimedia.org/wiki/File:At_the_Seashore_(Ernst_Josephson)_-_Nationalmuseum_-_19189.tif",
+        "museum_original_image_policy": "https://www.nationalmuseum.se/en/explore-art-and-design/images",
+        "image_bytes_sha256": "3a5b9a021e1fd7f0c10b4338f58e043c38e8ebca78ab0839c3845fef4ab5124b",
+        "webp_sha256": "eb7d9cb724a5d7420352f2805953469c930daa7a7e0d6aeea147d0964549efdd",
+        "webp_bytes": 30338,
+        "original_width": 500,
+        "original_height": 361
+      },
+      {
+        "source_id": "nationalmuseum:19311",
+        "status": "SOURCE_IMAGE_VALIDATED",
+        "commons_pageid": 52114780,
+        "commons_file": "File:August Strindberg, 1849-1912 (Sofie Holten) - Nationalmuseum - 19311.tif",
+        "official_lido_member": "16-09-29_23:16:57/Item_7203866.xml",
+        "official_lido_sha256": "0a3c1b20ed5a4c9cbf03f203ad2fdafdf277ba789ee6d1f5b5550ff091f0d38f",
+        "official_lido_creation_latest_year": 1885,
+        "official_museum_accession": "NMGrh 2136",
+        "image_file_license": "Public domain",
+        "image_license_evidence": "https://commons.wikimedia.org/wiki/File:August_Strindberg,_1849-1912_(Sofie_Holten)_-_Nationalmuseum_-_19311.tif",
+        "museum_original_image_policy": "https://www.nationalmuseum.se/en/explore-art-and-design/images",
+        "image_bytes_sha256": "a55433cf8fb95a812750c1cddbc9faa54b5dc3869e4e65b0130ee25bc647b030",
+        "webp_sha256": "72f54125ed4778690e646b7ad6f7afdfa08617310c2d17bc1cc44147dddff74d",
+        "webp_bytes": 5582,
+        "original_width": 500,
+        "original_height": 894
+      },
+      {
+        "source_id": "nationalmuseum:20185",
+        "status": "SOURCE_IMAGE_VALIDATED",
+        "commons_pageid": 52114711,
+        "commons_file": "File:At the Piano (Mina Carlson-Bredberg) - Nationalmuseum - 20185.tif",
+        "official_lido_member": "16-09-29_23:16:57/Item_7204121.xml",
+        "official_lido_sha256": "430aecc458f05deffe2fc56a2a09033e36e7b17f8763be0086d13a20af4778c7",
+        "official_lido_creation_latest_year": 1890,
+        "official_museum_accession": "NM 3132",
+        "image_file_license": "Public domain",
+        "image_license_evidence": "https://commons.wikimedia.org/wiki/File:At_the_Piano_(Mina_Carlson-Bredberg)_-_Nationalmuseum_-_20185.tif",
+        "museum_original_image_policy": "https://www.nationalmuseum.se/en/explore-art-and-design/images",
+        "image_bytes_sha256": "c973eb6f6c8c1f343cf124ebae266c9486b060325c967af04932085920608120",
+        "webp_sha256": "b08f891ef0a3ad3cdc4c48c2aab62087cc12ceb50eae6809109b3ab71057b108",
+        "webp_bytes": 21320,
+        "original_width": 500,
+        "original_height": 371
+      },
+      {
+        "source_id": "nationalmuseum:20432",
+        "status": "SOURCE_IMAGE_VALIDATED",
+        "commons_pageid": 52114581,
+        "commons_file": "File:At the City Toll Gate (Victor Forssell) - Nationalmuseum - 20432.tif",
+        "official_lido_member": "16-09-29_23:16:57/Item_7204162.xml",
+        "official_lido_sha256": "d3bd97cfbc296a59f3ca8ddc206140ac5e8c5b560247e4e4ae38587ddb609ca3",
+        "official_lido_creation_latest_year": 1892,
+        "official_museum_accession": "NM 3379",
+        "image_file_license": "Public domain",
+        "image_license_evidence": "https://commons.wikimedia.org/wiki/File:At_the_City_Toll_Gate_(Victor_Forssell)_-_Nationalmuseum_-_20432.tif",
+        "museum_original_image_policy": "https://www.nationalmuseum.se/en/explore-art-and-design/images",
+        "image_bytes_sha256": "4dc1c2e33dff0d20f9139c1726a5bf022e93fc04e17b49da68877d00cc4e7b68",
+        "webp_sha256": "d20f212c6e018b40aa66cd53ef8891afcc06ac6e943c29c3902c56967cf5c09d",
+        "webp_bytes": 30410,
+        "original_width": 500,
+        "original_height": 394
+      },
+      {
+        "source_id": "nationalmuseum:21052",
+        "status": "SOURCE_IMAGE_VALIDATED",
+        "commons_pageid": 52121045,
+        "commons_file": "File:Ansgar Preaching Christianity - Nationalmuseum - 21052.tif",
+        "official_lido_member": "16-09-29_23:16:57/Item_7204266.xml",
+        "official_lido_sha256": "4ad904d95113bd034973bdd7c809f6115136097c38d2d73eff7183844cae5322",
+        "official_lido_creation_latest_year": 1889,
+        "official_museum_accession": "NM 3998",
+        "image_file_license": "Public domain",
+        "image_license_evidence": "https://commons.wikimedia.org/wiki/File:Ansgar_Preaching_Christianity_-_Nationalmuseum_-_21052.tif",
+        "museum_original_image_policy": "https://www.nationalmuseum.se/en/explore-art-and-design/images",
+        "image_bytes_sha256": "63791e50090435e9a1cfbc3bc554af010419144e355ba00109e7a80d466e0aca",
+        "webp_sha256": "af48a2d25778d81cda577f22834a3ce5ca9926cd21472eec2ad20aa90cc35822",
+        "webp_bytes": 11722,
+        "original_width": 500,
+        "original_height": 234
+      },
+      {
+        "source_id": "nationalmuseum:21399",
+        "status": "SOURCE_IMAGE_VALIDATED",
+        "commons_pageid": 52114533,
+        "commons_file": "File:At Breakfast (Laurits Andersen Ring) - Nationalmuseum - 21399.tif",
+        "official_lido_member": "16-09-29_23:16:57/Item_7204332.xml",
+        "official_lido_sha256": "cd9a3d9e617e7b26aa549cec9fed1bc3307b2db92996c150acd8418d0fd29a72",
+        "official_lido_creation_latest_year": 1898,
+        "official_museum_accession": "NM 4347",
+        "image_file_license": "Public domain",
+        "image_license_evidence": "https://commons.wikimedia.org/wiki/File:At_Breakfast_(Laurits_Andersen_Ring)_-_Nationalmuseum_-_21399.tif",
+        "museum_original_image_policy": "https://www.nationalmuseum.se/en/explore-art-and-design/images",
+        "image_bytes_sha256": "0aff6aefb6cf388c2a836825541216faa3750b2e90368b4ea8a6c992713c3d1e",
+        "webp_sha256": "8c9044023764c3cd560576257426e50dcf78808da77afd2a1e66603da61c2447",
+        "webp_bytes": 26192,
+        "original_width": 500,
+        "original_height": 620
+      },
+      {
+        "source_id": "nationalmuseum:22229",
+        "status": "SOURCE_IMAGE_VALIDATED",
+        "commons_pageid": 52121557,
+        "commons_file": "File:Artemisia Building the Mausolaeum (Simon Vouet) - Nationalmuseum - 22229.tif",
+        "official_lido_member": "16-09-29_23:16:57/Item_7204471.xml",
+        "official_lido_sha256": "970e402aff3d3979e36d2aeabd746131161dd2f753553e51af102d70ceb620e6",
+        "official_lido_creation_latest_year": 1644,
+        "official_museum_accession": "NM 5179",
+        "image_file_license": "Public domain",
+        "image_license_evidence": "https://commons.wikimedia.org/wiki/File:Artemisia_Building_the_Mausolaeum_(Simon_Vouet)_-_Nationalmuseum_-_22229.tif",
+        "museum_original_image_policy": "https://www.nationalmuseum.se/en/explore-art-and-design/images",
+        "image_bytes_sha256": "167b7ebc5b12edc537370136e731d3435ae100879f0932650e861cf5a0c06db3",
+        "webp_sha256": "0da0f55de430bdb628fc2fa0ea6e9dd82e8487c23b2b625fdf20c7b26ba6d7b9",
+        "webp_bytes": 18166,
+        "original_width": 500,
+        "original_height": 580
+      },
+      {
+        "source_id": "nationalmuseum:23711",
+        "status": "SOURCE_IMAGE_VALIDATED",
+        "commons_pageid": 52114511,
+        "commons_file": "File:Atis and Galathea (Pompeo Batoni) - Nationalmuseum - 23711.tif",
+        "official_lido_member": "16-09-29_23:16:57/Item_7204640.xml",
+        "official_lido_sha256": "5d55a32a648c5fa8eaaf5c054eb836a6fbd500d65e4735e7291ac00179771434",
+        "official_lido_creation_latest_year": 1761,
+        "official_museum_accession": "NM 6662",
+        "image_file_license": "Public domain",
+        "image_license_evidence": "https://commons.wikimedia.org/wiki/File:Atis_and_Galathea_(Pompeo_Batoni)_-_Nationalmuseum_-_23711.tif",
+        "museum_original_image_policy": "https://www.nationalmuseum.se/en/explore-art-and-design/images",
+        "image_bytes_sha256": "bcc3432a8492f41eb1d5d60efa866b5fdd336f0e7aba245af11631f09f7566da",
+        "webp_sha256": "0ec6a6dee7ae9be52f3c63310f0a9fe3b9daa508276ab684b4f4ce6572412527",
+        "webp_bytes": 11546,
+        "original_width": 500,
+        "original_height": 661
+      },
+      {
+        "source_id": "nationalmuseum:24264",
+        "status": "SOURCE_IMAGE_VALIDATED",
+        "commons_pageid": 52114606,
+        "commons_file": "File:At the Dunes (Hans von Bartels) - Nationalmuseum - 24264.tif",
+        "official_lido_member": "16-09-29_23:16:57/Item_7204851.xml",
+        "official_lido_sha256": "7bb5398c2934c45861c60fcb025d8fcfff0b445e5b0105716d530cd7beff32e8",
+        "official_lido_creation_latest_year": 1900,
+        "official_museum_accession": "NMB 322",
+        "image_file_license": "Public domain",
+        "image_license_evidence": "https://commons.wikimedia.org/wiki/File:At_the_Dunes_(Hans_von_Bartels)_-_Nationalmuseum_-_24264.tif",
+        "museum_original_image_policy": "https://www.nationalmuseum.se/en/explore-art-and-design/images",
+        "image_bytes_sha256": "8f8c01ddca6aa03bfb5299862e0d0e109c30e3b38c6b0a035828a7cf9eb7fd52",
+        "webp_sha256": "1f665c8c726bc101b6e246eac4f3baef04154b7e74d8f3c860855458d0f4517d",
+        "webp_bytes": 17446,
+        "original_width": 500,
+        "original_height": 341
+      },
+      {
+        "source_id": "nationalmuseum:38208",
+        "status": "SOURCE_IMAGE_VALIDATED",
+        "commons_pageid": 64082042,
+        "commons_file": "File:August Vilhelm, prins av Preussen (Antoine Pesne) - Nationalmuseum - 38208.tif",
+        "official_lido_member": "16-09-29_23:16:57/Item_7205073.xml",
+        "official_lido_sha256": "f2ed90284b915d63472489f3620fd5ebaab2c4d4a434797a32c95df1a65ab2f7",
+        "official_lido_creation_latest_year": 1750,
+        "official_museum_accession": "NMGrh 4",
+        "image_file_license": "Public domain",
+        "image_license_evidence": "https://commons.wikimedia.org/wiki/File:August_Vilhelm,_prins_av_Preussen_(Antoine_Pesne)_-_Nationalmuseum_-_38208.tif",
+        "museum_original_image_policy": "https://www.nationalmuseum.se/en/explore-art-and-design/images",
+        "image_bytes_sha256": "0f3081feecc0196be6c981fe20f8cd5b5f8ba84eda6b7baabaaa461dc6d32bff",
+        "webp_sha256": "35bb577ed78bb0d0668da93d6dd397212b47db22d1ddbc1ce6e8263119711208",
+        "webp_bytes": 16206,
+        "original_width": 500,
+        "original_height": 627
+      },
+      {
+        "source_id": "nationalmuseum:39711",
+        "status": "SOURCE_IMAGE_VALIDATED",
+        "commons_pageid": 64087636,
+        "commons_file": "File:Arvid Bernhard Horn af Ekebyholm (1664-1742), greve, generallöjtnant, riksråd, president - Nationalmuseum - 39711.tif",
+        "official_lido_member": "16-09-29_23:16:57/Item_7205475.xml",
+        "official_lido_sha256": "67d4570ade62e5e557cefeb464ec0ffb9712d901418d0ad31db662980b992678",
+        "official_lido_creation_latest_year": 1728,
+        "official_museum_accession": "NMGrh 2575",
+        "image_file_license": "Public domain",
+        "image_license_evidence": "https://commons.wikimedia.org/wiki/File:Arvid_Bernhard_Horn_af_Ekebyholm_(1664-1742),_greve,_generall%C3%B6jtnant,_riksr%C3%A5d,_president_-_Nationalmuseum_-_39711.tif",
+        "museum_original_image_policy": "https://www.nationalmuseum.se/en/explore-art-and-design/images",
+        "image_bytes_sha256": "971a031ce24b0ef077364db66deebc7f232c8641d7cca923be5db8f5ccec0e7e",
+        "webp_sha256": "1399a37294489206e277cb6899edf7a20942fe7430100b4a63bf853b9601b44c",
+        "webp_bytes": 14522,
+        "original_width": 500,
+        "original_height": 635
+      },
+      {
+        "source_id": "nationalmuseum:39880",
+        "status": "SOURCE_IMAGE_VALIDATED",
+        "commons_pageid": 64077667,
+        "commons_file": "File:Anna Maria Soop af Limingo, 1660-1735 (David Klöcker Ehrenstrahl) - Nationalmuseum - 39880.tif",
+        "official_lido_member": "16-09-29_23:16:57/Item_7205561.xml",
+        "official_lido_sha256": "556736a1b65ce6b331e1e48c4027f1778ff612f6a01f616c5f459b366e2b5de5",
+        "official_lido_creation_latest_year": 1683,
+        "official_museum_accession": "NMGrh 1770",
+        "image_file_license": "Public domain",
+        "image_license_evidence": "https://commons.wikimedia.org/wiki/File:Anna_Maria_Soop_af_Limingo,_1660-1735_(David_Kl%C3%B6cker_Ehrenstrahl)_-_Nationalmuseum_-_39880.tif",
+        "museum_original_image_policy": "https://www.nationalmuseum.se/en/explore-art-and-design/images",
+        "image_bytes_sha256": "0e334197a4603ac28bcf797db45281583486f80fb9063a579d74a8b6a4bb17b0",
+        "webp_sha256": "31365455dcb5266006acbf007b7944c87552dfac743901a7bf7b6b6685279a31",
+        "webp_bytes": 10490,
+        "original_width": 500,
+        "original_height": 643
+      },
+      {
+        "source_id": "nationalmuseum:40115",
+        "status": "SOURCE_IMAGE_VALIDATED",
+        "commons_pageid": 64086765,
+        "commons_file": "File:Anna van Ens?, g.m. holländske ministerresidenten i Helsingör, Karl von Cracow - Nationalmuseum - 40115.tif",
+        "official_lido_member": "16-09-29_23:16:57/Item_7205684.xml",
+        "official_lido_sha256": "fe8750c6c573b275276e0efe890f890cc22b3fdd1cb9a8a49570b6ecbf638722",
+        "official_lido_creation_latest_year": 1632,
+        "official_museum_accession": "NMGrh 1879",
+        "image_file_license": "Public domain",
+        "image_license_evidence": "https://commons.wikimedia.org/wiki/File:Anna_van_Ens%3F,_g.m._holl%C3%A4ndske_ministerresidenten_i_Helsing%C3%B6r,_Karl_von_Cracow_-_Nationalmuseum_-_40115.tif",
+        "museum_original_image_policy": "https://www.nationalmuseum.se/en/explore-art-and-design/images",
+        "image_bytes_sha256": "3cfbadce35f3fa000386d2ba53d8f632a9e761f0a82417d114cda6b258118c55",
+        "webp_sha256": "2130e961a9c729fd2ae7a5614577000be56851fd3fba8835e2ba1b50b80bc838",
+        "webp_bytes": 9896,
+        "original_width": 500,
+        "original_height": 628
+      },
+      {
+        "source_id": "nationalmuseum:77722",
+        "status": "SOURCE_IMAGE_VALIDATED",
+        "commons_pageid": 52113835,
+        "commons_file": "File:Aspa Bruk (Elias Martin) - Nationalmuseum - 77722.tif",
+        "official_lido_member": "16-09-29_23:16:57/Item_7205889.xml",
+        "official_lido_sha256": "6fd736de20147de8ae3a2a17973281e1f4132b0a3429485667f009e843633f4e",
+        "official_lido_creation_latest_year": 1799,
+        "official_museum_accession": "NM 7012",
+        "image_file_license": "Public domain",
+        "image_license_evidence": "https://commons.wikimedia.org/wiki/File:Aspa_Bruk_(Elias_Martin)_-_Nationalmuseum_-_77722.tif",
+        "museum_original_image_policy": "https://www.nationalmuseum.se/en/explore-art-and-design/images",
+        "image_bytes_sha256": "4eee36189cde766e678007bd2e01f38b6c361f1e38839310db0fb14bd9ca1471",
+        "webp_sha256": "dc2f4a9772536fb0862329e31ffe432df27e33998fa5f4f9254772b64c237993",
+        "webp_bytes": 10058,
+        "original_width": 500,
+        "original_height": 264
+      }
+    ],
+    "app_publication": "HOLD_APP_QA_AND_EXACT_ASSET_INTEGRATION",
+    "built_utc": "2026-11-30T18:03:46.530985+00:00"
+  },
+  "new_source_artwork_records": 30,
+  "new_museum_count": 0,
+  "verified_source_keys": [
+    "nationalmuseum:14697",
+    "nationalmuseum:14698",
+    "nationalmuseum:14708",
+    "nationalmuseum:15009",
+    "nationalmuseum:15152",
+    "nationalmuseum:15519",
+    "nationalmuseum:15765",
+    "nationalmuseum:15864",
+    "nationalmuseum:15900",
+    "nationalmuseum:15962",
+    "nationalmuseum:17860",
+    "nationalmuseum:18037",
+    "nationalmuseum:18790",
+    "nationalmuseum:18868",
+    "nationalmuseum:19189",
+    "nationalmuseum:19311",
+    "nationalmuseum:20185",
+    "nationalmuseum:20432",
+    "nationalmuseum:21052",
+    "nationalmuseum:21399",
+    "nationalmuseum:22229",
+    "nationalmuseum:23711",
+    "nationalmuseum:24264",
+    "nationalmuseum:38208",
+    "nationalmuseum:39711",
+    "nationalmuseum:39880",
+    "nationalmuseum:40115",
+    "nationalmuseum:77722",
+    "nationalmuseum:132629",
+    "nationalmuseum:177758"
+  ],
+  "image_sha256_by_id": {
+    "10000014697": "cabe570e0f7c222d99126ea26884ebefdc7a452b2d29881441f25e520ce4c06b",
+    "10000014698": "d8170d4a940e3ec4394adc67083f4817bbb6c88146efaf9fa20541ebd0671a78",
+    "10000014708": "87c05767d73fbb1b47350174ad07807d83182c3d1e5603c43e6d04ad28e73ef2",
+    "10000015009": "45b906c19d0965f325d71d333851831a4c9eb46008a39dac9bdf2dcb28253490",
+    "10000015152": "19c23a2b312c436781636ebc67b5dbd1b93b83c1d45810f280480dcd08d03e85",
+    "10000015519": "edf5dab9a91a26dfb1e2de6bf3ffb6c715895c5820cc8cc8f48ba4260b192e0b",
+    "10000015765": "ab479615756590290e7ad67ddc7b8072d4a3a9519342c47f5cdaae319bc3e9a9",
+    "10000015864": "8e273780cd35122b990b37002041985f1871343375fb9c222096c47abde18595",
+    "10000015900": "7ca0ca2d577ed421bed619e63a268e85385ef736314e182c4b0fb6e27d224e32",
+    "10000015962": "0cb31a7f35ca23296b5df4cde237c12cb54562cae20a1ba9757fa9ded26ef356",
+    "10000017860": "0636bac11ceecf0edf376a0ec199b10e877782a257bfb7e5a2ad73071d4ca474",
+    "10000018037": "6ebf27ae922b497e56576b952832d9116e6b671253bca3e7fdfbf94a06346ad0",
+    "10000018790": "7b9e1102be0bbfbcb18d5df851261117cb7b3815aa8e8c3d514972f5a1e05152",
+    "10000018868": "0543878cdc2bc0684b260e1e68952450603e7290f777f4c8c32042889146c6f7",
+    "10000019189": "eb7d9cb724a5d7420352f2805953469c930daa7a7e0d6aeea147d0964549efdd",
+    "10000019311": "72f54125ed4778690e646b7ad6f7afdfa08617310c2d17bc1cc44147dddff74d",
+    "10000020185": "b08f891ef0a3ad3cdc4c48c2aab62087cc12ceb50eae6809109b3ab71057b108",
+    "10000020432": "d20f212c6e018b40aa66cd53ef8891afcc06ac6e943c29c3902c56967cf5c09d",
+    "10000021052": "af48a2d25778d81cda577f22834a3ce5ca9926cd21472eec2ad20aa90cc35822",
+    "10000021399": "8c9044023764c3cd560576257426e50dcf78808da77afd2a1e66603da61c2447",
+    "10000022229": "0da0f55de430bdb628fc2fa0ea6e9dd82e8487c23b2b625fdf20c7b26ba6d7b9",
+    "10000023711": "0ec6a6dee7ae9be52f3c63310f0a9fe3b9daa508276ab684b4f4ce6572412527",
+    "10000024264": "1f665c8c726bc101b6e246eac4f3baef04154b7e74d8f3c860855458d0f4517d",
+    "10000038208": "35bb577ed78bb0d0668da93d6dd397212b47db22d1ddbc1ce6e8263119711208",
+    "10000039711": "1399a37294489206e277cb6899edf7a20942fe7430100b4a63bf853b9601b44c",
+    "10000039880": "31365455dcb5266006acbf007b7944c87552dfac743901a7bf7b6b6685279a31",
+    "10000040115": "2130e961a9c729fd2ae7a5614577000be56851fd3fba8835e2ba1b50b80bc838",
+    "10000077722": "dc2f4a9772536fb0862329e31ffe432df27e33998fa5f4f9254772b64c237993",
+    "10000132629": "12657c070b3ed5402289ade2d5243dadc5b1689e9e7f9b249cd1ba31079e91e1",
+    "10000177758": "2c80a2a80a6815fb7564c68d17ea4f2810d83d1b62775c182b80e496ac095a7d"
+  },
+  "rights": "Nationalmuseum official CC0 metadata and per-image PDM; independent Commons Public Domain file evidence"
+}

@@ -19,8 +19,8 @@ const int fastTrackSmithsonianNewPinnedCount = 30;
 /// Exact source-ID and per-image-PDM verified Nationalmuseum Stockholm pack.
 const int fastTrackNationalmuseumNetNewCount = 99;
 const int fastTrackNationalmuseumNewPinnedCount = 99;
-const int fastTrackNationalmuseumWave2NetNewCount = 0;
-const int fastTrackNationalmuseumWave2PinnedCount = 0;
+const int fastTrackNationalmuseumWave2NetNewCount = 30;
+const int fastTrackNationalmuseumWave2PinnedCount = 30;
 
 /// Finnish National Gallery archival accession plus individually CC0/PDM
 /// verified Commons WebP count; zero until source bytes pass every gate.
