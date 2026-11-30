@@ -24,7 +24,7 @@ Consequently, a blanket "approve the 100 Qwen-generated narratives" would be fal
 
 All 100 captions are now **re-authored deterministically** from the original catalogue's source-record fields and verified against the canonical local museum snapshots. Each locale's output contains:
 
-1. Exact unchanged original title and museum name; explicit painting classification.
+1. Exact unchanged original title and museum name; explicit painting classification. Full original artist credit remains in the source-facts field; the visible name may omit verbose English birth/death labels, and unidentified artist is localized without inventing an identity.
 2. Exact unchanged catalogue artist/attribution and artwork date in a separate factual sentence. Dates inside a person's title or lifespan are never confused with the artwork's creation date.
 3. Medium/support terminology from a manually reviewed multilingual glossary of the **24 distinct source media**, or an explicit statement that the source does not specify it. No guessed materials, stories, imagery, symbolism, art movements, provenance histories or artist biographies.
 
