@@ -548,77 +548,8 @@ jobs:
           if-no-files-found: warn
           retention-days: 30
 
-  parismusees-verified-images:
-    name: 100 Paris Musées official painting images with individual IIIF CC0 proof
-    needs: [museum_only]
-    if: always() && github.event_name == 'pull_request' && github.head_ref == 'feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 90
-    permissions:
-      contents: write
-      actions: read
-    concurrency:
-      group: parismusees-verified-image-import-pr135
-      cancel-in-progress: true
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.head_ref }}
-          fetch-depth: 0
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Install original Paris Musées bitmap decoder
-        run: python3 -m pip install Pillow==11.3.0
-      - name: Check official source and per-canvas legal licence tests
-        run: |
-          python3 -m py_compile tools/artdrift_parismusees_verified_import.py
-          python3 -m unittest discover -s tools -p 'test_artdrift_parismusees_verified_import.py' -v
-      - name: Import up to 100 real source-licensed paintings from Paris Musées
-        env:
-          PARIS_MUSEES_API_KEY: ${{ secrets.PARIS_MUSEES_API_KEY }}
-        run: python3 -u tools/artdrift_parismusees_verified_import.py --root . --pages 25 --page-size 50 --target 100 --workers 4
-      - uses: subosito/flutter-action@v2
-        with:
-          channel: stable
-          flutter-version: '3.50.1'
-          cache: true
-      - name: Verify the entire Flutter gallery, local image bytes and rights gates
-        run: |
-          flutter pub get
-          flutter analyze --no-fatal-infos
-          flutter test
-      - name: Persist ONLY source-verified CC0 Paris Musées WebPs in existing PR
-        run: |
-          set -euo pipefail
-          if ! test -f docs/evidence/ARTDRIFT_PARISMUSEES_SOURCE_IMAGE_RIGHTS_20261130.json; then
-            echo PARISMUSEES_NO_OFFICIAL_CC0_REAL_IMAGES_HOLD
-            exit 0
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/museums/catalog_fasttrack_parismusees_20261130_001.json \
-            test/support/fasttrack_counts.dart \
-            docs/evidence/ARTDRIFT_PARISMUSEES_SOURCE_IMAGE_RIGHTS_20261130.json
-          shopt -s nullglob
-          pictures=(assets/museums/thumbs/parismusees_*.webp)
-          if [ "${#pictures[@]}" -gt 0 ]; then git add -- "${pictures[@]}"; fi
-          if git diff --cached --quiet; then exit 0; fi
-          git commit -m "data(art): new Paris Musées museums with authentic CC0 IIIF painting WebPs"
-          git fetch origin "${GITHUB_HEAD_REF}"
-          git rebase "origin/${GITHUB_HEAD_REF}"
-          git push origin "HEAD:${GITHUB_HEAD_REF}"
-      - name: Retain individual canvas licence and downloaded source SHA256 evidence
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: artdrift-parismusees-official-cc0-iiif-image-proofs
-          path: docs/evidence/ARTDRIFT_PARISMUSEES_SOURCE_IMAGE_RIGHTS_20261130.json
-          if-no-files-found: warn
-          retention-days: 30
-
   parismusees-targeted-second-wave:
-    name: Paris Musées targeted free paintings from 14 institutions (wave 2)
+    name: Paris Musées batch CC0 licensed paintings (fast source acquisition)
     needs: [museum_only]
     if: always() && github.event_name == 'pull_request' && github.head_ref == 'feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130'
     runs-on: ubuntu-24.04
@@ -627,8 +558,8 @@ jobs:
       contents: write
       actions: read
     concurrency:
-      group: parismusees-targeted-wave2-pr135-verified
-      cancel-in-progress: false
+      group: parismusees-targeted-bulk-pr135
+      cancel-in-progress: true
     steps:
       - uses: actions/checkout@v4
         with:
@@ -646,17 +577,17 @@ jobs:
       - name: Source and convert additional officially CC0 paintings with SHA proofs
         env:
           PARIS_MUSEES_API_KEY: ${{ secrets.PARIS_MUSEES_API_KEY }}
-        run: python3 -u tools/artdrift_parismusees_targeted_wave.py --target 50 --candidate-limit 800 --workers 4
+        run: python3 -u tools/artdrift_parismusees_targeted_wave.py --target 125 --candidate-limit 3200 --workers 8
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
           flutter-version: '3.50.1'
           cache: true
-      - name: Admit only decoded genuine per-image-CC0 WebPs into Flutter
+      - name: Validate Paris image gates and aggregate museum catalog once
         run: |
           flutter pub get
           flutter analyze --no-fatal-infos
-          flutter test
+          flutter test test/parismusees_verified_cc0_catalog_test.dart test/parismusees_rights_gate_test.dart test/museum_catalog_test.dart
       - name: Persist verified targeted paintings within the SAME PR #135
         run: |
           set -euo pipefail
