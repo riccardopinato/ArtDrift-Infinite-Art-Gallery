@@ -1,0 +1,323 @@
+{
+  "schema": "artdrift.50museums.source_only.v1",
+  "generated_utc": "2026-11-30T11:53:31.504597+00:00",
+  "museum_lanes": 50,
+  "institutional_source_category_queries": 50,
+  "museum_categories_with_file_candidates": 27,
+  "total_source_file_candidates_before_cross_museum_dedup": 1191,
+  "globally_unique_commons_file_ids": 1190,
+  "same_file_in_multiple_museum_categories": 1,
+  "ambiguous_file_examples": {
+    "commons:180821769": [
+      "louvre_paris",
+      "orsay_paris"
+    ]
+  },
+  "source_categories": {
+    "artgallery_ontario": {
+      "museum_name_claim": "Art Gallery of Ontario, Toronto",
+      "file_candidates": 100,
+      "source_evidence_responses": 2,
+      "status": "HOLD_MUSEUM_AND_IMAGE_RIGHTS"
+    },
+    "ateneum_helsinki": {
+      "museum_name_claim": "Ateneum, Helsinki",
+      "file_candidates": 0,
+      "source_evidence_responses": 1,
+      "status": "NO_SOURCE_FILE_CANDIDATES"
+    },
+    "auckland_gallery": {
+      "museum_name_claim": "Auckland Art Gallery, Auckland",
+      "file_candidates": 100,
+      "source_evidence_responses": 2,
+      "status": "HOLD_MUSEUM_AND_IMAGE_RIGHTS"
+    },
+    "bellas_artes_buenosaires": {
+      "museum_name_claim": "Museo Nacional de Bellas Artes, Buenos Aires",
+      "file_candidates": 0,
+      "source_evidence_responses": 1,
+      "status": "NO_SOURCE_FILE_CANDIDATES"
+    },
+    "belvedere_vienna": {
+      "museum_name_claim": "Österreichische Galerie Belvedere, Vienna",
+      "file_candidates": 0,
+      "source_evidence_responses": 2,
+      "status": "NO_SOURCE_FILE_CANDIDATES"
+    },
+    "birmingham_museum": {
+      "museum_name_claim": "Birmingham Museum and Art Gallery",
+      "file_candidates": 0,
+      "source_evidence_responses": 1,
+      "status": "NO_SOURCE_FILE_CANDIDATES"
+    },
+    "boijmans_rotterdam": {
+      "museum_name_claim": "Museum Boijmans Van Beuningen, Rotterdam",
+      "file_candidates": 0,
+      "source_evidence_responses": 1,
+      "status": "NO_SOURCE_FILE_CANDIDATES"
+    },
+    "brooklyn_newyork": {
+      "museum_name_claim": "Brooklyn Museum, New York",
+      "file_candidates": 80,
+      "source_evidence_responses": 1,
+      "status": "HOLD_MUSEUM_AND_IMAGE_RIGHTS"
+    },
+    "capodimonte_naples": {
+      "museum_name_claim": "Museo di Capodimonte, Naples",
+      "file_candidates": 0,
+      "source_evidence_responses": 1,
+      "status": "NO_SOURCE_FILE_CANDIDATES"
+    },
+    "courtauld_london": {
+      "museum_name_claim": "The Courtauld Gallery, London",
+      "file_candidates": 0,
+      "source_evidence_responses": 1,
+      "status": "NO_SOURCE_FILE_CANDIDATES"
+    },
+    "detroit_art": {
+      "museum_name_claim": "Detroit Institute of Arts",
+      "file_candidates": 100,
+      "source_evidence_responses": 2,
+      "status": "HOLD_MUSEUM_AND_IMAGE_RIGHTS"
+    },
+    "dresden_old_masters": {
+      "museum_name_claim": "Gemäldegalerie Alte Meister, Dresden",
+      "file_candidates": 0,
+      "source_evidence_responses": 1,
+      "status": "NO_SOURCE_FILE_CANDIDATES"
+    },
+    "dulwich_london": {
+      "museum_name_claim": "Dulwich Picture Gallery, London",
+      "file_candidates": 0,
+      "source_evidence_responses": 1,
+      "status": "NO_SOURCE_FILE_CANDIDATES"
+    },
+    "fine_arts_brussels": {
+      "museum_name_claim": "Royal Museums of Fine Arts of Belgium, Brussels",
+      "file_candidates": 25,
+      "source_evidence_responses": 1,
+      "status": "HOLD_MUSEUM_AND_IMAGE_RIGHTS"
+    },
+    "frick_newyork": {
+      "museum_name_claim": "The Frick Collection, New York",
+      "file_candidates": 1,
+      "source_evidence_responses": 1,
+      "status": "HOLD_MUSEUM_AND_IMAGE_RIGHTS"
+    },
+    "galleria_borghese": {
+      "museum_name_claim": "Galleria Borghese, Rome",
+      "file_candidates": 0,
+      "source_evidence_responses": 1,
+      "status": "NO_SOURCE_FILE_CANDIDATES"
+    },
+    "gallery_south_australia": {
+      "museum_name_claim": "Art Gallery of South Australia, Adelaide",
+      "file_candidates": 100,
+      "source_evidence_responses": 2,
+      "status": "HOLD_MUSEUM_AND_IMAGE_RIGHTS"
+    },
+    "gemaldegalerie_berlin": {
+      "museum_name_claim": "Gemäldegalerie, Berlin",
+      "file_candidates": 0,
+      "source_evidence_responses": 1,
+      "status": "NO_SOURCE_FILE_CANDIDATES"
+    },
+    "iziko_cape_town": {
+      "museum_name_claim": "Iziko South African National Gallery, Cape Town",
+      "file_candidates": 13,
+      "source_evidence_responses": 1,
+      "status": "HOLD_MUSEUM_AND_IMAGE_RIGHTS"
+    },
+    "kunst_museum_basel": {
+      "museum_name_claim": "Kunstmuseum Basel",
+      "file_candidates": 44,
+      "source_evidence_responses": 1,
+      "status": "HOLD_MUSEUM_AND_IMAGE_RIGHTS"
+    },
+    "kunsthalle_hamburg": {
+      "museum_name_claim": "Hamburger Kunsthalle, Hamburg",
+      "file_candidates": 1,
+      "source_evidence_responses": 1,
+      "status": "HOLD_MUSEUM_AND_IMAGE_RIGHTS"
+    },
+    "kunsthaus_zurich": {
+      "museum_name_claim": "Kunsthaus Zürich",
+      "file_candidates": 0,
+      "source_evidence_responses": 1,
+      "status": "NO_SOURCE_FILE_CANDIDATES"
+    },
+    "kunsthistorisches_vienna": {
+      "museum_name_claim": "Kunsthistorisches Museum, Vienna",
+      "file_candidates": 100,
+      "source_evidence_responses": 2,
+      "status": "HOLD_MUSEUM_AND_IMAGE_RIGHTS"
+    },
+    "lacma_losangeles": {
+      "museum_name_claim": "Los Angeles County Museum of Art",
+      "file_candidates": 3,
+      "source_evidence_responses": 1,
+      "status": "HOLD_MUSEUM_AND_IMAGE_RIGHTS"
+    },
+    "louvre_paris": {
+      "museum_name_claim": "Musée du Louvre, Paris",
+      "file_candidates": 15,
+      "source_evidence_responses": 1,
+      "status": "HOLD_MUSEUM_AND_IMAGE_RIGHTS"
+    },
+    "masp_saopaulo": {
+      "museum_name_claim": "São Paulo Museum of Art, São Paulo",
+      "file_candidates": 0,
+      "source_evidence_responses": 1,
+      "status": "NO_SOURCE_FILE_CANDIDATES"
+    },
+    "mauritshuis_hague": {
+      "museum_name_claim": "Mauritshuis, The Hague",
+      "file_candidates": 100,
+      "source_evidence_responses": 2,
+      "status": "HOLD_MUSEUM_AND_IMAGE_RIGHTS"
+    },
+    "mfa_boston": {
+      "museum_name_claim": "Museum of Fine Arts, Boston",
+      "file_candidates": 5,
+      "source_evidence_responses": 1,
+      "status": "HOLD_MUSEUM_AND_IMAGE_RIGHTS"
+    },
+    "modern_art_newdelhi": {
+      "museum_name_claim": "National Gallery of Modern Art, New Delhi",
+      "file_candidates": 0,
+      "source_evidence_responses": 1,
+      "status": "NO_SOURCE_FILE_CANDIDATES"
+    },
+    "musee_orangerie": {
+      "museum_name_claim": "Musée de l'Orangerie, Paris",
+      "file_candidates": 8,
+      "source_evidence_responses": 1,
+      "status": "HOLD_MUSEUM_AND_IMAGE_RIGHTS"
+    },
+    "national_gallery_australia": {
+      "museum_name_claim": "National Gallery of Australia, Canberra",
+      "file_candidates": 49,
+      "source_evidence_responses": 1,
+      "status": "HOLD_MUSEUM_AND_IMAGE_RIGHTS"
+    },
+    "national_gallery_canada": {
+      "museum_name_claim": "National Gallery of Canada, Ottawa",
+      "file_candidates": 24,
+      "source_evidence_responses": 1,
+      "status": "HOLD_MUSEUM_AND_IMAGE_RIGHTS"
+    },
+    "national_gallery_ireland": {
+      "museum_name_claim": "National Gallery of Ireland, Dublin",
+      "file_candidates": 2,
+      "source_evidence_responses": 1,
+      "status": "HOLD_MUSEUM_AND_IMAGE_RIGHTS"
+    },
+    "national_gallery_london": {
+      "museum_name_claim": "National Gallery, London",
+      "file_candidates": 100,
+      "source_evidence_responses": 2,
+      "status": "HOLD_MUSEUM_AND_IMAGE_RIGHTS"
+    },
+    "national_gallery_singapore": {
+      "museum_name_claim": "National Gallery Singapore",
+      "file_candidates": 0,
+      "source_evidence_responses": 1,
+      "status": "NO_SOURCE_FILE_CANDIDATES"
+    },
+    "national_gallery_victoria": {
+      "museum_name_claim": "National Gallery of Victoria, Melbourne",
+      "file_candidates": 42,
+      "source_evidence_responses": 1,
+      "status": "HOLD_MUSEUM_AND_IMAGE_RIGHTS"
+    },
+    "national_western_art_tokyo": {
+      "museum_name_claim": "National Museum of Western Art, Tokyo",
+      "file_candidates": 0,
+      "source_evidence_responses": 1,
+      "status": "NO_SOURCE_FILE_CANDIDATES"
+    },
+    "nordic_national_oslo": {
+      "museum_name_claim": "National Museum of Norway, Oslo",
+      "file_candidates": 0,
+      "source_evidence_responses": 1,
+      "status": "NO_SOURCE_FILE_CANDIDATES"
+    },
+    "norton_simon": {
+      "museum_name_claim": "Norton Simon Museum, Pasadena",
+      "file_candidates": 0,
+      "source_evidence_responses": 1,
+      "status": "NO_SOURCE_FILE_CANDIDATES"
+    },
+    "orsay_paris": {
+      "museum_name_claim": "Musée d'Orsay, Paris",
+      "file_candidates": 50,
+      "source_evidence_responses": 2,
+      "status": "HOLD_MUSEUM_AND_IMAGE_RIGHTS"
+    },
+    "philadelphia_art": {
+      "museum_name_claim": "Philadelphia Museum of Art",
+      "file_candidates": 0,
+      "source_evidence_responses": 1,
+      "status": "NO_SOURCE_FILE_CANDIDATES"
+    },
+    "pinacoteca_brera": {
+      "museum_name_claim": "Pinacoteca di Brera, Milan",
+      "file_candidates": 0,
+      "source_evidence_responses": 1,
+      "status": "NO_SOURCE_FILE_CANDIDATES"
+    },
+    "prado_madrid": {
+      "museum_name_claim": "Museo del Prado, Madrid",
+      "file_candidates": 9,
+      "source_evidence_responses": 1,
+      "status": "HOLD_MUSEUM_AND_IMAGE_RIGHTS"
+    },
+    "staedel_frankfurt": {
+      "museum_name_claim": "Städel Museum, Frankfurt",
+      "file_candidates": 0,
+      "source_evidence_responses": 1,
+      "status": "NO_SOURCE_FILE_CANDIDATES"
+    },
+    "thyssen_madrid": {
+      "museum_name_claim": "Museo Thyssen-Bornemisza, Madrid",
+      "file_candidates": 0,
+      "source_evidence_responses": 1,
+      "status": "NO_SOURCE_FILE_CANDIDATES"
+    },
+    "tokyo_national_museum": {
+      "museum_name_claim": "Tokyo National Museum",
+      "file_candidates": 0,
+      "source_evidence_responses": 1,
+      "status": "NO_SOURCE_FILE_CANDIDATES"
+    },
+    "uffizi_florence": {
+      "museum_name_claim": "Uffizi Gallery, Florence",
+      "file_candidates": 5,
+      "source_evidence_responses": 1,
+      "status": "HOLD_MUSEUM_AND_IMAGE_RIGHTS"
+    },
+    "van_gogh_amsterdam": {
+      "museum_name_claim": "Van Gogh Museum, Amsterdam",
+      "file_candidates": 12,
+      "source_evidence_responses": 1,
+      "status": "HOLD_MUSEUM_AND_IMAGE_RIGHTS"
+    },
+    "vatican_museums": {
+      "museum_name_claim": "Vatican Museums, Vatican City",
+      "file_candidates": 3,
+      "source_evidence_responses": 1,
+      "status": "HOLD_MUSEUM_AND_IMAGE_RIGHTS"
+    },
+    "yalemuseum_newhaven": {
+      "museum_name_claim": "Yale University Art Gallery, New Haven",
+      "file_candidates": 100,
+      "source_evidence_responses": 2,
+      "status": "HOLD_MUSEUM_AND_IMAGE_RIGHTS"
+    }
+  },
+  "actual_museum_source_object_ids_verified": 0,
+  "app_visible_artworks_integrated": 0,
+  "images_downloaded_into_app": 0,
+  "all_candidates_status": "HOLD_OFFICIAL_MUSEUM_ID_ARTIST_RIGHTS_IMAGE_PIXELS",
+  "note": "Category membership is NOT official museum evidence; even an exact open Commons file license does not certify the underlying artwork rights or copyright in each distribution territory."
+}
