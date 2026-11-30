@@ -17,5 +17,5 @@ const int fastTrackSmithsonianNetNewCount = 30;
 const int fastTrackSmithsonianNewPinnedCount = 30;
 
 /// Exact source-ID and per-image-PDM verified Nationalmuseum Stockholm pack.
-const int fastTrackNationalmuseumNetNewCount = 0;
-const int fastTrackNationalmuseumNewPinnedCount = 0;
+const int fastTrackNationalmuseumNetNewCount = 99;
+const int fastTrackNationalmuseumNewPinnedCount = 99;
