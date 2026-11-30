@@ -62,6 +62,24 @@ def artist_death(artist: str) -> int | None:
         return None
     return death
 
+def source_pre1800_anonymous_icon(row: dict) -> bool:
+    """Three museum-catalogued historical Ethiopian icons; no death-year guess.
+
+    The official source explicitly dates these works centuries before modern
+    copyright while identifying the religious tradition instead of a painter.
+    Still requires item-level CC0 media and museum public-domain flags.
+    """
+    return (row.get("museum_name") ==
+            "Smithsonian National Museum of African Art" and
+            plain(row.get("artist_title")) == "Ethiopian Orthodox" and
+            plain(row.get("date_display")) in {
+                "Late18th century", "15th-16th century",
+                "Mid-late 17th century"
+            } and row.get("artwork_type_title") == "Painting" and
+            row.get("is_public_domain") is True and
+            row.get("rights_license") == "CC0")
+
+
 def safe_ids_image(value: object) -> bool:
     if not isinstance(value, str):
         return False
@@ -90,7 +108,8 @@ def painting_candidate(row: dict) -> tuple[dict | None, str]:
             row.get("rights_evidence_url") != POLICY or
             row.get("is_public_domain") is not True):
         return None, "SOURCE_IMAGE_RIGHTS_NOT_CC0"
-    if artist_death(plain(row.get("artist_title"))) is None:
+    if artist_death(plain(row.get("artist_title"))) is None and not (
+            source_pre1800_anonymous_icon(row)):
         return None, "UNDERLYING_ARTIST_RIGHTS_UNCLEAR"
     if not safe_ids_image(row.get("remote_preview_url")):
         return None, "UNTRUSTED_IMAGE_HOST"
@@ -172,6 +191,7 @@ def audit_one(row: dict, get=source_image):
             "image_width": dimensions[0], "image_height": dimensions[1],
             "object_cc0_evidence": POLICY,
             "source_artist_death": artist_death(record["artist_title"]),
+            "source_anonymous_pre1800": source_pre1800_anonymous_icon(record),
         }
     except Exception as exc:
         return None, None, {"source_id": source_id,

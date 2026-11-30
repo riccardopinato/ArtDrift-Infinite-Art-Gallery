@@ -5,6 +5,9 @@ on:
       - feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130
     paths:
       - .github/workflows/artdrift-smithsonian-3museums-real-images.yml
+      - tools/artdrift_smithsonian_painting_images.py
+      - tools/artdrift_smithsonian_integrate.py
+      - tools/test_artdrift_smithsonian_historic_icons.py
   workflow_dispatch:
 
 permissions:
@@ -27,6 +30,8 @@ jobs:
         run: pip install Pillow==11.3.0
       - name: Test authors, CC0 rights, official images, WebP decode and no fakes
         run: python3 -m unittest discover -s tools -p 'test_artdrift_smithsonian_painting_images.py' -v
+      - name: Verify only museum-dated pre-1800 Ethiopian icons pass unknown-artist gate
+        run: python3 -m unittest discover -s tools -p 'test_artdrift_smithsonian_historic_icons.py' -v
       - name: Validate 33 source painting rows from 3 Smithsonian museums
         run: |
           python3 -u tools/artdrift_smithsonian_painting_images.py \

@@ -104,6 +104,11 @@ def integrate(root: Path, staged: Path) -> dict:
         # color-score identity. Net-new IDs have NO historical pixel score.
         row["pixel_manifest_additive"] = k not in base_keys
         approved.append(row)
+        # Re-running the museum source pipeline must not silently rewrite
+        # any of the 27 originally verified bundled images or approvals.
+        previously=root/row["bootstrap_asset"]
+        if previously.is_file() and previously.read_bytes()!=payload:
+            raise ValueError("Existing verified Smithsonian image changed")
         hashes[k] = payload
     approved.sort(key=lambda x: x["id"])
     net_new = sum(key(r) not in base_keys for r in approved)
