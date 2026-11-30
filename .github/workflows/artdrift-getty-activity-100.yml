@@ -1,4 +1,5 @@
 name: Art Drift Getty Open Content — official ActivityStream 100-source acquisition
+# Inspect actual Linked Art activity item shapes; no guessed image licenses.
 
 on:
   push:
