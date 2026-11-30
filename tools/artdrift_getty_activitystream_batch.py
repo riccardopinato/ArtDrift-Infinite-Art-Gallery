@@ -108,7 +108,27 @@ def main():
     args.out.mkdir(parents=True,exist_ok=True)
     candidates=set()
     pages=[]
-    for p in range(1,args.pages+1):
+    # Early numbered pages contain 2020 group/person creation records, not
+    # modern object acquisitions. Resolve the real tail of the collection
+    # before attempting to interpret no artwork results as a provider failure.
+    root_info = {}
+    indices = list(range(1, args.pages+1))
+    try:
+        index, proof = get_json(f"{API}/activity-stream")
+        root_info = {**proof, "keys":sorted(index),
+                     "first":index.get("first"), "last":index.get("last")}
+        last = index.get("last")
+        if isinstance(last, dict):
+            last = last.get("id")
+        if isinstance(last, str):
+            m = re.search(r"/activity-stream/page/(\\d+)$", last)
+            if m:
+                last_num = int(m.group(1))
+                indices = list(range(last_num, max(0,last_num-args.pages), -1))
+        print("GETTY_ACTIVITY_ROOT",str(root_info.get("last"))[:120],flush=True)
+    except Exception as exc:
+        root_info = {"status":"HOLD_ACCESS","error":str(exc)[:280]}
+    for p in indices:
         url=f"{API}/activity-stream/page/{p}"
         try:
             content,proof=get_json(url)
@@ -141,6 +161,7 @@ def main():
         "schema_version":1,
         "provider":"getty",
         "timestamp_utc":datetime.now(timezone.utc).isoformat(),
+        "root":root_info,
         "pages":pages,
         "candidate_unique_object_refs":len(candidates),
         "object_records_attempted":len(chosen),
