@@ -1,0 +1,32 @@
+name: Art Drift — Minneapolis Institute of Art official image source probe
+on:
+  push:
+    branches:
+      - feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130
+    paths:
+      - .github/workflows/artdrift-mia-official-source-probe.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mia-source-probe:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Ensure only official hosts and non-publishing source probes
+        run: python3 -m unittest discover -s tools -p 'test_artdrift_mia_source_probe.py' -v
+      - name: Inspect official JSON and actual image HTTP/magic (rights remain HOLD)
+        run: |
+          python3 -u tools/artdrift_mia_source_probe.py \
+            --out build/mia/official_source_probe.json
+      - name: Save independent source HTTP evidence and redirect hosts
+        uses: actions/upload-artifact@v4
+        with:
+          name: artdrift-mia-official-source-image-probe
+          path: build/mia/official_source_probe.json
+          if-no-files-found: error
+          retention-days: 30
