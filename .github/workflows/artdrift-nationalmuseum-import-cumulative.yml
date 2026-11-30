@@ -1,0 +1,111 @@
+name: Art Drift — integrate verified Nationalmuseum image-backed paintings in PR 135
+on:
+  push:
+    branches:
+      - feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130
+    paths:
+      - .github/workflows/artdrift-nationalmuseum-import-cumulative.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: artdrift-nationalmuseum-cumulative-import-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  source-to-app:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 85
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SOURCE_RUN: "46425461629"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install exact local WebP decoder
+        run: pip install Pillow==11.3.0
+      - name: Source and importer public-domain ID and byte verification tests
+        run: |
+          python3 -m unittest discover -s tools -p 'test_artdrift_nationalmuseum_acquire.py' -v
+          python3 -m unittest discover -s tools -p 'test_artdrift_nationalmuseum_integrate.py' -v
+      - name: Require independent 100-item LIDO and Commons source workflow passed
+        run: |
+          set -euo pipefail
+          ready=0
+          for i in $(seq 1 100); do
+            result=$(gh run view "$SOURCE_RUN" --repo "$GITHUB_REPOSITORY" \
+              --json conclusion --jq '.conclusion')
+            if [ "$result" = "success" ]; then ready=1; break; fi
+            if [ -n "$result" ] && [ "$result" != "null" ]; then
+              echo "Nationalmuseum source pipeline invalid: $result"; exit 1
+            fi
+            sleep 20
+          done
+          test "$ready" -eq 1 || { echo "No verified source artifact"; exit 1; }
+      - name: Download exact image SHA256 audit and actual WebPs from source run
+        run: |
+          gh run download "$SOURCE_RUN" --repo "$GITHUB_REPOSITORY" \
+            --name artdrift-nationalmuseum-100-real-images-source-qa \
+            --dir build/nationalmuseum_source
+      - name: Admit verified source PDM images, preserve all original art IDs
+        run: |
+          python3 -u tools/artdrift_nationalmuseum_integrate.py \
+            --staged build/nationalmuseum_source --root .
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.50.1'
+          cache: true
+      - name: Exact source count, original manifest, UX and Android-unit QA
+        run: |
+          flutter pub get
+          (cd packages/drift_core && flutter pub get && flutter analyze --no-fatal-infos && flutter test)
+          flutter analyze --no-fatal-infos
+          flutter test
+      - name: Build Web from the same authoritative image-backed catalog
+        run: |
+          flutter create --project-name artdrift --org com.riccardopinato --platforms=web .
+          flutter pub get
+          flutter build web --release --base-href /
+      - name: Persist approved real image files and source checks in this PR only
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! test -f docs/evidence/ARTDRIFT_NATIONALMUSEUM_SOURCE_IMAGE_RIGHTS_20261130.json; then
+            echo "NATIONALMUSEUM_NO_INTEGRABLE_ART_FOUND — no artificial count"
+            exit 0
+          fi
+          git add \
+            assets/museums/catalog_fasttrack_nationalmuseum_20261130_001.json \
+            docs/evidence/ARTDRIFT_NATIONALMUSEUM_SOURCE_IMAGE_RIGHTS_20261130.json \
+            test/support/fasttrack_counts.dart
+          shopt -s nullglob
+          images=(assets/museums/thumbs/nationalmuseum_*.webp)
+          if [ "${#images[@]}" -gt 0 ]; then
+            git add -- "${images[@]}"
+          fi
+          if git diff --cached --quiet; then
+            echo "NATIONALMUSEUM_NO_NEW_ARTWORKS"
+            exit 0
+          fi
+          git commit -m "data(art): actual licensed Nationalmuseum paintings from exact LIDO IDs and Commons pixels"
+          git fetch origin "${GITHUB_REF_NAME}"
+          git rebase "origin/${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+      - name: Retain independently tested WebP and Flutter report artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: artdrift-nationalmuseum-pr135-integrated-source-rights
+          path: |
+            build/nationalmuseum_source/nationalmuseum_source_image_audit.json
+            docs/evidence/ARTDRIFT_NATIONALMUSEUM_SOURCE_IMAGE_RIGHTS_20261130.json
+          if-no-files-found: warn
+          retention-days: 30
