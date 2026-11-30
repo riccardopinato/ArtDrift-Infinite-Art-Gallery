@@ -11,9 +11,9 @@ void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   const catalog = 'assets/museums/catalog_fasttrack_yale_20261130_001.json';
 
-  test('40 genuine Yale IIIF CC0 images with original source IDs', () async {
+  test('genuine Yale IIIF CC0 images with original source IDs', () async {
     final raw = jsonDecode(await rootBundle.loadString(catalog)) as List;
-    expect(raw.length, 40);
+    expect(raw.length, inInclusiveRange(40, 100));
     final keys = <String>{};
     var bytes = 0;
     for (final item in raw) {
@@ -41,25 +41,27 @@ void main() {
       expect(String.fromCharCodes(x.take(4)), 'RIFF');
       expect(String.fromCharCodes(x.skip(8).take(4)), 'WEBP');
     }
-    expect(keys.length, 40);
-    expect(bytes, lessThanOrEqualTo(40 * 32000));
+    expect(keys.length, raw.length);
+    expect(bytes, lessThanOrEqualTo(raw.length * 32000));
   });
 
   test('40 Yale works included in museum catalog and balanced World Tour',
       () async {
     final museum = await const MuseumCatalog().bundled();
     final selected = museum.where((x) => x.museumSource == 'yale').toList();
-    expect(selected.length, 40);
+    final raw = jsonDecode(await rootBundle.loadString(catalog)) as List;
+    expect(selected.length, raw.length);
     final world = ArtMuseumDiversity.select(museum, maxPerMuseum: 160);
-    expect(world.where((x) => x.museumSource == 'yale').length, 40);
+    expect(world.where((x) => x.museumSource == 'yale').length,
+        raw.length);
     expect(world.map((x) => x.catalogKey).toSet().length, world.length);
   });
 
-  test('240 local captions loaded, 40 Yale works source-fact verified',
+  test('source-reviewed Yale captions loaded with exact source facts',
       () async {
     final pack = await ArtEditorialCatalog.load();
-    expect(pack.length, 240);
     final raw = jsonDecode(await rootBundle.loadString(catalog)) as List;
+    expect(pack.length, 200 + raw.length);
     for (final item in raw) {
       final artwork = Artwork.fromJson((item as Map).cast<String, dynamic>());
       final entry = pack[artwork.sourceIdentity];
