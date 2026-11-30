@@ -156,7 +156,7 @@ _MATERIALS: Final[dict[str, tuple[str, ...]]] = {
 # never be accidentally reinterpreted as the painting's production year.
 _SENTENCES: Final[dict[str, tuple[str, str, str]]] = {
     "it": (
-        "«{title}» figura come dipinto nel catalogo di {museum}.",
+        "«{title}» figura come dipinto nel catalogo del museo {museum}.",
         "L'autore o l'attribuzione indicata è «{artist}»; la datazione riportata è «{date}».",
         "La tecnica e il supporto registrati sono {medium}."),
     "en": (
@@ -164,19 +164,19 @@ _SENTENCES: Final[dict[str, tuple[str, str, str]]] = {
         "The listed artist or attribution is “{artist}”; the recorded date is “{date}”.",
         "The recorded medium and support are {medium}."),
     "fr": (
-        "« {title} » figure comme peinture dans le catalogue de {museum}.",
+        "« {title} » figure comme peinture dans le catalogue du musée {museum}.",
         "L'artiste ou l'attribution indiquée est « {artist} » ; la datation mentionnée est « {date} ».",
         "La technique et le support indiqués sont {medium}."),
     "es": (
-        "«{title}» figura como pintura en el catálogo de {museum}.",
+        "«{title}» figura como pintura en el catálogo del museo {museum}.",
         "La autoría o atribución indicada es «{artist}»; la datación registrada es «{date}».",
         "La técnica y el soporte registrados son {medium}."),
     "de": (
-        "„{title}“ ist im Katalog von {museum} als Gemälde verzeichnet.",
+        "„{title}“ ist im Katalog des Museums {museum} als Gemälde verzeichnet.",
         "Als Künstler oder Zuschreibung ist „{artist}“ genannt; die Datierung lautet „{date}“.",
         "Technik und Bildträger sind mit {medium} angegeben."),
     "pt": (
-        "“{title}” consta como pintura no catálogo de {museum}.",
+        "“{title}” consta como pintura no catálogo do museu {museum}.",
         "A autoria ou atribuição indicada é “{artist}”; a datação registada é “{date}”.",
         "A técnica e o suporte registados são {medium}."),
 }
@@ -188,6 +188,24 @@ _UNKNOWN_MEDIUM: Final[dict[str, str]] = {
     "de": "Technik und Bildträger sind im Katalog nicht angegeben.",
     "pt": "O catálogo não especifica a técnica nem o suporte.",
 }
+
+
+def source_display_attribution(source):
+    """Preserve artist/attribution, omit nonessential embedded bios verbatim.
+
+    Source museum records remain unchanged and checked by the Flutter runtime.
+    Truncation only applies to known museum parenthetical nationality/lifespan
+    boilerplate or Smithsonian `born/active` biography suffixes.
+    """
+    value = source["artist_title"].strip()
+    value = re.split(r",\\s*(?:born|active)\\b", value, maxsplit=1,
+                     flags=re.IGNORECASE)[0].strip()
+    value = re.sub(
+        r"\\s*\\((?:French|American|Italian|Spanish|Dutch|Japanese|British|English)\\b[^)]*\\)$",
+        "", value, flags=re.IGNORECASE).strip()
+    if not value:
+        raise ValueError("Empty primary artist credit")
+    return value
 
 
 def material_translations(source):
@@ -207,7 +225,7 @@ def curated_draft(item):
     medium = material_translations(source)
     raw = {
         "title": source["title"],
-        "artist": source["artist_title"],
+        "artist": source_display_attribution(source),
         "date": source["date_display"],
         "museum": source["museum_name"],
     }
@@ -240,7 +258,7 @@ def validate_editorial_item(item, draft):
             flags.append("TITLE_MISSING_" + locale)
         if source["museum_name"] not in entry["short"]:
             flags.append("MUSEUM_MISSING_" + locale)
-        if source["artist_title"] not in entry["detail"]:
+        if source_display_attribution(source) not in entry["detail"]:
             flags.append("ATTRIBUTION_MISSING_" + locale)
         if source["date_display"] not in entry["detail"]:
             flags.append("SOURCE_DATE_MISSING_" + locale)
