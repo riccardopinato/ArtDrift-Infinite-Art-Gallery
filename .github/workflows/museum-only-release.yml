@@ -103,6 +103,20 @@ jobs:
         shard: [0,1,2,3,4,5,6,7,8,9]
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+          fetch-depth: 0
+      - name: Gate expensive Commons discovery to latest 50-museum source changes
+        id: source_scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git diff-tree --no-commit-id --name-only -r HEAD | grep -Eq '^tools/artdrift_(multimuseum_commons_discovery|modern_museum_commons_lanes|modern_museum_batch_report)\.py$'; then
+            echo "research=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "research=false" >> "$GITHUB_OUTPUT"
+            echo ARTDRIFT_50_MUSEUM_SOURCE_UNCHANGED_SKIP_RESEARCH
+          fi
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -110,6 +124,7 @@ jobs:
         run: |
           python3 -m unittest discover -s tools -p 'test_artdrift_modern_museum_commons_lanes.py' -v
       - name: Research 5 independent institutions from the pinned 50-key source list
+        if: steps.source_scope.outputs.research == 'true'
         run: |
           python3 - <<'PY'
           import subprocess
@@ -124,6 +139,7 @@ jobs:
                   "--out", f"build/modern50/{key}.json"], check=True)
           PY
       - name: Preserve actual retrieved source responses, never claim app integration
+        if: steps.source_scope.outputs.research == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: modern-museum50-shard-${{ matrix.shard }}
@@ -138,18 +154,35 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+          fetch-depth: 0
+      - name: Gate expensive Commons discovery to latest 50-museum source changes
+        id: source_scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git diff-tree --no-commit-id --name-only -r HEAD | grep -Eq '^tools/artdrift_(multimuseum_commons_discovery|modern_museum_commons_lanes|modern_museum_batch_report)\.py$'; then
+            echo "research=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "research=false" >> "$GITHUB_OUTPUT"
+            echo ARTDRIFT_50_MUSEUM_SOURCE_UNCHANGED_SKIP_RESEARCH
+          fi
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
       - uses: actions/download-artifact@v4
+        if: steps.source_scope.outputs.research == 'true'
         with:
           pattern: modern-museum50-shard-*
           path: build/modern50-all
           merge-multiple: true
       - name: Verify all 50 lanes and reconcile unique Commons IDs
+        if: steps.source_scope.outputs.research == 'true'
         run: |
           python3 tools/artdrift_modern_museum_batch_report.py --root build/modern50-all --out build/artdrift-modern50-source-report.json
       - uses: actions/upload-artifact@v4
+        if: steps.source_scope.outputs.research == 'true'
         with:
           name: artdrift-modern50-consolidated-source-rights-HOLD
           path: build/artdrift-modern50-source-report.json
