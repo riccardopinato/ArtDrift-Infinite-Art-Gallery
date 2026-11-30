@@ -29,7 +29,7 @@ void main() {
         250, a.pixelManifestAdditive ? 32000 : 22000));
       totalBytes += bytes.lengthInBytes;
     }
-    expect(totalBytes, lessThan(2600000 + 32000 * fastTrackSmithsonianNewPinnedCount + 32000 * fastTrackNationalmuseumNewPinnedCount + 32000 * fastTrackNationalmuseumWave2PinnedCount + 32000 * fastTrackNationalmuseumWave3PinnedCount + 32000 * fastTrackFngNewPinnedCount + 32000 * fastTrackDetroitNewPinnedCount + 32000 * fastTrackBelvedereNewPinnedCount + 32000 * fastTrackWellcomePinnedCount + 32000 * fastTrackEuMultiPinnedCount));
+    expect(totalBytes, lessThan(2600000 + 32000 * fastTrackSmithsonianNewPinnedCount + 32000 * fastTrackNationalmuseumNewPinnedCount + 32000 * fastTrackNationalmuseumWave2PinnedCount + 32000 * fastTrackNationalmuseumWave3PinnedCount + 32000 * fastTrackFngNewPinnedCount + 32000 * fastTrackDetroitNewPinnedCount + 32000 * fastTrackBelvedereNewPinnedCount + 32000 * fastTrackWellcomePinnedCount + 32000 * fastTrackEuMultiPinnedCount + 32000 * fastTrackParisMuseesPinnedCount));
     final getty = pinned.singleWhere((a) => a.museumSource == 'getty');
     expect(getty.title, 'Irises');
     expect(getty.artist, 'Vincent van Gogh');
