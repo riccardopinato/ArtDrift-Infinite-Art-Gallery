@@ -154,3 +154,66 @@ jobs:
           name: artdrift-modern50-consolidated-source-rights-HOLD
           path: build/artdrift-modern50-source-report.json
           retention-days: 30
+
+  dia-verified-images:
+    name: Import source-verified Detroit modern paintings into the SAME PR
+    if: github.event_name == 'pull_request' && github.head_ref == 'feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    permissions:
+      contents: write
+      actions: read
+    concurrency:
+      group: dia-real-image-import-pr135
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install exact real-image decoder
+        run: python3 -m pip install Pillow==11.3.0
+      - name: Test object identification, file-rights safeguards and corrupted bitmaps
+        run: python3 -m unittest discover -s tools -p 'test_artdrift_detroit_verified_import.py' -v
+      - name: Acquire only source-matched, licensed, decoded Detroit paintings
+        run: python3 tools/artdrift_detroit_verified_import.py --root .
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.50.1'
+          cache: true
+      - name: Validate Flutter art catalog, WebP assets and app tests
+        run: |
+          flutter pub get
+          flutter analyze --no-fatal-infos
+          flutter test
+      - name: Commit verified image bytes and rights evidence into PR 135 only
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/museums/catalog_fasttrack_detroit_20261130_001.json \
+            test/support/fasttrack_counts.dart \
+            docs/evidence/ARTDRIFT_DETROIT_SOURCE_IMAGE_RIGHTS_20261130.json
+          shopt -s nullglob
+          pictures=(assets/museums/thumbs/detroit_*.webp)
+          if [ "${#pictures[@]}" -gt 0 ]; then git add -- "${pictures[@]}"; fi
+          if git diff --cached --quiet; then
+            echo DIA_NO_NEW_SOURCE_IMAGES
+            exit 0
+          fi
+          git commit -m "data(art): source-verified 1907-1923 DIA paintings with licensed Commons WebP"
+          git fetch origin "${GITHUB_HEAD_REF}"
+          git rebase "origin/${GITHUB_HEAD_REF}"
+          git push origin "HEAD:${GITHUB_HEAD_REF}"
+      - name: Save independent source and SHA256 record
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: artdrift-detroit-new-museum-source-rights
+          path: docs/evidence/ARTDRIFT_DETROIT_SOURCE_IMAGE_RIGHTS_20261130.json
+          if-no-files-found: warn
+          retention-days: 30
