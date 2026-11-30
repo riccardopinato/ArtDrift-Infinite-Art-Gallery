@@ -1,0 +1,419 @@
+{
+  "schema": "artdrift.wellcome.official_work_media_pdm.v1",
+  "date": "2026-11-30T21:35:30.488157+00:00",
+  "new_museum_count": 1,
+  "verified_image_count": 16,
+  "records": [
+    {
+      "source_identity": "wellcome:zmg89qd6",
+      "source_image_id": "ks7p8x7q",
+      "source_object": "https://wellcomecollection.org/works/zmg89qd6",
+      "rights_api": "https://api.wellcomecollection.org/catalogue/v2/images/ks7p8x7q",
+      "work_creation_last_year": 1805,
+      "image_license": "Public Domain",
+      "preview_url": "https://iiif.wellcomecollection.org/image/L0047060/full/480,/0/default.jpg",
+      "downloaded_sha256": "3cdf920d18fef7c263fbe015b1043dad566b40000bf9f55c20883b0ec957f5b0",
+      "webp_sha256": "b4df530cf6092fa498a39598c553be8a55477be259311150db26b6fd7d8021bb",
+      "webp_bytes": 6676,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "source_identity": "wellcome:n3w28hew",
+      "source_image_id": "g8dhbvuy",
+      "source_object": "https://wellcomecollection.org/works/n3w28hew",
+      "rights_api": "https://api.wellcomecollection.org/catalogue/v2/images/g8dhbvuy",
+      "work_creation_last_year": 1738,
+      "image_license": "Public Domain",
+      "preview_url": "https://iiif.wellcomecollection.org/image/b16656647_0003.jp2/full/480,/0/default.jpg",
+      "downloaded_sha256": "cdafdee98c59a4ca88a40f530cd5d2078baede0229076a681d8fb0942b5a3cbd",
+      "webp_sha256": "e18a2274b3d816dcac3e6f25cb107381221c43ab7586faf98e2ea435a2037472",
+      "webp_bytes": 8136,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "source_identity": "wellcome:m7cumkjp",
+      "source_image_id": "e576vv7n",
+      "source_object": "https://wellcomecollection.org/works/m7cumkjp",
+      "rights_api": "https://api.wellcomecollection.org/catalogue/v2/images/e576vv7n",
+      "work_creation_last_year": 1699,
+      "image_license": "Public Domain",
+      "preview_url": "https://iiif.wellcomecollection.org/image/b12028563_0003.jp2/full/480,/0/default.jpg",
+      "downloaded_sha256": "fd6eea2732723774282f3c666a1fd46f69150b5b249b4b4be690e06888de5551",
+      "webp_sha256": "3a47bf737e9432367f8e5a749d4475ba1fb715097870d63811c62bf2b36237c4",
+      "webp_bytes": 12486,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "source_identity": "wellcome:kaw2xzdg",
+      "source_image_id": "nmwm99w9",
+      "source_object": "https://wellcomecollection.org/works/kaw2xzdg",
+      "rights_api": "https://api.wellcomecollection.org/catalogue/v2/images/nmwm99w9",
+      "work_creation_last_year": 1842,
+      "image_license": "Public Domain",
+      "preview_url": "https://iiif.wellcomecollection.org/image/L0006581/full/480,/0/default.jpg",
+      "downloaded_sha256": "68bf172c4fe9109913153eaac16f4a6f4c49b09f3263bca20e12cf5a413c6ed3",
+      "webp_sha256": "96a7790dcd9f5b3bba0594f0beb4e3de4afc30c85eb6ce80f6a66c9e1ec9c953",
+      "webp_bytes": 12184,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "source_identity": "wellcome:feh8x8y7",
+      "source_image_id": "dfe6ndsc",
+      "source_object": "https://wellcomecollection.org/works/feh8x8y7",
+      "rights_api": "https://api.wellcomecollection.org/catalogue/v2/images/dfe6ndsc",
+      "work_creation_last_year": 1665,
+      "image_license": "Public Domain",
+      "preview_url": "https://iiif.wellcomecollection.org/image/L0015579/full/480,/0/default.jpg",
+      "downloaded_sha256": "0dfd8cb452eb0361a22ca0788166b009cd7567e7262d487f15aec6c96e8ca827",
+      "webp_sha256": "b5063d1e5d514e058590535311a65bb438ec3f17b93a8adf7141191aa4d1092c",
+      "webp_bytes": 12916,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "source_identity": "wellcome:mzpvsj2p",
+      "source_image_id": "xknzmu45",
+      "source_object": "https://wellcomecollection.org/works/mzpvsj2p",
+      "rights_api": "https://api.wellcomecollection.org/catalogue/v2/images/xknzmu45",
+      "work_creation_last_year": 1840,
+      "image_license": "Public Domain",
+      "preview_url": "https://iiif.wellcomecollection.org/image/V0018785/full/480,/0/default.jpg",
+      "downloaded_sha256": "56c41e6200eee24f9c8d8ccbfc738678993fbb71796024750342574f5dfb3d95",
+      "webp_sha256": "70fe801057336f614b031f2b767007c77c47a497f84c4aeb33cb8a148f6bee1d",
+      "webp_bytes": 28304,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "source_identity": "wellcome:bpy6su7u",
+      "source_image_id": "hmyz3b9n",
+      "source_object": "https://wellcomecollection.org/works/bpy6su7u",
+      "rights_api": "https://api.wellcomecollection.org/catalogue/v2/images/hmyz3b9n",
+      "work_creation_last_year": 1699,
+      "image_license": "Public Domain",
+      "preview_url": "https://iiif.wellcomecollection.org/image/V0017611/full/480,/0/default.jpg",
+      "downloaded_sha256": "178952b1de4c92b9b8eb0a80fa58a218c57d8d79234913127c76d88b3961aebe",
+      "webp_sha256": "7e7e48639feb53cc770bf35a6e785c60dd40ad859ebe44918d9b1600056ecb13",
+      "webp_bytes": 23954,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "source_identity": "wellcome:td3u37j2",
+      "source_image_id": "c3cpjqt6",
+      "source_object": "https://wellcomecollection.org/works/td3u37j2",
+      "rights_api": "https://api.wellcomecollection.org/catalogue/v2/images/c3cpjqt6",
+      "work_creation_last_year": 1739,
+      "image_license": "Public Domain",
+      "preview_url": "https://iiif.wellcomecollection.org/image/L0047964/full/480,/0/default.jpg",
+      "downloaded_sha256": "61458885390ebf3dbc9c1bd19b60693fec84f8c71df52a660ab3277578b38037",
+      "webp_sha256": "2b7e5ca122eb73b1dc970253f195a1a7dc9fc8e2abd2c35601bf88946c6bac9e",
+      "webp_bytes": 22610,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "source_identity": "wellcome:qev84xww",
+      "source_image_id": "tyby4rju",
+      "source_object": "https://wellcomecollection.org/works/qev84xww",
+      "rights_api": "https://api.wellcomecollection.org/catalogue/v2/images/tyby4rju",
+      "work_creation_last_year": 1824,
+      "image_license": "Public Domain",
+      "preview_url": "https://iiif.wellcomecollection.org/image/L0007159/full/480,/0/default.jpg",
+      "downloaded_sha256": "85d28b5de88978ed6344f73c19195b226e75c902a37f56c24345dbf278fead28",
+      "webp_sha256": "2c0000b97e20cf06af4cf3638458788fe7b53b7cc50cd659406a8246018a7c99",
+      "webp_bytes": 29648,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "source_identity": "wellcome:w66927sm",
+      "source_image_id": "f64rjx67",
+      "source_object": "https://wellcomecollection.org/works/w66927sm",
+      "rights_api": "https://api.wellcomecollection.org/catalogue/v2/images/f64rjx67",
+      "work_creation_last_year": 1683,
+      "image_license": "Public Domain",
+      "preview_url": "https://iiif.wellcomecollection.org/image/b12026761_0003.jp2/full/480,/0/default.jpg",
+      "downloaded_sha256": "d0d6caadb2adc479c1d966493edd3ad45085f3080d4cb3f61798d19968c86a3d",
+      "webp_sha256": "4f72122059bf25a1e22d11946ff094c1873d0c148c11fde60211de47663afe62",
+      "webp_bytes": 11932,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "source_identity": "wellcome:ey9s7mwv",
+      "source_image_id": "ag7fkgf5",
+      "source_object": "https://wellcomecollection.org/works/ey9s7mwv",
+      "rights_api": "https://api.wellcomecollection.org/catalogue/v2/images/ag7fkgf5",
+      "work_creation_last_year": 1807,
+      "image_license": "Public Domain",
+      "preview_url": "https://iiif.wellcomecollection.org/image/L0016955/full/480,/0/default.jpg",
+      "downloaded_sha256": "2a19bda2e5c651dcfe618e732196d02b81d6552fb4736e241c01779c9a765de9",
+      "webp_sha256": "dd39f126653e779b9391d179e4eb58f86dfbcdc4d508e29e60044906ab9ecccd",
+      "webp_bytes": 30654,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "source_identity": "wellcome:hxmr447h",
+      "source_image_id": "kc5a2cae",
+      "source_object": "https://wellcomecollection.org/works/hxmr447h",
+      "rights_api": "https://api.wellcomecollection.org/catalogue/v2/images/kc5a2cae",
+      "work_creation_last_year": 1729,
+      "image_license": "Public Domain",
+      "preview_url": "https://iiif.wellcomecollection.org/image/V0048053/full/480,/0/default.jpg",
+      "downloaded_sha256": "ee0861d75e17764c81998e2154b64383fe61af53474e8a0e0a07125186ac8f19",
+      "webp_sha256": "15f5c0e8b8b0b8ad7df17db158a5f08e0afaed539e03cfdd8a53f2974a6ccd69",
+      "webp_bytes": 28582,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "source_identity": "wellcome:ft4sndds",
+      "source_image_id": "n7dep7vd",
+      "source_object": "https://wellcomecollection.org/works/ft4sndds",
+      "rights_api": "https://api.wellcomecollection.org/catalogue/v2/images/n7dep7vd",
+      "work_creation_last_year": 1836,
+      "image_license": "Public Domain",
+      "preview_url": "https://iiif.wellcomecollection.org/image/b12023668_0001.jp2/full/480,/0/default.jpg",
+      "downloaded_sha256": "69ee98fda76439bb6c7c2853d93ce7eaffc8220cc459b3d93ac5f88ce25cd292",
+      "webp_sha256": "1707dcff43c94a9b4d605b3ed97a3a1e9e3f210ff7c0e09410cc3db8b5d56c6f",
+      "webp_bytes": 4248,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "source_identity": "wellcome:p6e5m4fw",
+      "source_image_id": "nz2z5ghm",
+      "source_object": "https://wellcomecollection.org/works/p6e5m4fw",
+      "rights_api": "https://api.wellcomecollection.org/catalogue/v2/images/nz2z5ghm",
+      "work_creation_last_year": 1599,
+      "image_license": "Public Domain",
+      "preview_url": "https://iiif.wellcomecollection.org/image/L0012841/full/480,/0/default.jpg",
+      "downloaded_sha256": "d9803c4fff62fdf516c307e4659a5f1cfea9b8d2cbb2f95bd33cfeabac6505dc",
+      "webp_sha256": "c5f7771b8cfe26724ab853fb7fa581a4283ed1f1698ce2e45352b8429ab95248",
+      "webp_bytes": 18348,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "source_identity": "wellcome:y6hqqatp",
+      "source_image_id": "nz4vp8gb",
+      "source_object": "https://wellcomecollection.org/works/y6hqqatp",
+      "rights_api": "https://api.wellcomecollection.org/catalogue/v2/images/nz4vp8gb",
+      "work_creation_last_year": 1829,
+      "image_license": "Public Domain",
+      "preview_url": "https://iiif.wellcomecollection.org/image/b1203390x_0001.jp2/full/480,/0/default.jpg",
+      "downloaded_sha256": "1d2deff40077d6ad204a24b39a546b2c53e44d2a4803285717c9ca4489bc8a4e",
+      "webp_sha256": "d07edea68c75e03f25827d1683285e83fdff5f2d260b4a3f45db06b37d4f943f",
+      "webp_bytes": 2802,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "source_identity": "wellcome:yy4u6zsm",
+      "source_image_id": "kt4r87ur",
+      "source_object": "https://wellcomecollection.org/works/yy4u6zsm",
+      "rights_api": "https://api.wellcomecollection.org/catalogue/v2/images/kt4r87ur",
+      "work_creation_last_year": 1699,
+      "image_license": "Public Domain",
+      "preview_url": "https://iiif.wellcomecollection.org/image/V0017556/full/480,/0/default.jpg",
+      "downloaded_sha256": "d0d634afcca61d736e652dbadee4d563d2eda056cbf6b4836910924e2663832f",
+      "webp_sha256": "b01d03fa72db86582f374aa6597931c18fb51529b972a02504b05455ff89ef7f",
+      "webp_bytes": 23526,
+      "status": "SOURCE_IMAGE_VALIDATED"
+    }
+  ],
+  "held_count": 268,
+  "held_samples": [
+    {
+      "type": "ValueError",
+      "detail": "Missing source-identified artist"
+    },
+    {
+      "type": "ValueError",
+      "detail": "Creation date not old enough for copyright confidence"
+    },
+    {
+      "type": "ValueError",
+      "detail": "Creation date not old enough for copyright confidence"
+    },
+    {
+      "type": "ValueError",
+      "detail": "Creation date not old enough for copyright confidence"
+    },
+    {
+      "type": "ValueError",
+      "detail": "Creation date not old enough for copyright confidence"
+    },
+    {
+      "type": "ValueError",
+      "detail": "Creation date not old enough for copyright confidence"
+    },
+    {
+      "type": "ValueError",
+      "detail": "Creation date not old enough for copyright confidence"
+    },
+    {
+      "type": "ValueError",
+      "detail": "Missing source-identified artist"
+    },
+    {
+      "type": "ValueError",
+      "detail": "Missing source-identified artist"
+    },
+    {
+      "type": "ValueError",
+      "detail": "Creation date not old enough for copyright confidence"
+    },
+    {
+      "type": "ValueError",
+      "detail": "Creation date not old enough for copyright confidence"
+    },
+    {
+      "type": "ValueError",
+      "detail": "Official work is not a painting"
+    },
+    {
+      "type": "ValueError",
+      "detail": "Official work is not a painting"
+    },
+    {
+      "type": "ValueError",
+      "detail": "Missing source-identified artist"
+    },
+    {
+      "type": "ValueError",
+      "detail": "Missing source-identified artist"
+    },
+    {
+      "type": "ValueError",
+      "detail": "Missing source-identified artist"
+    },
+    {
+      "type": "ValueError",
+      "detail": "Missing source-identified artist"
+    },
+    {
+      "type": "ValueError",
+      "detail": "Missing source-identified artist"
+    },
+    {
+      "type": "ValueError",
+      "detail": "Missing source-identified artist"
+    },
+    {
+      "type": "ValueError",
+      "detail": "Creation date not old enough for copyright confidence"
+    },
+    {
+      "type": "ValueError",
+      "detail": "Creation date not old enough for copyright confidence"
+    },
+    {
+      "type": "ValueError",
+      "detail": "Creation date not old enough for copyright confidence"
+    },
+    {
+      "type": "ValueError",
+      "detail": "Creation date not old enough for copyright confidence"
+    },
+    {
+      "type": "ValueError",
+      "detail": "Creation date not old enough for copyright confidence"
+    },
+    {
+      "type": "ValueError",
+      "detail": "Missing source-identified artist"
+    },
+    {
+      "type": "ValueError",
+      "detail": "Missing source-identified artist"
+    },
+    {
+      "type": "ValueError",
+      "detail": "Missing source-identified artist"
+    },
+    {
+      "type": "ValueError",
+      "detail": "Missing source-identified artist"
+    },
+    {
+      "type": "ValueError",
+      "detail": "Missing source-identified artist"
+    },
+    {
+      "type": "ValueError",
+      "detail": "Creation date not old enough for copyright confidence"
+    },
+    {
+      "type": "ValueError",
+      "detail": "Creation date not old enough for copyright confidence"
+    },
+    {
+      "type": "ValueError",
+      "detail": "Creation date not old enough for copyright confidence"
+    },
+    {
+      "type": "ValueError",
+      "detail": "Creation date not old enough for copyright confidence"
+    },
+    {
+      "type": "ValueError",
+      "detail": "Creation date not old enough for copyright confidence"
+    },
+    {
+      "type": "ValueError",
+      "detail": "Creation date not old enough for copyright confidence"
+    },
+    {
+      "type": "ValueError",
+      "detail": "Creation date not old enough for copyright confidence"
+    },
+    {
+      "type": "ValueError",
+      "detail": "Creation date not old enough for copyright confidence"
+    },
+    {
+      "type": "ValueError",
+      "detail": "Creation date not old enough for copyright confidence"
+    },
+    {
+      "type": "ValueError",
+      "detail": "Creation date not old enough for copyright confidence"
+    },
+    {
+      "type": "ValueError",
+      "detail": "Creation date not old enough for copyright confidence"
+    },
+    {
+      "type": "ValueError",
+      "detail": "Creation date not old enough for copyright confidence"
+    },
+    {
+      "type": "ValueError",
+      "detail": "Creation date not old enough for copyright confidence"
+    },
+    {
+      "type": "ValueError",
+      "detail": "Creation date not old enough for copyright confidence"
+    },
+    {
+      "type": "ValueError",
+      "detail": "Creation date not old enough for copyright confidence"
+    },
+    {
+      "type": "ValueError",
+      "detail": "Creation date not old enough for copyright confidence"
+    },
+    {
+      "type": "ValueError",
+      "detail": "Creation date not old enough for copyright confidence"
+    },
+    {
+      "type": "ValueError",
+      "detail": "Creation date not old enough for copyright confidence"
+    },
+    {
+      "type": "ValueError",
+      "detail": "Creation date not old enough for copyright confidence"
+    },
+    {
+      "type": "ValueError",
+      "detail": "Creation date not old enough for copyright confidence"
+    },
+    {
+      "type": "ValueError",
+      "detail": "Creation date not old enough for copyright confidence"
+    }
+  ]
+}
