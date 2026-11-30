@@ -22,5 +22,5 @@ const int fastTrackNationalmuseumNewPinnedCount = 99;
 
 /// Finnish National Gallery archival accession plus individually CC0/PDM
 /// verified Commons WebP count; zero until source bytes pass every gate.
-const int fastTrackFngNetNewCount = 0;
-const int fastTrackFngNewPinnedCount = 0;
+const int fastTrackFngNetNewCount = 16;
+const int fastTrackFngNewPinnedCount = 16;
