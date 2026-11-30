@@ -582,3 +582,36 @@ jobs:
             build/parismusees/transport_check.json
           if-no-files-found: warn
           retention-days: 7
+
+  parismusees-alternate-runner-auth:
+    name: Paris Musées API alternate official client egress / no secret logs
+    if: github.event_name == 'pull_request' && github.head_ref == 'feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130'
+    runs-on: macos-15
+    timeout-minutes: 12
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test licensed API requests do not reveal token
+        run: |
+          python3 -m unittest discover -s tools -p 'test_artdrift_parismusees_probe.py' -v
+          python3 -m unittest discover -s tools -p 'test_artdrift_parismusees_transport_diagnostic.py' -v
+      - name: Independently verify official HTTPS GraphQL from alternate runner
+        env:
+          PARIS_MUSEES_API_KEY: ${{ secrets.PARIS_MUSEES_API_KEY }}
+        run: |
+          python3 tools/artdrift_parismusees_transport_diagnostic.py --out build/parismusees/alternate_transport.json
+          python3 tools/artdrift_parismusees_probe.py --out build/parismusees/alternate_auth.json
+      - name: Save code-only sanitized authentication status from alternate runner
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: artdrift-parismusees-alternate-egress-no-secret
+          path: |
+            build/parismusees/alternate_transport.json
+            build/parismusees/alternate_auth.json
+          if-no-files-found: warn
+          retention-days: 7
