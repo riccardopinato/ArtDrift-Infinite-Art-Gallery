@@ -63,6 +63,7 @@ def diagnose(out):
     queryurl=API+"?"+urlencode({"query":QUERY})
     for key,url,method,needs_auth in (
         ("site_public_get",SITE,"GET",False),
+        ("graphql_noquery_get",API,"GET",False),
         ("graphql_public_get",queryurl,"GET",False),
         ("graphql_public_post",API,"POST",False),
         ("graphql_token_get",queryurl,"GET",True),
@@ -81,6 +82,8 @@ def diagnose(out):
     authenticated=[status.get("graphql_token_get"),status.get("graphql_token_post")]
     if 200 in authenticated:
         report["status"]="TRANSPORT_200_AUTH_QUERY_REQUIRES_SCHEMA_VALIDATION"
+    elif status.get("graphql_noquery_get")==403 and status.get("site_public_get")==200:
+        report["status"]="HOLD_GRAPHQL_ENDPOINT_REJECTS_EVEN_EMPTY_REQUEST_FROM_RUNNER"
     elif all(x==403 for x in authenticated) and all(x==403 for x in public):
         report["status"]="HOLD_PUBLIC_AND_AUTH_REQUESTS_BLOCKED_403"
     elif all(x==403 for x in authenticated) and any(x==200 for x in public):
