@@ -236,7 +236,10 @@ def build(seed, output, *, max_workers=5, source_run):
                     if x["status"] == "SOURCE_IMAGE_VALIDATED"}
         for row in past_rows:
             key = "oai:tms.ycba.yale.edu:" + row["museum_native_id"]
-            if (key not in ids or key not in verified or
+            # Preserve the originally accepted source IDs even when the
+            # larger second scan's 100-candidate cap excludes some of them.
+            # Their original source and image SHA256 remain audited.
+            if (key not in verified or
                     row["source_identity"] != "yale:" + row["museum_native_id"] or
                     row["rights_license"] != "CC0" or
                     row["artwork_type_title"] != "Painting"):
@@ -266,6 +269,8 @@ def build(seed, output, *, max_workers=5, source_run):
     rows.sort(key=lambda x: x["id"])
     if len({x["museum_native_id"] for x in rows}) != len(rows):
         raise ValueError("Yale source-native duplicate")
+    if len(rows) > 100:
+        raise ValueError("Yale expansion exceeded source-approved 100-item target")
     print("YALE_PRESERVED_PREVIOUSLY_VERIFIED", len(original_keys), flush=True)
     if not rows:
         raise ValueError("No real Yale CC0 photo rights verified")
@@ -281,6 +286,7 @@ def build(seed, output, *, max_workers=5, source_run):
         "source_actions_run": source_run,
         "prior_first_source_run": 46400098335 if original_keys else None,
         "prior_original_images_preserved": len(original_keys),
+        "preserved_prior_source_ids_outside_new_100_cap": len(original_keys - set(ids)),
         "fetched_utc": datetime.now(timezone.utc).isoformat(),
         "provider": "yale", "input_source_paintings": len(candidates),
         "verified_artworks": len(rows),
