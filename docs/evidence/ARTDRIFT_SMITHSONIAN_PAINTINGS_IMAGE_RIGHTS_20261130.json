@@ -1,40 +1,28 @@
 {
   "schema": "artdrift.smithsonian.integrated_image.v1",
-  "source_paintings_verifiably_decoded": 27,
-  "app_visible_images_admitted": 27,
-  "new_unique_catalog_ids": 27,
+  "source_paintings_verifiably_decoded": 30,
+  "app_visible_images_admitted": 30,
+  "new_unique_catalog_ids": 30,
   "previous_catalog_images_preserved": 662,
   "existing_pinned_ids_skipped": [],
-  "new_offline_pinned_images": 27,
+  "new_offline_pinned_images": 30,
   "source_policy": "https://www.si.edu/openaccess",
   "source_image_review": {
     "schema": "artdrift.smithsonian.iiif_image_gate.v1",
-    "reviewed_utc": "2026-11-30T11:55:57.449355+00:00",
+    "reviewed_utc": "2026-11-30T13:12:02.242559+00:00",
     "candidate_paintings": 33,
-    "verified_images": 27,
+    "verified_images": 30,
     "museum_counts": {
       "Hirshhorn Museum and Sculpture Garden": 24,
+      "Smithsonian National Museum of African Art": 3,
       "Smithsonian National Museum of African American History and Culture": 3
     },
-    "six_locale_factual_drafts": 162,
+    "six_locale_factual_drafts": 180,
     "source_statuses": {
-      "HOLD_UNDERLYING_ARTIST_RIGHTS_UNCLEAR": 3,
-      "SOURCE_IMAGE_VALIDATED": 27,
+      "SOURCE_IMAGE_VALIDATED": 30,
       "HOLD_IMAGE_ERROR": 3
     },
     "records": [
-      {
-        "source_id": "nmafa:nmafa_2014-21-1",
-        "status": "HOLD_UNDERLYING_ARTIST_RIGHTS_UNCLEAR"
-      },
-      {
-        "source_id": "nmafa:nmafa_2004-7-2",
-        "status": "HOLD_UNDERLYING_ARTIST_RIGHTS_UNCLEAR"
-      },
-      {
-        "source_id": "nmafa:nmafa_73-24-1",
-        "status": "HOLD_UNDERLYING_ARTIST_RIGHTS_UNCLEAR"
-      },
       {
         "source_id": "hmsg:hmsg_66.55.A-B",
         "app_id": 6100997404,
@@ -48,7 +36,40 @@
         "image_width": 319,
         "image_height": 207,
         "object_cc0_evidence": "https://www.si.edu/openaccess",
-        "source_artist_death": 1912
+        "source_artist_death": 1912,
+        "source_anonymous_pre1800": false
+      },
+      {
+        "source_id": "nmafa:nmafa_2014-21-1",
+        "app_id": 6136788467,
+        "museum": "Smithsonian National Museum of African Art",
+        "status": "SOURCE_IMAGE_VALIDATED",
+        "source_row_sha256": "652bf178053b69a4b395c69d3ac71f953f5ad3b0fc5acdf9e34c482afc9d93e2",
+        "official_image_url": "https://ids.si.edu/ids/deliveryService?id=NMAfA-D20160002-000003&max=320",
+        "source_image_sha256": "73a3cd036eed8a21d61d703f14fd161048b37d247880c9d7d8dc6b1580ac5f3e",
+        "webp_sha256": "8417d8f9eeba1b9dba8c4cb591f7079992f57de51d0047a156ca4f6fe2dd9a38",
+        "webp_bytes": 14126,
+        "image_width": 320,
+        "image_height": 241,
+        "object_cc0_evidence": "https://www.si.edu/openaccess",
+        "source_artist_death": null,
+        "source_anonymous_pre1800": true
+      },
+      {
+        "source_id": "nmafa:nmafa_2004-7-2",
+        "app_id": 6234035493,
+        "museum": "Smithsonian National Museum of African Art",
+        "status": "SOURCE_IMAGE_VALIDATED",
+        "source_row_sha256": "8a59d455aa67c4851e36c0addcee980d6a38b0bd3b5aec30773cfdb67b8ad958",
+        "official_image_url": "https://ids.si.edu/ids/deliveryService?id=NMAfA-D20120036-000002&max=320",
+        "source_image_sha256": "bb262db2346282690c2a9802375214332e0720651c6dda6038e26bd34b1eac35",
+        "webp_sha256": "e48726bd6c7a96d53ba4c514b822d17b79555c8aaa3b537b1f7e4794ea13282d",
+        "webp_bytes": 17404,
+        "image_width": 320,
+        "image_height": 253,
+        "object_cc0_evidence": "https://www.si.edu/openaccess",
+        "source_artist_death": null,
+        "source_anonymous_pre1800": true
       },
       {
         "source_id": "hmsg:hmsg_66.1562",
@@ -63,7 +84,8 @@
         "image_width": 320,
         "image_height": 238,
         "object_cc0_evidence": "https://www.si.edu/openaccess",
-        "source_artist_death": 1916
+        "source_artist_death": 1916,
+        "source_anonymous_pre1800": false
       },
       {
         "source_id": "hmsg:hmsg_66.3152",
@@ -78,22 +100,8 @@
         "image_width": 253,
         "image_height": 320,
         "object_cc0_evidence": "https://www.si.edu/openaccess",
-        "source_artist_death": 1933
-      },
-      {
-        "source_id": "hmsg:hmsg_66.1321.A-B",
-        "app_id": 6278500474,
-        "museum": "Hirshhorn Museum and Sculpture Garden",
-        "status": "SOURCE_IMAGE_VALIDATED",
-        "source_row_sha256": "7604e3bd2e5b1dfccfb665b3d1b6bc71a917cb12f79370ada8f72d13c0edc6b8",
-        "official_image_url": "https://ids.si.edu/ids/deliveryService?id=HMSG-HMSG-66.1321A&max=320",
-        "source_image_sha256": "7d305bd759c161fbc81d1d404cf3b3d48d349552ecc3ff19dec2564f1a216c50",
-        "webp_sha256": "60e5491cd725bc1ba584583b30bf35562590a184ef95d8b6ac2aed58a13fd49e",
-        "webp_bytes": 26148,
-        "image_width": 240,
-        "image_height": 320,
-        "object_cc0_evidence": "https://www.si.edu/openaccess",
-        "source_artist_death": 1935
+        "source_artist_death": 1933,
+        "source_anonymous_pre1800": false
       },
       {
         "source_id": "hmsg:hmsg_66.1591",
@@ -108,47 +116,8 @@
         "image_width": 319,
         "image_height": 191,
         "object_cc0_evidence": "https://www.si.edu/openaccess",
-        "source_artist_death": 1941
-      },
-      {
-        "source_id": "hmsg:hmsg_86.1691",
-        "app_id": 6273854310,
-        "museum": "Hirshhorn Museum and Sculpture Garden",
-        "status": "SOURCE_IMAGE_VALIDATED",
-        "source_row_sha256": "f7558f853bea40f0ee18a7097147e1c13e68a4eef2229d99ffbe99d15724ba03",
-        "official_image_url": "https://ids.si.edu/ids/deliveryService?id=HMSG-86.1691-000001&max=320",
-        "source_image_sha256": "d223cde83a14b23f7b1e83a384600ecc06cf5acf885fd9f5ef446e4c92076b04",
-        "webp_sha256": "3e0557a8fff2d34fc4179808f78d3a787b4838323ff495345246189eb7062bc7",
-        "webp_bytes": 22544,
-        "image_width": 320,
-        "image_height": 226,
-        "object_cc0_evidence": "https://www.si.edu/openaccess",
-        "source_artist_death": 1941
-      },
-      {
-        "source_id": "hmsg:hmsg_72.256",
-        "status": "HOLD_IMAGE_ERROR",
-        "error_type": "ValueError"
-      },
-      {
-        "source_id": "hmsg:hmsg_66.5532",
-        "status": "HOLD_IMAGE_ERROR",
-        "error_type": "ValueError"
-      },
-      {
-        "source_id": "hmsg:hmsg_66.879",
-        "app_id": 6346558339,
-        "museum": "Hirshhorn Museum and Sculpture Garden",
-        "status": "SOURCE_IMAGE_VALIDATED",
-        "source_row_sha256": "e378e749fe7653a6564ac41ebc31e986336aaa9f06e39abad33f98a818335689",
-        "official_image_url": "https://ids.si.edu/ids/deliveryService?id=HMSG-66.879-000001&max=320",
-        "source_image_sha256": "b8f8d3d3e2d0f1f153c3686a2923050e37298c49bc80230959f1253a4d10e176",
-        "webp_sha256": "28163c216570ba244a7e4008a73041273a61a15b746882713e9ff7483ed20c6d",
-        "webp_bytes": 7528,
-        "image_width": 250,
-        "image_height": 319,
-        "object_cc0_evidence": "https://www.si.edu/openaccess",
-        "source_artist_death": 1916
+        "source_artist_death": 1941,
+        "source_anonymous_pre1800": false
       },
       {
         "source_id": "hmsg:hmsg_66.3503",
@@ -163,7 +132,77 @@
         "image_width": 259,
         "image_height": 320,
         "object_cc0_evidence": "https://www.si.edu/openaccess",
-        "source_artist_death": 1932
+        "source_artist_death": 1932,
+        "source_anonymous_pre1800": false
+      },
+      {
+        "source_id": "nmafa:nmafa_73-24-1",
+        "app_id": 6483046928,
+        "museum": "Smithsonian National Museum of African Art",
+        "status": "SOURCE_IMAGE_VALIDATED",
+        "source_row_sha256": "971712fe359a19349d72d4f845a4f5079cc27f2de8fde86ba358cfd407aa1fc8",
+        "official_image_url": "https://ids.si.edu/ids/deliveryService?id=NMAfA-D20020002&max=320",
+        "source_image_sha256": "ff022241710a86667882eca10c5ef182c60a5f793c6c5f5bde1d5ac4a7365bb2",
+        "webp_sha256": "478c15f9fe28e7a7b2e4376fe644fae0263759f914175d3333fa2dd84d39fca9",
+        "webp_bytes": 28438,
+        "image_width": 320,
+        "image_height": 304,
+        "object_cc0_evidence": "https://www.si.edu/openaccess",
+        "source_artist_death": null,
+        "source_anonymous_pre1800": true
+      },
+      {
+        "source_id": "hmsg:hmsg_86.1691",
+        "app_id": 6273854310,
+        "museum": "Hirshhorn Museum and Sculpture Garden",
+        "status": "SOURCE_IMAGE_VALIDATED",
+        "source_row_sha256": "f7558f853bea40f0ee18a7097147e1c13e68a4eef2229d99ffbe99d15724ba03",
+        "official_image_url": "https://ids.si.edu/ids/deliveryService?id=HMSG-86.1691-000001&max=320",
+        "source_image_sha256": "d223cde83a14b23f7b1e83a384600ecc06cf5acf885fd9f5ef446e4c92076b04",
+        "webp_sha256": "3e0557a8fff2d34fc4179808f78d3a787b4838323ff495345246189eb7062bc7",
+        "webp_bytes": 22544,
+        "image_width": 320,
+        "image_height": 226,
+        "object_cc0_evidence": "https://www.si.edu/openaccess",
+        "source_artist_death": 1941,
+        "source_anonymous_pre1800": false
+      },
+      {
+        "source_id": "hmsg:hmsg_66.879",
+        "app_id": 6346558339,
+        "museum": "Hirshhorn Museum and Sculpture Garden",
+        "status": "SOURCE_IMAGE_VALIDATED",
+        "source_row_sha256": "e378e749fe7653a6564ac41ebc31e986336aaa9f06e39abad33f98a818335689",
+        "official_image_url": "https://ids.si.edu/ids/deliveryService?id=HMSG-66.879-000001&max=320",
+        "source_image_sha256": "b8f8d3d3e2d0f1f153c3686a2923050e37298c49bc80230959f1253a4d10e176",
+        "webp_sha256": "28163c216570ba244a7e4008a73041273a61a15b746882713e9ff7483ed20c6d",
+        "webp_bytes": 7528,
+        "image_width": 250,
+        "image_height": 319,
+        "object_cc0_evidence": "https://www.si.edu/openaccess",
+        "source_artist_death": 1916,
+        "source_anonymous_pre1800": false
+      },
+      {
+        "source_id": "hmsg:hmsg_66.1321.A-B",
+        "app_id": 6278500474,
+        "museum": "Hirshhorn Museum and Sculpture Garden",
+        "status": "SOURCE_IMAGE_VALIDATED",
+        "source_row_sha256": "7604e3bd2e5b1dfccfb665b3d1b6bc71a917cb12f79370ada8f72d13c0edc6b8",
+        "official_image_url": "https://ids.si.edu/ids/deliveryService?id=HMSG-HMSG-66.1321A&max=320",
+        "source_image_sha256": "7d305bd759c161fbc81d1d404cf3b3d48d349552ecc3ff19dec2564f1a216c50",
+        "webp_sha256": "60e5491cd725bc1ba584583b30bf35562590a184ef95d8b6ac2aed58a13fd49e",
+        "webp_bytes": 26148,
+        "image_width": 240,
+        "image_height": 320,
+        "object_cc0_evidence": "https://www.si.edu/openaccess",
+        "source_artist_death": 1935,
+        "source_anonymous_pre1800": false
+      },
+      {
+        "source_id": "hmsg:hmsg_66.5532",
+        "status": "HOLD_IMAGE_ERROR",
+        "error_type": "ValueError"
       },
       {
         "source_id": "hmsg:hmsg_66.1522",
@@ -178,22 +217,8 @@
         "image_width": 257,
         "image_height": 320,
         "object_cc0_evidence": "https://www.si.edu/openaccess",
-        "source_artist_death": 1916
-      },
-      {
-        "source_id": "hmsg:hmsg_66.880",
-        "app_id": 6441149256,
-        "museum": "Hirshhorn Museum and Sculpture Garden",
-        "status": "SOURCE_IMAGE_VALIDATED",
-        "source_row_sha256": "7ad486df3de72d3af61ef50ca8827c030130f1063f1760cc1557a5219dc96fe4",
-        "official_image_url": "https://ids.si.edu/ids/deliveryService?id=HMSG-66.880-000001&max=320",
-        "source_image_sha256": "a9a998097f97bc869e270500d4485628bd90cfbd04fd45c027b6c9424761d108",
-        "webp_sha256": "228c77f1ab680f13ba730b0005c266c1425444de88f253355aaa204ea1195bca",
-        "webp_bytes": 17370,
-        "image_width": 320,
-        "image_height": 230,
-        "object_cc0_evidence": "https://www.si.edu/openaccess",
-        "source_artist_death": 1916
+        "source_artist_death": 1916,
+        "source_anonymous_pre1800": false
       },
       {
         "source_id": "hmsg:hmsg_66.3757",
@@ -208,7 +233,13 @@
         "image_width": 320,
         "image_height": 233,
         "object_cc0_evidence": "https://www.si.edu/openaccess",
-        "source_artist_death": 1940
+        "source_artist_death": 1940,
+        "source_anonymous_pre1800": false
+      },
+      {
+        "source_id": "hmsg:hmsg_72.256",
+        "status": "HOLD_IMAGE_ERROR",
+        "error_type": "ValueError"
       },
       {
         "source_id": "hmsg:hmsg_66.3499",
@@ -223,7 +254,24 @@
         "image_width": 263,
         "image_height": 319,
         "object_cc0_evidence": "https://www.si.edu/openaccess",
-        "source_artist_death": 1932
+        "source_artist_death": 1932,
+        "source_anonymous_pre1800": false
+      },
+      {
+        "source_id": "hmsg:hmsg_66.880",
+        "app_id": 6441149256,
+        "museum": "Hirshhorn Museum and Sculpture Garden",
+        "status": "SOURCE_IMAGE_VALIDATED",
+        "source_row_sha256": "7ad486df3de72d3af61ef50ca8827c030130f1063f1760cc1557a5219dc96fe4",
+        "official_image_url": "https://ids.si.edu/ids/deliveryService?id=HMSG-66.880-000001&max=320",
+        "source_image_sha256": "a9a998097f97bc869e270500d4485628bd90cfbd04fd45c027b6c9424761d108",
+        "webp_sha256": "228c77f1ab680f13ba730b0005c266c1425444de88f253355aaa204ea1195bca",
+        "webp_bytes": 17370,
+        "image_width": 320,
+        "image_height": 230,
+        "object_cc0_evidence": "https://www.si.edu/openaccess",
+        "source_artist_death": 1916,
+        "source_anonymous_pre1800": false
       },
       {
         "source_id": "hmsg:hmsg_66.1730",
@@ -238,7 +286,8 @@
         "image_width": 319,
         "image_height": 242,
         "object_cc0_evidence": "https://www.si.edu/openaccess",
-        "source_artist_death": 1941
+        "source_artist_death": 1941,
+        "source_anonymous_pre1800": false
       },
       {
         "source_id": "hmsg:hmsg_66.2491",
@@ -253,7 +302,8 @@
         "image_width": 320,
         "image_height": 252,
         "object_cc0_evidence": "https://www.si.edu/openaccess",
-        "source_artist_death": 1910
+        "source_artist_death": 1910,
+        "source_anonymous_pre1800": false
       },
       {
         "source_id": "hmsg:hmsg_66.568",
@@ -268,37 +318,8 @@
         "image_width": 320,
         "image_height": 200,
         "object_cc0_evidence": "https://www.si.edu/openaccess",
-        "source_artist_death": 1926
-      },
-      {
-        "source_id": "hmsg:hmsg_66.1643",
-        "app_id": 6614222209,
-        "museum": "Hirshhorn Museum and Sculpture Garden",
-        "status": "SOURCE_IMAGE_VALIDATED",
-        "source_row_sha256": "7cc5840f1d79bb009574ce13ff2d208c5c8ed9b910252ff8ddddf19b6f9ef80d",
-        "official_image_url": "https://ids.si.edu/ids/deliveryService?id=HMSG-66.1643-000001&max=320",
-        "source_image_sha256": "5027a11c779c9f6635986223394c9008163b86a239d9aadca49bfc6582986724",
-        "webp_sha256": "a5e3689eee1d0909e33dff97d9908bbc888ff101a88d39eef42f68ef39c2ad42",
-        "webp_bytes": 13992,
-        "image_width": 320,
-        "image_height": 253,
-        "object_cc0_evidence": "https://www.si.edu/openaccess",
-        "source_artist_death": 1941
-      },
-      {
-        "source_id": "hmsg:hmsg_66.2404",
-        "app_id": 6720215891,
-        "museum": "Hirshhorn Museum and Sculpture Garden",
-        "status": "SOURCE_IMAGE_VALIDATED",
-        "source_row_sha256": "b34466f2492c2cd9773e6217d07bb99d84150e4da4119400edd6f424a26445d2",
-        "official_image_url": "https://ids.si.edu/ids/deliveryService?id=HMSG-66.2404-000001&max=320",
-        "source_image_sha256": "79f041d2c7d12916a98b243c37602eaff901080aa4602decf18a60297d053859",
-        "webp_sha256": "44573eb45d182b5816b49f4fe2406ea7096b308cdf95c3f5c4d1081f7fc42fdb",
-        "webp_bytes": 5656,
-        "image_width": 319,
-        "image_height": 230,
-        "object_cc0_evidence": "https://www.si.edu/openaccess",
-        "source_artist_death": 1935
+        "source_artist_death": 1926,
+        "source_anonymous_pre1800": false
       },
       {
         "source_id": "hmsg:hmsg_66.1763",
@@ -313,22 +334,40 @@
         "image_width": 320,
         "image_height": 249,
         "object_cc0_evidence": "https://www.si.edu/openaccess",
-        "source_artist_death": 1941
+        "source_artist_death": 1941,
+        "source_anonymous_pre1800": false
       },
       {
-        "source_id": "hmsg:hmsg_66.503",
-        "app_id": 6779432746,
+        "source_id": "hmsg:hmsg_66.2404",
+        "app_id": 6720215891,
         "museum": "Hirshhorn Museum and Sculpture Garden",
         "status": "SOURCE_IMAGE_VALIDATED",
-        "source_row_sha256": "61ff95db2d20690506fad9d42fd0a45808287da45fd9b65f0d5b0571c4dd4762",
-        "official_image_url": "https://ids.si.edu/ids/deliveryService?id=HMSG-66.503-000001&max=320",
-        "source_image_sha256": "284240e36a17523ccc7df059cece77849ccc53e1f2e102ca01aea46e2f2250cc",
-        "webp_sha256": "79554bfc2104f4bdb45d239137728f7f60134d6bfd8606ebdd989f8d4cd7cb1e",
-        "webp_bytes": 9918,
-        "image_width": 320,
-        "image_height": 224,
+        "source_row_sha256": "b34466f2492c2cd9773e6217d07bb99d84150e4da4119400edd6f424a26445d2",
+        "official_image_url": "https://ids.si.edu/ids/deliveryService?id=HMSG-66.2404-000001&max=320",
+        "source_image_sha256": "79f041d2c7d12916a98b243c37602eaff901080aa4602decf18a60297d053859",
+        "webp_sha256": "44573eb45d182b5816b49f4fe2406ea7096b308cdf95c3f5c4d1081f7fc42fdb",
+        "webp_bytes": 5656,
+        "image_width": 319,
+        "image_height": 230,
         "object_cc0_evidence": "https://www.si.edu/openaccess",
-        "source_artist_death": 1902
+        "source_artist_death": 1935,
+        "source_anonymous_pre1800": false
+      },
+      {
+        "source_id": "hmsg:hmsg_66.1643",
+        "app_id": 6614222209,
+        "museum": "Hirshhorn Museum and Sculpture Garden",
+        "status": "SOURCE_IMAGE_VALIDATED",
+        "source_row_sha256": "7cc5840f1d79bb009574ce13ff2d208c5c8ed9b910252ff8ddddf19b6f9ef80d",
+        "official_image_url": "https://ids.si.edu/ids/deliveryService?id=HMSG-66.1643-000001&max=320",
+        "source_image_sha256": "5027a11c779c9f6635986223394c9008163b86a239d9aadca49bfc6582986724",
+        "webp_sha256": "a5e3689eee1d0909e33dff97d9908bbc888ff101a88d39eef42f68ef39c2ad42",
+        "webp_bytes": 13992,
+        "image_width": 320,
+        "image_height": 253,
+        "object_cc0_evidence": "https://www.si.edu/openaccess",
+        "source_artist_death": 1941,
+        "source_anonymous_pre1800": false
       },
       {
         "source_id": "hmsg:hmsg_78.16",
@@ -343,22 +382,8 @@
         "image_width": 320,
         "image_height": 226,
         "object_cc0_evidence": "https://www.si.edu/openaccess",
-        "source_artist_death": 1938
-      },
-      {
-        "source_id": "hmsg:hmsg_66.1496",
-        "app_id": 6753340457,
-        "museum": "Hirshhorn Museum and Sculpture Garden",
-        "status": "SOURCE_IMAGE_VALIDATED",
-        "source_row_sha256": "1143b6e713d8a23ce346231c5b911e2d73ca235f71de2e0b3711a0b90b97cb49",
-        "official_image_url": "https://ids.si.edu/ids/deliveryService?id=HMSG-66.1496-000001&max=320",
-        "source_image_sha256": "9846533574fb497fdbb64e977f2617f95fe725f9992082f6e55125bf91b6b575",
-        "webp_sha256": "b28584039e919bfc70fc1bec6d50d7977823b5d6c182bc995e88bb3e9ef10d4a",
-        "webp_bytes": 19070,
-        "image_width": 266,
-        "image_height": 320,
-        "object_cc0_evidence": "https://www.si.edu/openaccess",
-        "source_artist_death": 1916
+        "source_artist_death": 1938,
+        "source_anonymous_pre1800": false
       },
       {
         "source_id": "hmsg:hmsg_66.1745",
@@ -373,7 +398,40 @@
         "image_width": 231,
         "image_height": 320,
         "object_cc0_evidence": "https://www.si.edu/openaccess",
-        "source_artist_death": 1941
+        "source_artist_death": 1941,
+        "source_anonymous_pre1800": false
+      },
+      {
+        "source_id": "hmsg:hmsg_66.1496",
+        "app_id": 6753340457,
+        "museum": "Hirshhorn Museum and Sculpture Garden",
+        "status": "SOURCE_IMAGE_VALIDATED",
+        "source_row_sha256": "1143b6e713d8a23ce346231c5b911e2d73ca235f71de2e0b3711a0b90b97cb49",
+        "official_image_url": "https://ids.si.edu/ids/deliveryService?id=HMSG-66.1496-000001&max=320",
+        "source_image_sha256": "9846533574fb497fdbb64e977f2617f95fe725f9992082f6e55125bf91b6b575",
+        "webp_sha256": "b28584039e919bfc70fc1bec6d50d7977823b5d6c182bc995e88bb3e9ef10d4a",
+        "webp_bytes": 19070,
+        "image_width": 266,
+        "image_height": 320,
+        "object_cc0_evidence": "https://www.si.edu/openaccess",
+        "source_artist_death": 1916,
+        "source_anonymous_pre1800": false
+      },
+      {
+        "source_id": "hmsg:hmsg_66.503",
+        "app_id": 6779432746,
+        "museum": "Hirshhorn Museum and Sculpture Garden",
+        "status": "SOURCE_IMAGE_VALIDATED",
+        "source_row_sha256": "61ff95db2d20690506fad9d42fd0a45808287da45fd9b65f0d5b0571c4dd4762",
+        "official_image_url": "https://ids.si.edu/ids/deliveryService?id=HMSG-66.503-000001&max=320",
+        "source_image_sha256": "284240e36a17523ccc7df059cece77849ccc53e1f2e102ca01aea46e2f2250cc",
+        "webp_sha256": "79554bfc2104f4bdb45d239137728f7f60134d6bfd8606ebdd989f8d4cd7cb1e",
+        "webp_bytes": 9918,
+        "image_width": 320,
+        "image_height": 224,
+        "object_cc0_evidence": "https://www.si.edu/openaccess",
+        "source_artist_death": 1902,
+        "source_anonymous_pre1800": false
       },
       {
         "source_id": "hmsg:hmsg_66.1492",
@@ -388,22 +446,8 @@
         "image_width": 268,
         "image_height": 320,
         "object_cc0_evidence": "https://www.si.edu/openaccess",
-        "source_artist_death": 1916
-      },
-      {
-        "source_id": "nmaahc:nmaahc_2014.42.2ab",
-        "app_id": 6729691244,
-        "museum": "Smithsonian National Museum of African American History and Culture",
-        "status": "SOURCE_IMAGE_VALIDATED",
-        "source_row_sha256": "7d885ecc26ee820824273a803d286ce15d6c8541e64c6a71a20475fc6e2801f4",
-        "official_image_url": "https://ids.si.edu/ids/deliveryService?id=NMAAHC-2014_42_2_005-000002&max=320",
-        "source_image_sha256": "cc0350aba3a8527432ce340af20f0a39b9fcd2a4aefeb08181c8cea810cddca4",
-        "webp_sha256": "0322e09a7e315f99f46a728f737fe430dc018ed6299bde50768c49eacf899b5b",
-        "webp_bytes": 7214,
-        "image_width": 320,
-        "image_height": 213,
-        "object_cc0_evidence": "https://www.si.edu/openaccess",
-        "source_artist_death": 1912
+        "source_artist_death": 1916,
+        "source_anonymous_pre1800": false
       },
       {
         "source_id": "nmaahc:nmaahc_2009.13ab",
@@ -418,27 +462,8 @@
         "image_width": 320,
         "image_height": 251,
         "object_cc0_evidence": "https://www.si.edu/openaccess",
-        "source_artist_death": 1872
-      },
-      {
-        "source_id": "nmaahc:nmaahc_2010.8.1ab",
-        "app_id": 6696854621,
-        "museum": "Smithsonian National Museum of African American History and Culture",
-        "status": "SOURCE_IMAGE_VALIDATED",
-        "source_row_sha256": "0ac6a35957f8eaf936dd306d12b22deeb5fdd427f871fd292d8c07ee1535da2e",
-        "official_image_url": "https://ids.si.edu/ids/deliveryService?id=NMAAHC-2010_8_1ab_004-000001&max=320",
-        "source_image_sha256": "a6d86b1a79790fae479ce1509401553c8b0ca2f77bf44a33cff105ba1b23dc2b",
-        "webp_sha256": "ad9832d48cc2dd3322d49e58050bfa6752295c654372027231ba9aaa570ec5d1",
-        "webp_bytes": 6440,
-        "image_width": 320,
-        "image_height": 226,
-        "object_cc0_evidence": "https://www.si.edu/openaccess",
-        "source_artist_death": 1804
-      },
-      {
-        "source_id": "nmaahc:nmaahc_2016.134",
-        "status": "HOLD_IMAGE_ERROR",
-        "error_type": "ValueError"
+        "source_artist_death": 1872,
+        "source_anonymous_pre1800": false
       },
       {
         "source_id": "hmsg:hmsg_66.506",
@@ -453,20 +478,61 @@
         "image_width": 319,
         "image_height": 239,
         "object_cc0_evidence": "https://www.si.edu/openaccess",
-        "source_artist_death": 1902
+        "source_artist_death": 1902,
+        "source_anonymous_pre1800": false
+      },
+      {
+        "source_id": "nmaahc:nmaahc_2010.8.1ab",
+        "app_id": 6696854621,
+        "museum": "Smithsonian National Museum of African American History and Culture",
+        "status": "SOURCE_IMAGE_VALIDATED",
+        "source_row_sha256": "0ac6a35957f8eaf936dd306d12b22deeb5fdd427f871fd292d8c07ee1535da2e",
+        "official_image_url": "https://ids.si.edu/ids/deliveryService?id=NMAAHC-2010_8_1ab_004-000001&max=320",
+        "source_image_sha256": "a6d86b1a79790fae479ce1509401553c8b0ca2f77bf44a33cff105ba1b23dc2b",
+        "webp_sha256": "ad9832d48cc2dd3322d49e58050bfa6752295c654372027231ba9aaa570ec5d1",
+        "webp_bytes": 6440,
+        "image_width": 320,
+        "image_height": 226,
+        "object_cc0_evidence": "https://www.si.edu/openaccess",
+        "source_artist_death": 1804,
+        "source_anonymous_pre1800": false
+      },
+      {
+        "source_id": "nmaahc:nmaahc_2016.134",
+        "status": "HOLD_IMAGE_ERROR",
+        "error_type": "ValueError"
+      },
+      {
+        "source_id": "nmaahc:nmaahc_2014.42.2ab",
+        "app_id": 6729691244,
+        "museum": "Smithsonian National Museum of African American History and Culture",
+        "status": "SOURCE_IMAGE_VALIDATED",
+        "source_row_sha256": "7d885ecc26ee820824273a803d286ce15d6c8541e64c6a71a20475fc6e2801f4",
+        "official_image_url": "https://ids.si.edu/ids/deliveryService?id=NMAAHC-2014_42_2_005-000002&max=320",
+        "source_image_sha256": "cc0350aba3a8527432ce340af20f0a39b9fcd2a4aefeb08181c8cea810cddca4",
+        "webp_sha256": "0322e09a7e315f99f46a728f737fe430dc018ed6299bde50768c49eacf899b5b",
+        "webp_bytes": 7214,
+        "image_width": 320,
+        "image_height": 213,
+        "object_cc0_evidence": "https://www.si.edu/openaccess",
+        "source_artist_death": 1912,
+        "source_anonymous_pre1800": false
       }
     ],
     "app_publication": "HOLD_APP_ASSET_INTEGRATION"
   },
   "museum_counts": {
     "Hirshhorn Museum and Sculpture Garden": 24,
-    "Smithsonian National Museum of African American History and Culture": 3
+    "Smithsonian National Museum of African American History and Culture": 3,
+    "Smithsonian National Museum of African Art": 3
   },
   "exact_source_keys": [
     "smithsonian:6006549970",
     "smithsonian:6064299818",
     "smithsonian:6068062520",
     "smithsonian:6100997404",
+    "smithsonian:6136788467",
+    "smithsonian:6234035493",
     "smithsonian:6273854310",
     "smithsonian:6278500474",
     "smithsonian:6296873972",
@@ -476,6 +542,7 @@
     "smithsonian:6441149256",
     "smithsonian:6447463191",
     "smithsonian:6465093405",
+    "smithsonian:6483046928",
     "smithsonian:6513736826",
     "smithsonian:6559509295",
     "smithsonian:6601877333",

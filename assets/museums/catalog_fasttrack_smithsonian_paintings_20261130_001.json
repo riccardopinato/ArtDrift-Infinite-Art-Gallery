@@ -112,6 +112,75 @@
     "pixel_manifest_additive": true
   },
   {
+    "id": 6136788467,
+    "museum_source": "smithsonian",
+    "museum_native_id": "nmafa:nmafa_2014-21-1",
+    "museum_name": "Smithsonian National Museum of African Art",
+    "title": "Icon",
+    "artist_title": "Ethiopian Orthodox",
+    "date_display": "Late18th century",
+    "image_id": "",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://www.si.edu/openaccess",
+    "artwork_type_title": "Painting",
+    "medium_display": "Wood, paint",
+    "credit_line": "Gift of Francine L. Waldman in memory of Arnold David Waldman",
+    "remote_preview_url": "https://ids.si.edu/ids/deliveryService?id=NMAfA-D20160002-000003&max=320",
+    "remote_museum_url": "",
+    "subject_terms": [
+      "equestrian",
+      "mother and child",
+      "male",
+      "female",
+      "angel"
+    ],
+    "source_unit_code": "nmafa",
+    "source_identity": "smithsonian:6136788467",
+    "bootstrap_asset": "assets/museums/thumbs/smithsonian_6136788467.webp",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "thumbnail": {
+      "width": 320,
+      "height": 241
+    },
+    "pixel_manifest_additive": true
+  },
+  {
+    "id": 6234035493,
+    "museum_source": "smithsonian",
+    "museum_native_id": "nmafa:nmafa_2004-7-2",
+    "museum_name": "Smithsonian National Museum of African Art",
+    "title": "Icon",
+    "artist_title": "Ethiopian Orthodox",
+    "date_display": "15th-16th century",
+    "image_id": "",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://www.si.edu/openaccess",
+    "artwork_type_title": "Painting",
+    "medium_display": "Wood, paint",
+    "credit_line": "Gift of Joseph and Patricia Brumit, Conservation of this artwork supported by the Smithsonian Institution Women's Committee",
+    "remote_preview_url": "https://ids.si.edu/ids/deliveryService?id=NMAfA-D20120036-000002&max=320",
+    "remote_museum_url": "",
+    "subject_terms": [
+      "equestrian",
+      "mother and child",
+      "horse",
+      "male",
+      "female",
+      "angel"
+    ],
+    "source_unit_code": "nmafa",
+    "source_identity": "smithsonian:6234035493",
+    "bootstrap_asset": "assets/museums/thumbs/smithsonian_6234035493.webp",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "thumbnail": {
+      "width": 320,
+      "height": 253
+    },
+    "pixel_manifest_additive": true
+  },
+  {
     "id": 6273854310,
     "museum_source": "smithsonian",
     "museum_native_id": "hmsg:hmsg_86.1691",
@@ -364,6 +433,41 @@
     "thumbnail": {
       "width": 319,
       "height": 242
+    },
+    "pixel_manifest_additive": true
+  },
+  {
+    "id": 6483046928,
+    "museum_source": "smithsonian",
+    "museum_native_id": "nmafa:nmafa_73-24-1",
+    "museum_name": "Smithsonian National Museum of African Art",
+    "title": "Icon",
+    "artist_title": "Ethiopian Orthodox",
+    "date_display": "Mid-late 17th century",
+    "image_id": "",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://www.si.edu/openaccess",
+    "artwork_type_title": "Painting",
+    "medium_display": "Distemper and gesso on wood",
+    "credit_line": "Gift of Mr. and Mrs. Donald F. Miller",
+    "remote_preview_url": "https://ids.si.edu/ids/deliveryService?id=NMAfA-D20020002&max=320",
+    "remote_museum_url": "",
+    "subject_terms": [
+      "mother and child",
+      "snake",
+      "Writing",
+      "cross",
+      "horse",
+      "angel"
+    ],
+    "source_unit_code": "nmafa",
+    "source_identity": "smithsonian:6483046928",
+    "bootstrap_asset": "assets/museums/thumbs/smithsonian_6483046928.webp",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "thumbnail": {
+      "width": 320,
+      "height": 304
     },
     "pixel_manifest_additive": true
   },

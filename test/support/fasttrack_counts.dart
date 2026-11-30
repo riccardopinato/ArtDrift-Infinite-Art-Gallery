@@ -11,10 +11,10 @@ const int fastTrackYaleCount = 177;
 
 /// Exact new unique Smithsonian painting IDs not already in bundled catalogs.
 /// Source import updates this only after file rights / binary SHA256 QA.
-const int fastTrackSmithsonianNetNewCount = 27;
+const int fastTrackSmithsonianNetNewCount = 30;
 
 /// Additional image-backed Smithsonian paintings beyond prior pinned previews.
-const int fastTrackSmithsonianNewPinnedCount = 27;
+const int fastTrackSmithsonianNewPinnedCount = 30;
 
 /// Exact source-ID and per-image-PDM verified Nationalmuseum Stockholm pack.
 const int fastTrackNationalmuseumNetNewCount = 0;
