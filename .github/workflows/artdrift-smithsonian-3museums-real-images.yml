@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: artdrift-smithsonian-realimages-${{ github.ref }}
@@ -62,6 +62,44 @@ jobs:
                 'SOURCE_MUSEUMS',len(audit['museum_counts']),
                 'APP_INTEGRATED',0)
           PY
+      - name: Test safe bulk integration and original pinned preservation
+        run: python3 -m unittest discover -s tools -p 'test_artdrift_smithsonian_integrate.py' -v
+      - name: Reconcile exact CC0 verified official images into existing PR
+        run: |
+          python3 -u tools/artdrift_smithsonian_integrate.py \
+            --root . --staged build/smithsonian-source-verified
+      - name: Set up Flutter without production signing
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.50.1'
+          cache: true
+      - name: Verify combined world catalog, original pinned sources and test suite
+        run: |
+          flutter pub get
+          (cd packages/drift_core && flutter pub get)
+          flutter analyze --no-fatal-infos
+          flutter test
+      - name: Build preview Web to verify real added painting assets
+        run: flutter build web --release
+      - name: Commit ONLY verified new museum images to the same cumulative PR
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add \
+            assets/museums/catalog_fasttrack_smithsonian_paintings_20261130_001.json \
+            assets/museums/thumbs/smithsonian_*.webp \
+            docs/evidence/ARTDRIFT_SMITHSONIAN_PAINTINGS_IMAGE_RIGHTS_20261130.json \
+            test/support/fasttrack_counts.dart
+          if git diff --cached --quiet; then
+            echo "SMITHSONIAN_NEW_VERIFIED_ARTWORKS_NONE"
+          else
+            git commit -m "data(art): genuine rights-gated Smithsonian paintings across distinct museums"
+            git fetch origin "${GITHUB_REF_NAME}"
+            git rebase "origin/${GITHUB_REF_NAME}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
       - name: Retain audit and all genuine source-backed WebP candidates
         if: always()
         uses: actions/upload-artifact@v4
