@@ -36,9 +36,9 @@ class ParisMuseesTargetedTests(unittest.TestCase):
                 records=hydrate("test-secret",["226737"])
         self.assertEqual(len(records),1)
         self.assertTrue(relevant(records[0]))
-        self.assertFalse(relevant({...OBJECT,"fieldVisuels":[]}))
-        self.assertFalse(relevant({...OBJECT,"fieldDateProduction":{"startYear":1977}}))
-        self.assertFalse(relevant({...OBJECT,"fieldOeuvreTypesObjet":[
+        self.assertFalse(relevant({**OBJECT,"fieldVisuels":[]}))
+        self.assertFalse(relevant({**OBJECT,"fieldDateProduction":{"startYear":1977}}))
+        self.assertFalse(relevant({**OBJECT,"fieldOeuvreTypesObjet":[
             {"entity":{"name":"Sculpture"}}]}))
 
 if __name__=="__main__":
