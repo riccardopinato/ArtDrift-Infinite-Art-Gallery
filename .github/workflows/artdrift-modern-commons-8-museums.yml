@@ -7,6 +7,7 @@ on:
       - tools/artdrift_modern_museum_commons_lanes.py
       - tools/test_artdrift_modern_museum_commons_lanes.py
       - .github/workflows/artdrift-modern-commons-8-museums.yml
+      - tools/artdrift_modern_museum_batch_report.py
   workflow_dispatch:
 permissions:
   contents: read
@@ -91,3 +92,28 @@ jobs:
           path: build/modern-leads/${{ matrix.museum }}.json
           retention-days: 30
           if-no-files-found: error
+
+  consolidate-modern-evidence:
+    needs: discover-modern-source-only
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: modern-source-hold-*
+          path: build/all-modern-source-evidence
+          merge-multiple: true
+      - name: Deduplicate and rank source-only museum batches
+        run: |
+          python3 tools/artdrift_modern_museum_batch_report.py \
+            --root build/all-modern-source-evidence \
+            --out build/artdrift-modern-museum50-ranked-hold.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: artdrift-modern-50museums-ranked-hold
+          path: build/artdrift-modern-museum50-ranked-hold.json
+          retention-days: 30
