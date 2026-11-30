@@ -64,7 +64,8 @@ def summarize_archive(blob,archive):
                 continue
             if (member.name.startswith("/") or ".." in member.name.split("/")
                     or member.size>MAX_MEMBER_BYTES or member.name in seen):
-                raise ValueError("Unsafe member path/size/duplicate")
+                raise ValueError("Unsafe archive member path/size/duplicate: " +
+                                 repr((member.name, member.size)))
             seen.add(member.name)
             decompressed+=member.size
             if decompressed>MAX_ARCHIVE_DECOMPRESSED:
@@ -110,7 +111,8 @@ def probe():
         except Exception as exc:
             item={"archive":archive,"status":"HOLD_SOURCE_ARCHIVE",
                   "error_type":type(exc).__name__,"detail":str(exc)[:180]}
-            print("NATIONALMUSEUM_ARCHIVE_HOLD",archive,item["error_type"],flush=True)
+            print("NATIONALMUSEUM_ARCHIVE_HOLD",archive,item["error_type"],
+                  item["detail"],flush=True)
         reports.append(item)
     return {"schema":"artdrift.nationalmuseum.official_archive_probe.v1",
             "source_repository":"NationalmuseumSWE/WikidataCollection",
