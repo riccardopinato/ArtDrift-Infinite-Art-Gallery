@@ -214,7 +214,7 @@ def getty_diverse_selection(rows, target=100):
     standalone, manuscripts = [], []
     for row in rows:
         label = row.get("source_label", "")
-        if re.search(r"\\bMs\\.|\\bfol\\.", label, re.I):
+        if re.search(r"\bMs\.|\bfol\.", label, re.I):
             manuscripts.append(row)
         else:
             standalone.append(row)
@@ -224,7 +224,7 @@ def getty_diverse_selection(rows, target=100):
         if len(result) >= target:
             break
         label = row.get("source_label", "")
-        group = re.search(r"Ms\\.([^,)]{2,65})", label, re.I)
+        group = re.search(r"Ms\.([^,)]{2,65})", label, re.I)
         series = group.group(1).strip().lower() if group else label[:40].lower()
         if quota.get(series, 0) >= 2:
             continue
