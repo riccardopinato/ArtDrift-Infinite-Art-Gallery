@@ -12,7 +12,7 @@ void main() {
     final art = await const MuseumCatalog().bundled();
     final pinned = art.where((a) => a.hasBundledPreview &&
         a.museumSource != 'walters' && a.museumSource != 'yale').toList();
-    expect(pinned.length, 385);
+    expect(pinned.length, 385+fastTrackSmithsonianNewPinnedCount);
     expect(pinned.map((a) => a.museumSource).toSet(),
       containsAll({'met','cleveland','rijks','nga','smithsonian','getty'}));
     var totalBytes = 0;
@@ -26,7 +26,7 @@ void main() {
       expect(bytes.lengthInBytes, inInclusiveRange(250, 22000));
       totalBytes += bytes.lengthInBytes;
     }
-    expect(totalBytes, lessThan(2600000));
+    expect(totalBytes, lessThan(2600000 + 32000 * fastTrackSmithsonianNewPinnedCount));
     final getty = pinned.singleWhere((a) => a.museumSource == 'getty');
     expect(getty.title, 'Irises');
     expect(getty.artist, 'Vincent van Gogh');
@@ -71,7 +71,7 @@ void main() {
     final all=await c.load();
     expect(originals.length,72);
     expect(all.length, originals.length+more.length);
-    expect(all.length, 4500+fastTrackClevelandCount+fastTrackWaltersCount+fastTrackYaleCount);
+    expect(all.length, 4500+fastTrackClevelandCount+fastTrackWaltersCount+fastTrackYaleCount+fastTrackSmithsonianNetNewCount);
     for (var i=0;i<72;i++) {
       expect(all[i].catalogKey,originals[i].catalogKey);
       expect(all[i].hasBundledPreview,isTrue);
