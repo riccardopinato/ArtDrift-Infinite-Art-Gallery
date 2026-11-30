@@ -29,7 +29,9 @@ from artdrift_parismusees_verified_import import (
 
 SEARCH_WORDS=("peinture","tableau","portrait","paysage",
               "huile","aquarelle","Monet","Renoir","Pissarro",
-              "Delacroix","Caillebotte","Courbet","Manet","Sisley")
+              "Delacroix","Caillebotte","Courbet","Manet","Sisley",
+              "Vernet","Boudin","Corot","Daubigny","Ingres",
+              "Fragonard","Chardin","Cézanne","Ziem","Gauguin")
 SEARCH_TEMPLATE='''query ArtDriftParisMuseesCC0PaintingSearch {
  searchAPISearch(index_id:"collections"
     fulltext:{keys:["__TERM__"],conjunction:"AND"}
@@ -72,39 +74,67 @@ def ids_from_search(result):
             ids.append(str(n))
     return ids
 
-def source_candidates(token,words=SEARCH_WORDS,limit=800):
-    ids=[]
+def source_candidates(token,words=SEARCH_WORDS,limit=3200,pages_per_term=4):
+    """Page official CC0 search index in four bounded workers, dedup at source.
+
+    A single page of 100 paintings per keyword starved prior waves. Aggregate
+    across offsets to uncover new museums and artists in one CI execution.
+    Keep at most ~100 index requests, plus up to 160 hydration requests/day.
+    """
+    cap=max(1,min(5000,limit))
+    pages_per_term=max(1,min(5,pages_per_term))
+    phrases=[]
     for word in words:
         if not re.fullmatch(r"[A-Za-zÀ-ÿ ]{3,32}",word):
             raise ValueError("Unsafe search term")
-        query=SEARCH_TEMPLATE.replace("__TERM__",word).replace("__OFFSET__","0")
+        for page in range(pages_per_term):
+            phrases.append((word,page*100))
+    ids=[]
+    seen=set()
+    def search(pair):
+        word,offset=pair
+        query=(SEARCH_TEMPLATE.replace("__TERM__",word)
+               .replace("__OFFSET__",str(offset)))
         try:
-            candidate=ids_from_search(graphql(query,token))
-            for nid in candidate:
-                if nid not in ids:ids.append(nid)
-            print("PARISMUSEES_SEARCH",word,"new_candidates",len(candidate),
-                  "distinct",len(ids),flush=True)
+            return pair,ids_from_search(graphql(query,token)),None
         except (ValueError,RuntimeError) as exc:
-            print("PARISMUSEES_SEARCH_HOLD",word,type(exc).__name__,flush=True)
-        if len(ids)>=limit:break
-        time.sleep(0.6)
-    return ids[:limit]
+            return pair,[],type(exc).__name__
+    # 3 in-flight API requests is substantially quicker than 70 serial calls
+    # without creating an unbounded load on the official collection service.
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        for pair,result,error in pool.map(search,phrases):
+            if error:
+                print("PARISMUSEES_SEARCH_HOLD",pair[0],pair[1],error,flush=True)
+            for nid in result:
+                if nid not in seen:
+                    seen.add(nid)
+                    ids.append(nid)
+            if result:
+                print("PARISMUSEES_SEARCH",pair[0],"offset",pair[1],
+                      "page",len(result),"distinct",len(ids),flush=True)
+    return ids[:cap]
 
 def hydrate(token,ids):
-    good=[]
-    for start in range(0,len(ids),20):
-        piece=ids[start:start+20]
+    """Hydrate official CC0 media in 20-ID chunks, four parallel requests."""
+    slices=[ids[start:start+20] for start in range(0,len(ids),20)]
+    def fetch(args):
+        idx,piece=args
         query=(HYDRATE_TEMPLATE.replace("__LIMIT__",str(len(piece)))
                .replace("__IDS__",json.dumps(piece)))
         try:
             obj=graphql(query,token).get("nodeQuery") or {}
             rows=obj.get("entities") or []
-            good.extend([r for r in rows if isinstance(r,dict) and
-                isinstance(r.get("entityId"),str) and
-                r.get("entityBundle") in (None,"oeuvre")])
+            return idx,[r for r in rows if isinstance(r,dict)
+                 and isinstance(r.get("entityId"),str)
+                 and r.get("entityBundle") in (None,"oeuvre")],None
         except (ValueError,RuntimeError) as exc:
-            print("PARISMUSEES_BATCH_HOLD",start//20,type(exc).__name__,flush=True)
-        time.sleep(0.3)
+            return idx,[],type(exc).__name__
+    good=[]
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        for idx,rows,error in pool.map(fetch,enumerate(slices)):
+            if error:
+                print("PARISMUSEES_BATCH_HOLD",idx,error,flush=True)
+            good.extend(rows)
     print("PARISMUSEES_TARGETED_GRAPHQL_RECORDS",len(good),flush=True)
     return good
 
@@ -121,14 +151,14 @@ def relevant(row):
     if not row.get("fieldOeuvreNumInventaire"):return False
     return True
 
-def execute(root,target=50,candidate_limit=800,workers=4):
+def execute(root,target=125,candidate_limit=3200,workers=8):
     root=Path(root)
     if not previous(root):raise ValueError("Prior verified Paris Musées pack absent")
     old=json.loads((root/PACK).read_text())
     saved=json.loads((root/AUDIT).read_text())
     if not old or len(saved.get("records",[]))!=len(old):
         raise ValueError("Source evidence inconsistent")
-    if len(old)>=target+1:
+    if len(old)>=250:
         print("PARISMUSEES_TARGETED_PREVIOUSLY_IMPORTED",len(old),flush=True)
         return 0
     token=os.environ.get("PARIS_MUSEES_API_KEY","").strip()
@@ -153,7 +183,7 @@ def execute(root,target=50,candidate_limit=800,workers=4):
     holds=Counter()
     # Bound download work to target*3 qualifying paintings; no 1250-image fanout.
     candidates=candidates[:max(target*3,80)]
-    with ThreadPoolExecutor(max_workers=max(1,min(4,workers))) as pool:
+    with ThreadPoolExecutor(max_workers=max(1,min(8,workers))) as pool:
         futures=[pool.submit(convert,row) for row in candidates]
         for task in as_completed(futures):
             try:
@@ -220,8 +250,8 @@ def execute(root,target=50,candidate_limit=800,workers=4):
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--root",type=Path,default=Path("."))
-    p.add_argument("--target",type=int,default=50)
-    p.add_argument("--candidate-limit",type=int,default=800)
-    p.add_argument("--workers",type=int,default=4)
+    p.add_argument("--target",type=int,default=125)
+    p.add_argument("--candidate-limit",type=int,default=3200)
+    p.add_argument("--workers",type=int,default=8)
     a=p.parse_args()
     execute(a.root,a.target,a.candidate_limit,a.workers)
