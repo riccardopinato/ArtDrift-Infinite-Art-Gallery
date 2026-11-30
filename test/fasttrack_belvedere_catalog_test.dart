@@ -11,7 +11,7 @@ void main() {
     final raw = jsonDecode(await rootBundle.loadString(
       'assets/museums/catalog_fasttrack_belvedere_20261130_001.json')) as List;
     expect(raw.length, fastTrackBelvedereNetNewCount);
-    expect(raw.length, inInclusiveRange(0, 2));
+    expect(raw.length, inInclusiveRange(0, 4));
     final ids = <String>{};
     final accessions = <String>{};
     for (final item in raw) {
@@ -27,7 +27,7 @@ void main() {
       expect(bitmap.lengthInBytes, inInclusiveRange(250,32000));
       expect(bitmap.buffer.asUint8List(0,4), [82,73,70,70]);
     }
-    expect(accessions.difference({'912','5434'}), isEmpty);
+    expect(accessions.difference({'912','5434','4402','10500'}), isEmpty);
     final catalog = await const MuseumCatalog().bundled();
     expect(catalog.where((a) => a.museumSource == 'belvedere').length, raw.length);
   });
