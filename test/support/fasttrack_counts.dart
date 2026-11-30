@@ -37,5 +37,5 @@ const int fastTrackWellcomePinnedCount = 16;
 const int fastTrackEuMultiNetNewCount = 1;
 const int fastTrackEuMultiPinnedCount = 1;
 /// Paris Musées: only authenticated official object + individually CC0 image WebPs.
-const int fastTrackParisMuseesNetNewCount = 57;
-const int fastTrackParisMuseesPinnedCount = 57;
+const int fastTrackParisMuseesNetNewCount = 77;
+const int fastTrackParisMuseesPinnedCount = 77;
