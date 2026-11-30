@@ -33,3 +33,12 @@ Art-only catalog expansion. No changes to GalleryDrift, Drift Core, persisted ca
 - Limits: up to 100 candidate paintings per new source window and 500 maximum total cumulative approved assets. This is a safety bound, NOT an assertion that 500 are already imported. World Tour keeps its 160-per-museum diversity quota.
 - Qwen: can draft richer descriptions or flag cross-language discrepancies only after artwork facts and rights are verified. No paid endpoint and no model execution asserted without a real log. AI cannot change license HOLD into PASS.
 - The current 60 Yale records remain only in PR #135 until merged; count any further imports only after verified publication in the branch.
+
+## Exact source-backed Yale cumulative import — PR #135
+
+- Imported branch commit `7f43ce4817981a219902c1520d6827c895da46fe` (NOT main).
+- Yale Center for British Art: 177 uniquely keyed source works and 177 verified genuine CC0 image-backed WebP previews, 1,062 source-bound microcaptions in it/en/fr/es/de/pt.
+- Increment over prior 60 works in branch: +117. Data: `assets/museums/catalog_fasttrack_yale_20261130_001.json`, `assets/gallery/editorial_yale_6lang.json`; image-rights SHA256 audit: `docs/evidence/ARTDRIFT_YALE_SOURCE_IMAGE_RIGHTS_20261130.json`.
+- QA rejected/held: 22 source-image errors, 23 not-public-domain images, 1 source LIDO-vs-IIIF title disagreement. These statuses are source evidence, not published art.
+- The World Tour deliberately caps Yale at 160 in its source-balance selector; the other 17 Yale paintings remain in the canonical museum catalog, not deleted.
+- Main remains untouched by this record; run all exact-HEAD Android/Web/asset gates before any merge and do not claim a Google Play release, AdMob revenue or Pro purchases.
