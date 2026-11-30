@@ -616,18 +616,27 @@ class Artwork {
       'brera': 'Pinacoteca di Brera, Milan',
       'national_gallery_london': 'The National Gallery, London',
       'khm_vienna': 'Kunsthistorisches Museum, Vienna',
+      'mauritshuis_goldfinch': 'Mauritshuis, The Hague',
+      'mauritshuis_view_delft': 'Mauritshuis, The Hague',
+      'national_gallery_arnolfini': 'The National Gallery, London',
     };
     const hosts = <String,String>{
       'mauritshuis': 'www.mauritshuis.nl',
       'brera': 'pinacotecabrera.org',
       'national_gallery_london': 'www.nationalgallery.org.uk',
       'khm_vienna': 'www.khm.at',
+      'mauritshuis_goldfinch': 'www.mauritshuis.nl',
+      'mauritshuis_view_delft': 'www.mauritshuis.nl',
+      'national_gallery_arnolfini': 'www.nationalgallery.org.uk',
     };
     const prefixes = <String,String>{
       'mauritshuis': '/en/our-collection/artworks/',
       'brera': '/collezioni/collezione-on-line/',
       'national_gallery_london': '/paintings/',
       'khm_vienna': '/objektdb/detail/',
+      'mauritshuis_goldfinch': '/en/our-collection/artworks/',
+      'mauritshuis_view_delft': '/en/our-collection/artworks/',
+      'national_gallery_arnolfini': '/paintings/',
     };
     final parts=sourceIdentity.split(':');
     if(parts.length!=3 || parts.first!='europd') return false;
