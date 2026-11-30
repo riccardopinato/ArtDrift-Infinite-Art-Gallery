@@ -16,7 +16,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 
 OAI = "https://harvester-bl.britishart.yale.edu/oaicatmuseum/OAIHandler"
-IIIF_EXAMPLE = "https://manifests.britishart.yale.edu/manifest/5018"
+IIIF_EXAMPLE = "https://manifests.collections.yale.edu/ycba/obj/1772"
 UA = "ArtDrift Yale OpenAccess FastTrack/2026-11-30 (source audit)"
 
 
@@ -24,7 +24,7 @@ def request(url, *, limit=8_000_000, timeout=30):
     parsed = urllib.parse.urlsplit(url)
     if parsed.scheme != "https" or parsed.hostname not in (
             "harvester-bl.britishart.yale.edu",
-            "manifests.britishart.yale.edu"):
+            "manifests.collections.yale.edu"):
         raise ValueError("unapproved Yale data host")
     req = urllib.request.Request(url, headers={"User-Agent":UA,
          "Accept":"application/xml, text/xml, application/json"})
