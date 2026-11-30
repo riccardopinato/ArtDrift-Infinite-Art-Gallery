@@ -202,7 +202,7 @@ def build(root):
     cp=root/"test/support/fasttrack_counts.dart"
     txt=cp.read_text()
     for symbol in ("fastTrackBelvedereNetNewCount","fastTrackBelvedereNewPinnedCount"):
-        txt,n=re.subn(rf"const int {symbol} = \\d+;",f"const int {symbol} = {len(records)};",txt)
+        txt,n=re.subn(rf"const int {symbol} = \d+;",f"const int {symbol} = {len(records)};",txt)
         if n!=1: raise ValueError("Missing Belvedere count")
     cp.write_text(txt)
     print("BELVEDERE_APP_SOURCE_REAL_IMAGES",len(records),"HOLD",len(holds),flush=True)
