@@ -51,7 +51,7 @@ class ImageAttributes(HTMLParser):
                 if field.endswith("srcset"):
                     self.urls.extend(item.strip().split(" ")[0]
                                      for item in value.split(","))
-                elif re.search(r"\\.(?:jpg|jpeg|png|webp)(?:\\?|$)",value,re.I):
+                elif value.split("?")[0].lower().endswith((".jpg",".jpeg",".png",".webp")):
                     self.urls.append(value)
 
 def candidates(page,body):
