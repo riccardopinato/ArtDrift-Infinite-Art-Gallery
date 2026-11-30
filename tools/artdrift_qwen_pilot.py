@@ -219,6 +219,23 @@ def validate_draft(item, draft):
     return sorted(set(flags))
 
 
+def ollama_residency(model, timeout=5):
+    """Ollama-reported model residency, NOT peak system RAM or GPU usage."""
+    try:
+        with urlopen("http://127.0.0.1:11434/api/ps", timeout=timeout) as response:
+            payload = json.load(response)
+        for entry in payload.get("models", []):
+            if entry.get("name") == model or entry.get("model") == model:
+                return {
+                    "model_digest": entry.get("digest"),
+                    "model_file_size_bytes": entry.get("size"),
+                    "ollama_reported_size_vram_bytes": entry.get("size_vram"),
+                }
+    except (OSError, ValueError, TimeoutError, URLError):
+        pass
+    return {}
+
+
 def ollama_generate(prompt, model, timeout):
     if not model.lower().startswith("qwen"):
         raise ValueError("Qwen model required; no arbitrary remote provider")
@@ -249,6 +266,7 @@ def ollama_generate(prompt, model, timeout):
         "ollama_total_ns": payload.get("total_duration"),
         "ollama_load_ns": payload.get("load_duration"),
         "ollama_eval_ns": payload.get("eval_duration"),
+        **ollama_residency(model),
     }
 
 
@@ -329,7 +347,9 @@ def report(manifest, out, decisions=None):
                      "status": status, "flags": flags, "model": data.get("model"),
                      "elapsed_ms": m.get("elapsed_ms"),
                      "prompt_tokens": m.get("prompt_tokens"),
-                     "output_tokens": m.get("output_tokens")})
+                     "output_tokens": m.get("output_tokens"),
+                     "model_file_size_bytes": m.get("model_file_size_bytes"),
+                     "ollama_reported_size_vram_bytes": m.get("ollama_reported_size_vram_bytes")})
     counts = Counter(r["status"] for r in rows)
     times = [r["elapsed_ms"] for r in rows
              if isinstance(r.get("elapsed_ms"), (int, float))]
@@ -363,7 +383,11 @@ def report(manifest, out, decisions=None):
         "total_inferred": counts["REVIEW_PENDING"] + counts["HOLD"],
         "mean_elapsed_ms": round(sum(times) / len(times)) if times else None,
         "total_output_tokens_reported": sum(token_out) if token_out else None,
-        "local_model_ram_or_vram_measured": False,
+        "local_model_ram_peak_measured": False,
+        "max_ollama_reported_size_vram_bytes": max(
+            (r["ollama_reported_size_vram_bytes"] for r in rows
+             if isinstance(r.get("ollama_reported_size_vram_bytes"), (int, float))),
+            default=None),
         "model_cost_eur": None,
         "source_fact_check_completed": False,
         "semantic_translation_review_completed": False,
@@ -379,7 +403,8 @@ def report(manifest, out, decisions=None):
     with (out / "metrics.csv").open("w", encoding="utf-8", newline="") as file:
         writer = csv.DictWriter(file,
             fieldnames=("source_key", "museum_source", "status", "flags",
-                        "model", "elapsed_ms", "prompt_tokens", "output_tokens"),
+                        "model", "elapsed_ms", "prompt_tokens", "output_tokens",
+                        "model_file_size_bytes", "ollama_reported_size_vram_bytes"),
             extrasaction="ignore")
         writer.writeheader()
         for row in rows:
