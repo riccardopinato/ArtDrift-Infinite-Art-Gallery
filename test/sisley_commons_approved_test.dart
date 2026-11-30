@@ -35,7 +35,7 @@ void main(){
  });
  test('bundled museum catalog stays stable unless explicit release build flag',() async {
   final paintings=await const MuseumCatalog().bundled();
-  expect(paintings.length,4428+fastTrackClevelandCount+fastTrackWaltersCount+fastTrackYaleCount+fastTrackSmithsonianNetNewCount+(enabled?5:0));
+  expect(paintings.length,4428+fastTrackClevelandCount+fastTrackWaltersCount+fastTrackYaleCount+fastTrackSmithsonianNetNewCount+fastTrackNationalmuseumNetNewCount+(enabled?5:0));
   expect(paintings.where((x)=>x.museumSource=='commons').length,enabled?5:0);
   expect(paintings.map((x)=>x.catalogKey).toSet().length,paintings.length);
  });

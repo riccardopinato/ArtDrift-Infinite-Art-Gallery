@@ -17,6 +17,9 @@ class MuseumCatalog {
       // Smithsonian 3-institution painting pack: staged empty until each
       // official IDS bitmap and copyright gate passes. Earlier pinned art wins.
       'assets/museums/catalog_fasttrack_smithsonian_paintings_20261130_001.json',
+      // Independent official Nationalmuseum LIDO + Commons image rights pack.
+      // Empty until exact museum ID and decoded image source gates pass.
+      'assets/museums/catalog_fasttrack_nationalmuseum_20261130_001.json',
       'assets/museums/catalog_global.json',
       // Fast Track 2.0: 3 x 100 new CC0 official Cleveland paintings,
       // source-ID deduplicated and never bundled as phantom local WebPs.
@@ -35,7 +38,8 @@ class MuseumCatalog {
       final isPreviewPack = file.endsWith('/catalog.json') ||
           file.contains('/catalog_fasttrack_walters_') ||
           file.contains('/catalog_fasttrack_yale_') ||
-          file.contains('/catalog_fasttrack_smithsonian_paintings_');
+          file.contains('/catalog_fasttrack_smithsonian_paintings_') ||
+          file.contains('/catalog_fasttrack_nationalmuseum_');
       try {
         final decoded = jsonDecode(await source.loadString(file));
         if (decoded is! List) continue;

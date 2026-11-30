@@ -15,3 +15,7 @@ const int fastTrackSmithsonianNetNewCount = 27;
 
 /// Additional image-backed Smithsonian paintings beyond prior pinned previews.
 const int fastTrackSmithsonianNewPinnedCount = 27;
+
+/// Exact source-ID and per-image-PDM verified Nationalmuseum Stockholm pack.
+const int fastTrackNationalmuseumNetNewCount = 0;
+const int fastTrackNationalmuseumNewPinnedCount = 0;

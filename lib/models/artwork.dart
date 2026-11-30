@@ -88,6 +88,7 @@ class Artwork {
       museumSource == 'mia' ? 'Minneapolis Institute of Art' :
       museumSource == 'walters' ? 'The Walters Art Museum' :
       museumSource == 'yale' ? 'Yale Center for British Art' :
+      museumSource == 'nationalmuseum' ? 'Nationalmuseum, Stockholm' :
       'Art Institute of Chicago';
   String get displayedLicense => rightsLicense.isNotEmpty ? rightsLicense :
       museumSource == 'aic' && publicDomain
@@ -186,6 +187,28 @@ class Artwork {
           'ARTDRIFT_ENABLE_INSTITUTIONAL_NGA', defaultValue: false) &&
       curatedNgaRightsEvidenceComplete;
 
+  /// Only images whose museum-native ID, metadata provenance and exact
+  /// original museum-contributed Commons file agree can render.
+  /// The independent import job validates each decoded WebP SHA256.
+  bool get nationalmuseumRightsEvidenceComplete {
+    if (museumSource != 'nationalmuseum' || !publicDomain ||
+        artworkType.toLowerCase() != 'painting' ||
+        rightsLicense != 'Public Domain' ||
+        !pixelManifestAdditive || !hasBundledPreview ||
+        museumName != 'Nationalmuseum, Stockholm' ||
+        !officialCommonsFilePage(rightsEvidenceUrl) ||
+        rightsEvidenceUrl != remoteMuseumUrl ||
+        !officialImageUrl(remotePreviewUrl, 'nationalmuseum') ||
+        !officialImageUrl(remoteFullUrl, 'nationalmuseum') ||
+        title.trim().isEmpty || artist.trim().isEmpty) {
+      return false;
+    }
+    final original = int.tryParse(museumNativeId);
+    return original != null && original > 0 &&
+        id == 10000000000 + original &&
+        sourceIdentity == 'nationalmuseum:' + museumNativeId;
+  }
+
   bool get wallpaperAllowed =>
       museumSource != 'commons' && museumSource != 'staedel' &&
       !isCuratedOfficialNga;
@@ -209,9 +232,10 @@ class Artwork {
       'mia': {'api.artsmia.org'},
       'walters': {'images.thewalters.org', 'art.thewalters.org'},
       'yale': {'images.collections.yale.edu'},
+      'nationalmuseum': {'upload.wikimedia.org'},
       'commons': {'upload.wikimedia.org', 'thumb.wikimedia.org'},
     };
-    if (museum == 'commons' &&
+    if ((museum == 'commons' || museum == 'nationalmuseum') &&
         !uri.path.startsWith('/wikipedia/commons/')) return false;
     return hosts[museum]?.contains(uri.host.toLowerCase()) ?? false;
   }
@@ -230,6 +254,9 @@ class Artwork {
       return _imageIdPattern.hasMatch(imageId) &&
           (artworkType.isEmpty || artworkType.toLowerCase() == 'painting') &&
           (remotePreviewUrl.isEmpty || officialImageUrl(remotePreviewUrl, 'aic'));
+    }
+    if (museumSource == 'nationalmuseum') {
+      return nationalmuseumRightsEvidenceComplete;
     }
     if (!const <String>{'met','cleveland','rijks','nga','getty','smithsonian','smk','mia','walters','yale'}
         .contains(museumSource)) return false;
@@ -285,6 +312,7 @@ class Artwork {
       'walters': {'art.thewalters.org', 'www.thewalters.org',
         'purl.thewalters.org'},
       'yale': {'manifests.collections.yale.edu', 'britishart.yale.edu'},
+      'nationalmuseum': {'commons.wikimedia.org'},
       'commons': {'commons.wikimedia.org'},
       'staedel': {'sammlung.staedelmuseum.de'},
     };
@@ -303,6 +331,7 @@ class Artwork {
       'mia':'https://collections.artsmia.org/',
       'walters':'https://art.thewalters.org/',
       'yale':'https://britishart.yale.edu/',
+      'nationalmuseum':'https://www.nationalmuseum.se/en/',
       'commons':'https://commons.wikimedia.org/',
       'staedel':'https://sammlung.staedelmuseum.de/',
     };
