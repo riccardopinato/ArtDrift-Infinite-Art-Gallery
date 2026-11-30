@@ -208,7 +208,7 @@ def execute(root,target=50,candidate_limit=800,workers=4):
     counts=cp.read_text()
     for name in ("fastTrackParisMuseesNetNewCount",
                  "fastTrackParisMuseesPinnedCount"):
-        counts,n=re.subn(rf"const int {name} = \\d+;",
+        counts,n=re.subn(rf"const int {name} = \d+;",
                          f"const int {name} = {len(combined)};",counts)
         if n!=1: raise ValueError("Missing or repeated cumulative Flutter count")
     cp.write_text(counts)
