@@ -157,8 +157,12 @@ def convert(node):
     raw_object_url=node.get("absolutePath","")
     ou=urlsplit(raw_object_url)
     if (ou.scheme!="https" or ou.hostname not in KNOWN_HOSTS or
-        ou.username or ou.password or ou.path!="/node/"+nid):
-        raise ValueError("GraphQL source URL does not match object identity")
+        ou.username or ou.password or not ou.path.startswith("/") or
+        ou.path=="/" or ".." in ou.path or ou.fragment or
+        ou.port not in (None,443)):
+        raise ValueError("GraphQL source URL not an official work page")
+    # Drupal serves both /node/<nid> and translated SEO aliases.
+    # Canonical app URL always uses the independently verified nid.
     manifest_url=SOURCE+"/iiif/"+str(adlib)+"/manifest"
     doc=json.loads(download(manifest_url,manifest=True,limit=3_000_000))
     if not isinstance(doc,dict) or doc.get("@id")!=manifest_url:
