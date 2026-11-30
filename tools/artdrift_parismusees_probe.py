@@ -17,6 +17,7 @@ from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
 
 URL="https://apicollections.parismusees.paris.fr/graphql"
+QUERY_AUTH='''query ArtDriftParisMuseesAuthentication { __typename }'''
 QUERY_OBJECT='''query ArtDriftParisMuseesSample {
  nodeById(id:"226737") {
   entityBundle
@@ -79,16 +80,23 @@ def run(out):
         report["status"]="HOLD_MISSING_GITHUB_ACTIONS_SECRET"
     else:
         try:
-            work=graphql(QUERY_OBJECT,token)
-            obj=work.get("nodeById")
-            if not isinstance(obj,dict):
-                raise ValueError("Documented sample object missing")
-            if not isinstance(obj.get("title"),str):
-                raise ValueError("GraphQL sample record missing title")
-            report.update({"sample_work_found":True,
-                "sample_work_id":"226737",
-                "sample_official_object_url":obj.get("absolutePath"),
-                "sample_inventory_present":"NOT_QUERIED_UNTIL_AUTHENTICATED_SCHEMA"})
+            # First validate the authentication itself, without requiring
+            # optional/undocumented museum-object fields in the response.
+            auth=graphql(QUERY_AUTH,token)
+            if not isinstance(auth.get("__typename"),str):
+                raise ValueError("Authenticated GraphQL did not return __typename")
+            report["status"]="AUTH_READONLY_CONFIRMED"
+            report["graphql_authentication"]="PASS"
+            try:
+                work=graphql(QUERY_OBJECT,token)
+                obj=work.get("nodeById")
+                if not isinstance(obj,dict) or not isinstance(obj.get("title"),str):
+                    raise ValueError("Sample object absent or missing title")
+                report.update({"sample_work_found":True,"sample_work_id":"226737",
+                    "sample_official_object_url":obj.get("absolutePath")})
+            except (ValueError,RuntimeError):
+                report["sample_work_found"]=False
+                report["sample_work_status"]="HOLD_SCHEMA_OR_OBJECT_REVIEW"
             try:
                 introspect=graphql(QUERY_SCHEMA,token)
                 typ=introspect.get("__type") or {}
@@ -96,9 +104,8 @@ def run(out):
                                if isinstance(v,dict) and isinstance(v.get("name"),str)})
                 report["official_nodeoeuvre_fields"]=fields
                 report["schema_introspection"]="PASS"
-            except (ValueError,RuntimeError) as exc:
-                report["schema_introspection"]="HOLD_"+type(exc).__name__
-            report["status"]="AUTH_READONLY_CONFIRMED"
+            except (ValueError,RuntimeError):
+                report["schema_introspection"]="HOLD_SCHEMA_REVIEW"
         except (ValueError,RuntimeError,TimeoutError) as exc:
             report["status"]="HOLD_"+type(exc).__name__
             # Exception messages from HTTP libraries may contain raw header
