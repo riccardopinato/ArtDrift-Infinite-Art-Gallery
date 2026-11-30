@@ -22,6 +22,7 @@ class MuseumCatalog {
       'assets/museums/catalog_fasttrack_nationalmuseum_20261130_001.json',
       // Actual accession- and image-rights-verified Finnish institution pack.
       'assets/museums/catalog_fasttrack_fng_20261130_001.json',
+      'assets/museums/catalog_fasttrack_detroit_20261130_001.json',
       'assets/museums/catalog_global.json',
       // Fast Track 2.0: 3 x 100 new CC0 official Cleveland paintings,
       // source-ID deduplicated and never bundled as phantom local WebPs.
@@ -42,7 +43,8 @@ class MuseumCatalog {
           file.contains('/catalog_fasttrack_yale_') ||
           file.contains('/catalog_fasttrack_smithsonian_paintings_') ||
           file.contains('/catalog_fasttrack_nationalmuseum_') ||
-          file.contains('/catalog_fasttrack_fng_');
+          file.contains('/catalog_fasttrack_fng_') ||
+          file.contains('/catalog_fasttrack_detroit_');
       try {
         final decoded = jsonDecode(await source.loadString(file));
         if (decoded is! List) continue;
