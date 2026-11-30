@@ -252,6 +252,27 @@ def convert(node):
             return art,webp,proof
     raise ValueError("No explicitly CC0 IIIF canvas with reachable real bitmap")
 
+# Safe fixed diagnostic labels: exceptions never spill API tokens or URLs.
+HOLD_REASONS={
+  "Official object is not a painting":"NON_PAINTING",
+  "No explicitly CC0 IIIF canvas with reachable real bitmap":"NO_EXPLICIT_CANVAS_CC0_OR_BITMAP",
+  "Official source image unavailable":"SOURCE_URL_UNAVAILABLE",
+  "GraphQL inventory and IIIF inventory disagree":"INVENTORY_MISMATCH",
+  "Source object and manifest title disagree":"TITLE_MISMATCH",
+  "Old artwork creation date not established":"DATE_UNVERIFIED",
+  "Official author, museum or inventory missing":"MISSING_PROVENANCE",
+  "Missing official Adlib source record number":"MISSING_ADLIB_ID",
+  "Invalid Drupal source object ID":"INVALID_OBJECT_ID",
+  "Source image has invalid painting geometry":"INVALID_BITMAP_GEOMETRY",
+  "WebP image exceeds 32KB app preview cap":"PREVIEW_LIMIT",
+  "Official source image unavailable":"SOURCE_UNAVAILABLE"
+}
+
+def hold_category(exc):
+    if isinstance(exc,ValueError):
+        return HOLD_REASONS.get(str(exc),"OTHER_SOURCE_VALIDATION")
+    return "OTHER_"+type(exc).__name__[:40]
+
 def previous(root):
     output=root/PACK
     evidence=root/AUDIT
@@ -317,10 +338,11 @@ def build(root,target=100,pages=25,page_size=50,workers=4):
                 evidence.append(proof)
                 assets[art["bootstrap_asset"]]=blob
             except Exception as exc:
-                holds[type(exc).__name__]+=1
+                holds[hold_category(exc)]+=1
     if not artworks:
         print("PARISMUSEES_HOLD_NO_SOURCE_VERIFIED_CC0_BITMAPS",
-              "reviewed",len(candidates),"held",sum(holds.values()),flush=True)
+              "reviewed",len(candidates),"held",sum(holds.values()),
+              "categories",json.dumps(dict(holds),sort_keys=True),flush=True)
         return 0
     for path,bits in assets.items():
         dest=root/path
