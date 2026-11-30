@@ -5,6 +5,8 @@ on:
       - feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130
     paths:
       - .github/workflows/artdrift-nationalmuseum-source-probe.yml
+      - tools/artdrift_nationalmuseum_source_probe.py
+      - tools/test_artdrift_nationalmuseum_source_probe.py
   workflow_dispatch:
 permissions:
   contents: read
