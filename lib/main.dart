@@ -7,6 +7,7 @@ import 'screens/search_sheet.dart';
 import 'screens/doppleganger.dart';
 import 'screens/collection_canvas.dart';
 import 'screens/fasttrack_canvas.dart';
+import 'screens/world_tour_canvas.dart';
 import 'collections/art_collections.dart';
 import 'screens/settings_sheet.dart';
 import 'screens/favorites_sheet.dart';
@@ -22,6 +23,7 @@ import 'services/art_offline_thumbnail_index.dart';
 import 'services/art_visual_color_selection.dart';
 import 'services/art_joyful_palette.dart';
 import 'services/art_mobile_canvas_selection.dart';
+import 'services/art_museum_diversity.dart';
 import 'services/art_joyful_start.dart';
 
 Future<void> main() async {
@@ -137,6 +139,24 @@ class _GalleryHomeState extends State<GalleryHome> {
     ));
   }
 
+  void _openWorldTour() {
+    // Opt-in Art-only world: no mutation to the pinned Home source IDs or
+    // artdrift.camera. All tiles are backed by existing local thumbnails.
+    final artworks = ArtMuseumDiversity.select(_artworks,
+      maxPerMuseum: 160,
+      hasPreview: (art) => art.hasBundledPreview ||
+          ArtOfflineThumbnailIndex.instance.has(art));
+    if (artworks.length < 2 || !mounted) return;
+    Navigator.of(context).push(MaterialPageRoute<void>(
+      builder: (_) => ArtWorldTourCanvasScreen(
+        artworks: artworks,
+        onOpen: _openArtworkInGroup,
+        onOpenAtRect: (art, rect, group) =>
+            _openArtworkInGroup(art, group, tileRect: rect),
+      ),
+    ));
+  }
+
   Future<void> _openSearch() async {
     final collectionArtworks = _artworks.where((art) =>
       art.hasBundledPreview || ArtOfflineThumbnailIndex.instance.has(art))
@@ -144,6 +164,7 @@ class _GalleryHomeState extends State<GalleryHome> {
     final selected = await showArtSearchSheet(context, _artworks,
       collectionCatalog: collectionArtworks,
       onOpenCollection: _openCollection,
+      onOpenWorldTour: _openWorldTour,
       onOpenDoppleganger: _openDoppleganger,
       onOpenFastTrack: _artworks.where((art) =>
         art.museumSource == 'cleveland' &&
@@ -245,6 +266,7 @@ class _GalleryHomeState extends State<GalleryHome> {
       Positioned(top: 0, left: 0, right: 0,
         child: SafeArea(bottom: false, child: ArtDriftToolbar(
           onSearch: _openSearch,
+          onWorldTour: _openWorldTour,
           onFavorites: _openFavorites,
           onSettings: () => showArtDriftSettings(context),
         ))),
