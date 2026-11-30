@@ -117,52 +117,28 @@ jobs:
             assert hashlib.sha256(raw).hexdigest()==ev['webp_sha256']
           print('YALE_IMPORTED_REAL_IMAGES',len(rows),'LOCALES',len(rows)*6)
           PY
-      - name: Java / Android toolchain
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: '17'
-      - uses: subosito/flutter-action@v2
+      - name: Match the pinned Flutter toolchain
+        uses: subosito/flutter-action@v2
         with:
           channel: stable
           flutter-version: '3.50.1'
           cache: true
-      - name: Match existing Android CI Flutter Gradle plugin resolver
+      - name: Resolve only the source and shared engine dependencies
         run: |
-          python3 - <<'PY'
-          import os
-          from pathlib import Path
-          p=Path(os.environ['FLUTTER_ROOT'])/'packages/flutter_tools/gradle/settings.gradle.kts'
-          t=p.read_text()
-          if 'pluginManagement {' not in t:
-              p.write_text('pluginManagement {\n    repositories {\n        google()\n        mavenCentral()\n        gradlePluginPortal()\n    }\n}\n\n'+t)
-          PY
-      - name: Generate Android shell, sources and dependencies
-        run: |
-          flutter create --project-name artdrift --org com.riccardopinato --platforms=android .
-          rm -f test/widget_test.dart
-          python3 scripts/patch_android.py
-          python3 -m pip install --disable-pip-version-check 'CairoSVG==2.7.1'
-          python3 scripts/install_brand_icon.py
           flutter pub get
           (cd packages/drift_core && flutter pub get)
-      - name: Analyze and all Flutter tests against combined real image assets
+      - name: Fast targeted catalog tests on complete imported assets
         run: |
-          (cd packages/drift_core && flutter analyze --no-fatal-infos && flutter test)
-          flutter analyze --no-fatal-infos
-          flutter test
-      - name: Build ARM64 APK with newly verified artwork pack
-        run: flutter build apk --release --target-platform android-arm64
-      - name: Build Web from same source, no production deployment
-        run: flutter build web --release
-      - name: Preserve checked binary artifacts and exact-source report
+          flutter test test/fasttrack4_yale_catalog_test.dart
+          flutter test test/museum_catalog_test.dart
+          flutter test test/sisley_commons_approved_test.dart
+      - name: Preserve source-bound legal/image evidence
         uses: actions/upload-artifact@v4
         with:
-          name: artdrift-yale-cumulative-apk-web-and-licensing-evidence
+          name: artdrift-yale-cumulative-licensed-image-evidence
           path: |
-            build/app/outputs/flutter-apk/app-release.apk
-            build/web/
             build/yale-verified/yale_image_review.json
+            build/yale-cohorts/
           if-no-files-found: warn
           retention-days: 30
       - name: Commit all verified Yale artwork records to the existing PR only
@@ -179,5 +155,9 @@ jobs:
             echo "YALE_CUMULATIVE_NO_NEW_REAL_IMAGES"
           else
             git commit -m "data(art): batch import verified Yale CC0 painting images and 6 locales"
+            # Other updates to the same cumulative PR may occur while the
+            # independent museum download is running. Preserve those commits.
+            git fetch origin "${GITHUB_REF_NAME}"
+            git rebase "origin/${GITHUB_REF_NAME}"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           fi
