@@ -85,7 +85,12 @@ jobs:
           flutter analyze --no-fatal-infos
           flutter test
       - name: Build preview Web to verify real added painting assets
-        run: flutter build web --release
+        run: |
+          # This repository intentionally does not version Flutter's web shell.
+          # Rebuild it the same way as the existing ArtDrift Web CI.
+          flutter create --project-name artdrift --org com.riccardopinato --platforms=web .
+          flutter pub get
+          flutter build web --release --base-href /
       - name: Commit ONLY verified new museum images to the same cumulative PR
         run: |
           set -euo pipefail
