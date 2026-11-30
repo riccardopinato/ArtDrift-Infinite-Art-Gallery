@@ -14,7 +14,7 @@ permissions:
   actions: read
 
 concurrency:
-  group: artdrift-yale-verify-and-integrate-${{ github.ref }}
+  group: artdrift-yale-fast-source-artifact-reconcile-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
