@@ -20,6 +20,34 @@ APPROVER = "App Factory AI — source-grounded editorial QA"
 EVIDENCE = "docs/ARTDRIFT_FASTTRACK4_WALTERS_EDITORIAL_20261130.md"
 RIGHTS = "https://thewalters.org/about/policies/rights-reproductions/"
 
+# Editorial templates preserve source names without duplicate localized articles.
+WORDS = {
+ "it": (
+     "«{title}» è un dipinto attribuito a «{artist}» e conservato presso {museum}.",
+     "Datazione riportata dal museo: «{date}». Tecnica e supporto: «{medium}».",
+     "La tecnica non è specificata nel catalogo."),
+ "en": (
+     "“{title}” is a painting credited to “{artist}” and held by {museum}.",
+     "Museum-recorded date: “{date}”. Medium and support: “{medium}”.",
+     "The catalogue does not specify the medium."),
+ "fr": (
+     "« {title} » est une peinture attribuée à « {artist} », conservée par {museum}.",
+     "Datation indiquée par le musée : « {date} ». Technique et support : « {medium} ».",
+     "Le catalogue ne précise pas la technique."),
+ "es": (
+     "«{title}» es una pintura atribuida a «{artist}» y conservada por {museum}.",
+     "Datación registrada por el museo: «{date}». Técnica y soporte: «{medium}».",
+     "El catálogo no especifica la técnica."),
+ "de": (
+     "„{title}“ ist ein Gemälde, das „{artist}“ zugeschrieben wird und zu {museum} gehört.",
+     "Datierung laut Museumskatalog: „{date}“. Technik und Bildträger: „{medium}“.",
+     "Der Katalog gibt keine Technik an."),
+ "pt": (
+     "“{title}” é uma pintura atribuída a “{artist}”, na coleção de {museum}.",
+     "Datação indicada pelo museu: “{date}”. Técnica e suporte: “{medium}”.",
+     "O catálogo não especifica a técnica."),
+}
+
 # Explicitly reviewed specialist terms used by the sampled Walters paintings,
 # ordered Italian, English, French, Spanish, German, Portuguese.
 MATERIALS = {
@@ -105,8 +133,12 @@ def six_languages(row):
             # Remove only the medium-specific trailing sentence by an exact
             # language-aware anchor, preserving the truthful museum date.
             anchors = {
-                "it": " La tecnica", "en": " The listed", "fr": " La technique",
-                "es": " La técnica", "de": " Als Technik", "pt": " A técnica",
+                "it": " Tecnica e supporto:",
+                "en": " Medium and support:",
+                "fr": " Technique et support :",
+                "es": " Técnica y soporte:",
+                "de": " Technik und Bildträger:",
+                "pt": " Técnica e suporte:",
             }
             detail = detail_template.partition(anchors[locale])[0].format_map(data)
             detail += " " + unknown_sentence
