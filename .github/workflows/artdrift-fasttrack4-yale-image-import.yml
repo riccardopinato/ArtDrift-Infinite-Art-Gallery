@@ -1,7 +1,12 @@
-name: Art Drift — Yale real CC0 images, 100-work Fast Track admission
+name: Art Drift — Yale real CC0 images, first 73-painting Fast Track batch
 
 # Only manual until the source-run artifact has completed and been inspected.
 on:
+  push:
+    branches:
+      - feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130
+    paths:
+      - .github/workflows/artdrift-fasttrack4-yale-image-import.yml
   workflow_dispatch:
 
 permissions:
@@ -33,13 +38,14 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: artdrift-yale-100-source-paintings-staged
-          run-id: 46401301723
+          run-id: 46400098335
           github-token: ${{ github.token }}
           path: build/yale-source
       - name: Download and decode only public-domain CC0-canvas images
         run: |
           python3 -u tools/artdrift_fasttrack4_yale_import.py \
             --seed build/yale-source/yale_paintings_100_candidates.json \
+            --source-run 46400098335 \
             --out build/yale-verified
       - name: Check exact media identity, rights, and six-locale item counts
         run: |
