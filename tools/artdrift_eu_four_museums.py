@@ -49,12 +49,30 @@ OBJECTS={
   "Pieter Bruegel the Elder","1563",1569,
   "https://www.khm.at/objektdb/detail/323/",
   "File:Pieter Bruegel d. Ä., Kunsthistorisches Museum Wien, Gemäldegalerie - Turmbau zu Babel - GG 1026 - Kunsthistorisches Museum.jpg"),
+ "mauritshuis_goldfinch":(
+  "Mauritshuis, The Hague","605","The Goldfinch",
+  "Carel Fabritius","1654",1654,
+  "https://www.mauritshuis.nl/en/our-collection/artworks/605-the-goldfinch",
+  "File:Carel Fabritius - The Goldfinch - 605 - Mauritshuis.jpg"),
+ "mauritshuis_view_delft":(
+  "Mauritshuis, The Hague","92","View of Delft",
+  "Johannes Vermeer","c. 1660–1661",1675,
+  "https://www.mauritshuis.nl/en/our-collection/artworks/92-view-of-delft",
+  "File:Johannes Vermeer - View of Delft - 92 - Mauritshuis.jpg"),
+ "national_gallery_arnolfini":(
+  "The National Gallery, London","NG186","The Arnolfini Portrait",
+  "Jan van Eyck","1434",1441,
+  "https://www.nationalgallery.org.uk/paintings/jan-van-eyck-the-arnolfini-portrait",
+  "File:Van Eyck - Arnolfini Portrait.jpg"),
 }
 OFFICIAL={
  "mauritshuis":("www.mauritshuis.nl","/en/our-collection/artworks/"),
  "brera":("pinacotecabrera.org","/collezioni/collezione-on-line/"),
  "national_gallery_london":("www.nationalgallery.org.uk","/paintings/"),
  "khm_vienna":("www.khm.at","/objektdb/detail/"),
+ "mauritshuis_goldfinch":("www.mauritshuis.nl","/en/our-collection/artworks/"),
+ "mauritshuis_view_delft":("www.mauritshuis.nl","/en/our-collection/artworks/"),
+ "national_gallery_arnolfini":("www.nationalgallery.org.uk","/paintings/"),
 }
 
 def secure(url,hosts,prefix=None):
