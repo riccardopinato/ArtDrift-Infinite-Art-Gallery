@@ -68,6 +68,10 @@ jobs:
           git add assets/gallery/editorial_walters_6lang.json \
             docs/evidence/ARTDRIFT_FASTTRACK4_WALTERS_6_LANGUAGES_20261130.json
           git commit -m "data(art): approve 600 factual Walters captions with exact museum metadata and review trace"
+          # Other PR changes may have landed during source/locale QA.
+          # Rebase the single generated-data commit rather than force-pushing.
+          git fetch origin "${GITHUB_REF_NAME}"
+          git rebase "origin/${GITHUB_REF_NAME}"
           git push origin "HEAD:${GITHUB_REF_NAME}"
       - name: Preserve output even if PR branch push blocked
         if: always()
