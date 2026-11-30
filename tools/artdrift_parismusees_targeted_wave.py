@@ -32,6 +32,22 @@ SEARCH_WORDS=("peinture","tableau","portrait","paysage",
               "Delacroix","Caillebotte","Courbet","Manet","Sisley",
               "Vernet","Boudin","Corot","Daubigny","Ingres",
               "Fragonard","Chardin","Cézanne","Ziem","Gauguin")
+# Independent second vocabulary for the next legal source-acquisition wave.
+# Queries are leads only: official painting IDs, inventory and per-image CC0
+# validation remain mandatory before any source is added to the app.
+SEARCH_WORDS_NEXT=("nature morte","bouquet","fleurs","marine",
+                   "intérieur","scène de genre","mythologie","religieux",
+                   "atelier","église","histoire","animaux","cheval",
+                   "bataille","Berthe Morisot","Gustave Moreau",
+                   "Jean Baptiste Greuze","Rosa Bonheur","Édouard Detaille",
+                   "Paul Signac","Henri Rousseau","Henri Le Sidaner",
+                   "Édouard Vuillard","Maurice Denis","Nicolas Poussin")
+
+def search_words_for_wave(wave):
+    if wave == 1: return SEARCH_WORDS
+    if wave == 2: return SEARCH_WORDS_NEXT
+    raise ValueError("Unsupported Paris Musées source-search wave")
+
 SEARCH_TEMPLATE='''query ArtDriftParisMuseesCC0PaintingSearch {
  searchAPISearch(index_id:"collections"
     fulltext:{keys:["__TERM__"],conjunction:"AND"}
@@ -151,7 +167,7 @@ def relevant(row):
     if not row.get("fieldOeuvreNumInventaire"):return False
     return True
 
-def execute(root,target=125,candidate_limit=3200,workers=8):
+def execute(root,target=125,candidate_limit=3200,workers=8,search_wave=1):
     root=Path(root)
     if not previous(root):raise ValueError("Prior verified Paris Musées pack absent")
     old=json.loads((root/PACK).read_text())
@@ -167,7 +183,8 @@ def execute(root,target=125,candidate_limit=3200,workers=8):
     inventory_set={(w["museum_name"].casefold(),w["museum_native_id"].casefold()) for w in old}
     names_set={(w["title"].strip().casefold(),w["artist_title"].strip().casefold(),
                w["museum_name"].casefold()) for w in old}
-    ids=source_candidates(token,limit=candidate_limit)
+    words=search_words_for_wave(search_wave)
+    ids=source_candidates(token,words=words,limit=candidate_limit)
     if not ids:
         print("PARISMUSEES_TARGETED_NO_SEARCH_RESULTS_HOLD",flush=True)
         return 0
@@ -222,7 +239,8 @@ def execute(root,target=125,candidate_limit=3200,workers=8):
         "schema":"artdrift.parismusees.individual_media_cc0.targeted_wave2.v1",
         "generated_utc":datetime.now(timezone.utc).isoformat(),
         "auth_token_persisted":False,
-        "wave2_search_terms":list(SEARCH_WORDS),
+        "wave2_search_terms":list(words),
+        "wave2_search_wave":search_wave,
         "wave2_candidate_ids":len(ids),
         "wave2_rights_painting_candidates":len(candidates),
         "wave2_net_new":len(new),
@@ -253,5 +271,6 @@ if __name__=="__main__":
     p.add_argument("--target",type=int,default=125)
     p.add_argument("--candidate-limit",type=int,default=3200)
     p.add_argument("--workers",type=int,default=8)
+    p.add_argument("--search-wave",type=int,choices=(1,2),default=1)
     a=p.parse_args()
-    execute(a.root,a.target,a.candidate_limit,a.workers)
+    execute(a.root,a.target,a.candidate_limit,a.workers,a.search_wave)

@@ -2,11 +2,35 @@
 import unittest
 from unittest.mock import patch
 from artdrift_parismusees_targeted_wave import (
-    ids_from_search, hydrate, relevant, source_candidates
+    ids_from_search, hydrate, relevant, source_candidates, search_words_for_wave
 )
 from test_artdrift_parismusees_verified_import import OBJECT,RIGHTS,IMAGE
 
 class ParisMuseesTargetedTests(unittest.TestCase):
+    def test_second_wave_is_independent_and_bounded(self):
+        old=search_words_for_wave(1)
+        new=search_words_for_wave(2)
+        self.assertEqual(len(old),24)
+        self.assertEqual(len(new),25)
+        self.assertEqual(len(set(w.casefold() for w in new)),25)
+        self.assertFalse(set(w.casefold() for w in old) & set(w.casefold() for w in new))
+        with self.assertRaisesRegex(ValueError,"Unsupported"):
+            search_words_for_wave(3)
+
+    def test_second_wave_queries_distinct_official_painting_leads(self):
+        seen=[]
+        def fake(query,token):
+            seen.append(query)
+            self.assertIn('image_libre_bool_s',query)
+            self.assertIn('type_contenu_chaine_s',query)
+            self.assertNotIn(token,query)
+            return {"searchAPISearch":{"documents":[{"nid_entier_s":215432}]}}
+        with patch("artdrift_parismusees_targeted_wave.graphql",side_effect=fake):
+            results=source_candidates("test-secret",words=search_words_for_wave(2),
+                                      limit=3200,pages_per_term=1)
+        self.assertEqual(results,["215432"])
+        self.assertEqual(len(seen),25)
+
     def test_search_requires_positive_official_node_id(self):
         d={"searchAPISearch":{"documents":[
             {"nid_entier_s":226737},{"nid_entier_s":0},

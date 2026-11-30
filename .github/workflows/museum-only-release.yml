@@ -578,7 +578,7 @@ jobs:
       - name: Source and convert additional officially CC0 paintings with SHA proofs
         env:
           PARIS_MUSEES_API_KEY: ${{ secrets.PARIS_MUSEES_API_KEY }}
-        run: python3 -u tools/artdrift_parismusees_targeted_wave.py --target 125 --candidate-limit 3200 --workers 8
+        run: python3 -u tools/artdrift_parismusees_targeted_wave.py --target 125 --candidate-limit 3200 --workers 8 --search-wave 2
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
