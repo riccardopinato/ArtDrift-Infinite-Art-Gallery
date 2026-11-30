@@ -54,6 +54,15 @@ class SourceBoundEditorialReviewTest(unittest.TestCase):
         self.assertIn("Mary Vaux Walcott", entry["detail"])
         self.assertNotIn("born Philadelphia", entry["detail"])
 
+    def test_unknown_artist_is_faithfully_localized_not_invented(self):
+        item = next(x for x in self.manifest["artworks"]
+                    if x["source_key"] == "met:51868")
+        texts = editorial.curated_draft(item)["locales"]
+        self.assertIn("artista non identificato", texts["it"]["detail"])
+        self.assertIn("unidentified artist", texts["en"]["detail"])
+        self.assertIn("artiste non identifié", texts["fr"]["detail"])
+        self.assertIn("nicht identifizierter Künstler", texts["de"]["detail"])
+
     def test_source_lifespan_years_not_recast_as_artwork_dates(self):
         work = next(x for x in self.manifest["artworks"]
                     if x["source_key"] == "rijks:200107832")
