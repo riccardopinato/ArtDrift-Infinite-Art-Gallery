@@ -574,6 +574,7 @@ jobs:
         run: |
           python3 -m py_compile tools/artdrift_parismusees_targeted_wave.py
           python3 -m unittest discover -s tools -p 'test_artdrift_parismusees_targeted_wave.py' -v
+          python3 -m unittest discover -s tools -p 'test_artdrift_parismusees_reconcile.py' -v
       - name: Source and convert additional officially CC0 paintings with SHA proofs
         env:
           PARIS_MUSEES_API_KEY: ${{ secrets.PARIS_MUSEES_API_KEY }}
@@ -588,26 +589,44 @@ jobs:
           flutter pub get
           flutter analyze --no-fatal-infos
           flutter test test/parismusees_verified_cc0_catalog_test.dart test/parismusees_rights_gate_test.dart test/museum_catalog_test.dart
-      - name: Persist verified targeted paintings within the SAME PR #135
+      - name: Persist reconciled source-qualified paintings within the SAME PR #135
         run: |
           set -euo pipefail
           if git diff --quiet -- assets/museums/catalog_fasttrack_parismusees_20261130_001.json; then
             echo PARISMUSEES_TARGETED_NO_NEW_VERIFIED_PAINTINGS_HOLD
             exit 0
           fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/museums/catalog_fasttrack_parismusees_20261130_001.json \
-            test/support/fasttrack_counts.dart \
-            docs/evidence/ARTDRIFT_PARISMUSEES_SOURCE_IMAGE_RIGHTS_20261130.json
+          # Preserve the already-tested source results outside Git before reading new HEAD.
+          mkdir -p build/parismusees-validated/thumbs
+          cp assets/museums/catalog_fasttrack_parismusees_20261130_001.json build/parismusees-validated/catalog.json
+          cp docs/evidence/ARTDRIFT_PARISMUSEES_SOURCE_IMAGE_RIGHTS_20261130.json build/parismusees-validated/audit.json
           shopt -s nullglob
           pictures=(assets/museums/thumbs/parismusees_*.webp)
-          if [ "${#pictures[@]}" -gt 0 ]; then git add -- "${pictures[@]}"; fi
-          if git diff --cached --quiet; then exit 0; fi
-          git commit -m "data(art): targeted new Paris Musées CC0 old master paintings with audited WebPs"
-          git fetch origin "${GITHUB_HEAD_REF}"
-          git rebase "origin/${GITHUB_HEAD_REF}"
-          git push origin "HEAD:${GITHUB_HEAD_REF}"
+          if [ "${#pictures[@]}" -eq 0 ]; then echo MISSING_PARISMUSEES_SOURCE_WEBPS >&2; exit 1; fi
+          cp -- "${pictures[@]}" build/parismusees-validated/thumbs/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # The validated stage is immutable. Retry only Git consolidation, never API acquisition.
+          for attempt in 1 2 3; do
+            git fetch origin "${GITHUB_HEAD_REF}"
+            git reset --hard "origin/${GITHUB_HEAD_REF}"
+            python3 tools/artdrift_parismusees_reconcile.py --root . --stage build/parismusees-validated
+            if git diff --quiet -- assets/museums/catalog_fasttrack_parismusees_20261130_001.json; then
+              echo PARISMUSEES_RECONCILED_NO_NEW_ARTWORKS
+              exit 0
+            fi
+            flutter test test/parismusees_verified_cc0_catalog_test.dart test/parismusees_rights_gate_test.dart test/museum_catalog_test.dart
+            git add assets/museums/catalog_fasttrack_parismusees_20261130_001.json \
+              test/support/fasttrack_counts.dart \
+              docs/evidence/ARTDRIFT_PARISMUSEES_SOURCE_IMAGE_RIGHTS_20261130.json
+            git add -- assets/museums/thumbs/parismusees_*.webp
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m "data(art): reconcile concurrent Paris Musées CC0 WebPs and SHA evidence"
+            if git push origin "HEAD:${GITHUB_HEAD_REF}"; then exit 0; fi
+            sleep "$attempt"
+          done
+          echo PARISMUSEES_SAFE_PUSH_RETRIES_EXHAUSTED >&2
+          exit 1
       - name: Retain verified individual-media CC0 rights and SHA256 provenance
         if: always()
         uses: actions/upload-artifact@v4
