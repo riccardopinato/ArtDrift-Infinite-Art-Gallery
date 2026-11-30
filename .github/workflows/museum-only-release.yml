@@ -584,29 +584,3 @@ jobs:
           retention-days: 7
 
 
-  parismusees-schema-survey:
-    name: Paris Musées authenticated paintings CC0 media and museum type survey
-    if: github.event_name == 'pull_request' && github.head_ref == 'feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 18
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Validate source-only Python
-        run: python3 -m py_compile tools/artdrift_parismusees_probe.py tools/artdrift_parismusees_schema_survey.py
-      - name: Survey official graph fields with ephemeral user-provided API token
-        env:
-          PARIS_MUSEES_API_KEY: ${{ secrets.PARIS_MUSEES_API_KEY }}
-        run: python3 tools/artdrift_parismusees_schema_survey.py --out build/parismusees/schema_survey.json
-      - name: Retain only public type names, not API credentials
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: artdrift-parismusees-authenticated-image-museum-schema
-          path: build/parismusees/schema_survey.json
-          if-no-files-found: warn
-          retention-days: 7
