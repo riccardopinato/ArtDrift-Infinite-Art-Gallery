@@ -83,6 +83,7 @@ class Artwork {
       museumSource == 'smk' ? 'SMK – National Gallery of Denmark' :
       museumSource == 'mia' ? 'Minneapolis Institute of Art' :
       museumSource == 'walters' ? 'The Walters Art Museum' :
+      museumSource == 'yale' ? 'Yale Center for British Art' :
       'Art Institute of Chicago';
   String get displayedLicense => rightsLicense.isNotEmpty ? rightsLicense :
       museumSource == 'aic' && publicDomain
@@ -203,6 +204,7 @@ class Artwork {
       'smk': {'iip.smk.dk', 'iip-thumb.smk.dk'},
       'mia': {'api.artsmia.org'},
       'walters': {'images.thewalters.org', 'art.thewalters.org'},
+      'yale': {'images.collections.yale.edu'},
       'commons': {'upload.wikimedia.org', 'thumb.wikimedia.org'},
     };
     if (museum == 'commons' &&
@@ -225,7 +227,7 @@ class Artwork {
           (artworkType.isEmpty || artworkType.toLowerCase() == 'painting') &&
           (remotePreviewUrl.isEmpty || officialImageUrl(remotePreviewUrl, 'aic'));
     }
-    if (!const <String>{'met','cleveland','rijks','nga','getty','smithsonian','smk','mia','walters'}
+    if (!const <String>{'met','cleveland','rijks','nga','getty','smithsonian','smk','mia','walters','yale'}
         .contains(museumSource)) return false;
     return artworkType.toLowerCase() == 'painting' &&
         officialImageUrl(remotePreviewUrl, museumSource) &&
@@ -278,6 +280,7 @@ class Artwork {
       'mia': {'collections.artsmia.org'},
       'walters': {'art.thewalters.org', 'www.thewalters.org',
         'purl.thewalters.org'},
+      'yale': {'manifests.collections.yale.edu', 'britishart.yale.edu'},
       'commons': {'commons.wikimedia.org'},
       'staedel': {'sammlung.staedelmuseum.de'},
     };
@@ -295,6 +298,7 @@ class Artwork {
       'smk':'https://open.smk.dk/',
       'mia':'https://collections.artsmia.org/',
       'walters':'https://art.thewalters.org/',
+      'yale':'https://britishart.yale.edu/',
       'commons':'https://commons.wikimedia.org/',
       'staedel':'https://sammlung.staedelmuseum.de/',
     };
