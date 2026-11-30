@@ -183,7 +183,7 @@ def generate(records, image_qa):
             json.dumps(source, sort_keys=True, ensure_ascii=False,
                        separators=(",", ":")).encode("utf-8")).hexdigest()
         out.append({
-            "sourceKey":"walters:" + str(row["id"]),
+            "sourceKey":native_key,
             "sourceFingerprint":fingerprint,
             "sourceFacts":source,
             "status":"APPROVED",
