@@ -42,6 +42,12 @@ class SmithsonianImageTests(unittest.TestCase):
         self.assertEqual(record["title"], "Example source artwork")
         self.assertTrue(record["bootstrap_asset"].endswith("6000000123.webp"))
 
+    def test_uppercase_smithsonian_accession_is_a_valid_native_id(self):
+        record, status = s.painting_candidate(painting(
+            museum_native_id="hmsg:hmsg_66.55.A-B"))
+        self.assertEqual(status, "SOURCE_RIGHTS_CANDIDATE")
+        self.assertIsNotNone(record)
+
     def test_only_paintings_are_admitted(self):
         for kind in ("Print", "Photograph", "Drawing", "Textile", "Sculpture"):
             record, status = s.painting_candidate(painting(
