@@ -34,6 +34,12 @@ OBJECTS = {
   "File:Gustav Klimt - Dame am Kamin - 5434 - Österreichische Galerie Belvedere.jpg":
      ("5434", "Dusk (Lady at the Fireplace)", "Gustav Klimt",
       "1897–1898", 1918, "https://sammlung.belvedere.at/objects/4185/dammerung-dame-am-kamin"),
+  "File:Adam and Eve Gustav Klimt.jpg":
+     ("4402", "Adam and Eve", "Gustav Klimt",
+      "1916–1918", 1918, "https://sammlung.belvedere.at/objects/3196/adam-und-eva"),
+  "File:Gustav Klimt - Sonnenblume - 10500 - Österreichische Galerie Belvedere.jpg":
+     ("10500", "Sunflower", "Gustav Klimt",
+      "1907–1908", 1918, "https://sammlung.belvedere.at/objects/21865/sonnenblume"),
 }
 
 def secure(url,hosts,prefix=None):
