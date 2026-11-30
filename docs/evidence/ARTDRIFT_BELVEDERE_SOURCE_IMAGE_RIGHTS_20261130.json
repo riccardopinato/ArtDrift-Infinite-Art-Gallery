@@ -1,7 +1,7 @@
 {
   "schema": "artdrift.belvedere.official_accession_commons_images.v1",
-  "checked_utc": "2026-11-30T16:45:40.231407+00:00",
-  "verified_image_count": 1,
+  "checked_utc": "2026-11-30T17:53:50.140646+00:00",
+  "verified_image_count": 2,
   "verified_new_museums": 1,
   "records": [
     {
@@ -17,11 +17,30 @@
       "original_image_sha256": "80bf3c4431195b21b3d21696313d5a899471825026113305fa18db80c78b148c",
       "webp_bytes": 7708,
       "status": "SOURCE_IMAGE_VALIDATED"
+    },
+    {
+      "source_identity": "belvedere:4402",
+      "official_inventory": "4402",
+      "official_object_url": "https://sammlung.belvedere.at/objects/3196/adam-und-eva",
+      "artist_death_year": 1918,
+      "commons_file_title": "File:Adam and Eve Gustav Klimt.jpg",
+      "commons_file_id": 2407606,
+      "commons_license": "Public domain",
+      "commons_file_page": "https://commons.wikimedia.org/wiki/File:Adam_and_Eve_Gustav_Klimt.jpg",
+      "webp_sha256": "a6ad598455b9a6b6d0583bc881a05105216c866971e95b6ff5617c9c0b5c197f",
+      "original_image_sha256": "569b39c314534d481dfc541b8d1e1f91be2fc7ef384be862b977fc4d2e707bf4",
+      "webp_bytes": 15788,
+      "status": "SOURCE_IMAGE_VALIDATED"
     }
   ],
   "held": [
     {
       "file_title": "File:Klimt - Der Kuss.jpeg",
+      "reason": "ValueError",
+      "detail": "Could not encode small real WebP"
+    },
+    {
+      "file_title": "File:Gustav Klimt - Sonnenblume - 10500 - Österreichische Galerie Belvedere.jpg",
       "reason": "ValueError",
       "detail": "Could not encode small real WebP"
     }

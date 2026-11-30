@@ -26,5 +26,5 @@ const int fastTrackFngNetNewCount = 16;
 const int fastTrackFngNewPinnedCount = 16;
 const int fastTrackDetroitNetNewCount = 4;
 const int fastTrackDetroitNewPinnedCount = 4;
-const int fastTrackBelvedereNetNewCount = 1;
-const int fastTrackBelvedereNewPinnedCount = 1;
+const int fastTrackBelvedereNetNewCount = 2;
+const int fastTrackBelvedereNewPinnedCount = 2;
