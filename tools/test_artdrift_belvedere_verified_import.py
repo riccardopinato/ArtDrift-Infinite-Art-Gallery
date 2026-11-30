@@ -4,7 +4,7 @@ from artdrift_belvedere_verified_import import OBJECTS, convert, render, secure
 
 class BelvedereImportTests(unittest.TestCase):
     def test_exact_published_inventory_and_expired_artist_copyright(self):
-        self.assertEqual({x[0] for x in OBJECTS.values()}, {"912","5434"})
+        self.assertEqual({x[0] for x in OBJECTS.values()}, {"912","5434","4402","10500"})
         self.assertTrue(all(x[4]<=1955 for x in OBJECTS.values()))
         self.assertTrue(all(secure(x[5],{"sammlung.belvedere.at"},"/objects/")
                             for x in OBJECTS.values()))
