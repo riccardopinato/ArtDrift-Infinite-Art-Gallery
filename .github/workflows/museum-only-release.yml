@@ -220,7 +220,8 @@ jobs:
 
   belvedere-verified-images:
     name: Import source-verified Belvedere paintings into the SAME PR
-    if: github.event_name == 'pull_request' && github.head_ref == 'feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130'
+    needs: [dia-verified-images]
+    if: always() && github.event_name == 'pull_request' && github.head_ref == 'feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130'
     runs-on: ubuntu-24.04
     timeout-minutes: 65
     permissions:
