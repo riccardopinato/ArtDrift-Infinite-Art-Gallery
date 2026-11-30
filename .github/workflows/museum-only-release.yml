@@ -587,7 +587,7 @@ jobs:
 
   parismusees-verified-images:
     name: 100 Paris Musées official painting images with individual IIIF CC0 proof
-    needs: [europe-four-new-museums-images]
+    needs: [museum_only]
     if: always() && github.event_name == 'pull_request' && github.head_ref == 'feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130'
     runs-on: ubuntu-24.04
     timeout-minutes: 90
