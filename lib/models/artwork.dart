@@ -90,6 +90,7 @@ class Artwork {
       museumSource == 'yale' ? 'Yale Center for British Art' :
       museumSource == 'nationalmuseum' ? 'Nationalmuseum, Stockholm' :
       museumSource == 'detroit' ? 'Detroit Institute of Arts' :
+      museumSource == 'belvedere' ? 'Belvedere, Vienna' :
       'Art Institute of Chicago';
   String get displayedLicense => rightsLicense.isNotEmpty ? rightsLicense :
       museumSource == 'aic' && publicDomain
@@ -269,6 +270,29 @@ class Artwork {
         museumNativeId.trim().isNotEmpty;
   }
 
+  /// EU old-master Klimt from Belvedere: exact accession in audited pack,
+  /// individual Commons PD file plus a physically bundled preview required.
+  bool get belvedereRightsEvidenceComplete {
+    if (museumSource != 'belvedere' || !publicDomain ||
+        artworkType.toLowerCase() != 'painting' ||
+        !pixelManifestAdditive || !hasBundledPreview ||
+        museumName != 'Belvedere, Vienna' ||
+        rightsLicense != 'Public Domain' ||
+        imageLicenseUrl != 'https://creativecommons.org/publicdomain/mark/1.0/' ||
+        rightsReviewReference !=
+          'docs/evidence/ARTDRIFT_BELVEDERE_SOURCE_IMAGE_RIGHTS_20261130.json' ||
+        !officialCommonsFilePage(rightsEvidenceUrl) ||
+        !officialImageUrl(remotePreviewUrl, 'belvedere') ||
+        !officialImageUrl(remoteFullUrl, 'belvedere') ||
+        !remoteMuseumUrl.startsWith('https://sammlung.belvedere.at/objects/') ||
+        title.trim().isEmpty || artist.trim().isEmpty) return false;
+    final commonsId = int.tryParse(imageId);
+    return commonsId != null && commonsId > 0 &&
+        id == 13000000000 + commonsId &&
+        sourceIdentity == 'belvedere:' + museumNativeId &&
+        museumNativeId.trim().isNotEmpty;
+  }
+
   bool get wallpaperAllowed =>
       museumSource != 'commons' && museumSource != 'staedel' &&
       !isCuratedOfficialNga;
@@ -295,10 +319,11 @@ class Artwork {
       'nationalmuseum': {'upload.wikimedia.org','thumb.wikimedia.org'},
       'fng': {'upload.wikimedia.org','thumb.wikimedia.org'},
       'detroit': {'upload.wikimedia.org','thumb.wikimedia.org'},
+      'belvedere': {'upload.wikimedia.org','thumb.wikimedia.org'},
       'commons': {'upload.wikimedia.org', 'thumb.wikimedia.org'},
     };
     if ((museum == 'commons' || museum == 'nationalmuseum' ||
-         museum == 'fng' || museum == 'detroit') &&
+         museum == 'fng' || museum == 'detroit' || museum == 'belvedere') &&
         !uri.path.startsWith('/wikipedia/commons/')) return false;
     return hosts[museum]?.contains(uri.host.toLowerCase()) ?? false;
   }
@@ -326,6 +351,9 @@ class Artwork {
     }
     if (museumSource == 'detroit') {
       return detroitRightsEvidenceComplete;
+    }
+    if (museumSource == 'belvedere') {
+      return belvedereRightsEvidenceComplete;
     }
     if (!const <String>{'met','cleveland','rijks','nga','getty','smithsonian','smk','mia','walters','yale'}
         .contains(museumSource)) return false;
@@ -384,6 +412,7 @@ class Artwork {
       'nationalmuseum': {'commons.wikimedia.org'},
       'fng': {'commons.wikimedia.org'},
       'detroit': {'dia.org', 'www.dia.org'},
+      'belvedere': {'sammlung.belvedere.at'},
       'commons': {'commons.wikimedia.org'},
       'staedel': {'sammlung.staedelmuseum.de'},
     };
@@ -405,6 +434,7 @@ class Artwork {
       'nationalmuseum':'https://www.nationalmuseum.se/en/',
       'fng':'https://www.kansallisgalleria.fi/en/',
       'detroit':'https://dia.org/',
+      'belvedere':'https://sammlung.belvedere.at/',
       'commons':'https://commons.wikimedia.org/',
       'staedel':'https://sammlung.staedelmuseum.de/',
     };
