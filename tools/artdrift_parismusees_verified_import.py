@@ -44,22 +44,45 @@ UA="ArtDrift-Official-CC0-Painting-Acquisition/1.0"
 KNOWN_HOSTS={"apicollections.parismusees.paris.fr",
              "parismuseescollections.paris.fr",
              "www.parismuseescollections.paris.fr"}
-GRAPHQL_PAGE='''query ArtDriftParisMuseesPaintings {
- nodeQuery(filter:{conditions:[{field:"type",value:"oeuvre"}]},
-           limit:__LIMIT__,offset:__OFFSET__) {
+GRAPHQL_PAGE='''query ArtDriftParisMuseesFreeImages {
+ nodeQuery(filter:{conditions:[
+   {field:"type",value:["oeuvre"]},
+   {field:"field_visuels.entity.field_image_libre",value:["1"]}
+ ]},limit:__LIMIT__,offset:__OFFSET__) {
   entities {
    entityId entityUuid entityBundle
    ... on NodeOeuvre {
     title absolutePath fieldLrefAdlib
     fieldOeuvreNumInventaire fieldCartelAuteur
-    fieldDateProduction { startYear endYear }
+    fieldMusee {entity{name}}
+    fieldOeuvreTypesObjet {entity{name}}
+    fieldDateProduction {startYear endYear processed}
+    fieldVisuels {entity{... on MediaImage{
+      publicUrl vignette fieldImageLibre fieldImageDroits
+    }}}
    }
   }
  }
 }'''
-# This title/Adlib pair is independently documented by Paris Musées.
-# It is not counted unless the live manifest CC0 and bitmap tests pass.
+# Confirmed on the official API: this work has an individual CC0 image.
 OFFICIAL_SEED_NODE_IDS=("226737",)
+# Per-file rights must match exact Paris Musées CC0 declarations.
+CC0_RIGHTS_MUSEUMS=(
+ "Maison de Balzac","Maisons de Victor Hugo",
+ "Maisons de Victor Hugo Paris-Guernesey",
+ "Musée Bourdelle","Musée Carnavalet",
+ "Musée Carnavalet - Histoire de Paris",
+ "Musée Carnavalet, Histoire de Paris",
+ "Musée Cernuschi, musée des arts de l'Asie de la Ville de Paris",
+ "Musée Cognacq-Jay, le goût du XVIIIe",
+ "Musée d'art moderne de Paris","Musée de la Libération",
+ "Musée de la Libération de Paris",
+ "Musée de la Libération de Paris - musée du général Leclerc - musée Jean Moulin",
+ "Musée de la Vie romantique",
+ "Palais Galliera, musée de la Mode de la Ville de Paris",
+ "Palais Galliera, musée de la Mode de Paris",
+ "Petit Palais, musée des Beaux-Arts de la Ville de Paris",
+)
 IMAGE_RE=re.compile(r"^/sites/default/files/[^\\s]+$")
 ID_RE=re.compile(r"^[0-9]{2,12}$")
 
@@ -121,6 +144,40 @@ def field(data,*keys):
             return v
     return ""
 
+def cc0_rights(value):
+    """Whitelist exact photo-level Paris Musées CC0 statements.
+    Case/spacing/punctuation variants are normalized but non-CC0 not accepted.
+    """
+    if not isinstance(value,str) or len(value)>256: return False
+    def clean(x):
+        x=unicodedata.normalize("NFC",x).lower()
+        x=x.replace("’","'").replace("‘","'")
+        return re.sub(r"[\\s\\u2010-\\u2015-]+"," ",
+             re.sub(r"[,.]"," ",x.replace("/"," / "))).strip()
+    rights=clean(value)
+    return rights in {clean("CC0 Paris Musées / "+m) for m in CC0_RIGHTS_MUSEUMS}
+
+
+def official_cc0_media(node):
+    """Return only the specific official full-resolution image marked open."""
+    visual=node.get("fieldVisuels")
+    if not isinstance(visual,list): return []
+    found=[]
+    for item in visual[:24]:
+        if not isinstance(item,dict): continue
+        media=item.get("entity")
+        if not isinstance(media,dict): continue
+        rights=media.get("fieldImageDroits")
+        url=media.get("publicUrl")
+        if (media.get("fieldImageLibre") is True
+                and cc0_rights(rights)
+                and source_url(url)
+                and urlsplit(url).hostname=="www.parismuseescollections.paris.fr"
+                and not urlsplit(url).query):
+            found.append((url,rights))
+    return found
+
+
 def cc0_canvas(canvas):
     m=metadata(canvas.get("metadata") or [])
     rights=field(m,"Droits","Rights").replace("CCØ","CC0")
@@ -153,7 +210,12 @@ GRAPHQL_SINGLE='''query ArtDriftParisMuseesSeed {
   ... on NodeOeuvre {
    title absolutePath fieldLrefAdlib
    fieldOeuvreNumInventaire fieldCartelAuteur
-   fieldDateProduction { startYear endYear }
+   fieldMusee {entity{name}}
+   fieldOeuvreTypesObjet {entity{name}}
+   fieldDateProduction {startYear endYear processed}
+   fieldVisuels {entity{... on MediaImage{
+     publicUrl vignette fieldImageLibre fieldImageDroits
+   }}}
   }
  }
 }'''
@@ -180,7 +242,7 @@ def convert(node):
     adlib=node.get("fieldLrefAdlib")
     if isinstance(adlib,bool) or not isinstance(adlib,int) or adlib<=0:
         raise ValueError("Missing official Adlib source record number")
-    graph_title=norm(node.get("title",""))
+    title=str(node.get("title","")).strip()
     raw_object_url=node.get("absolutePath","")
     ou=urlsplit(raw_object_url)
     if (ou.scheme!="https" or ou.hostname not in KNOWN_HOSTS or
@@ -188,96 +250,75 @@ def convert(node):
         ou.path=="/" or ".." in ou.path or ou.fragment or
         ou.port not in (None,443)):
         raise ValueError("GraphQL source URL not an official work page")
-    # Drupal serves both /node/<nid> and translated SEO aliases.
-    # Canonical app URL always uses the independently verified nid.
-    manifest_url=SOURCE+"/iiif/"+str(adlib)+"/manifest"
-    doc=json.loads(download(manifest_url,manifest=True,limit=3_000_000))
-    if not isinstance(doc,dict) or doc.get("@id")!=manifest_url:
-        raise ValueError("IIIF identifier does not match authenticated Adlib")
-    m=metadata(doc.get("metadata") or [])
-    title=str(doc.get("label","")).strip()
-    if not title or norm(title)!=graph_title: raise ValueError("Source object and manifest title disagree")
-    kind=norm(field(m,"Type d'objet","Object type"))
-    if kind not in {"peinture","painting"}: raise ValueError("Official object is not a painting")
-    author=field(m,"Auteur","Author")
-    museum=field(m,"Institution","Musée","Museum")
-    inventory=field(m,"Numéro d’inventaire","Numéro d'inventaire","Inventory number")
-    if not author or not museum or not inventory:
+    people=str(node.get("fieldCartelAuteur") or "").strip()
+    museum_field=node.get("fieldMusee") or {}
+    museum_entity=museum_field.get("entity") if isinstance(museum_field,dict) else {}
+    museum=str((museum_entity or {}).get("name") or "").strip()
+    inventory=str(node.get("fieldOeuvreNumInventaire") or "").strip()
+    types=node.get("fieldOeuvreTypesObjet") or []
+    kinds=[str((t.get("entity") or {}).get("name") or "").casefold().strip()
+           for t in types if isinstance(t,dict)]
+    if not any(k in {"peinture","tableau","painting"} for k in kinds):
+        raise ValueError("Official object is not a painting")
+    if not people or not museum or not inventory or not title:
         raise ValueError("Official author, museum or inventory missing")
-    if node.get("fieldOeuvreNumInventaire") and norm(node["fieldOeuvreNumInventaire"])!=norm(inventory):
-        raise ValueError("GraphQL inventory and IIIF inventory disagree")
     yearinfo=node.get("fieldDateProduction")
     start=yearinfo.get("startYear") if isinstance(yearinfo,dict) else None
     end=yearinfo.get("endYear") if isinstance(yearinfo,dict) else None
     years=[int(y) for y in (start,end) if isinstance(y,int) and 1000<=y<=2026]
-    if not years:
-        date_txt=field(m,"Date de production","Production date")
-        years=[int(x) for x in re.findall(r"(?<!\d)(1[0-9]{3}|20[0-2][0-9])(?!\d)",date_txt)]
     if not years or max(years)>1955:
         raise ValueError("Old artwork creation date not established")
-    # Image rights are tied to the exact selected canvas, NOT a work-level flag.
-    sequences=doc.get("sequences") or []
-    canvases=[c for seq in sequences if isinstance(seq,dict)
-                for c in seq.get("canvases",[]) if isinstance(c,dict)]
-    held=0
-    for canvas in canvases[:8]:
-        good,rights=cc0_canvas(canvas)
-        if not good:
-            held+=1
-            continue
-        for image in canvas.get("images",[])[:5]:
-            if not isinstance(image,dict): continue
-            resource=image.get("resource") or {}
-            image_url=resource.get("@id")
-            if not source_url(image_url): continue
+    images=official_cc0_media(node)
+    if not images:
+        raise ValueError("No individually CC0 GraphQL media with real image")
+    for image_url,rights in images:
+        try:
             original=download(image_url)
             webp,dimension=image_to_webp(original)
-            app_id=ROOT_ID+int(nid)
-            object_url="https://parismuseescollections.paris.fr/node/"+nid
-            art={
-             "id":app_id,"museum_source":"parismusees",
-             "museum_name":museum,"museum_native_id":inventory,
-             "source_identity":"parismusees:"+nid+":"+inventory,
-             "title":title,"artist_title":author[:200],
-             "date_display":str(min(years)) if len(set(years))==1 else
-                    str(min(years))+"–"+str(max(years)),
-             "artwork_type_title":"Painting","is_public_domain":True,
-             "pixel_manifest_additive":True,
-             "rights_license":"CC0","image_license_url":LICENCE,
-             "rights_evidence_url":object_url,"remote_museum_url":object_url,
-             "remote_preview_url":image_url,"remote_full_url":image_url,
-             "image_id":nid,
-             "commercially_approved":True,
-             "source_provenance_verified":True,
-             "worldwide_distribution_reviewed":True,
-             "rights_review_reference":AUDIT,
-             "credit_line":rights[:240],
-             "image_attribution":rights[:240],
-             "image_modifications":"Verified official image converted to 480px WebP",
-             "bootstrap_asset":f"assets/museums/thumbs/parismusees_{app_id}.webp",
-             "thumbnail":{"width":dimension[0],"height":dimension[1]}
-            }
-            proof={
-              "status":"SOURCE_IMAGE_CC0_VERIFIED",
-              "drupal_node_id":nid,
-              "adlib_id":adlib,
-              "inventory":inventory,
-              "museum":museum,
-              "title":title,
-              "author":author,
-              "official_graphql_source_url":raw_object_url,
-              "official_iiif_manifest":manifest_url,
-              "iiif_canvas_id":canvas.get("@id"),
-              "image_specific_droits":rights,
-              "image_specific_copyright":LICENCE,
-              "original_image_url":image_url,
-              "source_bitmap_sha256":hashlib.sha256(original).hexdigest(),
-              "webp_sha256":hashlib.sha256(webp).hexdigest(),
-              "webp_bytes":len(webp)
-            }
-            print("PARISMUSEES_CC0_IMAGE_VERIFIED",nid,inventory,len(webp),flush=True)
-            return art,webp,proof
-    raise ValueError("No explicitly CC0 IIIF canvas with reachable real bitmap")
+        except ValueError:
+            continue
+        app_id=ROOT_ID+int(nid)
+        object_url="https://parismuseescollections.paris.fr/node/"+nid
+        art={
+         "id":app_id,"museum_source":"parismusees",
+         "museum_name":museum,"museum_native_id":inventory,
+         "source_identity":"parismusees:"+nid+":"+inventory,
+         "title":title,"artist_title":people[:200],
+         "date_display":str(min(years)) if len(set(years))==1 else
+                str(min(years))+"–"+str(max(years)),
+         "artwork_type_title":"Painting","is_public_domain":True,
+         "pixel_manifest_additive":True,
+         "rights_license":"CC0","image_license_url":LICENCE,
+         "rights_evidence_url":object_url,"remote_museum_url":object_url,
+         "remote_preview_url":image_url,"remote_full_url":image_url,
+         "image_id":nid,
+         "commercially_approved":True,
+         "source_provenance_verified":True,
+         "worldwide_distribution_reviewed":True,
+         "rights_review_reference":AUDIT,
+         "credit_line":rights[:240],
+         "image_attribution":rights[:240],
+         "image_modifications":"Official CC0 image converted to compact WebP",
+         "bootstrap_asset":f"assets/museums/thumbs/parismusees_{app_id}.webp",
+         "thumbnail":{"width":dimension[0],"height":dimension[1]}
+        }
+        proof={
+          "status":"SOURCE_IMAGE_CC0_VERIFIED",
+          "drupal_node_id":nid,"adlib_id":adlib,
+          "inventory":inventory,"museum":museum,
+          "title":title,"author":people,
+          "official_graphql_source_url":raw_object_url,
+          "verified_media_field_image_libre":True,
+          "verified_media_field_image_droits":rights,
+          "image_specific_copyright":LICENCE,
+          "original_image_url":image_url,
+          "source_bitmap_sha256":hashlib.sha256(original).hexdigest(),
+          "webp_sha256":hashlib.sha256(webp).hexdigest(),
+          "webp_bytes":len(webp)
+        }
+        print("PARISMUSEES_CC0_IMAGE_VERIFIED",nid,inventory,len(webp),flush=True)
+        return art,webp,proof
+    raise ValueError("Official CC0 image unavailable or bitmap validation failed")
 
 # Safe fixed diagnostic labels: exceptions never spill API tokens or URLs.
 HOLD_REASONS={
@@ -294,6 +335,8 @@ HOLD_REASONS={
   "Old artwork creation date not established":"DATE_UNVERIFIED",
   "Official author, museum or inventory missing":"MISSING_PROVENANCE",
   "Missing official Adlib source record number":"MISSING_ADLIB_ID",
+  "No individually CC0 GraphQL media with real image":"NO_MEDIA_CC0",
+  "Official CC0 image unavailable or bitmap validation failed":"MEDIA_DOWNLOAD_OR_DECODE_FAILED",
   "Invalid Drupal source object ID":"INVALID_OBJECT_ID",
   "Source image has invalid painting geometry":"INVALID_BITMAP_GEOMETRY",
   "WebP image exceeds 32KB app preview cap":"PREVIEW_LIMIT",
