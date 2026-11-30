@@ -70,7 +70,7 @@ For reviewer decisions, provide an **explicit** JSON array in a local path, e.g.
 
 ```json
 [
-  {"source_key": "aic:874", "decision": "HOLD", "reason": "review pending"}
+  {"source_key": "aic:100191", "decision": "HOLD", "reason": "review pending"}
 ]
 ```
 
@@ -79,6 +79,24 @@ Use a source key **actually present in the pinned manifest**; the example merely
 ```powershell
 python tools/artdrift_qwen_pilot.py report --decisions path/to/reviewer_decisions.json
 ```
+
+## Shared Semantic QA Engine — no duplicated implementation
+
+After local generation, export the thin Art Drift adapter dataset:
+
+```powershell
+python tools/artdrift_qwen_pilot.py export-semantic
+```
+
+This produces `build/artdrift-qwen-pilot/semantic_qa_input.json` with 1 record per complete generated source ID and five independent target locales per English draft: `it`, `fr`, `es`, `de`, `pt`. The English text is explicitly marked as an **unverified model-generated pivot**, never as authoritative primary museum metadata. The 100-record output would contain 500 comparison tasks if all 100 drafts pass structural lint.
+
+Use the existing **single shared** implementation from `riccardopinato/App-Factory-Core` at pinned SHA `16325e4eb1d4115e6c8e2f855d6e5d95ddc740d1` (file `reference_engines/semantic_qa/semantic_qa.py`, v1.0.2). Do **not** copy its source into Art Drift. From a separate checkout of that exact Core commit, call:
+
+```powershell
+python path/to/App-Factory-Core/reference_engines/semantic_qa/semantic_qa.py --input build/artdrift-qwen-pilot/semantic_qa_input.json --report build/artdrift-qwen-pilot/semantic_qa_report.json --provider offline --workers 4 --batch-size 100
+```
+
+This performs only deterministic `OFFLINE_ONLY` preflight; it does not certify translation meaning. The Core engine's optional paid remote mode is **not part of this pilot** and must not be enabled without a separate explicit authorization. The Qwen producer remains an Art-only adapter; future model and prompt benchmarking may reuse this schema and the same central semantic QA component without duplicating implementation.
 
 ## Acceptance and evidence separation
 
