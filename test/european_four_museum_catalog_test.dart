@@ -30,6 +30,7 @@ void main() {
     expect(museums.difference({
       'Mauritshuis, The Hague','Pinacoteca di Brera, Milan',
       'The National Gallery, London','Kunsthistorisches Museum, Vienna',
+      'Uffizi Gallery, Florence',
     }),isEmpty);
     final catalog=await const MuseumCatalog().bundled();
     expect(catalog.where((a)=>a.museumSource=='europd').length,raw.length);
