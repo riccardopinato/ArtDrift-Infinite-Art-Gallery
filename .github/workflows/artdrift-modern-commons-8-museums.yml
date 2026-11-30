@@ -1,0 +1,51 @@
+name: Art Drift — modern art from 8 new museums (Commons source HOLD)
+on:
+  push:
+    branches:
+      - feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130
+    paths:
+      - tools/artdrift_modern_museum_commons_lanes.py
+      - tools/test_artdrift_modern_museum_commons_lanes.py
+      - .github/workflows/artdrift-modern-commons-8-museums.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: artdrift-modern-museums-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  discover-modern-source-only:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        museum:
+          - detroit_art
+          - auckland_gallery
+          - artgallery_ontario
+          - national_gallery_victoria
+          - gallery_south_australia
+          - kunst_museum_basel
+          - mfa_boston
+          - yalemuseum_newhaven
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Confirm no unverified art can be admitted
+        run: python3 -m unittest discover -s tools -p 'test_artdrift_modern_museum_commons_lanes.py' -v
+      - name: Search Commons modern painting museum-category hypotheses
+        run: |
+          python3 tools/artdrift_modern_museum_commons_lanes.py \
+            --museum "${{ matrix.museum }}" --target 100 \
+            --out "build/modern-leads/${{ matrix.museum }}.json"
+      - name: Preserve source evidence as downloadable artifact, NOT app image data
+        uses: actions/upload-artifact@v4
+        with:
+          name: modern-source-hold-${{ matrix.museum }}
+          path: build/modern-leads/${{ matrix.museum }}.json
+          retention-days: 30
+          if-no-files-found: error
