@@ -140,6 +140,11 @@ def convert(key,page):
     # bitmap are marked public-domain. Hold until museum authorization reviewed.
     if key in {"brera","uffizi_venus"}:
         raise ValueError("HOLD_ITALIAN_HERITAGE_COMMERCIAL_REUSE_PERMISSION")
+    # Mauritshuis limits its own free image downloads to non-commercial reuse,
+    # and the National Gallery London publishes image terms with NC restrictions.
+    # Require specific independently licensed bitmap provenance before admission.
+    if key.startswith("mauritshuis") or key.startswith("national_gallery"):
+        raise ValueError("HOLD_MUSEUM_IMAGES_NONCOMMERCIAL_RIGHTS_REVIEW")
     museum,inventory,title,artist,date,death,official,expected=OBJECTS[key]
     host,prefix=OFFICIAL[key]
     if death>1955 or not secure(official,{host},prefix):
