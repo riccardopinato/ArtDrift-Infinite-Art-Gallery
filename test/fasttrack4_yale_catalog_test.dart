@@ -13,7 +13,7 @@ void main() {
 
   test('genuine Yale IIIF CC0 images with original source IDs', () async {
     final raw = jsonDecode(await rootBundle.loadString(catalog)) as List;
-    expect(raw.length, inInclusiveRange(40, 100));
+    expect(raw.length, inInclusiveRange(40, 500));
     final keys = <String>{};
     var bytes = 0;
     for (final item in raw) {
@@ -45,15 +45,17 @@ void main() {
     expect(bytes, lessThanOrEqualTo(raw.length * 32000));
   });
 
-  test('40 Yale works included in museum catalog and balanced World Tour',
+  test('cumulative Yale cohort included in catalog with World Tour quota',
       () async {
     final museum = await const MuseumCatalog().bundled();
     final selected = museum.where((x) => x.museumSource == 'yale').toList();
     final raw = jsonDecode(await rootBundle.loadString(catalog)) as List;
     expect(selected.length, raw.length);
     final world = ArtMuseumDiversity.select(museum, maxPerMuseum: 160);
+    // World Tour deliberately limits each museum to 160: a larger museum
+    // catalog remains browseable without monopolizing the world canvas.
     expect(world.where((x) => x.museumSource == 'yale').length,
-        raw.length);
+        raw.length > 160 ? 160 : raw.length);
     expect(world.map((x) => x.catalogKey).toSet().length, world.length);
   });
 
