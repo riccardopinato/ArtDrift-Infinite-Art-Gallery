@@ -448,7 +448,7 @@ class Artwork {
       'belvedere': {'sammlung.belvedere.at'},
       'wellcome': {'wellcomecollection.org'},
       'europd': {'www.mauritshuis.nl', 'pinacotecabrera.org',
-        'www.nationalgallery.org.uk', 'www.khm.at'},
+        'www.nationalgallery.org.uk', 'www.khm.at', 'www.uffizi.it'},
       'commons': {'commons.wikimedia.org'},
       'staedel': {'sammlung.staedelmuseum.de'},
     };
@@ -619,6 +619,7 @@ class Artwork {
       'mauritshuis_goldfinch': 'Mauritshuis, The Hague',
       'mauritshuis_view_delft': 'Mauritshuis, The Hague',
       'national_gallery_arnolfini': 'The National Gallery, London',
+      'uffizi_venus': 'Uffizi Gallery, Florence',
     };
     const hosts = <String,String>{
       'mauritshuis': 'www.mauritshuis.nl',
@@ -628,6 +629,7 @@ class Artwork {
       'mauritshuis_goldfinch': 'www.mauritshuis.nl',
       'mauritshuis_view_delft': 'www.mauritshuis.nl',
       'national_gallery_arnolfini': 'www.nationalgallery.org.uk',
+      'uffizi_venus': 'www.uffizi.it',
     };
     const prefixes = <String,String>{
       'mauritshuis': '/en/our-collection/artworks/',
@@ -637,6 +639,7 @@ class Artwork {
       'mauritshuis_goldfinch': '/en/our-collection/artworks/',
       'mauritshuis_view_delft': '/en/our-collection/artworks/',
       'national_gallery_arnolfini': '/paintings/',
+      'uffizi_venus': '/en/artworks/',
     };
     final parts=sourceIdentity.split(':');
     if(parts.length!=3 || parts.first!='europd') return false;
