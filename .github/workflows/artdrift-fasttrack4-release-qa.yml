@@ -1,0 +1,151 @@
+name: Art Drift Fast Track 4 — exact-head Walters catalog and 600-locale release QA
+# Revalidate source pinned original pixel fingerprint after Dart syntax correction.
+
+on:
+  push:
+    branches:
+      - feature/artdrift-fasttrack4-getty-yale-belvedere-walters-20261130
+    paths:
+      - .github/workflows/artdrift-fasttrack4-release-qa.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: artdrift-fasttrack4-release-qa-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  source-integrity:
+    name: 100 source images, original IDs and 600 text variants
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run Walters real catalogue and AI editorial fail-closed tests
+        run: |
+          python3 -m pip install --disable-pip-version-check Pillow==11.3.0
+          python3 -m unittest discover -s tools -p 'test_artdrift_fasttrack4_walters.py' -v
+          python3 -m unittest discover -s tools -p 'test_artdrift_fasttrack4_walters_editorial.py' -v
+      - name: Reconcile every signed image and every source-caption key
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import json,hashlib
+          p=Path('assets/museums/catalog_fasttrack_walters_20261130_001.json')
+          rows=json.loads(p.read_text())
+          records=json.loads(Path('assets/gallery/editorial_walters_6lang.json').read_text())['records']
+          evidence=json.loads(Path('docs/evidence/ARTDRIFT_FASTTRACK4_WALTERS_20261130.json').read_text())
+          assert len(rows)==len(records)==len(evidence['records'])==100
+          originals={str(r['museum_native_id']):r for r in rows}
+          localized={r['sourceKey'].split(':')[1]:r for r in records}
+          proof={r['id']:r for r in evidence['records']}
+          assert len(originals)==len(localized)==len(proof)==100
+          assert set(originals)==set(localized)==set(proof)
+          for native,row in originals.items():
+            caption=localized[native]
+            e=proof[native]
+            assert caption['sourceFacts']=={
+             'title':row['title'],'artist':row['artist_title'],
+             'date':row['date_display'],'medium':row['medium_display'],
+             'museum':row['museum_name']}
+            assert e['image_url']==row['remote_preview_url']
+            assert e['source_object']==row['remote_museum_url']
+            f=Path(row['bootstrap_asset'])
+            assert f.is_file() and 100<f.stat().st_size<=32000
+            assert hashlib.sha256(f.read_bytes()).hexdigest()==e['thumbnail_sha256']
+            assert set(caption['locales'])=={'it','en','fr','es','de','pt'}
+            for loc,passage in caption['locales'].items():
+              assert row['title'] in passage['short']
+              assert 'The The Walters' not in passage['detail']
+              assert 'dal The Walters' not in passage['detail']
+            assert row['rights_license']=='CC0'
+          print('WALTERS_100_ALL_IMAGES_AND_600_LOCALES_REAL_EXACT_PASS')
+          PY
+
+  android:
+    name: Android Flutter analyze + tests + ARM64 APK with real source media
+    needs: source-integrity
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.50.1'
+          cache: true
+      - name: Validate source-based visual palette
+        run: python3 scripts/validate_visual_palette.py
+      - name: Configure Flutter composite plugin repositories
+        run: |
+          python3 - <<'PY'
+          import os
+          from pathlib import Path
+          p=Path(os.environ['FLUTTER_ROOT'])/'packages/flutter_tools/gradle/settings.gradle.kts'
+          t=p.read_text()
+          if 'pluginManagement {' not in t:
+            p.write_text('pluginManagement {\n repositories { google(); mavenCentral(); gradlePluginPortal() }\n}\n\n'+t)
+          PY
+      - name: Prepare native shell and locked sources
+        run: |
+          flutter create --project-name artdrift --org com.riccardopinato --platforms=android .
+          rm -f test/widget_test.dart
+          python3 scripts/patch_android.py
+          python3 -m pip install --disable-pip-version-check CairoSVG==2.7.1
+          python3 scripts/install_brand_icon.py
+          flutter pub get
+          (cd packages/drift_core && flutter pub get && flutter analyze --no-fatal-infos && flutter test)
+      - name: Analyze and test the actual Walters + Giro del mondo integration
+        run: |
+          flutter analyze --no-fatal-infos
+          flutter test
+      - name: Produce internal ARM64 Android APK only
+        run: flutter build apk --release --target-platform android-arm64
+      - name: Preserve built APK for internal QA
+        uses: actions/upload-artifact@v4
+        with:
+          name: ArtDrift-Walters-100-ARM64-internal-${{ github.sha }}
+          path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
+          retention-days: 30
+
+  web:
+    name: Web Flutter analyze + tests + production bundle
+    needs: source-integrity
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.50.1'
+          cache: true
+      - name: Verify the original and new museum source image policies
+        run: python3 scripts/validate_visual_palette.py
+      - name: Create Web shell and run all Flutter/source tests
+        run: |
+          flutter create --project-name artdrift --org com.riccardopinato --platforms=web .
+          rm -f test/widget_test.dart
+          flutter pub get
+          (cd packages/drift_core && flutter pub get && flutter analyze --no-fatal-infos && flutter test)
+          flutter analyze --no-fatal-infos
+          flutter test
+      - name: Build Web preview without deploying any production URL
+        run: flutter build web --release --base-href /
+      - name: Preserve compiled Web bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: ArtDrift-Walters-100-Web-preview-${{ github.sha }}
+          path: build/web/
+          if-no-files-found: error
+          retention-days: 30

@@ -31,21 +31,29 @@ class ArtworkEditorialEntry {
 
 abstract final class ArtEditorialCatalog {
   static const assetPath = 'assets/gallery/editorial_approved.json';
+  static const waltersAssetPath = 'assets/gallery/editorial_walters_6lang.json';
   static const locales = <String>{'it', 'en', 'fr', 'es', 'de', 'pt'};
   static final _sourceKey = RegExp(
-    r'^(aic|cleveland|met|nga|rijks|smithsonian):[0-9]+$');
+    r'^(aic|cleveland|met|nga|rijks|smithsonian|walters):[0-9]+$');
   static final _fingerprint = RegExp(r'^[0-9a-f]{64}$');
 
   static Future<Map<String, ArtworkEditorialEntry>> load({
     AssetBundle? bundle,
   }) async {
-    try {
-      final content = await (bundle ?? rootBundle).loadString(assetPath);
-      return parse(content);
-    } catch (_) {
-      // An absent or broken optional editorial pack never breaks the gallery.
-      return const {};
+    final source = bundle ?? rootBundle;
+    final result = <String, ArtworkEditorialEntry>{};
+    // An optional pack fails closed without deleting other reviewed captions.
+    // The second pack cannot overwrite an identical already-approved key.
+    for (final path in <String>[assetPath, waltersAssetPath]) {
+      try {
+        final approved = parse(await source.loadString(path));
+        if (approved.keys.any(result.containsKey)) continue;
+        result.addAll(approved);
+      } catch (_) {
+        // Stale or missing optional assets never crash the original gallery.
+      }
     }
+    return Map.unmodifiable(result);
   }
 
   /// Fail-closed validation; no claim to authenticate a reviewer or a museum.

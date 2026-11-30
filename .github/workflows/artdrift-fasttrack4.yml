@@ -1,0 +1,64 @@
+name: Art Drift Fast Track 4 — four museum source acquisition lanes
+
+on:
+  push:
+    branches:
+      - feature/artdrift-fasttrack4-getty-yale-belvedere-walters-20261130
+    paths:
+      - .github/workflows/artdrift-fasttrack4.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: artdrift-fasttrack4-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    name: Verify provider and acquire source data — ${{ matrix.provider }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      max-parallel: 4
+      fail-fast: false
+      matrix:
+        provider: [getty, yale, belvedere, walters]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Acquire real official catalogue probes, source hashes and record shapes
+        run: |
+          python3 -u tools/artdrift_fasttrack4_probe.py \
+            --provider "${{ matrix.provider }}" \
+            --out build/fasttrack4
+      - name: Verify results are independent and never auto-published
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib
+          m = os.environ["MUSEUM"]
+          p = pathlib.Path("build/fasttrack4")/(m+"_probe.json")
+          x = json.loads(p.read_text())
+          assert x["provider"] == m
+          assert x["artworks_integrated"] == 0
+          assert x["images_accepted"] == 0
+          assert x["probes"]
+          for proof in x["probes"].values():
+              assert "request" in proof
+              if proof.get("http_status") == 200:
+                  assert len(proof["sha256"]) == 64 and proof["bytes"] > 0
+          print("FASTTRACK4_SOURCE_PROBE_PASS", m)
+          PY
+        env:
+          MUSEUM: ${{ matrix.provider }}
+      - name: Preserve official provider response-shape evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: artdrift-fasttrack4-${{ matrix.provider }}-source-evidence
+          path: build/fasttrack4/
+          if-no-files-found: warn
+          retention-days: 30

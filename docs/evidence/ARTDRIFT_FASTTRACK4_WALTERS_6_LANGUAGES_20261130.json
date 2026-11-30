@@ -1,0 +1,19 @@
+{
+  "provider": "walters",
+  "source_native_ids_checked": 100,
+  "app_caption_ids": 100,
+  "locale_text_entries": 600,
+  "review_methods": {
+    "SOURCE_LITERAL_NOT_TRANSLATED": 150,
+    "REVIEWED_TECHNICAL_TERM": 438,
+    "UNKNOWN": 12
+  },
+  "exact_source_title_artist_date_medium_museum": true,
+  "original_specialist_terms_literal_for_unknown_glossary": true,
+  "imagery_verified_in_separate_source_qa": true,
+  "human_review_claimed": false,
+  "source_linked_AI_editorial_review": true,
+  "no_qwen_invented_history": true,
+  "medium_vocabulary_explicit": 15,
+  "external_historical_certification": false
+}

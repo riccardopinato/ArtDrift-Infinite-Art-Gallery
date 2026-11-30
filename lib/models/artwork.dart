@@ -276,7 +276,8 @@ class Artwork {
         'npg.si.edu','asia.si.edu'},
       'smk': {'open.smk.dk', 'www.open.smk.dk', 'www.smk.dk', 'smk.dk'},
       'mia': {'collections.artsmia.org'},
-      'walters': {'art.thewalters.org', 'www.thewalters.org'},
+      'walters': {'art.thewalters.org', 'www.thewalters.org',
+        'purl.thewalters.org'},
       'commons': {'commons.wikimedia.org'},
       'staedel': {'sammlung.staedelmuseum.de'},
     };

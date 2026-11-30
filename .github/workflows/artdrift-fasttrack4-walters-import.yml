@@ -1,0 +1,83 @@
+name: Art Drift Fast Track 4 — Walters verified 100-painting WebP import
+# Retry after real null CSV data fix; exact code and source revalidated.
+
+on:
+  push:
+    branches:
+      - feature/artdrift-fasttrack4-getty-yale-belvedere-walters-20261130
+    paths:
+      - .github/workflows/artdrift-fasttrack4-walters-import.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: artdrift-fasttrack4-walters-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  acquire:
+    name: Walters static official CSV -> genuine image bytes -> 100 light WebPs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pin Pillow and run no-network tests
+        run: |
+          python3 -m pip install --disable-pip-version-check Pillow==11.3.0
+          python3 -m unittest discover -s tools -p 'test_artdrift_fasttrack4_walters.py' -v
+      - name: Fetch and decode up to 100 real source-licensed image-backed paintings
+        run: |
+          python3 -u tools/artdrift_fasttrack4_walters.py \
+            --root . --out build/fasttrack4-walters --target 100
+      - name: Strict artwork/thumbnail/source ID QA and uniqueness verification
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import json,hashlib
+          p=Path('build/fasttrack4-walters')
+          d=json.loads((p/'walters_qa.json').read_text())
+          records=json.loads((p/'catalog_fasttrack_walters_20261130_001.json').read_text())
+          assert d['provider']=='walters' and len(records)==d['verified_artworks']
+          assert 1 <= len(records) <= 100
+          assert d['verified_mobile_previews'] == len(records)
+          assert len(set(q['source_identity'] for q in records))==len(records)
+          assert all(q['museum_source']=='walters' and q['rights_license']=='CC0'
+                     and q['artwork_type_title']=='Painting' for q in records)
+          for q in records:
+            name=q['bootstrap_asset'].rsplit('/',1)[1]
+            f=p/'thumbs'/name
+            assert f.stat().st_size>100 and f.stat().st_size<=32000
+            assert f.read_bytes().startswith(b'RIFF')
+          for k,v in d['source_csv_sha256'].items(): assert len(v)==64
+          print('WALTERS_VERIFIED_PREVIEWS', len(records),'EXACT')
+          PY
+      - name: Import verified records and binaries into PR branch, not main
+        run: |
+          mkdir -p assets/museums/thumbs docs/evidence
+          cp build/fasttrack4-walters/catalog_fasttrack_walters_20261130_001.json \
+            assets/museums/catalog_fasttrack_walters_20261130_001.json
+          cp build/fasttrack4-walters/walters_qa.json \
+            docs/evidence/ARTDRIFT_FASTTRACK4_WALTERS_20261130.json
+          cp build/fasttrack4-walters/thumbs/*.webp assets/museums/thumbs/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/museums/catalog_fasttrack_walters_20261130_001.json \
+            assets/museums/thumbs/walters_*.webp \
+            docs/evidence/ARTDRIFT_FASTTRACK4_WALTERS_20261130.json
+          git commit -m "data(art): import verified Walters CC0 paintings with actual compact WebP images"
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+      - name: Preserve exact candidate and image evidence even if commit blocked
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: artdrift-fasttrack4-walters-actual-painting-webps
+          path: build/fasttrack4-walters/
+          if-no-files-found: warn
+          retention-days: 30
