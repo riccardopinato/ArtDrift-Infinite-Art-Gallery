@@ -56,7 +56,7 @@ def summarize_archive(blob,archive):
     with tarfile.open(fileobj=BytesIO(blob),mode="r:gz") as tar:
         seen=set()
         members=tar.getmembers()
-        if len(members)>2600:
+        if len(members)>20000:
             raise ValueError("Oversized official archive member listing")
         decompressed=0
         for member in members:
