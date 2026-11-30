@@ -1,0 +1,32 @@
+name: Art Drift editorial source review snapshot
+
+on:
+  push:
+    branches:
+      - feature/artdrift-qwen-editorial-pilot-100-20261130
+    paths:
+      - .github/workflows/artdrift-editorial-source-review.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  source-review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate metadata of 100 original museum entries and physical previews
+        run: |
+          python3 tools/artdrift_qwen_pilot.py inspect --out build/artdrift-review
+          cp data/qwen_pilot/pilot_100.json build/artdrift-review/source_manifest.json
+      - name: Upload source manifest for editorial cross-check and localized import
+        uses: actions/upload-artifact@v4
+        with:
+          name: artdrift-qwen-source-manifest-review
+          path: build/artdrift-review/
+          retention-days: 30
