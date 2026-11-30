@@ -1,0 +1,675 @@
+{
+  "schema": "artdrift.europe_expansion_source_shortlist.v1",
+  "date": "2026-11-30",
+  "purpose": "Single-PR #135 prioritized European museum pipeline; no new institutions claimed integrated",
+  "museum_candidates": 73,
+  "countries": 15,
+  "rights_policy": "Official object accession + independently checked Commons license + artist rights + SHA256 valid decoded WebP; Commons category is never certification",
+  "catalogue_additions_from_this_file": 0,
+  "existing_integrated_european_museums": [
+    "Rijksmuseum",
+    "SMK – National Gallery of Denmark",
+    "Nationalmuseum Stockholm",
+    "Ateneum Art Museum",
+    "Sinebrychoff Art Museum"
+  ],
+  "candidate_museums": [
+    {
+      "country": "FR",
+      "museum": "Musée d'Orsay",
+      "city": "Paris",
+      "priority": "P1",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "FR",
+      "museum": "Petit Palais",
+      "city": "Paris",
+      "priority": "P1",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "FR",
+      "museum": "Musée Carnavalet",
+      "city": "Paris",
+      "priority": "P1",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "FR",
+      "museum": "Musée de l'Orangerie",
+      "city": "Paris",
+      "priority": "P1",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "FR",
+      "museum": "Musée du Louvre",
+      "city": "Paris",
+      "priority": "P1",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "FR",
+      "museum": "Musée Marmottan Monet",
+      "city": "Paris",
+      "priority": "P1",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "FR",
+      "museum": "Musée des Beaux-Arts de Lyon",
+      "city": "Lyon",
+      "priority": "P1",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "FR",
+      "museum": "Musée Fabre",
+      "city": "Montpellier",
+      "priority": "P1",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "IT",
+      "museum": "Pinacoteca di Brera",
+      "city": "Milan",
+      "priority": "P1",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "IT",
+      "museum": "Gallerie degli Uffizi",
+      "city": "Florence",
+      "priority": "P1",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "IT",
+      "museum": "Galleria Nazionale d'Arte Moderna e Contemporanea",
+      "city": "Rome",
+      "priority": "P1",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "IT",
+      "museum": "Ca' Pesaro",
+      "city": "Venice",
+      "priority": "P1",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "IT",
+      "museum": "MART",
+      "city": "Rovereto",
+      "priority": "P1",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "IT",
+      "museum": "Museo del Novecento",
+      "city": "Milan",
+      "priority": "P1",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "IT",
+      "museum": "Museo e Real Bosco di Capodimonte",
+      "city": "Naples",
+      "priority": "P1",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "IT",
+      "museum": "Galleria Borghese",
+      "city": "Rome",
+      "priority": "P1",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "DE",
+      "museum": "Alte Nationalgalerie",
+      "city": "Berlin",
+      "priority": "P1",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "DE",
+      "museum": "Neue Nationalgalerie",
+      "city": "Berlin",
+      "priority": "P1",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "DE",
+      "museum": "Hamburger Kunsthalle",
+      "city": "Hamburg",
+      "priority": "P1",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "DE",
+      "museum": "Städel Museum",
+      "city": "Frankfurt",
+      "priority": "P1",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "DE",
+      "museum": "Kunsthalle Bremen",
+      "city": "Bremen",
+      "priority": "P1",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "DE",
+      "museum": "Kunsthalle Mannheim",
+      "city": "Mannheim",
+      "priority": "P1",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "DE",
+      "museum": "Museum Folkwang",
+      "city": "Essen",
+      "priority": "P1",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "DE",
+      "museum": "Lenbachhaus",
+      "city": "Munich",
+      "priority": "P1",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "AT",
+      "museum": "Belvedere",
+      "city": "Vienna",
+      "priority": "P1",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "AT",
+      "museum": "Leopold Museum",
+      "city": "Vienna",
+      "priority": "P1",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "AT",
+      "museum": "Albertina",
+      "city": "Vienna",
+      "priority": "P1",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "AT",
+      "museum": "Kunsthistorisches Museum",
+      "city": "Vienna",
+      "priority": "P1",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "AT",
+      "museum": "Wien Museum",
+      "city": "Vienna",
+      "priority": "P1",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "NL",
+      "museum": "Van Gogh Museum",
+      "city": "Amsterdam",
+      "priority": "P1",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "NL",
+      "museum": "Mauritshuis",
+      "city": "The Hague",
+      "priority": "P1",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "NL",
+      "museum": "Kröller-Müller Museum",
+      "city": "Otterlo",
+      "priority": "P1",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "NL",
+      "museum": "Kunstmuseum Den Haag",
+      "city": "The Hague",
+      "priority": "P1",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "NL",
+      "museum": "Museum Boijmans Van Beuningen",
+      "city": "Rotterdam",
+      "priority": "P1",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "NL",
+      "museum": "Stedelijk Museum",
+      "city": "Amsterdam",
+      "priority": "P1",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "NO",
+      "museum": "Nasjonalmuseet",
+      "city": "Oslo",
+      "priority": "P1",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "NO",
+      "museum": "MUNCH",
+      "city": "Oslo",
+      "priority": "P1",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "NO",
+      "museum": "KODE",
+      "city": "Bergen",
+      "priority": "P1",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "GB",
+      "museum": "The National Gallery",
+      "city": "London",
+      "priority": "P1",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "GB",
+      "museum": "Tate Britain",
+      "city": "London",
+      "priority": "P1",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "GB",
+      "museum": "Tate Modern",
+      "city": "London",
+      "priority": "P1",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "GB",
+      "museum": "The Courtauld Gallery",
+      "city": "London",
+      "priority": "P1",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "GB",
+      "museum": "National Galleries of Scotland",
+      "city": "Edinburgh",
+      "priority": "P1",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "GB",
+      "museum": "Birmingham Museum and Art Gallery",
+      "city": "Birmingham",
+      "priority": "P1",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "ES",
+      "museum": "Museo del Prado",
+      "city": "Madrid",
+      "priority": "P1",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "ES",
+      "museum": "Museo Thyssen-Bornemisza",
+      "city": "Madrid",
+      "priority": "P1",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "ES",
+      "museum": "Museo Reina Sofía",
+      "city": "Madrid",
+      "priority": "P1",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "ES",
+      "museum": "Museu Nacional d'Art de Catalunya",
+      "city": "Barcelona",
+      "priority": "P1",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "ES",
+      "museum": "Museu Picasso",
+      "city": "Barcelona",
+      "priority": "P1",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "CH",
+      "museum": "Kunstmuseum Basel",
+      "city": "Basel",
+      "priority": "P1",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "CH",
+      "museum": "Kunsthaus Zürich",
+      "city": "Zurich",
+      "priority": "P1",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "CH",
+      "museum": "Fondation Beyeler",
+      "city": "Riehen",
+      "priority": "P1",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "CH",
+      "museum": "Kunstmuseum Bern",
+      "city": "Bern",
+      "priority": "P1",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "CH",
+      "museum": "Musée d'art et d'histoire",
+      "city": "Geneva",
+      "priority": "P1",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "BE",
+      "museum": "Royal Museums of Fine Arts of Belgium",
+      "city": "Brussels",
+      "priority": "P2",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "BE",
+      "museum": "Royal Museum of Fine Arts Antwerp",
+      "city": "Antwerp",
+      "priority": "P2",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "BE",
+      "museum": "Museum Dhondt-Dhaenens",
+      "city": "Deurle",
+      "priority": "P2",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "BE",
+      "museum": "Museum of Fine Arts Ghent",
+      "city": "Ghent",
+      "priority": "P2",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "PL",
+      "museum": "National Museum in Warsaw",
+      "city": "Warsaw",
+      "priority": "P2",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "PL",
+      "museum": "National Museum in Kraków",
+      "city": "Kraków",
+      "priority": "P2",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "PL",
+      "museum": "National Museum in Poznań",
+      "city": "Poznań",
+      "priority": "P2",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "CZ",
+      "museum": "National Gallery Prague",
+      "city": "Prague",
+      "priority": "P2",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "CZ",
+      "museum": "Moravian Gallery",
+      "city": "Brno",
+      "priority": "P2",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "IE",
+      "museum": "National Gallery of Ireland",
+      "city": "Dublin",
+      "priority": "P2",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "IE",
+      "museum": "Hugh Lane Gallery",
+      "city": "Dublin",
+      "priority": "P2",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "IE",
+      "museum": "Crawford Art Gallery",
+      "city": "Cork",
+      "priority": "P2",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "SE",
+      "museum": "Gothenburg Museum of Art",
+      "city": "Gothenburg",
+      "priority": "P2",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "SE",
+      "museum": "Moderna Museet",
+      "city": "Stockholm",
+      "priority": "P2",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "SE",
+      "museum": "Malmö Art Museum",
+      "city": "Malmö",
+      "priority": "P2",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "FI",
+      "museum": "Kiasma",
+      "city": "Helsinki",
+      "priority": "P2",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "FI",
+      "museum": "HAM Helsinki Art Museum",
+      "city": "Helsinki",
+      "priority": "P2",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "FI",
+      "museum": "Turku Art Museum",
+      "city": "Turku",
+      "priority": "P2",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    },
+    {
+      "country": "FI",
+      "museum": "Serlachius Museums",
+      "city": "Mänttä",
+      "priority": "P2",
+      "status": "RESEARCH_ONLY_NO_IMAGE_CLEARED",
+      "modern_period_target": "1850-1955",
+      "source_strategy": "official collection object metadata + individual Commons file rights; per-item verification mandatory"
+    }
+  ]
+}
