@@ -25,7 +25,14 @@ MODERN_NEW_MUSEUM_LANES = {
     "mfa_boston": "Category:20th-century paintings in the Museum of Fine Arts, Boston",
     "yalemuseum_newhaven": "Category:20th-century paintings in the Yale University Art Gallery",
 }
-assert set(MODERN_NEW_MUSEUM_LANES).issubset(MUSEUM_CATEGORIES)
+# Extend source-only discovery across all 50 preconfigured institutions.
+# The additional category name is a search hypothesis; period stays unverified.
+for _key in MUSEUM_CATEGORIES:
+    if _key not in MODERN_NEW_MUSEUM_LANES:
+        MODERN_NEW_MUSEUM_LANES[_key] = (
+            "Category:20th-century paintings in " + MUSEUM_CATEGORIES[_key][0]
+        )
+assert set(MODERN_NEW_MUSEUM_LANES) == set(MUSEUM_CATEGORIES)
 
 def acquire_leads(museum: str, *, target: int = 100, request=None):
     if museum not in MODERN_NEW_MUSEUM_LANES:
