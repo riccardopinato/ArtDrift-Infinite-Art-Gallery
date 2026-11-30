@@ -217,3 +217,63 @@ jobs:
           path: docs/evidence/ARTDRIFT_DETROIT_SOURCE_IMAGE_RIGHTS_20261130.json
           if-no-files-found: warn
           retention-days: 30
+
+  belvedere-verified-images:
+    name: Import source-verified Belvedere paintings into the SAME PR
+    if: github.event_name == 'pull_request' && github.head_ref == 'feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    permissions:
+      contents: write
+      actions: read
+    concurrency:
+      group: belvedere-real-image-import-pr135
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install exact real-image decoder
+        run: python3 -m pip install Pillow==11.3.0
+      - name: Run source and copyright import regression tests
+        run: python3 -m unittest discover -s tools -p 'test_artdrift_belvedere_verified_import.py' -v
+      - name: Resolve official Belvedere IDs, live Commons PD license and decoded WebPs
+        run: python3 tools/artdrift_belvedere_verified_import.py --root .
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.50.1'
+          cache: true
+      - name: Validate cumulative Flutter catalog and all admission tests
+        run: |
+          flutter pub get
+          flutter analyze --no-fatal-infos
+          flutter test
+      - name: Commit only source-reviewed image-backed European paintings to PR 135
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/museums/catalog_fasttrack_belvedere_20261130_001.json \
+            test/support/fasttrack_counts.dart \
+            docs/evidence/ARTDRIFT_BELVEDERE_SOURCE_IMAGE_RIGHTS_20261130.json
+          shopt -s nullglob
+          pictures=(assets/museums/thumbs/belvedere_*.webp)
+          if [ "${#pictures[@]}" -gt 0 ]; then git add -- "${pictures[@]}"; fi
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "data(art): Belvedere Vienna source-verified public domain Klimt paintings"
+          git fetch origin "${GITHUB_HEAD_REF}"
+          git rebase "origin/${GITHUB_HEAD_REF}"
+          git push origin "HEAD:${GITHUB_HEAD_REF}"
+      - name: Retain original image SHA and individual file rights proofs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: artdrift-belvedere-europe-real-images-evidence
+          path: docs/evidence/ARTDRIFT_BELVEDERE_SOURCE_IMAGE_RIGHTS_20261130.json
+          if-no-files-found: warn
+          retention-days: 30
