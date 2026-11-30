@@ -243,6 +243,7 @@ def ollama_generate(prompt, model, timeout):
         LOCAL_OLLAMA,
         data=json.dumps({
             "model": model, "prompt": prompt, "stream": False,
+            "think": False,
             "format": "json",
             "options": {"temperature": 0.1, "num_ctx": 4096,
                         "num_predict": 1700}
@@ -413,9 +414,63 @@ def report(manifest, out, decisions=None):
     return summary
 
 
+def export_semantic_input(manifest, out):
+    """Thin adapter for Core's shared semantic_qa.py; never embed/copy that engine."""
+    records = []
+    for item in manifest["artworks"]:
+        path = record_path(out, item)
+        if not path.is_file():
+            continue
+        data = read_json(path)
+        prompt_hash = hashlib.sha256(prompt_for(item).encode("utf-8")).hexdigest()
+        if (data.get("schema_version") != SCHEMA or
+            data.get("source_key") != item["source_key"] or
+            data.get("source_fingerprint") != source_fingerprint(item) or
+            data.get("prompt_sha256") != prompt_hash or
+            validate_draft(item, data.get("draft"))):
+            continue
+        drafts = data["draft"]["locales"]
+        source = item["source_record"]
+        refs = [source.get("remote_museum_url"), source.get("rights_evidence_url")]
+        records.append({
+            "id": item["source_key"],
+            "source": drafts["en"],
+            "translations": {lang: drafts[lang] for lang in LOCALES if lang != "en"},
+            "protectedTerms": [],
+            "context": {
+                "pinned_museum": source["museum_name"],
+                "source_metadata": {
+                    "title": source["title"], "artist": source["artist_title"],
+                    "date": source["date_display"], "type": source["artwork_type_title"],
+                    "medium": source["medium_display"],
+                },
+                "english_pivot_is_ai_draft_not_verified_source": True,
+            },
+            "sourceRefs": [v for v in refs if isinstance(v, str) and v.startswith("https://")],
+        })
+    if not records:
+        raise ValueError("No current, structurally complete Qwen drafts to export")
+    payload = {
+        "schemaVersion": 1,
+        "adapter": "artdrift_qwen_source_grounded_v1",
+        "privacy": "PUBLIC_EDITORIAL",
+        "sourceLocale": "en",
+        "targetLocales": [lang for lang in LOCALES if lang != "en"],
+        "domainRubric": ("Compare artist identity, source-only painting classification, "
+                        "medium, date, place, negations and factual assertions across languages. "
+                        "English is an UNVERIFIED AI pivot, not authoritative museum history. "
+                        "Never claim source fact checking or rights certification."),
+        "records": records,
+    }
+    atomic_json(out / "semantic_qa_input.json", payload)
+    print("SEMANTIC_QA_ADAPTER", len(records), "records",
+          len(records) * 5, "comparisons", "OFFLINE_REVIEW_REQUIRED")
+    return payload
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("inspect", "generate", "report"))
+    parser.add_argument("command", choices=("inspect", "generate", "report", "export-semantic"))
     parser.add_argument("--root", type=Path, default=ROOT)
     parser.add_argument("--manifest", type=Path, default=MANIFEST_PATH)
     parser.add_argument("--out", type=Path, default=Path("build/artdrift-qwen-pilot"))
@@ -437,6 +492,8 @@ def main():
     elif args.command == "generate":
         generate(manifest, args.out, args.model, args.limit, args.timeout)
         report(manifest, args.out)
+    elif args.command == "export-semantic":
+        export_semantic_input(manifest, args.out)
     else:
         report(manifest, args.out, args.decisions)
 
