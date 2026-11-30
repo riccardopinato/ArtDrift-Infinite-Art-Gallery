@@ -1,1 +1,29 @@
-[]
+[
+  {
+    "id": 13074546652,
+    "museum_source": "belvedere",
+    "museum_native_id": "5434",
+    "source_identity": "belvedere:5434",
+    "museum_name": "Belvedere, Vienna",
+    "title": "Dusk (Lady at the Fireplace)",
+    "artist_title": "Gustav Klimt",
+    "date_display": "1897–1898",
+    "artwork_type_title": "Painting",
+    "is_public_domain": true,
+    "pixel_manifest_additive": true,
+    "rights_license": "Public Domain",
+    "rights_evidence_url": "https://commons.wikimedia.org/wiki/File:Gustav_Klimt_-_Dame_am_Kamin_-_5434_-_%C3%96sterreichische_Galerie_Belvedere.jpg",
+    "image_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "remote_preview_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Gustav_Klimt_-_Dame_am_Kamin_-_5434_-_%C3%96sterreichische_Galerie_Belvedere.jpg/500px-Gustav_Klimt_-_Dame_am_Kamin_-_5434_-_%C3%96sterreichische_Galerie_Belvedere.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "remote_full_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Gustav_Klimt_-_Dame_am_Kamin_-_5434_-_%C3%96sterreichische_Galerie_Belvedere.jpg/500px-Gustav_Klimt_-_Dame_am_Kamin_-_5434_-_%C3%96sterreichische_Galerie_Belvedere.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "remote_museum_url": "https://sammlung.belvedere.at/objects/4185/dammerung-dame-am-kamin",
+    "credit_line": "Belvedere Vienna, inventory 5434; media via Commons",
+    "bootstrap_asset": "assets/museums/thumbs/belvedere_13074546652.webp",
+    "image_id": "74546652",
+    "thumbnail": {
+      "width": 500,
+      "height": 302
+    },
+    "rights_review_reference": "docs/evidence/ARTDRIFT_BELVEDERE_SOURCE_IMAGE_RIGHTS_20261130.json"
+  }
+]
