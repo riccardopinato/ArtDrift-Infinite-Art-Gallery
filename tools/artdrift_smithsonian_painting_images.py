@@ -95,7 +95,7 @@ def painting_candidate(row: dict) -> tuple[dict | None, str]:
     if not safe_ids_image(row.get("remote_preview_url")):
         return None, "UNTRUSTED_IMAGE_HOST"
     if (not isinstance(row.get("id"), int) or
-            not 6_000_000_000 <= row["id"] < 6_100_000_000):
+            not 6_000_000_000 <= row["id"] < 7_000_000_000):
         return None, "NON_NATIVE_ID"
     native = plain(row.get("museum_native_id"), 180)
     if not re.fullmatch(r"[a-z0-9]+:[A-Za-z0-9_.-]+", native):
