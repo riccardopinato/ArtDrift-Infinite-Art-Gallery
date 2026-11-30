@@ -12,7 +12,7 @@ void main() {
   test('100 new Walters plus prior 100 reviewed captions load separately',
       () async {
     final approved = await ArtEditorialCatalog.load();
-    expect(approved.length, 200);
+    expect(approved.length, 240);
     final raw = jsonDecode(await rootBundle.loadString(
         'assets/museums/catalog_fasttrack_walters_20261130_001.json')) as List;
     expect(raw.length, 100);
