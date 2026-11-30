@@ -20,12 +20,15 @@ class MuseumCatalog {
       'assets/museums/catalog_fasttrack_cleveland_20261129_001.json',
       'assets/museums/catalog_fasttrack_cleveland_20261129_002.json',
       'assets/museums/catalog_fasttrack_cleveland_20261129_003.json',
+      // 100 actual museum-licensed Walters images imported and decoded as WebP.
+      'assets/museums/catalog_fasttrack_walters_20261130_001.json',
       // Intentionally empty until per-image provenance and rights approval.
       'assets/museums/catalog_curated_commons.json',
       // Official NGA image records: only visible with explicit release flag.
       'assets/museums/catalog_nga_openaccess_20261127.json',
     ]) {
-      final isPreviewPack = file.endsWith('/catalog.json');
+      final isPreviewPack = file.endsWith('/catalog.json') ||
+          file.contains('/catalog_fasttrack_walters_');
       try {
         final decoded = jsonDecode(await source.loadString(file));
         if (decoded is! List) continue;
