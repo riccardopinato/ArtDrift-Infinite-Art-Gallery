@@ -27,6 +27,7 @@ jobs:
           curl --fail --location --retry 2 --max-time 180 --max-filesize 90000000 \
             --output build-fng-metadata.json \
             https://raw.githubusercontent.com/hugovk/finnishnationalgallery/8648d3ea559f559366cdefa041f933462ff5103c/fng-data-dc.json
+      # Inspect original archive field structures and multilingual short facts.
       - name: Verify real archived object IDs and capture only factual metadata
         run: |
           python3 tools/artdrift_fng_archived_facts.py \

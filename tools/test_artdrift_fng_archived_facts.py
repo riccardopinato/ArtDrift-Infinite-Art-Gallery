@@ -23,6 +23,15 @@ class FNGArchiveFacts(unittest.TestCase):
         self.assertFalse(r["commercial_release_approved"])
         self.assertEqual(r["image_bytes_downloaded"],0)
         self.assertEqual(r["app_visible_artworks_added"],0)
+    def test_multilingual_title_and_recursive_dictionary_fields(self):
+        raw,claims=self.example()
+        raw["descriptionSet"][0]["title"]=[{"fi":"Metsämaisema","en":"Forest scene"}]
+        report=f.facts(raw,claims)
+        value=report["rows"][0]["archival_object_records"][0]
+        self.assertIn("Metsämaisema",value["source_fields"]["title"])
+        self.assertIn("Forest scene",value["source_fields"]["title"])
+        self.assertIn("title",value["original_record_field_names"])
+
     def test_changed_accession_blocks_all_approval(self):
         raw,claims=self.example()
         raw["descriptionSet"][0]["identifier"][0]["id"]="UNKNOWN"

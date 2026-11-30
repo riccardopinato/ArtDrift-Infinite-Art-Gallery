@@ -25,10 +25,17 @@ def small_values(value,limit=5):
             for item in x[:limit]:
                 visit(item,depth+1)
         elif isinstance(x,dict):
-            for key in ("value","id","name","label","text"):
+            preferred=("value","id","name","label","text","title",
+                       "fi","sv","en","content","date","when")
+            for key in preferred:
                 if key in x:
                     visit(x[key],depth+1)
                     if len(out)>=limit: break
+            if len(out)<limit:
+                for key,child in x.items():
+                    if key not in preferred and key not in {"uri","si","@id","href"}:
+                        visit(child,depth+1)
+                        if len(out)>=limit: break
     visit(value)
     return list(dict.fromkeys(out))[:limit]
 
@@ -55,6 +62,9 @@ def facts(document,crosswalk):
                 continue
             row={key:small_values(item.get(key)) for key in FACT_FIELDS if key in item}
             filtered.append({"record_index":index,"source_fields":row,
+                             "original_record_field_names":sorted(map(str,item.keys()))[:80],
+                             "field_type_shapes":{key:type(item.get(key)).__name__
+                                                   for key in FACT_FIELDS if key in item},
                              "id_exactly_verified":True})
         if not filtered:
             raise ValueError("Crosswalk cannot reproduce original accession")
