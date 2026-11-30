@@ -224,15 +224,43 @@ def discover(official,max_pages=25,target=100,fetch=commons_query):
         if not isinstance(pages,dict):
             raise ValueError("Bad Commons file page structure")
         count=0
+        filename_ids=0
+        museum_matched=0
+        license_hist=Counter()
+        examples=[]
         for page in pages.values():
+            title=page.get("title","") if isinstance(page,dict) else ""
+            file_match=FILE_ID.search(title) if isinstance(title,str) else None
+            if file_match:
+                filename_ids+=1
+                if file_match.group(1) in official:
+                    museum_matched+=1
+                    if len(examples)<7:
+                        info=(page.get("imageinfo") or [{}])[0]
+                        examples.append({"title":title[:145],
+                            "license":meta(info,"LicenseShortName"),
+                            "copyrighted":meta(info,"Copyrighted"),
+                            "preview":bool(info.get("thumburl")),
+                            "official_id":file_match.group(1)})
+                info=(page.get("imageinfo") or [{}])[0]
+                license_hist[meta(info,"LicenseShortName")]+=1
             item=commons_candidate(page,official)
             if item and item["museum_native_id"] not in seen:
                 seen.add(item["museum_native_id"])
                 found[item["museum_native_id"]]=item
                 count+=1
         evidence.append({"page":page_index,"response_files":len(pages),
+                         "exact_source_file_titles":filename_ids,
+                         "exact_source_museum_ID_matches":museum_matched,
+                         "source_file_license_names":dict(license_hist),
+                         "sample_exact_museum_matches":examples,
+                         "api_response_keys":sorted(doc),
+                         "api_continuation_keys":sorted((doc.get("continue") or {})),
                          "exact_source_rights_matched":count,
                          "status":"SOURCE_RESPONSE"})
+        print("NATIONALMUSEUM_COMMONS_PAGE",page_index,"files",len(pages),
+              "file_id_titles",filename_ids,"lido_id_matches",museum_matched,
+              "admitted",count,"continuation",sorted((doc.get("continue") or {})),flush=True)
         continuation=(doc.get("continue") or {}).get("gcmcontinue")
         if not isinstance(continuation,str) or len(continuation)>800:
             break
