@@ -85,7 +85,7 @@ def counts(content,added):
     return content
 
 
-def import_verified(root,staged,*,output_source=SOURCE,output_audit=AUDIT,existing_files=None,count_updater=counts):
+def import_verified(root,staged,*,output_source=SOURCE,output_audit=AUDIT,existing_files=None,count_updater=counts,new_museums=1):
     audit=json.loads((staged/"nationalmuseum_source_image_audit.json").read_text())
     rows=json.loads((staged/"nationalmuseum_verified_paintings.json").read_text())
     if not isinstance(audit,dict) or not isinstance(rows,list):
@@ -163,7 +163,7 @@ def import_verified(root,staged,*,output_source=SOURCE,output_audit=AUDIT,existi
         "schema":"artdrift.nationalmuseum.integrated_images.v1",
         "source_repo_sha":SHA,"source_image_audit":audit,
         "new_source_artwork_records":len(accepted),
-        "new_museum_count":1,
+        "new_museum_count":new_museums,
         "verified_source_keys":[r["source_identity"] for r in accepted],
         "image_sha256_by_id":{
             str(r["id"]):hashlib.sha256(binary[r["id"]]).hexdigest()
@@ -175,8 +175,8 @@ def import_verified(root,staged,*,output_source=SOURCE,output_audit=AUDIT,existi
     doc.parent.mkdir(parents=True,exist_ok=True)
     doc.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n")
     print("NATIONALMUSEUM_APP_SOURCE_AND_IMAGE_VERIFIED",len(accepted),
-          "NEW_INSTITUTIONS",1,flush=True)
-    return {"integrated":len(accepted),"museum_count":1}
+          "NEW_INSTITUTIONS",new_museums,flush=True)
+    return {"integrated":len(accepted),"museum_count":new_museums}
 
 
 def main():
