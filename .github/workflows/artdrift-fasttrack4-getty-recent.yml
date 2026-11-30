@@ -1,5 +1,6 @@
 name: Art Drift Fast Track 4 — Getty latest ActivityStream source candidates
 # 2026-11-30 follow VisualItem IDs and verify per-image CC0 instead of metadata CC0.
+# 2026-11-30 expand to 600 source objects for up to 100 verified-media paintings.
 
 on:
   push:
