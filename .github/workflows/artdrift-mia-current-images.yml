@@ -5,6 +5,8 @@ on:
       - feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130
     paths:
       - .github/workflows/artdrift-mia-current-images.yml
+      - tools/artdrift_mia_current_images.py
+      - tools/test_artdrift_mia_current_images.py
   workflow_dispatch:
 permissions:
   contents: read
