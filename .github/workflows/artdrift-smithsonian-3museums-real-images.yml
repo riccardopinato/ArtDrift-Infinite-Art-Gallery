@@ -76,6 +76,8 @@ jobs:
           cache: true
       # All 4,500 historical color scores are immutable; new painting IDs are
       # labelled additive so they can be browsed without corrupting that map.
+      # Source-verified new WebP files use a 32 KB cap; historical previews
+      # preserve the original stricter cap and immutable pixel-score keys.
       - name: Verify combined world catalog, original pinned sources and test suite
         run: |
           flutter pub get
