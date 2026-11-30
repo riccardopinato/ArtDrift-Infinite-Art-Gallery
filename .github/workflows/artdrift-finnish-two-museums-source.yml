@@ -22,7 +22,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      # Correct filename extension and strict source-only JSON newline validated.\n      - name: Validate source file CC0 and original museum accession HOLD gates
+      # Source file extension and source-only evidence validated.
+      - name: Validate source file CC0 and original museum accession HOLD gates
         run: python3 -m unittest discover -s tools -p 'test_artdrift_finnish_museums_probe.py' -v
       - name: Get independent Commons file licenses for two real institutions
         run: |
