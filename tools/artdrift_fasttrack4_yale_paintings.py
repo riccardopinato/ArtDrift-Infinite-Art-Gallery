@@ -40,8 +40,14 @@ def parse_identifiers(raw):
     return list(dict.fromkeys(values)), (token.text.strip() if token is not None and token.text else None)
 
 
-def harvest_ids(limit=1000, *, max_pages=12):
-    tokens, seen, pages, key = set(), set(), [], None
+def harvest_ids(limit=1000, *, offset=0, max_pages=42):
+    # Offset windows traverse the provider's actual OAI pagination order.
+    # Return unique identifiers in numeric order only AFTER slicing the window.
+    # Never sort a partial set before selecting an offset (that could overlap cohorts).
+    if not (1 <= limit <= 1000 and 0 <= offset <= 3000 and
+            offset + limit <= 4000):
+        raise ValueError('Invalid bounded Yale source window')
+    tokens, seen, ordered, pages, key = set(), set(), [], [], None
     for index in range(max_pages):
         q = {"verb": "ListIdentifiers"}
         if key:
@@ -52,16 +58,18 @@ def harvest_ids(limit=1000, *, max_pages=12):
         ids, token = parse_identifiers(xml)
         new = [v for v in ids if v not in seen]
         seen.update(new)
+        ordered.extend(new)
         pages.append({
             "page": index + 1, "identifiers_in_page": len(ids),
             "new_distinct_ids": len(new), "sha256": evidence["sha256"],
             "has_next_token": bool(token),
         })
-        if len(seen) >= limit or not token or token in tokens:
+        if len(ordered) >= offset + limit or not token or token in tokens:
             break
         tokens.add(token)
         key = token
-    return sorted(seen)[:limit], pages
+    return sorted(ordered[offset:offset+limit],
+                  key=lambda value: int(value.rsplit(':', 1)[-1])), pages
 
 
 def lido_first(root, key):
@@ -120,11 +128,12 @@ def inspect_oai(identifier):
                 "error": type(exc).__name__ + ": " + str(exc)[:160]}
 
 
-def acquire(out, *, target=100, scan_ids=650, workers=5):
+def acquire(out, *, target=100, scan_ids=650, workers=5, offset=0):
     if not (1 <= target <= 100 and target <= scan_ids <= 1000
+            and 0 <= offset <= 3000 and offset + scan_ids <= 4000
             and 1 <= workers <= 6):
         raise ValueError("Invalid bounded source acquisition parameters")
-    ids, pages = harvest_ids(scan_ids)
+    ids, pages = harvest_ids(scan_ids, offset=offset)
     paintings, rejected, seen = [], Counter(), set()
     # Do not publish from completion-order samples. Every accepted source
     # identity is emitted in stable native-ID order.
@@ -149,6 +158,7 @@ def acquire(out, *, target=100, scan_ids=650, workers=5):
         "provider": "yale", "fetched_utc": datetime.now(timezone.utc).isoformat(),
         "source": "official YCBA OAI-PMH LIDO GetRecord, exact native identifiers",
         "pages": pages, "source_ids_crawled": len(ids),
+        "source_window_offset": offset, "source_window_size": scan_ids,
         "oai_records_queried": len(seen), "painting_records_found": len(paintings),
         "painting_candidates_selected": len(selected), "target": target,
         "rejected": dict(rejected),
@@ -167,9 +177,11 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--target", type=int, default=100)
     parser.add_argument("--scan-ids", type=int, default=650)
+    parser.add_argument("--offset", type=int, default=0)
     parser.add_argument("--workers", type=int, default=5)
     opts = parser.parse_args()
-    acquire(opts.out, target=opts.target, scan_ids=opts.scan_ids, workers=opts.workers)
+    acquire(opts.out, target=opts.target, scan_ids=opts.scan_ids,
+            workers=opts.workers, offset=opts.offset)
 
 
 if __name__ == "__main__":
