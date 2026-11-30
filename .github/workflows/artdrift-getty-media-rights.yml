@@ -1,0 +1,47 @@
+name: Art Drift Getty — confirm per-media image CC0 separately from object metadata
+
+on:
+  push:
+    branches:
+      - feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130
+    paths:
+      - .github/workflows/artdrift-getty-media-rights.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  linked-art-media:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch actual VisualItem with rights and official IIIF access points
+        run: |
+          python3 - <<'PY'
+          import json, pathlib, sys
+          sys.path.insert(0,"tools")
+          from artdrift_fasttrack4_deep_collect import get_json
+          url="https://data.getty.edu/media/image/b2296365-f0ee-5fe7-91fb-2d4b2b683ade"
+          item,evidence=get_json(url,"getty")
+          data={"id":item.get("id"),"type":item.get("type"),
+                "label":item.get("_label"),"rights":item.get("subject_to",[]),
+                "digital":item.get("digitally_shown_by",[]),
+                "sha256":evidence["sha256"],
+                "is_object_metadata_license":False,"publishable":False}
+          pathlib.Path("build").mkdir(exist_ok=True)
+          pathlib.Path("build/getty_media_rights.json").write_text(json.dumps(data,ensure_ascii=False,indent=2))
+          print("GETTY_VISUALITEM_TYPE",data["type"])
+          print("GETTY_VISUALITEM_RIGHTS",json.dumps(data["rights"],ensure_ascii=False)[:3500])
+          print("GETTY_VISUALITEM_DIGITAL",json.dumps(data["digital"],ensure_ascii=False)[:3000])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: artdrift-getty-per-visualitem-source-rights
+          path: build/getty_media_rights.json
+          if-no-files-found: warn
