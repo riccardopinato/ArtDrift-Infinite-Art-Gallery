@@ -190,7 +190,51 @@ def getty_recent_page_numbers(root, *, pages=50):
     n = int(match.group(1))
     if n < 1:
         raise ValueError("Bad Getty ActivityStream page number")
-    return range(n, max(0, n - pages), -1)
+    if pages <= 12:
+        return list(range(n, max(0, n - pages), -1))
+    # Recent pages contained mostly individual manuscript folios. Sample
+    # several historical epochs of the *advertised* institutional stream
+    # instead of mistakenly counting 100 folios as 100 diverse paintings.
+    anchors = [n, max(1, n - 400), int(n * .9), int(n * .75),
+               int(n * .60), int(n * .45), int(n * .30),
+               int(n * .15), int(n * .06)]
+    per_window = max(1, pages // len(anchors))
+    selected, seen = [], set()
+    for anchor in anchors:
+        for i in range(per_window):
+            page = max(1, anchor - i)
+            if page not in seen:
+                selected.append(page)
+                seen.add(page)
+    return selected[:pages]
+
+
+def getty_diverse_selection(rows, target=100):
+    """Prefer actual standalone paintings; cap repeat manuscript volumes."""
+    standalone, manuscripts = [], []
+    for row in rows:
+        label = row.get("source_label", "")
+        if re.search(r"\\bMs\\.|\\bfol\\.", label, re.I):
+            manuscripts.append(row)
+        else:
+            standalone.append(row)
+    result = standalone[:target]
+    quota = {}
+    for row in manuscripts:
+        if len(result) >= target:
+            break
+        label = row.get("source_label", "")
+        group = re.search(r"Ms\\.([^,)]{2,65})", label, re.I)
+        series = group.group(1).strip().lower() if group else label[:40].lower()
+        if quota.get(series, 0) >= 2:
+            continue
+        quota[series] = quota.get(series, 0) + 1
+        result.append(row)
+    return result, {"eligible_standalone": len(standalone),
+                    "eligible_manuscript_folios": len(manuscripts),
+                    "selected_standalone": sum(x in standalone for x in result),
+                    "selected_manuscript_folios": sum(x in manuscripts for x in result),
+                    "manuscript_series_quotas": quota}
 
 
 def collect_getty(target=100, pages=100):
@@ -214,8 +258,6 @@ def collect_getty(target=100, pages=100):
             errors.append({"page": page, "error": type(exc).__name__ + ": " + str(exc)[:160]})
             if len(errors) >= 5:
                 break
-        if len(ids) >= target * 6:
-            break
     records = []
     selected = sorted(ids)[:max(target * 6, 100)]
     with ThreadPoolExecutor(max_workers=6) as pool:
@@ -224,7 +266,9 @@ def collect_getty(target=100, pages=100):
             records.append(task.result())
     records.sort(key=lambda x: x.get("source_id", ""))
     valid = [x for x in records if x.get("source_type_painting") and x.get("cc0_visual_items")]
-    return valid[:target], {
+    selected, diversity = getty_diverse_selection(valid, target=target)
+    return selected, {
+        "diversity_selection": diversity,
         "root_activity_stream_sha256": index_hash,
         "activity_pages_read": pages_ok, "activity_page_errors": errors,
         "distinct_source_object_urls": len(ids),
