@@ -24,7 +24,7 @@ const int fastTrackNationalmuseumNewPinnedCount = 99;
 /// verified Commons WebP count; zero until source bytes pass every gate.
 const int fastTrackFngNetNewCount = 16;
 const int fastTrackFngNewPinnedCount = 16;
-const int fastTrackDetroitNetNewCount = 0;
-const int fastTrackDetroitNewPinnedCount = 0;
+const int fastTrackDetroitNetNewCount = 4;
+const int fastTrackDetroitNewPinnedCount = 4;
 const int fastTrackBelvedereNetNewCount = 0;
 const int fastTrackBelvedereNewPinnedCount = 0;
