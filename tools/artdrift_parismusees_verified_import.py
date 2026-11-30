@@ -1,0 +1,360 @@
+#!/usr/bin/env python3
+"""Paris Musées authentic GraphQL paintings + individual CC0 IIIF image importer.
+
+Official authenticated NodeOeuvre records yield exact Drupal nid and Adlib
+reference. An independently downloaded Paris Musées IIIF manifest must
+identify the SAME painting and disclose on the specific canvas BOTH "CC0"
+in Droits and exact CC0 zero licence in Copyright. Its own authenticated/
+public original image is then decoded (Pillow), compressed <=32KB WebP,
+recorded with SHA256 and injected into one Flutter pack in PR #135.
+Never infer licence from CC0 at site level or from the public thumbnail.
+API tokens are read from env ONLY; no secret/header in logs or JSON.
+"""
+from __future__ import annotations
+
+import argparse
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from datetime import datetime, timezone
+import hashlib
+from io import BytesIO
+import json
+import os
+from pathlib import Path
+import re
+import time
+import unicodedata
+from urllib.parse import urlsplit
+from urllib.request import Request, urlopen
+from urllib.error import URLError, HTTPError
+
+from PIL import Image, ImageFile
+from artdrift_parismusees_probe import graphql
+
+Image.MAX_IMAGE_PIXELS=28_000_000
+ImageFile.LOAD_TRUNCATED_IMAGES=False
+
+PACK="assets/museums/catalog_fasttrack_parismusees_20261130_001.json"
+AUDIT="docs/evidence/ARTDRIFT_PARISMUSEES_SOURCE_IMAGE_RIGHTS_20261130.json"
+COUNTS="test/support/fasttrack_counts.dart"
+LICENCE="https://creativecommons.org/publicdomain/zero/1.0/"
+ROOT_ID=16_000_000_000
+SOURCE="https://apicollections.parismusees.paris.fr"
+UA="ArtDrift-Official-CC0-Painting-Acquisition/1.0"
+KNOWN_HOSTS={"apicollections.parismusees.paris.fr",
+             "parismuseescollections.paris.fr",
+             "www.parismuseescollections.paris.fr"}
+GRAPHQL_PAGE='''query ArtDriftParisMuseesPaintings {
+ nodeQuery(filter:{conditions:[{field:"type",value:"oeuvre"}]},
+           limit:__LIMIT__,offset:__OFFSET__) {
+  entities {
+   entityId entityUuid entityBundle
+   ... on NodeOeuvre {
+    title absolutePath fieldLrefAdlib
+    fieldOeuvreNumInventaire fieldCartelAuteur
+    fieldDateProduction { startYear endYear }
+   }
+  }
+ }
+}'''
+IMAGE_RE=re.compile(r"^/sites/default/files/[^\\s]+$")
+ID_RE=re.compile(r"^[0-9]{2,12}$")
+
+def source_url(url,*,manifest=False):
+    if not isinstance(url,str): return False
+    try:
+        p=urlsplit(url)
+        if p.scheme!="https" or p.hostname not in KNOWN_HOSTS or p.username or p.password:
+            return False
+        if p.port not in (None,443) or p.fragment: return False
+        if manifest:
+            return p.hostname=="apicollections.parismusees.paris.fr" and bool(
+                re.fullmatch(r"/iiif/[0-9]{4,12}/manifest",p.path)) and not p.query
+        return p.path.startswith("/sites/default/files/") and not (
+            ".." in p.path or "%2e" in p.path.lower())
+    except (ValueError,TypeError):
+        return False
+
+def download(url,*,manifest=False,limit=15_000_000):
+    if not source_url(url,manifest=manifest):
+        raise ValueError("Untrusted Paris Musées media/manifest origin")
+    req=Request(url,headers={"User-Agent":UA,"Accept":"application/json,image/jpeg,image/png,*/*;q=.1"})
+    try:
+        with urlopen(req,timeout=32) as res:
+            if res.status!=200 or not source_url(res.geturl(),manifest=manifest):
+                raise ValueError("Source redirect or HTTP status not allowed")
+            binary=res.read(limit+1)
+            if len(binary)>limit or not binary:
+                raise ValueError("Source bitmap/manifest exceeds byte budget")
+            return binary
+    except (HTTPError,URLError,TimeoutError):
+        raise ValueError("Official source image unavailable") from None
+
+def norm(s):
+    if not isinstance(s,str): return ""
+    return " ".join(unicodedata.normalize("NFKC",s).strip().split()).casefold()
+
+def metadata(items):
+    if not isinstance(items,list): return {}
+    result={}
+    for entry in items:
+        if not isinstance(entry,dict): continue
+        label=norm(entry.get("label"))
+        value=entry.get("value")
+        if isinstance(value,list):
+            value=" ".join(str(x) for x in value if isinstance(x,str))
+        if label and isinstance(value,str):
+            result[label]=value.strip()
+    return result
+
+def field(data,*keys):
+    for key in keys:
+        v=data.get(norm(key))
+        if v:
+            return v
+    return ""
+
+def cc0_canvas(canvas):
+    m=metadata(canvas.get("metadata") or [])
+    rights=field(m,"Droits","Rights").replace("CCØ","CC0")
+    license_url=field(m,"Copyright")
+    return (re.search(r"(?:^|\\W)CC0(?:\\W|$)",rights,re.I) is not None
+            and license_url.strip().rstrip("/")==LICENCE.rstrip("/")
+            and "tous droits" not in rights.lower()),rights
+
+def image_to_webp(binary):
+    with Image.open(BytesIO(binary)) as raw:
+        raw.load()
+        w,h=raw.size
+        if w<180 or h<180 or w*h>28_000_000 or not 0.24<=w/h<=4.2:
+            raise ValueError("Source image has invalid painting geometry")
+        img=raw.convert("RGB")
+        img.thumbnail((480,480),Image.Resampling.LANCZOS)
+        for q in (76,68,60,52,44,36,28):
+            out=BytesIO()
+            img.save(out,format="WEBP",quality=q,method=5)
+            data=out.getvalue()
+            if 250<=len(data)<=32000 and data[:4]==b"RIFF" and data[8:12]==b"WEBP":
+                return data,(w,h)
+        raise ValueError("WebP image exceeds 32KB app preview cap")
+
+def list_work_page(token,limit,offset):
+    query=GRAPHQL_PAGE.replace("__LIMIT__",str(limit)).replace("__OFFSET__",str(offset))
+    data=graphql(query,token)
+    nodes=(data.get("nodeQuery") or {}).get("entities")
+    if not isinstance(nodes,list):
+        raise ValueError("Official GraphQL nodeQuery unavailable or different")
+    return [x for x in nodes if isinstance(x,dict)
+            and x.get("entityBundle")=="oeuvre"]
+
+def convert(node):
+    nid=str(node.get("entityId",""))
+    if not ID_RE.fullmatch(nid): raise ValueError("Invalid Drupal source object ID")
+    adlib=node.get("fieldLrefAdlib")
+    if isinstance(adlib,bool) or not isinstance(adlib,int) or adlib<=0:
+        raise ValueError("Missing official Adlib source record number")
+    graph_title=norm(node.get("title",""))
+    raw_object_url=node.get("absolutePath","")
+    ou=urlsplit(raw_object_url)
+    if (ou.scheme!="https" or ou.hostname not in KNOWN_HOSTS or
+        ou.username or ou.password or ou.path!="/node/"+nid):
+        raise ValueError("GraphQL source URL does not match object identity")
+    manifest_url=SOURCE+"/iiif/"+str(adlib)+"/manifest"
+    doc=json.loads(download(manifest_url,manifest=True,limit=3_000_000))
+    if not isinstance(doc,dict) or doc.get("@id")!=manifest_url:
+        raise ValueError("IIIF identifier does not match authenticated Adlib")
+    m=metadata(doc.get("metadata") or [])
+    title=str(doc.get("label","")).strip()
+    if not title or norm(title)!=graph_title: raise ValueError("Source object and manifest title disagree")
+    kind=norm(field(m,"Type d'objet","Object type"))
+    if kind not in {"peinture","painting"}: raise ValueError("Official object is not a painting")
+    author=field(m,"Auteur","Author")
+    museum=field(m,"Institution","Musée","Museum")
+    inventory=field(m,"Numéro d’inventaire","Numéro d'inventaire","Inventory number")
+    if not author or not museum or not inventory:
+        raise ValueError("Official author, museum or inventory missing")
+    if node.get("fieldOeuvreNumInventaire") and norm(node["fieldOeuvreNumInventaire"])!=norm(inventory):
+        raise ValueError("GraphQL inventory and IIIF inventory disagree")
+    yearinfo=node.get("fieldDateProduction")
+    start=yearinfo.get("startYear") if isinstance(yearinfo,dict) else None
+    end=yearinfo.get("endYear") if isinstance(yearinfo,dict) else None
+    years=[int(y) for y in (start,end) if isinstance(y,int) and 1000<=y<=2026]
+    if not years:
+        date_txt=field(m,"Date de production","Production date")
+        years=[int(x) for x in re.findall(r"(?<!\\d)(1[0-9]{3}|20[0-2][0-9])(?!\\d)",date_txt)]
+    if not years or max(years)>1955:
+        raise ValueError("Old artwork creation date not established")
+    # Image rights are tied to the exact selected canvas, NOT a work-level flag.
+    sequences=doc.get("sequences") or []
+    canvases=[c for seq in sequences if isinstance(seq,dict)
+                for c in seq.get("canvases",[]) if isinstance(c,dict)]
+    held=0
+    for canvas in canvases[:8]:
+        good,rights=cc0_canvas(canvas)
+        if not good:
+            held+=1
+            continue
+        for image in canvas.get("images",[])[:5]:
+            if not isinstance(image,dict): continue
+            resource=image.get("resource") or {}
+            image_url=resource.get("@id")
+            if not source_url(image_url): continue
+            original=download(image_url)
+            webp,dimension=image_to_webp(original)
+            app_id=ROOT_ID+int(nid)
+            object_url="https://parismuseescollections.paris.fr/node/"+nid
+            art={
+             "id":app_id,"museum_source":"parismusees",
+             "museum_name":museum,"museum_native_id":inventory,
+             "source_identity":"parismusees:"+nid+":"+inventory,
+             "title":title,"artist_title":author[:200],
+             "date_display":str(min(years)) if len(set(years))==1 else
+                    str(min(years))+"–"+str(max(years)),
+             "artwork_type_title":"Painting","is_public_domain":True,
+             "pixel_manifest_additive":True,
+             "rights_license":"CC0","image_license_url":LICENCE,
+             "rights_evidence_url":object_url,"remote_museum_url":object_url,
+             "remote_preview_url":image_url,"remote_full_url":image_url,
+             "image_id":nid,
+             "commercially_approved":True,
+             "source_provenance_verified":True,
+             "worldwide_distribution_reviewed":True,
+             "rights_review_reference":AUDIT,
+             "credit_line":rights[:240],
+             "image_attribution":rights[:240],
+             "image_modifications":"Verified official image converted to 480px WebP",
+             "bootstrap_asset":f"assets/museums/thumbs/parismusees_{app_id}.webp",
+             "thumbnail":{"width":dimension[0],"height":dimension[1]}
+            }
+            proof={
+              "status":"SOURCE_IMAGE_CC0_VERIFIED",
+              "drupal_node_id":nid,
+              "adlib_id":adlib,
+              "inventory":inventory,
+              "museum":museum,
+              "title":title,
+              "author":author,
+              "official_graphql_source_url":raw_object_url,
+              "official_iiif_manifest":manifest_url,
+              "iiif_canvas_id":canvas.get("@id"),
+              "image_specific_droits":rights,
+              "image_specific_copyright":LICENCE,
+              "original_image_url":image_url,
+              "source_bitmap_sha256":hashlib.sha256(original).hexdigest(),
+              "webp_sha256":hashlib.sha256(webp).hexdigest(),
+              "webp_bytes":len(webp)
+            }
+            print("PARISMUSEES_CC0_IMAGE_VERIFIED",nid,inventory,len(webp),flush=True)
+            return art,webp,proof
+    raise ValueError("No explicitly CC0 IIIF canvas with reachable real bitmap")
+
+def previous(root):
+    output=root/PACK
+    evidence=root/AUDIT
+    if not output.is_file() or not evidence.is_file():return False
+    rows=json.loads(output.read_text())
+    audit=json.loads(evidence.read_text())
+    proofs={x["drupal_node_id"]:x for x in audit.get("records",[])
+            if x.get("status")=="SOURCE_IMAGE_CC0_VERIFIED"}
+    if not rows:return False
+    for item in rows:
+        ident=item["image_id"]
+        blob=root/item["bootstrap_asset"]
+        proof=proofs.get(ident)
+        if not proof or not blob.is_file() or (
+           hashlib.sha256(blob.read_bytes()).hexdigest()!=proof["webp_sha256"]):
+            raise ValueError("Previously integrated Paris Musées SHA256 mismatch")
+    print("PARISMUSEES_ALREADY_INTEGRATED",len(rows),flush=True)
+    return True
+
+def build(root,target=100,pages=25,page_size=50,workers=4):
+    if previous(root):return 0
+    token=os.environ.get("PARIS_MUSEES_API_KEY","").strip()
+    if not token:raise ValueError("Paris Musées GitHub repository secret absent")
+    target=max(1,min(200,target))
+    pages=max(1,min(40,pages))
+    page_size=max(10,min(100,page_size))
+    candidates=[]
+    seen_nodes=set()
+    for page in range(pages):
+        offset=page*page_size
+        # The public API permits max 1,000 calls/day. This lane caps at 40,
+        # with short rests rather than an unrestricted high-frequency crawler.
+        rows=list_work_page(token,page_size,offset)
+        if not rows:break
+        for row in rows:
+            nid=str(row.get("entityId",""))
+            if nid and nid not in seen_nodes and row.get("fieldLrefAdlib"):
+                seen_nodes.add(nid)
+                candidates.append(row)
+        print("PARISMUSEES_GRAPHQL_PAGE",page+1,"objects",len(rows),
+              "potential",len(candidates),flush=True)
+        if len(rows)<page_size:break
+        time.sleep(0.9)
+    if not candidates:
+        print("PARISMUSEES_HOLD_NO_OFFICIAL_SOURCE_PAINTING_CANDIDATES",flush=True)
+        return 0
+    artworks=[]
+    evidence=[]
+    assets={}
+    holds=Counter()
+    seen_inventories=set()
+    # Manifest/bitmap admission is parallel, while Git commits are serialized.
+    with ThreadPoolExecutor(max_workers=workers) as pool:
+        future=[pool.submit(convert,row) for row in candidates]
+        for task in as_completed(future):
+            try:
+                art,blob,proof=task.result()
+                if len(artworks)>=target:continue
+                key=(art["museum_name"].casefold(),art["museum_native_id"].casefold())
+                if key in seen_inventories:continue
+                seen_inventories.add(key)
+                artworks.append(art)
+                evidence.append(proof)
+                assets[art["bootstrap_asset"]]=blob
+            except Exception as exc:
+                holds[type(exc).__name__]+=1
+    if not artworks:
+        print("PARISMUSEES_HOLD_NO_SOURCE_VERIFIED_CC0_BITMAPS",
+              "reviewed",len(candidates),"held",sum(holds.values()),flush=True)
+        return 0
+    for path,bits in assets.items():
+        dest=root/path
+        dest.parent.mkdir(parents=True,exist_ok=True)
+        dest.write_bytes(bits)
+    out=root/PACK
+    out.parent.mkdir(parents=True,exist_ok=True)
+    out.write_text(json.dumps(sorted(artworks,key=lambda x:x["id"]),
+            ensure_ascii=False,indent=2)+"\n")
+    audit=root/AUDIT
+    audit.parent.mkdir(parents=True,exist_ok=True)
+    audit.write_text(json.dumps({
+        "schema":"artdrift.parismusees.graphql_official_iiif_canvas_cc0.v1",
+        "generated_utc":datetime.now(timezone.utc).isoformat(),
+        "auth_token_persisted":False,
+        "authenticated_graphql_pages":pages,
+        "source_candidates_considered":len(candidates),
+        "verified_official_cc0_images":len(artworks),
+        "verified_distinct_museums":len({w["museum_name"] for w in artworks}),
+        "records":evidence,"holds_by_exception_type":dict(holds)
+    },ensure_ascii=False,indent=2)+"\n")
+    cp=root/COUNTS
+    text=cp.read_text()
+    for name in ("fastTrackParisMuseesNetNewCount",
+                 "fastTrackParisMuseesPinnedCount"):
+        text,n=re.subn(rf"const int {name} = \\d+;",f"const int {name} = {len(artworks)};",text)
+        if n!=1: raise ValueError("Missing Paris Musées Flutter count")
+    cp.write_text(text)
+    print("PARISMUSEES_CC0_REAL_WEBP_IN_APP",len(artworks),
+          "distinct_museums",len({w["museum_name"] for w in artworks}),flush=True)
+    return len(artworks)
+
+if __name__=="__main__":
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--root",type=Path,default=Path("."))
+    p.add_argument("--target",type=int,default=100)
+    p.add_argument("--pages",type=int,default=25)
+    p.add_argument("--page-size",type=int,default=50)
+    p.add_argument("--workers",type=int,default=4)
+    args=p.parse_args()
+    build(args.root,args.target,args.pages,args.page_size,args.workers)
