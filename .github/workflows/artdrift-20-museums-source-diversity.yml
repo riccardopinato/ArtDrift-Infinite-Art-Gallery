@@ -1,0 +1,84 @@
+name: Art Drift — 20-museum diverse painting discovery (rights HOLD)
+
+on:
+  push:
+    branches:
+      - feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130
+    paths:
+      - .github/workflows/artdrift-20-museums-source-diversity.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: artdrift-museum20-source-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  source-candidates:
+    name: 100 paintings research — ${{ matrix.museum }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      max-parallel: 5
+      fail-fast: false
+      matrix:
+        museum:
+          - belvedere_vienna
+          - prado_madrid
+          - louvre_paris
+          - orsay_paris
+          - uffizi_florence
+          - national_gallery_london
+          - mfa_boston
+          - philadelphia_art
+          - detroit_art
+          - national_gallery_ireland
+          - ateneum_helsinki
+          - nordic_national_oslo
+          - kunsthistorisches_vienna
+          - birmingham_museum
+          - kunst_museum_basel
+          - thyssen_madrid
+          - musee_orangerie
+          - dulwich_london
+          - yalemuseum_newhaven
+          - artgallery_ontario
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate museum research source-rights gates
+        run: python3 -m unittest discover -s tools -p 'test_artdrift_multimuseum_commons_discovery.py' -v
+      - name: Discover and retain source-only painting candidates
+        run: |
+          python3 -u tools/artdrift_multimuseum_commons_discovery.py \
+            --museum "${{ matrix.museum }}" --target 100 \
+            --out build/museum20/
+      - name: Verify the output never silently publishes candidate files
+        env:
+          MUSEUM: ${{ matrix.museum }}
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          path = Path("build/museum20") / (os.environ["MUSEUM"] + "_hold_candidates.json")
+          data = json.loads(path.read_text())
+          records = data["candidates"]
+          assert len(records) <= 100 and data["museum_key"] == os.environ["MUSEUM"]
+          assert data["app_visible_artworks_added"] == 0
+          assert data["licensed_images_downloaded"] == 0
+          assert len({r["source_id"] for r in records}) == len(records)
+          assert all(r["status"].startswith("HOLD_") for r in records)
+          print("MUSEUM_SOURCE_ONLY", os.environ["MUSEUM"], "candidates", len(records), "integrated", 0)
+          PY
+      - name: Preserve independent museum and file-rights evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: artdrift-museum20-${{ matrix.museum }}-rights-hold
+          path: build/museum20/
+          if-no-files-found: warn
+          retention-days: 30
