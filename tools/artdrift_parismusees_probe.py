@@ -19,9 +19,8 @@ from urllib.error import HTTPError, URLError
 URL="https://apicollections.parismusees.paris.fr/graphql"
 QUERY_OBJECT='''query ArtDriftParisMuseesSample {
  nodeById(id:"226737") {
-  entityUuid
   entityBundle
-  ... on NodeOeuvre { title absolutePath fieldUrlAlias fieldLrefAdlib }
+  ... on NodeOeuvre { title absolutePath fieldUrlAlias }
  }
 }'''
 QUERY_SCHEMA='''query ArtDriftParisMuseesSchema {
@@ -89,7 +88,7 @@ def run(out):
             report.update({"sample_work_found":True,
                 "sample_work_id":"226737",
                 "sample_official_object_url":obj.get("absolutePath"),
-                "sample_inventory_present":obj.get("fieldLrefAdlib") is not None})
+                "sample_inventory_present":"NOT_QUERIED_UNTIL_AUTHENTICATED_SCHEMA"})
             try:
                 introspect=graphql(QUERY_SCHEMA,token)
                 typ=introspect.get("__type") or {}
