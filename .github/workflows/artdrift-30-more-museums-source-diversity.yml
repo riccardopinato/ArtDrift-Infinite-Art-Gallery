@@ -13,7 +13,7 @@ permissions:
 
 concurrency:
   group: artdrift-museum30-source-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   source-candidates:
