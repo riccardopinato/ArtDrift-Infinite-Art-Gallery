@@ -11,6 +11,7 @@ import argparse
 from datetime import datetime, timezone
 import json
 import os
+import re
 from pathlib import Path
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError, URLError
@@ -34,8 +35,8 @@ QUERY_SCHEMA='''query ArtDriftParisMuseesSchema {
 }'''
 
 def graphql(query,token,opener=urlopen):
-    if not token or len(token)<20:
-        raise ValueError("Missing or unusable Paris Musées secret")
+    if not re.fullmatch(r"[a-zA-Z0-9-]{20,128}",token):
+        raise ValueError("Missing or unusable Paris Musées secret format")
     body=json.dumps({"query":query}).encode("utf-8")
     req=Request(URL,data=body,headers={
         "Content-Type":"application/json","auth-token":token,
@@ -65,7 +66,9 @@ def graphql(query,token,opener=urlopen):
     return result["data"]
 
 def run(out):
-    token=os.environ.get("PARIS_MUSEES_API_KEY","")
+    # Secrets pasted in the UI may include CR/LF/tabs around the value.
+    # Strip surrounding whitespace *only*, never echo it or persist it.
+    token=os.environ.get("PARIS_MUSEES_API_KEY","").strip()
     report={"schema":"artdrift.parismusees.readonly_auth_schema_probe.v1",
             "checked_utc":datetime.now(timezone.utc).isoformat(),
             "auth_header":"auth-token",
@@ -99,7 +102,9 @@ def run(out):
             report["status"]="AUTH_READONLY_CONFIRMED"
         except (ValueError,RuntimeError,TimeoutError) as exc:
             report["status"]="HOLD_"+type(exc).__name__
-            report["diagnostic_type"]=str(exc)[:100]
+            # Exception messages from HTTP libraries may contain raw header
+            # values (including credentials). NEVER serialize their message.
+            report["diagnostic_type"]=type(exc).__name__
     out.parent.mkdir(parents=True,exist_ok=True)
     out.write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n")
     print("PARIS_MUSEES_PROBE",report["status"],
