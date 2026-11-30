@@ -211,7 +211,7 @@ def acquire_one(candidate):
                             "error": type(exc).__name__ + ": " + str(exc)[:180]}
 
 
-def build(seed, output, *, max_workers=5):
+def build(seed, output, *, max_workers=5, source_run):
     original = json.loads(seed.read_text())
     if (original.get("provider") != "yale" or
             original.get("publication") != "HOLD" or
@@ -246,7 +246,7 @@ def build(seed, output, *, max_workers=5):
                  "records": [six_locales(row) for row in rows]}
     report = {
         "schema": "artdrift.yale.image_rights.v1",
-        "source_actions_run": 46401301723,
+        "source_actions_run": source_run,
         "fetched_utc": datetime.now(timezone.utc).isoformat(),
         "provider": "yale", "input_source_paintings": len(candidates),
         "verified_artworks": len(rows),
@@ -270,8 +270,9 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--seed",type=Path,required=True)
     p.add_argument("--out",type=Path,required=True)
+    p.add_argument("--source-run",type=int,required=True)
     opts=p.parse_args()
-    build(opts.seed,opts.out)
+    build(opts.seed,opts.out,source_run=opts.source_run)
 
 
 if __name__=="__main__":
