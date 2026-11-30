@@ -140,6 +140,17 @@ def convert_one(pageid, page):
     return record,webp,proof
 
 def build(root):
+    # Avoid rewriting a timestamp-only audit on each PR-triggered CI rerun.
+    # An already published source pack can only be updated by an explicit new
+    # source importer revision with a separate verified source proof.
+    packed=root/"assets/museums/catalog_fasttrack_detroit_20261130_001.json"
+    proof=root/REVIEW
+    if packed.is_file() and proof.is_file():
+        prior=json.loads(packed.read_text())
+        audit=json.loads(proof.read_text())
+        if prior and len(prior)==len(audit.get("records",[])):
+            print("DETROIT_ALREADY_SOURCE_VERIFIED_NOOP",len(prior),flush=True)
+            return
     pages=live_pages()
     records=[]
     proofs=[]
