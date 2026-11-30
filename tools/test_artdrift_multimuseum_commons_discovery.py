@@ -1,4 +1,4 @@
-"""Rights and provenance gates for 20 independently queried museum candidates."""
+"""Rights and provenance gates for 50 independently queried museum candidates."""
 import unittest
 from urllib.parse import parse_qs, urlsplit
 
@@ -18,8 +18,8 @@ class MuseumBulkDiscoveryTests(unittest.TestCase):
                 }}]
         }
 
-    def test_all_twenty_museums_are_distinct(self):
-        self.assertEqual(len(m.MUSEUM_CATEGORIES), 20)
+    def test_all_fifty_museums_are_distinct(self):
+        self.assertEqual(len(m.MUSEUM_CATEGORIES), 50)
         labels = [x[0] for x in m.MUSEUM_CATEGORIES.values()]
         self.assertEqual(len(set(labels)), 20)
         for key, (label, categories) in m.MUSEUM_CATEGORIES.items():
