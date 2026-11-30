@@ -1,0 +1,32 @@
+{
+  "schema": "artdrift.parismusees.graphql_official_iiif_canvas_cc0.v1",
+  "generated_utc": "2026-11-30T22:19:12.769839+00:00",
+  "auth_token_persisted": false,
+  "authenticated_graphql_pages": 25,
+  "source_candidates_considered": 1240,
+  "verified_official_cc0_images": 1,
+  "verified_distinct_museums": 1,
+  "records": [
+    {
+      "status": "SOURCE_IMAGE_CC0_VERIFIED",
+      "drupal_node_id": "226737",
+      "adlib_id": 160008006,
+      "inventory": "PPP439",
+      "museum": "Petit Palais, musée des Beaux-arts de la Ville de Paris",
+      "title": "Soleil couchant sur la Seine à Lavacourt, effet d'hiver",
+      "author": "Claude Monet",
+      "official_graphql_source_url": "https://www.parismuseescollections.paris.fr/node/226737",
+      "verified_media_field_image_libre": true,
+      "verified_media_field_image_droits": "CC0 Paris Musées / Petit Palais, musée des Beaux-Arts de la Ville de Paris",
+      "image_specific_copyright": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "original_image_url": "https://www.parismuseescollections.paris.fr/sites/default/files/atoms/images/PPA/lpdp_143990-30.jpg",
+      "source_bitmap_sha256": "f9f469b1bc3319edec4cac0d7ef0fb6abf397a22b954bf7fe48a04e3adfdb172",
+      "webp_sha256": "2ebffc13153b42bda50f604b1dffffde027536f9c8a7ab0ad61f63003efbc268",
+      "webp_bytes": 14432
+    }
+  ],
+  "holds_by_exception_type": {
+    "NON_PAINTING": 1206,
+    "MISSING_PROVENANCE": 33
+  }
+}
