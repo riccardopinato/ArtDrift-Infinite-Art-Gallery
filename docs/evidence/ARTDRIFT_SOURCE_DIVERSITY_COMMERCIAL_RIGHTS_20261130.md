@@ -2,12 +2,12 @@
 Status 2026-11-30; current PR #135 draft; NOT in main, AdMob or Play Store.
 
 ## Audited, genuinely integrated
-- 5,222 distinct catalogue source records distributed across 18 genuine named museum collections.
-- The most recent two new institutions are **Ateneum Art Museum (Helsinki): 11** and **Sinebrychoff Art Museum (Helsinki): 5**.
+- **5,352 catalog works across 24 genuinely named museum collections** at PR #135 snapshot `ea715b6`. See `ARTDRIFT_REAL_MUSEUM_COVERAGE_20261130.md` for the itemized source reconciliation; this is a snapshot, not auto-updating.
+- Since the 18-museum snapshot, real new institution packs include **Petit Palais 66; Musée de la Vie romantique 11; Detroit 4; Belvedere 2; Wellcome 16; Kunsthistorisches Museum 1**. Stockholm Nationalmuseum gained another 30 image-backed works but is not a new institution.
 - 16 actual WebP previews admitted only after separate archived accession, artist death, live file licence, decoded bitmap and SHA256 provenance QA. The extra 17th gallery inventory candidate remains on HOLD because its source image could not be decoded/retrieved. See `ARTDRIFT_FNG_SOURCE_IMAGE_RIGHTS_20261130.json`.
 - Core historic 4,500-key canvas color fingerprint is immutable and the 16 artworks are explicitly additive.
 - 50 research *category* queries, 1,190 Commons files and 27 museum categories with source leads DO NOT constitute 27 fully connected and rights-verified museums.
-- Project target: 50 genuinely integrated institutions; **32 still missing**.
+- Project target: 50 genuinely integrated institutions; **26 still missing** at the cited source snapshot.
 
 ## Current licensing decisions and order of future source integration
 

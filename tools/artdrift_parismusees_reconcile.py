@@ -84,6 +84,40 @@ def verify_stage(stage: Path):
     return by_id, proofs, pictures
 
 
+
+def source_batch(staged_audit: dict, merged_count: int):
+    """Use metadata from the actual checked runner, never earlier saved waves."""
+    wave = staged_audit.get("wave2_search_wave")
+    if wave is None:
+        return None  # The old source importer and offline fixtures have no wave ID.
+    terms = staged_audit.get("wave2_search_terms")
+    candidates = staged_audit.get("wave2_candidate_ids")
+    eligible = staged_audit.get("wave2_rights_painting_candidates")
+    produced = staged_audit.get("wave2_net_new")
+    holds = staged_audit.get("wave2_hold_categories")
+    generated = staged_audit.get("generated_utc")
+    if (type(wave) is not int or not 1 <= wave <= 10 or
+        not isinstance(terms, list) or not 1 <= len(terms) <= 150 or
+        any(not isinstance(t, str) or not 3 <= len(t) <= 32 for t in terms) or
+        len({t.casefold() for t in terms}) != len(terms) or
+        type(candidates) is not int or not 0 <= candidates <= 5000 or
+        type(eligible) is not int or not 0 <= eligible <= candidates or
+        type(produced) is not int or not merged_count <= produced <= eligible or
+        not isinstance(holds, dict) or
+        any(not isinstance(k, str) or type(v) is not int or v < 0
+            for k, v in holds.items()) or
+        not isinstance(generated, str) or "T" not in generated):
+        raise ValueError("Malformed Paris Musées search wave evidence")
+    return {
+        "search_wave": wave, "generated_utc": generated,
+        "search_terms": terms, "candidate_ids": candidates,
+        "rights_painting_candidates": eligible,
+        "pipeline_verified_new": produced,
+        "net_new_merged": merged_count,
+        "hold_categories": holds,
+    }
+
+
 def reconcile(root: Path, stage: Path) -> int:
     root, stage = Path(root), Path(stage)
     if not previous(root):
@@ -127,6 +161,8 @@ def reconcile(root: Path, stage: Path) -> int:
                                  f"const int {key} = {len(merged)};", counters)
         if hits != 1:
             raise ValueError("Missing or ambiguous Flutter source count")
+    staged_audit = json.loads((stage / "audit.json").read_text(encoding="utf-8"))
+    batch = source_batch(staged_audit, len(additions))
     for nid, row in additions.items():
         dest = root / row["bootstrap_asset"]
         dest.parent.mkdir(parents=True, exist_ok=True)
@@ -138,6 +174,19 @@ def reconcile(root: Path, stage: Path) -> int:
     audit["verified_official_cc0_images"] = len(merged)
     audit["verified_distinct_museums"] = len({x["museum_name"] for x in merged})
     audit["reconciled_source_qualified_net_new"] = len(additions)
+    # Retain versioned discovery stats, separately from immutable image proofs.
+    if batch is not None:
+        history = audit.get("source_batch_events", [])
+        if not isinstance(history, list):
+            raise ValueError("Invalid source-batch audit history")
+        audit["source_batch_events"] = [*history, batch]
+        audit["generated_utc"] = batch["generated_utc"]
+        audit["wave2_search_wave"] = batch["search_wave"]
+        audit["wave2_search_terms"] = batch["search_terms"]
+        audit["wave2_candidate_ids"] = batch["candidate_ids"]
+        audit["wave2_rights_painting_candidates"] = batch["rights_painting_candidates"]
+        audit["wave2_net_new"] = batch["net_new_merged"]
+        audit["wave2_hold_categories"] = batch["hold_categories"]
     (root / PACK).write_text(json.dumps(merged, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (root / AUDIT).write_text(json.dumps(audit, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (root / COUNTS).write_text(counters, encoding="utf-8")

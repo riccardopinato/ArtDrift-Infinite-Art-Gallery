@@ -106,6 +106,52 @@ class ReconcileTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Conflicting already published'):
             reconcile(self.root, self.stage)
 
+    def test_latest_search_wave_metadata_reconciles_with_image_proofs(self):
+        staged_path = self.stage / 'audit.json'
+        staged = json.loads(staged_path.read_text())
+        staged.update({
+            'generated_utc': '2026-11-30T22:54:11+00:00',
+            'wave2_search_wave': 2,
+            'wave2_search_terms': ['nature morte', 'marine'],
+            'wave2_candidate_ids': 90,
+            'wave2_rights_painting_candidates': 4,
+            'wave2_net_new': 2,
+            'wave2_hold_categories': {'MISSING_PROVENANCE': 2},
+        })
+        staged_path.write_text(json.dumps(staged))
+        self.assertEqual(reconcile(self.root, self.stage), 1)
+        audit = json.loads((self.root / AUDIT).read_text())
+        self.assertEqual(audit['verified_official_cc0_images'], 2)
+        self.assertEqual(audit['wave2_search_wave'], 2)
+        self.assertEqual(audit['wave2_search_terms'], staged['wave2_search_terms'])
+        self.assertEqual(audit['wave2_candidate_ids'], 90)
+        self.assertEqual(audit['wave2_rights_painting_candidates'], 4)
+        self.assertEqual(audit['wave2_net_new'], 1)
+        self.assertEqual(audit['source_batch_events'][-1]['pipeline_verified_new'], 2)
+        self.assertEqual(audit['source_batch_events'][-1]['net_new_merged'], 1)
+        previous_bytes = (self.root / AUDIT).read_bytes()
+        self.assertEqual(reconcile(self.root, self.stage), 0)
+        self.assertEqual(previous_bytes, (self.root / AUDIT).read_bytes())
+
+    def test_malformed_wave_metadata_rejected_before_bitmap_write(self):
+        staged_path = self.stage / 'audit.json'
+        staged = json.loads(staged_path.read_text())
+        staged.update({
+            'generated_utc': '2026-11-30T22:54:11+00:00',
+            'wave2_search_wave': 2,
+            'wave2_search_terms': ['valid', 'valid'],
+            'wave2_candidate_ids': 90,
+            'wave2_rights_painting_candidates': 4,
+            'wave2_net_new': 2,
+            'wave2_hold_categories': {},
+        })
+        staged_path.write_text(json.dumps(staged))
+        old_catalog = (self.root / PACK).read_bytes()
+        with self.assertRaisesRegex(ValueError, 'Malformed Paris Musées search wave evidence'):
+            reconcile(self.root, self.stage)
+        self.assertEqual((self.root / PACK).read_bytes(), old_catalog)
+        self.assertFalse((self.root / self.next[0]['bootstrap_asset']).exists())
+
     def test_duplicate_inventory_fails_closed(self):
         duplicate = fixture(226740, 'PPP439', 'Different', (12, 14, 16))
         self.seed(self.stage, [self.before, duplicate], staged=True)

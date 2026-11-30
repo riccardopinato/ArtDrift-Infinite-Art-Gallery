@@ -565,6 +565,17 @@ jobs:
         with:
           ref: ${{ github.head_ref }}
           fetch-depth: 0
+      - name: Gate official API acquisition to the latest source-code changes
+        id: source_scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git diff-tree --no-commit-id --name-only -r HEAD | grep -Eq '^tools/artdrift_parismusees_(targeted_wave|verified_import|probe)\.py$'; then
+            echo "acquire=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "acquire=false" >> "$GITHUB_OUTPUT"
+            echo PARISMUSEES_SOURCE_CODE_UNCHANGED_SKIP_API
+          fi
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
@@ -576,20 +587,24 @@ jobs:
           python3 -m unittest discover -s tools -p 'test_artdrift_parismusees_targeted_wave.py' -v
           python3 -m unittest discover -s tools -p 'test_artdrift_parismusees_reconcile.py' -v
       - name: Source and convert additional officially CC0 paintings with SHA proofs
+        if: steps.source_scope.outputs.acquire == 'true'
         env:
           PARIS_MUSEES_API_KEY: ${{ secrets.PARIS_MUSEES_API_KEY }}
         run: python3 -u tools/artdrift_parismusees_targeted_wave.py --target 125 --candidate-limit 3200 --workers 8 --search-wave 2
       - uses: subosito/flutter-action@v2
+        if: steps.source_scope.outputs.acquire == 'true'
         with:
           channel: stable
           flutter-version: '3.50.1'
           cache: true
       - name: Validate Paris image gates and aggregate museum catalog once
+        if: steps.source_scope.outputs.acquire == 'true'
         run: |
           flutter pub get
           flutter analyze --no-fatal-infos
           flutter test test/parismusees_verified_cc0_catalog_test.dart test/parismusees_rights_gate_test.dart test/museum_catalog_test.dart
       - name: Persist reconciled source-qualified paintings within the SAME PR #135
+        if: steps.source_scope.outputs.acquire == 'true'
         run: |
           set -euo pipefail
           if git diff --quiet -- assets/museums/catalog_fasttrack_parismusees_20261130_001.json; then
@@ -628,7 +643,7 @@ jobs:
           echo PARISMUSEES_SAFE_PUSH_RETRIES_EXHAUSTED >&2
           exit 1
       - name: Retain verified individual-media CC0 rights and SHA256 provenance
-        if: always()
+        if: always() && steps.source_scope.outputs.acquire == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: artdrift-parismusees-targeted-wave2-cc0-proof

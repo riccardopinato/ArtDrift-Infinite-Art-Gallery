@@ -1,9 +1,12 @@
 # Art Drift — real integrated museum coverage
-Date: 2026-11-30. Repository: `riccardopinato/ArtDrift-Infinite-Art-Gallery`, **PR #135 (Draft, not merged)**.
 
-This is a museum-by-museum inventory of **actual catalogue records in the branch**, not the 50 institution *research categories*. The 4,500 original records are preserved; 300 Cleveland, 100 Walters, 177 Yale, 30 Smithsonian, 99 Nationalmuseum and 16 Finnish National Gallery (Ateneum/Sinebrychoff) image-backed records are additional. Verified source identity is not the same as offline image availability.
+Snapshot 2026-11-30, source head `ea715b61091172057d5c6c0e67d0d2961c224777`. PR #135 is **Draft and not merged**. This report is an evidence-backed snapshot, not an always-live counter.
 
-| Institution currently represented | Actual catalogue works |
+## Real catalog works, by institution
+
+Only records admitted in the actual `MuseumCatalog` packs and the original 72 `CatalogService` artworks appear below. Research-only files, unvalidated Commons museum categories and source-only candidates are excluded.
+
+| Museum / collection represented in the app | Catalog works |
 | --- | ---: |
 | Cleveland Museum of Art | 2,034 |
 | National Gallery of Art, Washington | 799 |
@@ -14,37 +17,43 @@ This is a museum-by-museum inventory of **actual catalogue records in the branch
 | Smithsonian National Portrait Gallery | 225 |
 | Yale Center for British Art | 177 |
 | The Metropolitan Museum of Art | 169 |
+| Nationalmuseum, Stockholm | 129 |
 | The Walters Art Museum | 100 |
 | Art Institute of Chicago | 72 |
+| Petit Palais, musée des Beaux-arts de la Ville de Paris | 66 |
 | Hirshhorn Museum and Sculpture Garden | 24 |
+| Wellcome Collection, London | 16 |
+| Ateneum Art Museum, Helsinki | 11 |
+| Musée de la Vie romantique | 11 |
+| Sinebrychoff Art Museum, Helsinki | 5 |
+| Detroit Institute of Arts | 4 |
 | Smithsonian National Museum of African American History and Culture | 3 |
 | Smithsonian National Museum of African Art | 3 |
-| Nationalmuseum, Stockholm | 99 |
-| Ateneum Art Museum, Helsinki | 11 |
-| Sinebrychoff Art Museum, Helsinki | 5 |
+| Belvedere, Vienna | 2 |
 | J. Paul Getty Museum | 1 |
-| **Total: 18 distinct institutions** | **5,222 works** |
+| Kunsthistorisches Museum, Vienna | 1 |
+| **Total: 24 actual named institutions** | **5,352 works** |
 
-## Reconciliation sources
+## Source reconciliation
 
-- `assets/gallery/catalog.json` — 72 AIC works (Art Institute identity supplied by its Artwork default source).
-- `assets/museums/catalog.json` — 385 initially pinned, six real institution labels (Cleveland 150; NGA 60; Rijks 80; Met 34; Smithsonian American Art 60; Getty 1).
-- `assets/museums/catalog_global.json` — 4,043 source records in eight institutions: Cleveland 1,584; NGA 739; SMK 500; Smithsonian American 350; Smithsonian Asian 350; Smithsonian Portrait 225; Rijksmuseum 160; Met 135.
-- `assets/museums/catalog_fasttrack_cleveland_20261129_001.json`, `002.json`, `003.json` — 300 additive Cleveland works in three independently gated packs.
-- `assets/museums/catalog_fasttrack_walters_20261130_001.json` — 100 Walters images.
-- `assets/museums/catalog_fasttrack_yale_20261130_001.json` — 177 Yale Center for British Art image-backed paintings.
-- `assets/museums/catalog_fasttrack_smithsonian_paintings_20261130_001.json` — 30 net-new image-backed paintings (Hirshhorn 24; Smithsonian National Museum of African American History and Culture 3; Smithsonian National Museum of African Art 3).
+Earlier verified baseline: **5,222 works across 18 institutions**, retaining the original **4,500** gallery/museum works.
 
-- `assets/museums/catalog_fasttrack_nationalmuseum_20261130_001.json` — 99 genuine image-backed public-domain paintings from Nationalmuseum, Stockholm; source-linked SHA256 evidence in `docs/evidence/ARTDRIFT_NATIONALMUSEUM_SOURCE_IMAGE_RIGHTS_20261130.json`.
+| New verified pack since the prior snapshot | Added works | New institutions |
+| --- | ---: | ---: |
+| Nationalmuseum wave 2 (`catalog_fasttrack_nationalmuseum_20261130_002.json`) | 30 | 0 |
+| Paris Musées official-image CC0 batch (`catalog_fasttrack_parismusees_20261130_001.json`) | 77 (66 Petit Palais; 11 Vie romantique) | 2 |
+| Detroit (`catalog_fasttrack_detroit_20261130_001.json`) | 4 | 1 |
+| Belvedere (`catalog_fasttrack_belvedere_20261130_001.json`) | 2 | 1 |
+| Wellcome (`catalog_fasttrack_wellcome_20261130_001.json`) | 16 | 1 |
+| Kunsthistorisches Museum (`catalog_fasttrack_eu_four_museums_20261130_001.json`) | 1 | 1 |
+| **New since prior evidence** | **130** | **6** |
 
-- `assets/museums/catalog_fasttrack_fng_20261130_001.json` — 16 separately decoded and SHA256-checked Commons CC0/PD painting images, all matched by archival object accession to an FNG official-origin metadata export: 11 Ateneum and 5 Sinebrychoff. An additional Commons image candidate failed image delivery and was held. See `docs/evidence/ARTDRIFT_FNG_SOURCE_IMAGE_RIGHTS_20261130.json`. Historical museum association does not establish a current on-view claim.
+Formula: `5,222 + 30 + 77 + 4 + 2 + 16 + 1 = 5,352`. The catalog tests assert the matching pack total and preserve the original 72 gallery works in order. Nationalmuseum increases from 99 to 129 works while remaining one institution.
 
-All source-file counts above were inspected directly from the actual PR catalogue JSON and reconcile to 5,222. This does **not** certify that every remote-only image currently loads over the network or grants commercial rights; additional rights/media gates still apply.
+Relevant provenance: `docs/evidence/ARTDRIFT_PARISMUSEES_SOURCE_IMAGE_RIGHTS_20261130.json`, Nationalmuseum wave-2 and source-image rights, Detroit/Belvedere/Wellcome/European source-rights files, `test/museum_catalog_test.dart`, and `test/support/fasttrack_counts.dart`.
 
-## Museum diversification objective
+## Certification limits
 
-**50 distinct integrated museum collections** is the museum-breadth target. Today **18 are named in the real PR catalogue**; another **32 must be added** to reach it. The parallel 50-museum research produced **1,191 source records / 1,190 distinct Commons file IDs**, from **27 museum-category queries with candidates**; that research adds **zero institutions** until museum-object identity, copyright and real image binaries are independently verified. Source HOLD report: `docs/evidence/ARTDRIFT_50_MUSEUMS_SOURCE_HOLD_20261130.json`.
+The **50-museum target** requires **26 genuinely identified additional collections** beyond these 24. A separate 50-lane research batch returned 1,610 unique Commons file candidates and 24 modern-era category hypotheses; these are **not** rights-cleared artwork and add **zero** institutions until object accession/ownership, underlying artwork and digital image licensing, decoded bitmap and SHA256 are verified.
 
-Highest *source-candidate* lanes for new institutional coverage (not admitted artwork) are Auckland Art Gallery, Art Gallery of South Australia, Detroit Institute of Arts, Kunsthistorisches Museum, Mauritshuis, National Gallery London, Art Gallery of Ontario, Yale University Art Gallery. Restrictive official image terms must be considered separately from Commons file records. **Yale University Art Gallery is NOT Yale Center for British Art.**
-
-Next intake prioritizes verified **new institution > more objects in existing institution** (while retaining data-source fidelity), rights-cleared WebPs and material source IDs. Do not equate 50 source queries to 50 connected museums; do not merge the Draft PR as if it were a commercial release.
+This count verifies catalog inventory; it does not prove that every remote-only historic image loads or clears commercial distribution. The PR is not merged and no paid-store release is authorized. A new source-bot commit can make this point-in-time count stale.
