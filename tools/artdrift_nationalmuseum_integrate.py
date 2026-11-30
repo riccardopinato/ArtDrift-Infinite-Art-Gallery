@@ -57,9 +57,9 @@ def source_file_url(url):
         return False
 
 
-def baseline_keys(root):
+def baseline_keys(root,files=None):
     seen=set()
-    for item in EXISTING:
+    for item in (EXISTING if files is None else files):
         path=root/item
         rows=json.loads(path.read_text())
         if not isinstance(rows,list):
@@ -85,7 +85,7 @@ def counts(content,added):
     return content
 
 
-def import_verified(root,staged):
+def import_verified(root,staged,*,output_source=SOURCE,output_audit=AUDIT,existing_files=None,count_updater=counts):
     audit=json.loads((staged/"nationalmuseum_source_image_audit.json").read_text())
     rows=json.loads((staged/"nationalmuseum_verified_paintings.json").read_text())
     if not isinstance(audit,dict) or not isinstance(rows,list):
@@ -101,7 +101,7 @@ def import_verified(root,staged):
     }
     if len(approved)!=len(rows):
         raise ValueError("Unmatched media SHA256 record")
-    base=baseline_keys(root)
+    base=baseline_keys(root,existing_files)
     distinct=set()
     accepted=[]
     binary={}
@@ -150,7 +150,7 @@ def import_verified(root,staged):
     if not accepted:
         print("NATIONALMUSEUM_NO_VERIFIED_IMAGES_HOLD",flush=True)
         return {"integrated":0,"museum_count":0}
-    dest=root/SOURCE
+    dest=root/output_source
     dest.parent.mkdir(parents=True,exist_ok=True)
     dest.write_text(json.dumps(accepted,ensure_ascii=False,indent=2)+"\n")
     for record in accepted:
@@ -158,7 +158,7 @@ def import_verified(root,staged):
         d.parent.mkdir(parents=True,exist_ok=True)
         d.write_bytes(binary[record["id"]])
     cf=root/COUNTS
-    cf.write_text(counts(cf.read_text(),len(accepted)))
+    cf.write_text(count_updater(cf.read_text(),len(accepted)))
     report={
         "schema":"artdrift.nationalmuseum.integrated_images.v1",
         "source_repo_sha":SHA,"source_image_audit":audit,
@@ -171,7 +171,7 @@ def import_verified(root,staged):
         },"rights":"Nationalmuseum official CC0 metadata and per-image PDM; "+
                    "independent Commons Public Domain file evidence"
     }
-    doc=root/AUDIT
+    doc=root/output_audit
     doc.parent.mkdir(parents=True,exist_ok=True)
     doc.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n")
     print("NATIONALMUSEUM_APP_SOURCE_AND_IMAGE_VERIFIED",len(accepted),
