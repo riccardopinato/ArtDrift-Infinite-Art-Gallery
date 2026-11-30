@@ -83,27 +83,50 @@ def source_link_ids(value, *, depth=0):
 
 
 def rights_of_visuals(obj):
-    """Getty: data CC0 does not imply per-image CC0."""
-    matches = []
-    stack = [obj.get("representation", []), obj.get("shows", []), obj.get("subject_of", [])]
-    processed = 0
-    while stack and processed < 250:
-        node = stack.pop()
-        processed += 1
-        if isinstance(node, list):
-            stack.extend(node)
-        elif isinstance(node, dict):
-            if node.get("type") == "VisualItem":
-                rights = node.get("subject_to", [])
-                licenses = [
-                    c.get("id") for v in rights if isinstance(v, dict)
-                    for c in v.get("classified_as", []) if isinstance(c, dict)
-                ]
-                if CC0 in licenses:
-                    matches.append({"id": node.get("id"), "rights": CC0})
-            for k in ("digitally_shown_by", "representation", "shows", "subject_of", "subject_to"):
-                stack.append(node.get(k, []))
-    return matches
+    """Getty source CC0 is distinct from the *full linked VisualItem* rights."""
+    if obj.get("type") != "VisualItem":
+        return []
+    licenses = [
+        c.get("id") for v in obj.get("subject_to", [])
+        if isinstance(v, dict) for c in v.get("classified_as", [])
+        if isinstance(c, dict)
+    ]
+    accepted = {CC0, "http://creativecommons.org/publicdomain/zero/1.0/"}
+    if not any(x in accepted for x in licenses):
+        return []
+    return [{"id": obj.get("id"), "rights": CC0}]
+
+
+def getty_visual_item_urls(obj):
+    """The Getty object carries linked VisualItem stubs; fetch each separately."""
+    urls = []
+    for media in obj.get("shows", []):
+        if not isinstance(media, dict) or media.get("type") != "VisualItem":
+            continue
+        url = media.get("id")
+        if (isinstance(url, str) and re.fullmatch(
+            r"https://data\.getty\.edu/media/image/[0-9a-f-]{36}", url)
+            and url not in urls):
+            urls.append(url)
+    return urls[:4]
+
+
+def getty_thumb_from_visual(item):
+    for digital in item.get("digitally_shown_by", []):
+        if not isinstance(digital, dict):
+            continue
+        for access in digital.get("access_point", []):
+            if not isinstance(access, dict):
+                continue
+            url = access.get("id", "")
+            parsed = urlsplit(url)
+            if (parsed.scheme == "https" and parsed.hostname == "media.getty.edu"
+                and parsed.path.startswith("/iiif/image/")
+                and parsed.path.endswith(".jpg")
+                and not parsed.query and not parsed.fragment
+                and "Thumbnail" in str(access.get("_label", ""))):
+                return url
+    return None
 
 
 def label_painting(obj):
@@ -118,13 +141,29 @@ def getty_record(url):
         data, ev = get_json(url, "getty")
         if data.get("type") != "HumanMadeObject" or data.get("id") != url:
             return {"status": "HOLD_NOT_A_SOURCE_OBJECT", "id": url}
-        medium_rights = rights_of_visuals(data)
-        # Work classification is independent from image licenses.
+        painting = label_painting(data)
+        media = []
+        if painting:
+            for media_url in getty_visual_item_urls(data):
+                try:
+                    visual, rights_ev = get_json(media_url, "getty")
+                    if (visual.get("type") != "VisualItem" or
+                        visual.get("id") != media_url or
+                        not rights_of_visuals(visual)):
+                        continue
+                    thumb = getty_thumb_from_visual(visual)
+                    if thumb:
+                        media.append({"visual_item_url": media_url,
+                                      "visual_item_sha256": rights_ev["sha256"],
+                                      "rights": CC0, "thumbnail_url": thumb})
+                except Exception:
+                    # An unavailable VisualItem is NEVER evidence of CC0.
+                    continue
         return {"source_id": url, "source_label": data.get("_label", "")[:300],
-                "source_type_painting": label_painting(data),
-                "cc0_visual_items": medium_rights,
+                "source_type_painting": painting,
+                "cc0_visual_items": media,
                 "source_sha256": ev["sha256"],
-                "status": "HOLD_PENDING_IMAGE_AND_RIGHTS_VERIFICATION",
+                "status": "HOLD_PENDING_IMAGE_DECODING_AND_ARTIST_METADATA",
                 "image_downloaded": False, "metadata_source_url": url}
     except Exception as exc:
         return {"source_id": url, "status": "HOLD_SOURCE_ERROR",
@@ -178,7 +217,7 @@ def collect_getty(target=100, pages=50):
         if len(ids) >= target * 3:
             break
     records = []
-    selected = sorted(ids)[:max(target * 3, 100)]
+    selected = sorted(ids)[:max(target * 6, 100)]
     with ThreadPoolExecutor(max_workers=6) as pool:
         futures = {pool.submit(getty_record, u): u for u in selected}
         for task in as_completed(futures):
