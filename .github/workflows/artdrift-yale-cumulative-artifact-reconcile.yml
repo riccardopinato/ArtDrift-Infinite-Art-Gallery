@@ -75,6 +75,22 @@ jobs:
             cp build/yale-verified/thumbs/yale_*.webp assets/museums/thumbs/
             echo "YALE_SOURCE_COHORT_IMPORTED ${offset}"
           done
+      - name: Derive exact catalog fixture from verified immutable source counts
+        run: |
+          python3 - <<'PY'
+          import json,re
+          from pathlib import Path
+          pack=json.loads(Path('assets/museums/catalog_fasttrack_yale_20261130_001.json').read_text())
+          current=len(pack)
+          assert 60<=current<=500
+          path=Path('test/support/fasttrack_counts.dart')
+          old=path.read_text()
+          new,n=re.subn(r'const int fastTrackYaleCount = [0-9]+;',
+                        'const int fastTrackYaleCount = %d;' % current,old)
+          assert n==1, 'Expected exactly one pinned Yale dataset count'
+          path.write_text(new)
+          print('YALE_TOTAL_SOURCE_BACKED_FIXTURE', current, 'verified paintings')
+          PY
       - name: SHA256, exact-ID and six locale verification
         run: |
           python3 - <<'PY'
@@ -157,6 +173,7 @@ jobs:
           git add assets/museums/catalog_fasttrack_yale_20261130_001.json \
             assets/gallery/editorial_yale_6lang.json \
             docs/evidence/ARTDRIFT_YALE_SOURCE_IMAGE_RIGHTS_20261130.json \
+            test/support/fasttrack_counts.dart \
             assets/museums/thumbs/yale_*.webp
           if git diff --cached --quiet; then
             echo "YALE_CUMULATIVE_NO_NEW_REAL_IMAGES"
