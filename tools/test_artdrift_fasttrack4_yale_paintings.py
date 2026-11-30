@@ -16,6 +16,20 @@ class YaleSourceTest(unittest.TestCase):
         self.assertEqual(ids, ["oai:tms.ycba.yale.edu:1000"])
         self.assertEqual(token, "cursor-1")
 
+    def test_canonical_pagination_windows_are_disjoint(self):
+        def page(values, cursor=""):
+            headers = "".join("<header><identifier>oai:tms.ycba.yale.edu:%s</identifier></header>" % n for n in values)
+            return ('<OAI-PMH xmlns="http://www.openarchives.org/OAI/2.0/"><ListIdentifiers>%s<resumptionToken>%s</resumptionToken></ListIdentifiers></OAI-PMH>' % (headers,cursor)).encode()
+        with patch.object(ycba, "fetch", side_effect=[
+            (page([10, 11], "cursor-2"), {"sha256":"a"*64}),
+            (page([12, 13], ""), {"sha256":"b"*64}),
+        ]):
+            first, _ = ycba.harvest_ids(2, offset=2)
+        self.assertEqual(first, ["oai:tms.ycba.yale.edu:12",
+                                 "oai:tms.ycba.yale.edu:13"])
+        with self.assertRaises(ValueError):
+            ycba.harvest_ids(1001, offset=0)
+
     def test_real_lido_worktype_requires_exact_painting(self):
         import xml.etree.ElementTree as ET
         nonpaint = ET.fromstring("<root><objectWorkType><term>drawing</term></objectWorkType></root>")
