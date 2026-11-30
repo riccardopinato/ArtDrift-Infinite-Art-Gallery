@@ -7,6 +7,8 @@ import '../models/artwork.dart';
 import '../ui/art_remote_image.dart';
 import '../ui/artwork_preview_image.dart';
 import '../services/wallpaper.dart';
+import '../services/artwork_editorial_catalog.dart';
+import '../ui/localization.dart';
 import '../ui/museum_wood_frame.dart';
 
 /// Full-screen viewer inspired by the reference interaction, with our own UI,
@@ -29,6 +31,8 @@ class _ArtworkDetailState extends State<ArtworkDetail> {
   late int _index;
   bool _busy = false;
   bool _contemplation = false;
+  late final Future<Map<String, ArtworkEditorialEntry>> _approvedEditorial =
+      ArtEditorialCatalog.load();
 
   @override
   void initState() {
@@ -122,6 +126,7 @@ class _ArtworkDetailState extends State<ArtworkDetail> {
         final wide = constraints.maxWidth >= 740;
         final caption = _Caption(
           artwork: current,
+          editorial: _approvedEditorial,
           onMuseum: _openMuseum,
           onRights: current.rightsEvidenceUrl.isEmpty
               ? null : () => _openRights(current.rightsEvidenceUrl),
@@ -224,10 +229,12 @@ class _ArtworkDetailState extends State<ArtworkDetail> {
 }
 
 class _Caption extends StatelessWidget {
-  const _Caption({required this.artwork, required this.onMuseum,
+  const _Caption({required this.artwork, required this.editorial,
+    required this.onMuseum,
     required this.onRights, required this.onLicense,
     required this.onWallpaper});
   final Artwork artwork;
+  final Future<Map<String, ArtworkEditorialEntry>> editorial;
   final VoidCallback onMuseum;
   final VoidCallback? onRights;
   final VoidCallback? onLicense;
@@ -252,8 +259,34 @@ class _Caption extends StatelessWidget {
                '${artwork.date.isEmpty ? '' : ' · ${artwork.date}'}',
             style: const TextStyle(color: Color(0xFFCBC9CC), fontSize: 12)),
           const SizedBox(height: 18),
-          Text(artwork.shortDescription, style: const TextStyle(
-            color: Color(0xFFDFDCE1), fontSize: 13, height: 1.48)),
+          // Drafts from Qwen are never shown. The asset is empty until a
+          // separately audited review decision explicitly approves a record.
+          ValueListenableBuilder<String>(
+            valueListenable: ArtDriftLocale.current,
+            builder: (context, locale, _) =>
+                FutureBuilder<Map<String, ArtworkEditorialEntry>>(
+              future: editorial,
+              builder: (context, snapshot) {
+                final nativeId = artwork.museumNativeId.isNotEmpty
+                    ? artwork.museumNativeId : artwork.id.toString();
+                final key = '${artwork.museumSource}:$nativeId';
+                final text = snapshot.data?[key]?.textFor(locale);
+                const style = TextStyle(
+                  color: Color(0xFFDFDCE1), fontSize: 13, height: 1.48);
+                if (text == null) {
+                  return Text(artwork.shortDescription, style: style);
+                }
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(text['short']!, style: style),
+                    const SizedBox(height: 8),
+                    Text(text['detail']!, style: style),
+                  ],
+                );
+              },
+            ),
+          ),
           if (artwork.creditLine.isNotEmpty) ...[
             const SizedBox(height: 12),
             Text(artwork.creditLine, style: const TextStyle(
