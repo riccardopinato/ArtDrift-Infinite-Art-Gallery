@@ -1,0 +1,19 @@
+{
+  "schema": "artdrift.parismusees.wave3.official_api_availability_hold.v1",
+  "observed_utc": "2026-11-30T23:50:02Z",
+  "source_run_url": "https://github.com/riccardopinato/ArtDrift-Infinite-Art-Gallery/actions/runs/46539952346",
+  "job_id": 142275876347,
+  "source_search_wave": 3,
+  "source_terms_count": 25,
+  "search_error_events": 95,
+  "hydration_error_chunks": 25,
+  "error_class_logged": "RuntimeError",
+  "specific_http_status": "NOT_RECORDED_BY_SOURCE_RUN",
+  "reason": "Official GraphQL source requests failed repeatedly. Do not interpret missing hydrated works as absence of licensed art; do not retry identical API calls automatically.",
+  "new_image_backed_works_committed": 0,
+  "existing_verified_paris_works_preserved": 77,
+  "new_museums_admitted": 0,
+  "auth_token_persisted": false,
+  "recovery": "Confirm authorized API health, token and limits through a privacy-safe status probe; manually remove this source HOLD in a reviewed commit before allowing acquisition to run again.",
+  "source_scope": "PR #135 only, no main merge or commercial deployment"
+}

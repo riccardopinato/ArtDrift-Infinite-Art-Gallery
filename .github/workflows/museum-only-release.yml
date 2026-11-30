@@ -621,7 +621,13 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if git diff-tree --no-commit-id --name-only -r HEAD | grep -Eq '^tools/artdrift_parismusees_(targeted_wave|verified_import|probe)\.py$'; then
+          # An actual official API outage was observed in wave 3. The HOLD is
+          # removed only after a separately authorized connectivity check;
+          # source code/test edits must not burn the same daily budget again.
+          if [ -f docs/evidence/ARTDRIFT_PARISMUSEES_WAVE3_SOURCE_API_HOLD_20261201.json ]; then
+            echo "acquire=false" >> "$GITHUB_OUTPUT"
+            echo PARISMUSEES_WAVE3_API_UNAVAILABLE_HOLD_SKIP_SOURCE_CALLS
+          elif git diff-tree --no-commit-id --name-only -r HEAD | grep -Eq '^tools/artdrift_parismusees_(targeted_wave|verified_import|probe)\.py$'; then
             echo "acquire=true" >> "$GITHUB_OUTPUT"
           else
             echo "acquire=false" >> "$GITHUB_OUTPUT"

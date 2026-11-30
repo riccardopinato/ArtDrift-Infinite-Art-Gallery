@@ -93,6 +93,18 @@ HYDRATE_TEMPLATE='''query ArtDriftParisMuseesCC0Hydrate {
    }
  }
 }'''
+def sanitized_api_failure(exc):
+    """Emit only safe HTTP status/class. Never return exception body or token."""
+    if isinstance(exc,RuntimeError):
+        match=re.fullmatch(r"GraphQL HTTP status ([0-9]{3})",str(exc))
+        if match:
+            return ("HTTP_"+match.group(1) if match.group(1) in
+                    {"400","401","403","404","405","429","500","502","503","504"}
+                    else "HTTP_OTHER")
+        return "RUNTIME_ERROR"
+    return "QUERY_VALIDATION_ERROR"
+
+
 def ids_from_search(result):
     docs=(result.get("searchAPISearch") or {}).get("documents") or []
     ids=[]
@@ -127,20 +139,30 @@ def source_candidates(token,words=SEARCH_WORDS,limit=3200,pages_per_term=4):
         try:
             return pair,ids_from_search(graphql(query,token)),None
         except (ValueError,RuntimeError) as exc:
-            return pair,[],type(exc).__name__
-    # 3 in-flight API requests is substantially quicker than 70 serial calls
-    # without creating an unbounded load on the official collection service.
+            return pair,[],sanitized_api_failure(exc)
+    # Request a bounded 12-page block, not all 100 futures at once.
+    # A heavily rejected block is an API availability HOLD, not a 0-artwork
+    # success. This protects both the official service and the user's quota.
     with ThreadPoolExecutor(max_workers=3) as pool:
-        for pair,result,error in pool.map(search,phrases):
-            if error:
-                print("PARISMUSEES_SEARCH_HOLD",pair[0],pair[1],error,flush=True)
-            for nid in result:
-                if nid not in seen:
-                    seen.add(nid)
-                    ids.append(nid)
-            if result:
-                print("PARISMUSEES_SEARCH",pair[0],"offset",pair[1],
-                      "page",len(result),"distinct",len(ids),flush=True)
+        for start in range(0,len(phrases),12):
+            batch=phrases[start:start+12]
+            errors=Counter()
+            for pair,result,error in pool.map(search,batch):
+                if error:
+                    errors[error]+=1
+                    print("PARISMUSEES_SEARCH_HOLD",pair[0],pair[1],error,flush=True)
+                for nid in result:
+                    if nid not in seen:
+                        seen.add(nid)
+                        ids.append(nid)
+                if result:
+                    print("PARISMUSEES_SEARCH",pair[0],"offset",pair[1],
+                          "page",len(result),"distinct",len(ids),flush=True)
+            if sum(errors.values())>=max(6,(len(batch)*2+2)//3):
+                print("PARISMUSEES_OFFICIAL_SEARCH_API_HOLD",
+                      json.dumps(dict(errors),sort_keys=True),flush=True)
+                raise RuntimeError("PARISMUSEES_OFFICIAL_SEARCH_API_UNAVAILABLE")
+            if len(ids)>=cap:break
     return ids[:cap]
 
 def hydrate(token,ids):
@@ -157,13 +179,19 @@ def hydrate(token,ids):
                  and isinstance(r.get("entityId"),str)
                  and r.get("entityBundle") in (None,"oeuvre")],None
         except (ValueError,RuntimeError) as exc:
-            return idx,[],type(exc).__name__
+            return idx,[],sanitized_api_failure(exc)
     good=[]
+    failures=Counter()
     with ThreadPoolExecutor(max_workers=4) as pool:
         for idx,rows,error in pool.map(fetch,enumerate(slices)):
             if error:
+                failures[error]+=1
                 print("PARISMUSEES_BATCH_HOLD",idx,error,flush=True)
             good.extend(rows)
+    if failures and sum(failures.values())*2>=len(slices):
+        print("PARISMUSEES_OFFICIAL_HYDRATE_API_HOLD",
+              json.dumps(dict(failures),sort_keys=True),flush=True)
+        raise RuntimeError("PARISMUSEES_OFFICIAL_HYDRATE_API_UNAVAILABLE")
     print("PARISMUSEES_TARGETED_GRAPHQL_RECORDS",len(good),flush=True)
     return good
 

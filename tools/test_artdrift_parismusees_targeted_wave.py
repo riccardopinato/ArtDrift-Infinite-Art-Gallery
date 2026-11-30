@@ -3,6 +3,7 @@ import unittest
 from unittest.mock import patch
 from artdrift_parismusees_targeted_wave import (
     ids_from_search, hydrate, relevant, source_candidates, search_words_for_wave,
+    sanitized_api_failure,
     official_museum_name, prioritize_new_museum_candidates
 )
 from test_artdrift_parismusees_verified_import import OBJECT,RIGHTS,IMAGE
@@ -91,6 +92,29 @@ class ParisMuseesTargetedTests(unittest.TestCase):
             with patch("artdrift_parismusees_targeted_wave.time.sleep"):
                 self.assertEqual(source_candidates("test-secret",words=("peinture","portrait")),
                                  ["226737"])
+
+    def test_api_unavailability_fails_closed_after_one_bounded_search_block(self):
+        seen=[]
+        def unavailable(query,token):
+            seen.append(query)
+            raise RuntimeError("GraphQL HTTP status 429")
+        with patch("artdrift_parismusees_targeted_wave.graphql",side_effect=unavailable):
+            with self.assertRaisesRegex(RuntimeError,"PARISMUSEES_OFFICIAL_SEARCH_API_UNAVAILABLE"):
+                source_candidates("test-secret",words=search_words_for_wave(3),
+                                  limit=3200,pages_per_term=4)
+        self.assertEqual(len(seen),12)
+        self.assertEqual(sanitized_api_failure(RuntimeError("GraphQL HTTP status 429")),
+                         "HTTP_429")
+        self.assertEqual(sanitized_api_failure(RuntimeError("other internal message")),
+                         "RUNTIME_ERROR")
+
+    def test_api_hydration_errors_never_masquerade_as_empty_catalog(self):
+        def unavailable(query,token):
+            raise RuntimeError("GraphQL HTTP status 503")
+        ids=[str(i) for i in range(1000,1100)]
+        with patch("artdrift_parismusees_targeted_wave.graphql",side_effect=unavailable):
+            with self.assertRaisesRegex(RuntimeError,"PARISMUSEES_OFFICIAL_HYDRATE_API_UNAVAILABLE"):
+                hydrate("test-secret",ids)
 
     def test_hydration_holds_uncleared_media_out(self):
         def fake(query,token):
