@@ -63,6 +63,7 @@ class ArtJoyfulPalette {
   @visibleForTesting
   static List<Artwork> originalScoredCatalog(List<Artwork> catalog) =>
       List<Artwork>.unmodifiable(catalog.where((art) =>
+          !art.pixelManifestAdditive &&
           !(art.museumSource == 'cleveland' &&
             art.sourceIdentity.startsWith('cleveland:')) &&
           !(art.museumSource == 'walters' &&

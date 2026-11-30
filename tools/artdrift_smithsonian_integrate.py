@@ -100,6 +100,9 @@ def integrate(root: Path, staged: Path) -> dict:
             continue  # preserve previous locally bundled artwork exactly
         if k in hashes:
             raise ValueError("Duplicate museum source ID")
+        # Existing remote-only ID upgrades must retain the old 4500-item
+        # color-score identity. Net-new IDs have NO historical pixel score.
+        row["pixel_manifest_additive"] = k not in base_keys
         approved.append(row)
         hashes[k] = payload
     approved.sort(key=lambda x: x["id"])

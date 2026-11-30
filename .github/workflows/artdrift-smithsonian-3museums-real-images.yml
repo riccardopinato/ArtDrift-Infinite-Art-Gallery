@@ -12,7 +12,7 @@ permissions:
 
 concurrency:
   group: artdrift-smithsonian-realimages-${{ github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   verify-source-images:
@@ -74,6 +74,8 @@ jobs:
           channel: stable
           flutter-version: '3.50.1'
           cache: true
+      # All 4,500 historical color scores are immutable; new painting IDs are
+      # labelled additive so they can be browsed without corrupting that map.
       - name: Verify combined world catalog, original pinned sources and test suite
         run: |
           flutter pub get

@@ -48,6 +48,11 @@ class SmithsonianImageTests(unittest.TestCase):
         self.assertEqual(status, "SOURCE_RIGHTS_CANDIDATE")
         self.assertIsNotNone(record)
 
+    def test_actual_smithsonian_numeric_id_range(self):
+        record, status = s.painting_candidate(painting(id=6825133028))
+        self.assertEqual(status, "SOURCE_RIGHTS_CANDIDATE")
+        self.assertEqual(record["id"], 6825133028)
+
     def test_only_paintings_are_admitted(self):
         for kind in ("Print", "Photograph", "Drawing", "Textile", "Sculpture"):
             record, status = s.painting_candidate(painting(

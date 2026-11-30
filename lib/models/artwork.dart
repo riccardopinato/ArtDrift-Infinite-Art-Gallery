@@ -35,6 +35,7 @@ class Artwork {
     this.dimensions = '',
     this.technique = '',
     this.remoteFullUrl = '',
+    this.pixelManifestAdditive = false,
   });
 
   final int id;
@@ -71,6 +72,9 @@ class Artwork {
   final String dimensions;
   final String technique;
   final String remoteFullUrl;
+  /// Newly acquired image source ID, deliberately outside the exact 4,500-key
+  /// historical pixel-score manifest. Does not confer image/artist rights.
+  final bool pixelManifestAdditive;
   String get displayedMuseum => museumName.isNotEmpty ? museumName :
       museumSource == 'commons' ? 'Wikimedia Commons' :
       museumSource == 'staedel' ? 'Städel Museum' :
@@ -343,6 +347,7 @@ class Artwork {
       museumSource: _str(json['museum_source']).isEmpty ? 'aic' : _str(json['museum_source']),
       remotePreviewUrl: _str(json['remote_preview_url']),
       remoteFullUrl: _str(json['remote_full_url']),
+      pixelManifestAdditive: json['pixel_manifest_additive'] == true,
       museumName: _str(json['museum_name']),
       museumNativeId: _str(json['museum_native_id']),
       rightsLicense: _str(json['rights_license']),
@@ -384,6 +389,7 @@ class Artwork {
         if (remoteMuseumUrl.isNotEmpty) 'remote_museum_url': remoteMuseumUrl,
         if (subjectTerms.isNotEmpty) 'subject_terms': subjectTerms,
         if (remoteFullUrl.isNotEmpty) 'remote_full_url': remoteFullUrl,
+        if (pixelManifestAdditive) 'pixel_manifest_additive': true,
         if (museumName.isNotEmpty) 'museum_name': museumName,
         if (museumNativeId.isNotEmpty) 'museum_native_id': museumNativeId,
         if (rightsLicense.isNotEmpty) 'rights_license': rightsLicense,

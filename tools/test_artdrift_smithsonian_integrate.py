@@ -51,6 +51,8 @@ class SmithsonianIntegrationTests(unittest.TestCase):
             self.assertEqual(output["app_visible_images_admitted"], 1)
             self.assertEqual(output["new_unique_catalog_ids"], 1)
             self.assertEqual(output["new_offline_pinned_images"], 1)
+            self.assertTrue(json.loads((root/s.TARGET).read_text())[0][
+                "pixel_manifest_additive"])
             self.assertIn("Count = 1", (root/s.COUNTS).read_text())
             self.assertEqual(json.loads((root/s.TARGET).read_text())[0]["id"],
                              row["id"])
