@@ -400,7 +400,9 @@ def acquire_one(candidate,downloader=image_bytes):
     except Exception as exc:
         return None,None,{"source_id":"nationalmuseum:"+ident,
                           "status":"HOLD_IMAGE_ERROR",
-                          "error_type":type(exc).__name__}
+                          "error_type":type(exc).__name__,
+                          "http_status":getattr(exc,"code",None),
+                          "reason_code":str(exc)[:180] if isinstance(exc,(ValueError,RuntimeError)) else None}
 
 
 def build(output,*,target=100,max_pages=25,workers=6,excluded_ids=frozenset()):
