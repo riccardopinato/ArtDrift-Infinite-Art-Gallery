@@ -2,6 +2,8 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 
+import '../models/artwork.dart';
+
 /// Explicitly curated editorial text. Empty or malformed assets fail closed.
 ///
 /// Neither Qwen generation, CI lint nor offline semantic preflight can set
@@ -9,10 +11,20 @@ import 'package:flutter/services.dart';
 class ArtworkEditorialEntry {
   const ArtworkEditorialEntry({
     required this.sourceKey,
+    required this.sourceFacts,
     required this.locales,
   });
   final String sourceKey;
+  final Map<String, String> sourceFacts;
   final Map<String, Map<String, String>> locales;
+
+  /// Fall back to the original caption when the museum catalog changes.
+  bool matchesArtwork(Artwork artwork) =>
+      sourceFacts['title'] == artwork.title &&
+      sourceFacts['artist'] == artwork.artist &&
+      sourceFacts['date'] == artwork.date &&
+      sourceFacts['medium'] == artwork.medium &&
+      sourceFacts['museum'] == artwork.displayedMuseum;
 
   Map<String, String>? textFor(String locale) => locales[locale];
 }
@@ -43,8 +55,10 @@ abstract final class ArtEditorialCatalog {
       final decoded = jsonDecode(content);
       if (decoded is! Map<String, dynamic> ||
           decoded['schemaVersion'] != 1 ||
-          decoded['reviewMode'] != 'CURATED_MANUAL' ||
+          !const {'CURATED_MANUAL', 'CURATED_AI'}
+              .contains(decoded['reviewMode']) ||
           decoded['records'] is! List) return const {};
+      final mode = decoded['reviewMode'] as String;
       final result = <String, ArtworkEditorialEntry>{};
       for (final raw in decoded['records'] as List) {
         if (raw is! Map<String, dynamic> ||
@@ -59,7 +73,23 @@ abstract final class ArtEditorialCatalog {
             (raw['reviewedBy'] as String).trim().isEmpty ||
             raw['reviewEvidence'] is! String ||
             (raw['reviewEvidence'] as String).trim().isEmpty ||
+            raw['sourceFacts'] is! Map<String, dynamic> ||
             raw['locales'] is! Map<String, dynamic>) return const {};
+        if (mode == 'CURATED_AI' &&
+            (raw['reviewMethod'] != 'AI_SOURCE_BOUND' ||
+             !(raw['reviewedBy'] as String).contains('App Factory AI') ||
+             !(raw['reviewEvidence'] as String).startsWith('docs/'))) {
+          return const {};
+        }
+        final sourceMap = raw['sourceFacts'] as Map<String, dynamic>;
+        if (sourceMap.keys.toSet().difference(
+                const {'title', 'artist', 'date', 'medium', 'museum'}).isNotEmpty ||
+            sourceMap.length != 5 ||
+            sourceMap.values.any((v) => v is! String) ||
+            (sourceMap['title'] as String).trim().isEmpty ||
+            (sourceMap['artist'] as String).trim().isEmpty ||
+            (sourceMap['date'] as String).trim().isEmpty ||
+            (sourceMap['museum'] as String).trim().isEmpty) return const {};
         final key = raw['sourceKey'] as String;
         if (!_sourceKey.hasMatch(key) || result.containsKey(key)) {
           return const {};
@@ -88,7 +118,10 @@ abstract final class ArtEditorialCatalog {
           });
         }
         result[key] = ArtworkEditorialEntry(
-          sourceKey: key, locales: Map.unmodifiable(texts));
+          sourceKey: key,
+          sourceFacts: Map.unmodifiable(sourceMap.map(
+              (k, v) => MapEntry(k, v as String))),
+          locales: Map.unmodifiable(texts));
       }
       return Map.unmodifiable(result);
     } catch (_) {
