@@ -67,7 +67,10 @@ class ArtJoyfulPalette {
             art.sourceIdentity.startsWith('cleveland:')) &&
           !(art.museumSource == 'walters' &&
             art.sourceIdentity.startsWith('walters:') &&
-            art.id >= 7000000000)));
+            art.id >= 7000000000) &&
+          !(art.museumSource == 'yale' &&
+            art.sourceIdentity.startsWith('yale:') &&
+            art.id >= 8000000000)));
 
   static Future<Map<String, int>> load(List<Artwork> catalog) async {
     try {
