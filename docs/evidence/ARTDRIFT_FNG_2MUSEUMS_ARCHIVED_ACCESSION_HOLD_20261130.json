@@ -1,0 +1,601 @@
+{
+  "schema": "artdrift.fng.archived_accession_crosswalk.v1",
+  "generated_utc": "2026-11-30T13:34:35.226375+00:00",
+  "archive_commit": "8648d3ea559f559366cdefa041f933462ff5103c",
+  "archive_metadata_nodes_scanned": 1262365,
+  "museum_source_lanes": 2,
+  "file_candidates": 18,
+  "accession_keys_tested": 17,
+  "accession_keys_matched": 17,
+  "matches": [
+    {
+      "key": "A1993375",
+      "claims": [
+        {
+          "museum_key": "ateneum_helsinki",
+          "commons_file_id": "commons:66317429",
+          "source_accession": "A-1993-375"
+        }
+      ],
+      "archived_metadata_occurrences": [
+        {
+          "field": "id",
+          "source_path": "descriptionSet/19725/identifier/0",
+          "record_fields": [
+            "id"
+          ],
+          "accession_value": "A-1993-375"
+        },
+        {
+          "field": "value",
+          "source_path": "descriptionSet/41694/relation/418",
+          "record_fields": [
+            "id",
+            "si",
+            "type",
+            "uri",
+            "value"
+          ],
+          "accession_value": "A-1993-37 / 5"
+        },
+        {
+          "field": "id",
+          "source_path": "descriptionSet/41694/relation/418",
+          "record_fields": [
+            "id",
+            "si",
+            "type",
+            "uri",
+            "value"
+          ],
+          "accession_value": "A-1993-37 / 5"
+        },
+        {
+          "field": "id",
+          "source_path": "descriptionSet/42212/relation/54",
+          "record_fields": [
+            "id",
+            "si",
+            "type",
+            "uri",
+            "value"
+          ],
+          "accession_value": "A-1993-375"
+        }
+      ],
+      "status": "HOLD_CURRENT_OFFICIAL_SOURCE_AND_IMAGE_RIGHTS"
+    },
+    {
+      "key": "A1995103",
+      "claims": [
+        {
+          "museum_key": "ateneum_helsinki",
+          "commons_file_id": "commons:144843565",
+          "source_accession": "A-1995-103"
+        }
+      ],
+      "archived_metadata_occurrences": [
+        {
+          "field": "id",
+          "source_path": "descriptionSet/18302/identifier/0",
+          "record_fields": [
+            "id"
+          ],
+          "accession_value": "A-1995-103"
+        },
+        {
+          "field": "id",
+          "source_path": "descriptionSet/43569/relation/362",
+          "record_fields": [
+            "id",
+            "si",
+            "type",
+            "uri",
+            "value"
+          ],
+          "accession_value": "A-1995-103"
+        }
+      ],
+      "status": "HOLD_CURRENT_OFFICIAL_SOURCE_AND_IMAGE_RIGHTS"
+    },
+    {
+      "key": "A2013302",
+      "claims": [
+        {
+          "museum_key": "ateneum_helsinki",
+          "commons_file_id": "commons:66315985",
+          "source_accession": "A-2013-302"
+        }
+      ],
+      "archived_metadata_occurrences": [
+        {
+          "field": "id",
+          "source_path": "descriptionSet/36052/identifier/0",
+          "record_fields": [
+            "id"
+          ],
+          "accession_value": "A-2013-302"
+        },
+        {
+          "field": "id",
+          "source_path": "descriptionSet/42212/relation/56",
+          "record_fields": [
+            "id",
+            "si",
+            "type",
+            "uri",
+            "value"
+          ],
+          "accession_value": "A-2013-302"
+        }
+      ],
+      "status": "HOLD_CURRENT_OFFICIAL_SOURCE_AND_IMAGE_RIGHTS"
+    },
+    {
+      "key": "AI291",
+      "claims": [
+        {
+          "museum_key": "sinebrychoff_helsinki",
+          "commons_file_id": "commons:66322414",
+          "source_accession": "A I 291"
+        }
+      ],
+      "archived_metadata_occurrences": [
+        {
+          "field": "id",
+          "source_path": "descriptionSet/7394/identifier/0",
+          "record_fields": [
+            "id"
+          ],
+          "accession_value": "A I 291"
+        },
+        {
+          "field": "id",
+          "source_path": "descriptionSet/42021/relation/0",
+          "record_fields": [
+            "id",
+            "si",
+            "type",
+            "uri",
+            "value"
+          ],
+          "accession_value": "A I 291"
+        }
+      ],
+      "status": "HOLD_CURRENT_OFFICIAL_SOURCE_AND_IMAGE_RIGHTS"
+    },
+    {
+      "key": "AI457321",
+      "claims": [
+        {
+          "museum_key": "ateneum_helsinki",
+          "commons_file_id": "commons:66324409",
+          "source_accession": "A I 457-321"
+        }
+      ],
+      "archived_metadata_occurrences": [
+        {
+          "field": "id",
+          "source_path": "descriptionSet/32713/identifier/0",
+          "record_fields": [
+            "id"
+          ],
+          "accession_value": "A I 457:321"
+        },
+        {
+          "field": "id",
+          "source_path": "descriptionSet/40902/relation/259",
+          "record_fields": [
+            "id",
+            "si",
+            "type",
+            "uri",
+            "value"
+          ],
+          "accession_value": "A I 457:321"
+        }
+      ],
+      "status": "HOLD_CURRENT_OFFICIAL_SOURCE_AND_IMAGE_RIGHTS"
+    },
+    {
+      "key": "AI603",
+      "claims": [
+        {
+          "museum_key": "sinebrychoff_helsinki",
+          "commons_file_id": "commons:66316634",
+          "source_accession": "A I 603"
+        }
+      ],
+      "archived_metadata_occurrences": [
+        {
+          "field": "id",
+          "source_path": "descriptionSet/5714/identifier/0",
+          "record_fields": [
+            "id"
+          ],
+          "accession_value": "A I 603"
+        },
+        {
+          "field": "id",
+          "source_path": "descriptionSet/42021/relation/1",
+          "record_fields": [
+            "id",
+            "si",
+            "type",
+            "uri",
+            "value"
+          ],
+          "accession_value": "A I 603"
+        }
+      ],
+      "status": "HOLD_CURRENT_OFFICIAL_SOURCE_AND_IMAGE_RIGHTS"
+    },
+    {
+      "key": "AI6386",
+      "claims": [
+        {
+          "museum_key": "ateneum_helsinki",
+          "commons_file_id": "commons:66322406",
+          "source_accession": "A I 638-6"
+        }
+      ],
+      "archived_metadata_occurrences": [
+        {
+          "field": "id",
+          "source_path": "descriptionSet/7303/identifier/0",
+          "record_fields": [
+            "id"
+          ],
+          "accession_value": "A I 638:6"
+        },
+        {
+          "field": "id",
+          "source_path": "descriptionSet/41838/relation/109",
+          "record_fields": [
+            "id",
+            "si",
+            "type",
+            "uri",
+            "value"
+          ],
+          "accession_value": "A I 638:6"
+        }
+      ],
+      "status": "HOLD_CURRENT_OFFICIAL_SOURCE_AND_IMAGE_RIGHTS"
+    },
+    {
+      "key": "AII1042",
+      "claims": [
+        {
+          "museum_key": "ateneum_helsinki",
+          "commons_file_id": "commons:66314247",
+          "source_accession": "A II 1042"
+        }
+      ],
+      "archived_metadata_occurrences": [
+        {
+          "field": "id",
+          "source_path": "descriptionSet/5025/identifier/0",
+          "record_fields": [
+            "id"
+          ],
+          "accession_value": "A II 1042"
+        },
+        {
+          "field": "id",
+          "source_path": "descriptionSet/42152/relation/17",
+          "record_fields": [
+            "id",
+            "si",
+            "type",
+            "uri",
+            "value"
+          ],
+          "accession_value": "A II 1042"
+        }
+      ],
+      "status": "HOLD_CURRENT_OFFICIAL_SOURCE_AND_IMAGE_RIGHTS"
+    },
+    {
+      "key": "AII1680",
+      "claims": [
+        {
+          "museum_key": "ateneum_helsinki",
+          "commons_file_id": "commons:66315524",
+          "source_accession": "A II 1680"
+        }
+      ],
+      "archived_metadata_occurrences": [
+        {
+          "field": "id",
+          "source_path": "descriptionSet/3646/identifier/0",
+          "record_fields": [
+            "id"
+          ],
+          "accession_value": "A II 1680"
+        },
+        {
+          "field": "id",
+          "source_path": "descriptionSet/40219/relation/0",
+          "record_fields": [
+            "id",
+            "si",
+            "type",
+            "uri",
+            "value"
+          ],
+          "accession_value": "A II 1680"
+        }
+      ],
+      "status": "HOLD_CURRENT_OFFICIAL_SOURCE_AND_IMAGE_RIGHTS"
+    },
+    {
+      "key": "AII884",
+      "claims": [
+        {
+          "museum_key": "ateneum_helsinki",
+          "commons_file_id": "commons:144842115",
+          "source_accession": "A II 884"
+        }
+      ],
+      "archived_metadata_occurrences": [
+        {
+          "field": "id",
+          "source_path": "descriptionSet/17141/identifier/0",
+          "record_fields": [
+            "id"
+          ],
+          "accession_value": "A II 884"
+        },
+        {
+          "field": "id",
+          "source_path": "descriptionSet/43569/relation/7",
+          "record_fields": [
+            "id",
+            "si",
+            "type",
+            "uri",
+            "value"
+          ],
+          "accession_value": "A II 884"
+        }
+      ],
+      "status": "HOLD_CURRENT_OFFICIAL_SOURCE_AND_IMAGE_RIGHTS"
+    },
+    {
+      "key": "AII896",
+      "claims": [
+        {
+          "museum_key": "ateneum_helsinki",
+          "commons_file_id": "commons:80539104",
+          "source_accession": "A II 896"
+        }
+      ],
+      "archived_metadata_occurrences": [
+        {
+          "field": "id",
+          "source_path": "descriptionSet/34016/identifier/0",
+          "record_fields": [
+            "id"
+          ],
+          "accession_value": "A II 896"
+        },
+        {
+          "field": "id",
+          "source_path": "descriptionSet/41896/relation/0",
+          "record_fields": [
+            "id",
+            "si",
+            "type",
+            "uri",
+            "value"
+          ],
+          "accession_value": "A II 896"
+        }
+      ],
+      "status": "HOLD_CURRENT_OFFICIAL_SOURCE_AND_IMAGE_RIGHTS"
+    },
+    {
+      "key": "AIII2557",
+      "claims": [
+        {
+          "museum_key": "sinebrychoff_helsinki",
+          "commons_file_id": "commons:66324555",
+          "source_accession": "A III 2557"
+        }
+      ],
+      "archived_metadata_occurrences": [
+        {
+          "field": "id",
+          "source_path": "descriptionSet/33281/identifier/0",
+          "record_fields": [
+            "id"
+          ],
+          "accession_value": "A III 2557"
+        },
+        {
+          "field": "id",
+          "source_path": "descriptionSet/42021/relation/2",
+          "record_fields": [
+            "id",
+            "si",
+            "type",
+            "uri",
+            "value"
+          ],
+          "accession_value": "A III 2557"
+        }
+      ],
+      "status": "HOLD_CURRENT_OFFICIAL_SOURCE_AND_IMAGE_RIGHTS"
+    },
+    {
+      "key": "AIII2632",
+      "claims": [
+        {
+          "museum_key": "ateneum_helsinki",
+          "commons_file_id": "commons:144843056",
+          "source_accession": "A III 2632"
+        }
+      ],
+      "archived_metadata_occurrences": [
+        {
+          "field": "id",
+          "source_path": "descriptionSet/34031/identifier/0",
+          "record_fields": [
+            "id"
+          ],
+          "accession_value": "A III 2632"
+        },
+        {
+          "field": "id",
+          "source_path": "descriptionSet/43569/relation/20",
+          "record_fields": [
+            "id",
+            "si",
+            "type",
+            "uri",
+            "value"
+          ],
+          "accession_value": "A III 2632"
+        }
+      ],
+      "status": "HOLD_CURRENT_OFFICIAL_SOURCE_AND_IMAGE_RIGHTS"
+    },
+    {
+      "key": "AIV286935",
+      "claims": [
+        {
+          "museum_key": "ateneum_helsinki",
+          "commons_file_id": "commons:144842573",
+          "source_accession": "A IV 2869-35"
+        }
+      ],
+      "archived_metadata_occurrences": [
+        {
+          "field": "id",
+          "source_path": "descriptionSet/3423/identifier/0",
+          "record_fields": [
+            "id"
+          ],
+          "accession_value": "A IV 2869:35"
+        },
+        {
+          "field": "id",
+          "source_path": "descriptionSet/43569/relation/221",
+          "record_fields": [
+            "id",
+            "si",
+            "type",
+            "uri",
+            "value"
+          ],
+          "accession_value": "A IV 2869:35"
+        }
+      ],
+      "status": "HOLD_CURRENT_OFFICIAL_SOURCE_AND_IMAGE_RIGHTS"
+    },
+    {
+      "key": "AIV3552",
+      "claims": [
+        {
+          "museum_key": "sinebrychoff_helsinki",
+          "commons_file_id": "commons:66344224",
+          "source_accession": "A IV 3552"
+        }
+      ],
+      "archived_metadata_occurrences": [
+        {
+          "field": "id",
+          "source_path": "descriptionSet/27927/identifier/0",
+          "record_fields": [
+            "id"
+          ],
+          "accession_value": "A IV 3552"
+        },
+        {
+          "field": "id",
+          "source_path": "descriptionSet/42441/relation/0",
+          "record_fields": [
+            "id",
+            "si",
+            "type",
+            "uri",
+            "value"
+          ],
+          "accession_value": "A IV 3552"
+        }
+      ],
+      "status": "HOLD_CURRENT_OFFICIAL_SOURCE_AND_IMAGE_RIGHTS"
+    },
+    {
+      "key": "AIV3897",
+      "claims": [
+        {
+          "museum_key": "ateneum_helsinki",
+          "commons_file_id": "commons:66322327",
+          "source_accession": "A IV 3897"
+        }
+      ],
+      "archived_metadata_occurrences": [
+        {
+          "field": "id",
+          "source_path": "descriptionSet/7580/identifier/0",
+          "record_fields": [
+            "id"
+          ],
+          "accession_value": "A IV 3897"
+        },
+        {
+          "field": "id",
+          "source_path": "descriptionSet/42212/relation/53",
+          "record_fields": [
+            "id",
+            "si",
+            "type",
+            "uri",
+            "value"
+          ],
+          "accession_value": "A IV 3897"
+        }
+      ],
+      "status": "HOLD_CURRENT_OFFICIAL_SOURCE_AND_IMAGE_RIGHTS"
+    },
+    {
+      "key": "S118",
+      "claims": [
+        {
+          "museum_key": "sinebrychoff_helsinki",
+          "commons_file_id": "commons:66323491",
+          "source_accession": "S 118"
+        }
+      ],
+      "archived_metadata_occurrences": [
+        {
+          "field": "id",
+          "source_path": "descriptionSet/31391/identifier/0",
+          "record_fields": [
+            "id"
+          ],
+          "accession_value": "S 118"
+        },
+        {
+          "field": "id",
+          "source_path": "descriptionSet/42539/relation/0",
+          "record_fields": [
+            "id",
+            "si",
+            "type",
+            "uri",
+            "value"
+          ],
+          "accession_value": "S 118"
+        }
+      ],
+      "status": "HOLD_CURRENT_OFFICIAL_SOURCE_AND_IMAGE_RIGHTS"
+    }
+  ],
+  "no_archived_match": [],
+  "app_visible_artworks_added": 0,
+  "image_rights_certified": false,
+  "archived_source_sha256": "0628a4d86dbb7bfad0a0ac544921d6ca2e381e3e6202d3ec6df788143e845158"
+}
