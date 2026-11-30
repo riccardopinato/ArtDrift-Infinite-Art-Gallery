@@ -290,16 +290,30 @@ def discover(official,max_pages=25,target=100,fetch=commons_query,excluded_ids=f
 
 
 def image_bytes(url):
+    """Retry transient Commons throttling without weakening source-host checks."""
     if not (safe(url,"upload.wikimedia.org") or safe(url,"thumb.wikimedia.org")) or not urlsplit(url).path.startswith("/wikipedia/commons/"):
         raise ValueError("Untrusted image source")
-    request=Request(url,headers={"User-Agent":UA,"Accept":"image/jpeg,image/png,image/webp,image/tiff"})
-    with urlopen(request,timeout=24) as response:
-        if response.status!=200 or not (safe(response.geturl(),"upload.wikimedia.org") or safe(response.geturl(),"thumb.wikimedia.org")):
-            raise ValueError("Image redirect/status not official Commons")
-        data=response.read(7_500_001)
-        if len(data)>7_500_000:
-            raise ValueError("Preview bytes exceed bounded image budget")
-    return data
+    from urllib.error import HTTPError, URLError
+    last=None
+    for attempt in range(4):
+        try:
+            request=Request(url,headers={"User-Agent":UA,"Accept":"image/jpeg,image/png,image/webp,image/tiff"})
+            with urlopen(request,timeout=24) as response:
+                if response.status!=200 or not (safe(response.geturl(),"upload.wikimedia.org") or safe(response.geturl(),"thumb.wikimedia.org")):
+                    raise ValueError("Image redirect/status not official Commons")
+                data=response.read(7_500_001)
+                if len(data)>7_500_000:
+                    raise ValueError("Preview bytes exceed bounded image budget")
+                return data
+        except HTTPError as exc:
+            last=exc
+            if exc.code not in {429,500,502,503,504}:
+                raise
+        except (URLError,TimeoutError) as exc:
+            last=exc
+        if attempt<3:
+            time.sleep(min(2**attempt,4))
+    raise RuntimeError("Commons image temporarily unavailable after 4 attempts: "+type(last).__name__) from last
 
 
 def render_image(data):
