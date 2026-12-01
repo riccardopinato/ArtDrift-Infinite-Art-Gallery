@@ -107,7 +107,8 @@ def known_identities(root):
                 known.add("walters:"+native)
             key=(str(row.get("museum_source") or "aic"),
                  str(row.get("museum_native_id") or row.get("id")))
-            require(key not in keys,"EXISTING_CATALOG_STRONG_DUPLICATE:"+str(key))
+            # Historic packs can reference the same native object; retain
+            # all identities as a set and block only *new* collisions.
             keys.add(key)
     return known,keys
 
