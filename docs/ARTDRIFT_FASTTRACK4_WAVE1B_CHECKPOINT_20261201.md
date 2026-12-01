@@ -1,0 +1,44 @@
+# Art Drift — Wave 1-B: Official Rights & First Real Imports
+
+Checkpoint del 1 dicembre 2026. Continuazione della PR #137: nessuna seconda PR, nessuna pubblicazione, nessun intervento su Gallery Drift o sul motore condiviso.
+
+## Fonti e risultati della verifica ufficiale
+
+- Restano 100 file Commons sorgente e 52 potenziali opere distinte, distribuite nelle quattro corsie già presenti.
+- Esaminati i cinque candidati prioritari: due National Gallery of Ireland e tre Yale University Art Gallery.
+- Identità museale confermata direttamente per una sola opera: Winter Landscape di George Henry Durrie (1859), inventario 1932.281, Yale University Art Gallery. Scheda ufficiale: https://artgallery.yale.edu/collections/objects/5484 . Il museo contrassegna il copyright dell'opera come No Copyright - United States, ma ciò non verifica i diritti della specifica fotografia.
+- Gli altri due candidati Yale, A Zouave (1988.39.1) e Cranberry Picker (1970.56.1), restano privi di scheda museale individuale verificata in questa verifica. Il loro inventario resta un indizio da Commons/Wikidata.
+- I candidati irlandesi NGI.4223 e NGI.4325 presentano diciture CC BY 4.0 sulle pagine Commons, ma le rispettive schede ufficiali collection/objects/8366 e /8477 non sono state accessibili: non consideriamo la licenza verificata per ciascuna fotografia.
+
+## Licenze
+
+- Policy Yale University Art Gallery: https://artgallery.yale.edu/using-collection . La licenza effettiva deve essere verificata sull'immagine individuale, non solo sulla policy.
+- National Gallery of Ireland, programma Creative Commons: https://www.nationalgallery.ie/explore-and-learn/creative-commons-download-artwork . Il riuso commerciale riguarda le immagini individualmente marcate CC BY, non ogni fotografia proveniente dal museo.
+- Yale University Art Gallery e Yale Center for British Art sono istituzioni distinte con record e sistemi media differenti.
+- Etichette Commons e indizi Wikidata non equivalgono a verifiche del detentore dei diritti o dell'istituzione.
+
+## Contatori verificati
+
+| Stato | Numero |
+|---|---:|
+| Potenziali opere nel registro | 52 |
+| Prima corsia controllata | 5 |
+| Identità museali confermate direttamente | 1 |
+| Licenze individuali delle fotografie confermate | 0 |
+| Immagini originali scaricate e validate in WebP | 0 |
+| Opere ammesse all'import | 0 |
+| Nuovi musei integrati in questa wave | 0 |
+| Opere ancora da esaminare | 47 |
+
+## Implementazione tecnica effettiva
+
+- Il registro canonico di 52 opere è rimasto immutato per conservare la riproducibilità dei workflow originali.
+- Il file docs/evidence/ARTDRIFT_FASTTRACK4_WAVE1B_OFFICIAL_RESEARCH_20261201.json collega i cinque casi agli ID stabili, agli URL ufficiali e ai motivi specifici di HOLD.
+- tools/artdrift_fasttrack4_wave1b.py controlla l'identità delle opere, i domini ufficiali, gli inventari, il numero di candidati e il divieto di promuovere licenze o hash inesistenti.
+- Il workflow artdrift-fasttrack4-wave1b.yml esegue test e genera un artifact di ricerca, ma non scrive nel catalogo Flutter né esegue merge o deploy.
+
+## Condizioni del primo import
+
+Per ciascuna opera occorrono verifica inventario e identità, copyright dell'originale nelle giurisdizioni pertinenti, licenza individuale della fotografia per uso commerciale, acquisizione di pixel reali, WebP decodificato e hash SHA-256, confronto con tutte le opere esistenti, e successivo import versionato sullo stesso branch. Gli elementi HOLD non bloccano il resto della wave, ma non si possono rendere pubblicabili per analogia.
+
+PR #137: mantenere Draft finché non sarà completato un import realmente autorizzato e verificato con i controlli finali Android/Web sullo stesso HEAD.
