@@ -5,6 +5,9 @@ on:
     paths:
       - 'tools/artdrift_fasttrack4_wave1b.py'
       - 'tools/test_artdrift_fasttrack4_wave1b.py'
+      - 'tools/artdrift_fasttrack4_wave1b_policy.py'
+      - 'tools/test_artdrift_fasttrack4_wave1b_policy.py'
+      - 'docs/evidence/ARTDRIFT_FASTTRACK4_WAVE1B_PROVIDER_MEDIA_POLICY_20261201.json'
       - 'tools/artdrift_fasttrack4_wave1b_live_probe.py'
       - 'tools/artdrift_fasttrack4_wave1b_media_probe.py'
       - 'tools/artdrift_fasttrack4_wave1b_yale_media_stage.py'
@@ -47,6 +50,13 @@ jobs:
           assert r["unreviewed_candidates"]==47 and not r["publication_authorized"]
           print("FASTTRACK4_WAVE1B_SOURCE_HOLD_PASS")
           PY
+      - name: Audit 52 source-file policies without approving photographs
+        run: |
+          python3 -m unittest discover -s tools -p 'test_artdrift_fasttrack4_wave1b_policy.py' -v
+          python3 tools/artdrift_fasttrack4_wave1b_policy.py \
+            --queue docs/evidence/ARTDRIFT_FASTTRACK4_WAVE1_OFFICIAL_REVIEW_QUEUE_20261201.json \
+            --policy docs/evidence/ARTDRIFT_FASTTRACK4_WAVE1B_PROVIDER_MEDIA_POLICY_20261201.json \
+            --out build/fasttrack4/wave1b_provider_policy.json
       - name: Read-only official museum URLs and Yale IIIF availability
         run: |
           python3 tools/artdrift_fasttrack4_wave1b_live_probe.py \
@@ -86,6 +96,7 @@ jobs:
           name: artdrift-fasttrack4-wave1b-official-rights-evidence
           path: |
             build/fasttrack4/wave1b_review.json
+            build/fasttrack4/wave1b_provider_policy.json
             build/fasttrack4/wave1b_live_probe.json
             build/fasttrack4/wave1b_media_evidence.json
             build/fasttrack4/yale_yuag_stage/*
