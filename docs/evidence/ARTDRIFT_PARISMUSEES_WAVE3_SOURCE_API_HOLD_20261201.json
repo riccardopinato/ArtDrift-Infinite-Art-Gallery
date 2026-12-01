@@ -15,5 +15,28 @@
   "new_museums_admitted": 0,
   "auth_token_persisted": false,
   "recovery": "Confirm authorized API health, token and limits through a privacy-safe status probe; manually remove this source HOLD in a reviewed commit before allowing acquisition to run again.",
-  "source_scope": "PR #135 only, no main merge or commercial deployment"
+  "source_scope": "PR #135 only, no main merge or commercial deployment",
+  "followup_20261201": {
+    "head_before_documentation": "268bdcfeb5d884cc9c3d9b275604ee2ac748a90d",
+    "workflow_run_ids": [
+      46548606343,
+      46548606351,
+      46548606388,
+      46548606352
+    ],
+    "workflow_conclusions": [
+      "action_required",
+      "action_required",
+      "action_required",
+      "action_required"
+    ],
+    "ci_interpretation": "GitHub Actions requires an action/approval; this is not evidence that tests failed or passed. Workflow artifacts for this HEAD were not independently inspected.",
+    "source_api_hold_remains": true,
+    "official_api_calls_this_execution": 0,
+    "new_verified_images_this_execution": 0,
+    "new_verified_museums_this_execution": 0,
+    "existing_paris_verified_works_from_prior_evidence": 77,
+    "baseline": "App-Factory-Core CURRENT.yaml at main: Master v27; Golden Index v31",
+    "next_step": "GitHub repository maintainer must authorize pending Actions if GitHub requires approval; resolve official API connectivity separately before removing Paris HOLD. Do not retry or admit images without independent rights and decoded WebP SHA checks."
+  }
 }
