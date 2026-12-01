@@ -35,7 +35,10 @@ void main() {
       expect(bitmap.buffer.asUint8List(0,4),[82,73,70,70]);
     }
     final catalog=await const MuseumCatalog().bundled();
+    final fourth = jsonDecode(await rootBundle.loadString(
+      'assets/museums/catalog_fasttrack_nationalmuseum_20261201_004.json')) as List;
+    expect(fourth.length, fastTrackNationalmuseumWave4NetNewCount);
     expect(catalog.where((a)=>a.museumSource=='nationalmuseum').length,
-        prior.length+next.length+third.length);
+        prior.length+next.length+third.length+fourth.length);
   });
 }

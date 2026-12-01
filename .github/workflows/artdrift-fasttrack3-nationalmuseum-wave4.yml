@@ -6,6 +6,8 @@ on:
       - 'tools/test_artdrift_nationalmuseum_wave4.py'
       - 'tools/artdrift_nationalmuseum_wave4_recover.py'
       - 'tools/test_artdrift_nationalmuseum_wave4_recover.py'
+      - 'tools/artdrift_nationalmuseum_wave4_restore_ci.py'
+      - 'test/nationalmuseum_wave2_catalog_test.dart'
       - 'test/nationalmuseum_wave4_catalog_test.dart'
       - '.github/workflows/artdrift-fasttrack3-nationalmuseum-wave4.yml'
       - 'lib/museums/museum_catalog.dart'
@@ -38,7 +40,7 @@ jobs:
         run: |
           set -euo pipefail
           if git diff-tree --no-commit-id --name-only -r HEAD |
-              grep -Eq '^(tools/artdrift_nationalmuseum_wave4[.]py|test/nationalmuseum_wave4_catalog_test[.]dart|[.]github/workflows/artdrift-fasttrack3-nationalmuseum-wave4[.]yml)$'; then
+              grep -Eq '^(tools/artdrift_nationalmuseum_wave4[.]py|tools/artdrift_nationalmuseum_wave4_restore_ci[.]py|test/nationalmuseum_wave4_catalog_test[.]dart|test/nationalmuseum_wave2_catalog_test[.]dart|[.]github/workflows/artdrift-fasttrack3-nationalmuseum-wave4[.]yml)$'; then
             echo "acquire=true" >> "$GITHUB_OUTPUT"
             echo FASTTRACK3_WAVE4_SOURCE_CODE_CHANGED
           else
@@ -67,7 +69,7 @@ jobs:
         run: python3 -m pip install Pillow==11.3.0
       - name: Unit test original 228 source IDs, illegal duplicates, real image hashes
         run: |
-          python3 -m py_compile tools/artdrift_nationalmuseum_wave4.py tools/artdrift_nationalmuseum_wave4_recover.py
+          python3 -m py_compile tools/artdrift_nationalmuseum_wave4.py tools/artdrift_nationalmuseum_wave4_recover.py tools/artdrift_nationalmuseum_wave4_restore_ci.py
           python3 -m unittest discover -s tools -p 'test_artdrift_nationalmuseum_wave4_recover.py' -v
           python3 -m unittest discover -s tools -p 'test_artdrift_nationalmuseum_wave4.py' -v
           python3 -m unittest discover -s tools -p 'test_artdrift_nationalmuseum_acquire.py' -v
@@ -80,7 +82,29 @@ jobs:
           run-id: 46634996889
           github-token: ${{ secrets.GITHUB_TOKEN }}
           path: build/fasttrack3-wave4-proof-from-first-run
+      - name: Restore preserved 99 verified WebPs, rights and provenance from previous exact source job
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: artdrift-nationalmuseum-wave4-recoverable-bitmap-stage
+          run-id: 46637118957
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: build/recover-stage-same-source-ci
+      - name: Recover originally verified WebPs offline without repeating 99 source HTTP calls
+        id: restore
+        shell: bash
+        run: |
+          set -euo pipefail
+          if find build/recover-stage-same-source-ci -name 'ARTDRIFT_NATIONALMUSEUM_WAVE4_SOURCE_IMAGE_RIGHTS_20261201.json' -type f -print -quit 2>/dev/null | grep -q .; then
+            python3 -u tools/artdrift_nationalmuseum_wave4_restore_ci.py --root . --stage build/recover-stage-same-source-ci
+            echo "recovered=true" >> "$GITHUB_OUTPUT"
+            echo FASTTRACK3_99_REUSED_REAL_PIXELS_AND_ORIGINAL_LICENSE_SHA
+          else
+            echo "recovered=false" >> "$GITHUB_OUTPUT"
+            echo FASTTRACK3_CI_BITMAP_STAGE_MISSING_REVALIDATE_LIVE
+          fi
       - name: Refetch only source-validated file IDs with current per-image PD rights
+        if: steps.restore.outputs.recovered != 'true'
         shell: bash
         run: |
           set -euo pipefail
