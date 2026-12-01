@@ -1,0 +1,164 @@
+name: Art Drift Fast Track 4.3 — Walters real image-backed wave2
+
+on:
+  push:
+    branches:
+      - feature/artdrift-fasttrack4-wave1-source-crosswalk-20261201
+    paths:
+      - '.github/workflows/artdrift-fasttrack43-walters-wave2-import.yml'
+      - 'tools/artdrift_fasttrack43_walters_wave2.py'
+      - 'tools/test_artdrift_fasttrack43_walters_wave2.py'
+      - 'assets/museums/catalog_fasttrack_walters_20261201_002.json'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: artdrift-fasttrack43-walters-real-import-137
+  cancel-in-progress: false
+
+jobs:
+  verified-additive-import:
+    if: github.repository == 'riccardopinato/ArtDrift-Infinite-Art-Gallery'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout only the existing Art Drift PR branch
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+          fetch-depth: 0
+
+      - name: Require only PR 137 source branch (never main)
+        run: |
+          test "$GITHUB_REF_NAME" = "feature/artdrift-fasttrack4-wave1-source-crosswalk-20261201"
+          test "$(git branch --show-current)" = "$GITHUB_REF_NAME"
+
+      - name: Python 3.12 and image decoder
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run existing and wave2 source/license/bitmap refusal tests
+        run: |
+          python3 -m pip install --disable-pip-version-check Pillow==11.3.0
+          python3 -m unittest discover -s tools -p 'test_artdrift_fasttrack4_walters.py' -v
+          python3 -m unittest discover -s tools -p 'test_artdrift_fasttrack43_walters_wave2.py' -v
+
+      - name: Detect whether cumulative wave2 is already installed
+        id: state
+        run: |
+          python3 - <<'PY'
+          import json,os
+          from pathlib import Path
+          file=Path('assets/museums/catalog_fasttrack_walters_20261201_002.json')
+          rows=json.loads(file.read_text())
+          assert isinstance(rows,list) and len(rows) in (0,20)
+          with open(os.environ['GITHUB_OUTPUT'],'a') as f:
+              f.write('do_import=' + ('true' if len(rows)==0 else 'false') + '\n')
+          print('WALTERS_WAVE2_CURRENT',len(rows))
+          PY
+
+      - name: Fetch official CSVs and decode a distinct real 20-image CC0 batch
+        if: steps.state.outputs.do_import == 'true'
+        run: |
+          python3 -u tools/artdrift_fasttrack43_walters_wave2.py \
+            --root . --out build/artdrift-walters43-wave2 \
+            --target 20 --lookahead 90 --workers 6
+
+      - name: Attach real images to the Flutter app, never substitute metadata
+        if: steps.state.outputs.do_import == 'true'
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib,json
+          from pathlib import Path
+          src=Path("build/artdrift-walters43-wave2")
+          rows=json.loads((src/"catalog_fasttrack_walters_20261201_002.json").read_text())
+          ev=json.loads((src/"ARTDRIFT_FASTTRACK43_WALTERS_WAVE2_20261201.json").read_text())
+          assert len(rows)==ev["imported_count"]==ev["actual_decoded_webps"]==20
+          official={r["source_identity"]:r for r in ev["evidence"]}
+          assert len(official)==20
+          assert len({r["id"] for r in rows})==20
+          old=json.loads(Path("assets/museums/catalog_fasttrack_walters_20261130_001.json").read_text())
+          assert len(old)==100
+          old_native={str(r["museum_native_id"]) for r in old}
+          for r in rows:
+              k=r["source_identity"]
+              assert k=="walters:"+str(r["museum_native_id"])
+              assert str(r["museum_native_id"]) not in old_native
+              assert r["id"]==7000000000+int(r["museum_native_id"])
+              assert r["pixel_manifest_additive"] is True
+              assert r["rights_license"]=="CC0" and r["is_public_domain"] is True
+              assert r["bootstrap_asset"]=="assets/museums/thumbs/walters_"+str(r["id"])+".webp"
+              audit=official[k]
+              filename=Path(r["bootstrap_asset"]).name
+              blob=(src/"thumbs"/filename).read_bytes()
+              assert 200<len(blob)<=32000
+              assert blob[:4]==b"RIFF" and blob[8:12]==b"WEBP"
+              assert hashlib.sha256(blob).hexdigest()==audit["thumbnail_sha256"]
+              assert len(audit["source_image_sha256"])==64
+              assert audit["status"]=="SOURCE_IMAGE_AND_ITEM_VALIDATED"
+          print("REAL_WALTERS_WAVE2_RIGHTS_DECODE_SHA256_IMPORT_GATE_PASS",len(rows))
+          PY
+          mkdir -p assets/museums/thumbs docs/evidence
+          cp build/artdrift-walters43-wave2/catalog_fasttrack_walters_20261201_002.json \
+            assets/museums/catalog_fasttrack_walters_20261201_002.json
+          cp build/artdrift-walters43-wave2/ARTDRIFT_FASTTRACK43_WALTERS_WAVE2_20261201.json \
+            docs/evidence/ARTDRIFT_FASTTRACK43_WALTERS_WAVE2_20261201.json
+          cp build/artdrift-walters43-wave2/thumbs/walters_*.webp assets/museums/thumbs/
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path("test/support/fasttrack_counts.dart")
+          s=p.read_text()
+          old="const int fastTrackWaltersWave2Count = 0;"
+          assert s.count(old)==1
+          p.write_text(s.replace(old,"const int fastTrackWaltersWave2Count = 20;"))
+          PY
+
+      - name: Flutter toolchain (actual app catalogue and local asset tests)
+        if: steps.state.outputs.do_import == 'true'
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.50.1'
+          cache: true
+
+      - name: Run Flutter museum and additive source/bitmap tests before commit
+        if: steps.state.outputs.do_import == 'true'
+        run: |
+          flutter pub get
+          (cd packages/drift_core && flutter pub get)
+          flutter test test/fasttrack43_walters_wave2_test.dart
+          flutter test test/fasttrack4_walters_catalog_test.dart
+          flutter test test/museum_catalog_test.dart
+
+      - name: Atomic source-only branch write of accepted images and rights proof
+        if: steps.state.outputs.do_import == 'true'
+        run: |
+          set -euo pipefail
+          test "$GITHUB_REF_NAME" = "feature/artdrift-fasttrack4-wave1-source-crosswalk-20261201"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/museums/catalog_fasttrack_walters_20261201_002.json \
+            docs/evidence/ARTDRIFT_FASTTRACK43_WALTERS_WAVE2_20261201.json \
+            test/support/fasttrack_counts.dart
+          git add -- assets/museums/thumbs/walters_*.webp
+          git diff --cached --quiet && { echo "NO_VERIFIED_CHANGE"; exit 1; }
+          git commit -m "data(art): admit 20 verified old-master Walters paintings with real CC0 WebPs"
+          git fetch origin "$GITHUB_REF_NAME"
+          git rebase "origin/$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
+          echo "ACTUAL_WALTERS_20_BITMAP_IMPORT_COMMITTED_TO_PR137"
+
+      - name: Save independent source-image evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: artdrift-fasttrack43-walters-wave2-real-webp-evidence
+          path: |
+            build/artdrift-walters43-wave2/ARTDRIFT_FASTTRACK43_WALTERS_WAVE2_20261201.json
+            build/artdrift-walters43-wave2/catalog_fasttrack_walters_20261201_002.json
+          if-no-files-found: warn
+          retention-days: 30
