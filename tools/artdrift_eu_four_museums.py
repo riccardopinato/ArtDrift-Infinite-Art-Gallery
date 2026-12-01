@@ -242,6 +242,20 @@ def build(root):
         "records":evidence,"held":holds,
         "newly_integrated_in_run":len(records)-len(old)}
     if len(old)==len(records):
+        # A retry with no newly admitted paintings must not create another
+        # bot commit solely because the report's timestamp changed. Preserve
+        # the original immutable acquisition timestamp and the original
+        # newly_integrated_in_run (which describes the acquisition run).
+        # Re-write only when substantive rights/HOLD evidence changed.
+        if proof_path.is_file():
+            previous_audit = json.loads(proof_path.read_text(encoding="utf-8"))
+            ignored = {"generated_utc", "newly_integrated_in_run"}
+            def substantive(payload):
+                return {k: v for k, v in payload.items() if k not in ignored}
+            if substantive(previous_audit) == substantive(audit_payload):
+                print("EUROPE_FOUR_MUSEUMS_ALREADY_VERIFIED_HOLD_NO_WRITE",
+                      "held",len(holds),"existing",len(old),flush=True)
+                return
         proof_path.write_text(json.dumps(audit_payload,ensure_ascii=False,indent=2)+"\n")
         print("EUROPE_FOUR_MUSEUMS_NO_NEW_VERIFIED_PAINTINGS",
               "held",len(holds),"existing",len(old),flush=True)
