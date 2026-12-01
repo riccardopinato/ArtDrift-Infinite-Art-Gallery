@@ -93,7 +93,7 @@ jobs:
 
   modern-source-discover-50:
     name: Commons museum-source research shard ${{ matrix.shard }}
-    if: github.event_name == 'pull_request' && github.head_ref == 'feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130'
+    if: github.event_name == 'pull_request' && github.head_ref == 'feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130' && !contains(github.event.pull_request.title, '[MERGE FREEZE]')
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     strategy:
@@ -149,7 +149,7 @@ jobs:
   modern-source-report-50:
     name: Deduplicated 50-museum source report (not an app release)
     needs: modern-source-discover-50
-    if: github.event_name == 'pull_request' && github.head_ref == 'feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130'
+    if: github.event_name == 'pull_request' && github.head_ref == 'feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130' && !contains(github.event.pull_request.title, '[MERGE FREEZE]')
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
@@ -190,7 +190,7 @@ jobs:
 
   dia-verified-images:
     name: Import source-verified Detroit modern paintings into the SAME PR
-    if: github.event_name == 'pull_request' && github.head_ref == 'feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130'
+    if: github.event_name == 'pull_request' && github.head_ref == 'feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130' && !contains(github.event.pull_request.title, '[MERGE FREEZE]')
     runs-on: ubuntu-24.04
     timeout-minutes: 65
     permissions:
@@ -254,7 +254,7 @@ jobs:
   belvedere-verified-images:
     name: Import source-verified Belvedere paintings into the SAME PR
     needs: [dia-verified-images]
-    if: always() && github.event_name == 'pull_request' && github.head_ref == 'feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130'
+    if: always() && github.event_name == 'pull_request' && github.head_ref == 'feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130' && !contains(github.event.pull_request.title, '[MERGE FREEZE]')
     runs-on: ubuntu-24.04
     timeout-minutes: 65
     permissions:
@@ -315,7 +315,7 @@ jobs:
   nationalmuseum-wave2-real-images:
     name: 100 new public-domain Nationalmuseum paintings, cumulative PR 135
     needs: [belvedere-verified-images]
-    if: always() && github.event_name == 'pull_request' && github.head_ref == 'feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130'
+    if: always() && github.event_name == 'pull_request' && github.head_ref == 'feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130' && !contains(github.event.pull_request.title, '[MERGE FREEZE]')
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     permissions:
@@ -385,7 +385,7 @@ jobs:
   nationalmuseum-wave3-real-images:
     name: 100 additional nonduplicated Stockholm public-domain painting images
     needs: [nationalmuseum-wave2-real-images]
-    if: always() && github.event_name == 'pull_request' && github.head_ref == 'feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130'
+    if: always() && github.event_name == 'pull_request' && github.head_ref == 'feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130' && !contains(github.event.pull_request.title, '[MERGE FREEZE]')
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     permissions:
@@ -472,7 +472,7 @@ jobs:
   wellcome-london-real-paintings:
     name: Wellcome London 80 old public-domain image-backed paintings in same PR
     needs: [nationalmuseum-wave3-real-images]
-    if: always() && github.event_name == 'pull_request' && github.head_ref == 'feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130'
+    if: always() && github.event_name == 'pull_request' && github.head_ref == 'feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130' && !contains(github.event.pull_request.title, '[MERGE FREEZE]')
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     permissions:
@@ -537,7 +537,7 @@ jobs:
   europe-four-new-museums-images:
     name: Import licensed painting images from four distinct European museums
     needs: [wellcome-london-real-paintings]
-    if: always() && github.event_name == 'pull_request' && github.head_ref == 'feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130'
+    if: always() && github.event_name == 'pull_request' && github.head_ref == 'feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130' && !contains(github.event.pull_request.title, '[MERGE FREEZE]')
     runs-on: ubuntu-24.04
     timeout-minutes: 70
     permissions:
@@ -602,7 +602,7 @@ jobs:
   parismusees-targeted-second-wave:
     name: Paris Musées batch CC0 licensed paintings (fast source acquisition)
     needs: [museum_only]
-    if: always() && github.event_name == 'pull_request' && github.head_ref == 'feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130'
+    if: always() && github.event_name == 'pull_request' && github.head_ref == 'feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130' && !contains(github.event.pull_request.title, '[MERGE FREEZE]')
     runs-on: ubuntu-24.04
     timeout-minutes: 75
     permissions:
