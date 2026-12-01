@@ -117,7 +117,11 @@ class FastTrack3MuseumSourceTests(unittest.TestCase):
             audit["records"] = []
             auditfile.write_text(json.dumps(audit))
             self.assertEqual(m.merge(root, stage), 1)
+            original_pack = (root / m.PACK).read_bytes()
+            original_proof = (root / m.AUDIT).read_bytes()
             self.assertEqual(m.merge(root, stage), 0)
+            self.assertEqual(original_pack, (root / m.PACK).read_bytes())
+            self.assertEqual(original_proof, (root / m.AUDIT).read_bytes())
             pub = json.loads((root / m.PACK).read_text())
             self.assertEqual(len(pub), 1)
             proof = json.loads((root / m.AUDIT).read_text())

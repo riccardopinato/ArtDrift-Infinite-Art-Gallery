@@ -19,9 +19,36 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  scope:
+    name: Avoid duplicate API downloads on docs-only and bot commits
+    if: github.event_name == 'pull_request' && github.head_ref == 'feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    outputs:
+      acquire: ${{ steps.diff.outputs.acquire }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+          fetch-depth: 2
+      - id: diff
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git diff-tree --no-commit-id --name-only -r HEAD |
+              grep -Eq '^(tools/artdrift_fasttrack3_museums[.]py|[.]github/workflows/artdrift-fasttrack3-museums[.]yml)$'; then
+            echo "acquire=true" >> "$GITHUB_OUTPUT"
+            echo FASTTRACK3_NEW_SOURCE_LOGIC_REQUIRES_LICENSE_CHECK
+          else
+            echo "acquire=false" >> "$GITHUB_OUTPUT"
+            echo FASTTRACK3_SOURCE_UNCHANGED_SKIP_REDOWNLOAD
+          fi
+
   source-lanes:
     name: Source and independently verify ${{ matrix.lane }}
-    if: github.event_name == 'pull_request' && github.head_ref == 'feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130'
+    needs: [scope]
+    if: needs.scope.outputs.acquire == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 22
     strategy:
@@ -55,8 +82,8 @@ jobs:
 
   integrate:
     name: Merge verified image bytes and rights into PR 135 only
-    needs: [source-lanes]
-    if: github.event_name == 'pull_request' && github.head_ref == 'feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130'
+    needs: [scope, source-lanes]
+    if: needs.scope.outputs.acquire == 'true' && needs.source-lanes.result == 'success'
     runs-on: ubuntu-24.04
     timeout-minutes: 75
     permissions:

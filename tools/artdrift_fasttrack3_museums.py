@@ -334,6 +334,16 @@ def merge(root: Path, staged: Path):
     old_count = len(merged)
     merged.update(incoming)
     if len(merged) > 500: raise ValueError("MUSEUM3_LOGICAL_CAMPAIGN_EXCEEDS_BUDGET")
+    # Replay of a fully validated source pack is a no-op, not another bot
+    # commit with a new timestamp. Keep old proof digests and rights intact.
+    current_proofs = sorted(allproofs.values(), key=lambda x:x["key"])
+    if (not accepted_images and proof_path.is_file() and pack_path.is_file() and
+        prior_audit.get("verified_images") == len(merged) and
+        prior_audit.get("records") == current_proofs and
+        prior_audit.get("held") == holds):
+        print("FASTTRACK3_ALREADY_SOURCE_VERIFIED_NO_NEW_WRITES",
+              len(merged), flush=True)
+        return 0
     for path, data in accepted_images.items():
         dest = root / path
         dest.parent.mkdir(parents=True, exist_ok=True)
