@@ -8,6 +8,7 @@ on:
       - '.github/workflows/artdrift-fasttrack43-walters-wave2-import.yml'
       - 'tools/artdrift_fasttrack43_walters_wave2.py'
       - 'tools/test_artdrift_fasttrack43_walters_wave2.py'
+      - 'test/fasttrack43_walters_wave2_test.dart'
       - 'assets/museums/catalog_fasttrack_walters_20261201_002.json'
   workflow_dispatch:
 
