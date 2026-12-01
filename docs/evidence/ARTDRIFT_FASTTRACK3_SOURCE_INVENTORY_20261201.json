@@ -10,7 +10,7 @@
   "external_model_calls": 0,
   "source_lanes": 3,
   "per_lane_bitmap_cap": 100,
-  "status": "TWO_SOURCE_VERIFIED_WEBPS_COMMITTED_IN_DRAFT_PR",
+  "status": "TEN_SOURCE_VERIFIED_WEBPS_COMMITTED_IN_DRAFT_PR",
   "current_works_integrated_before_campaign": 5451,
   "current_distinct_named_museums_before_campaign": 24,
   "sources": [
@@ -35,6 +35,102 @@
       "source_status": "ACTUAL_IMAGE_AND_SOURCE_PDM_QA_COMMITTED_PR",
       "admitted": true,
       "webp_sha256": "e8aa6b904b1c2319afa36eee6f061684deb62db1d12c499d24484ad25211a0ef"
+    },
+    {
+      "lane": "yale",
+      "source_key": "museum3:yale_whispered_words:1982.111.5",
+      "museum": "Yale University Art Gallery, New Haven",
+      "official_object_url": "https://artgallery.yale.edu/collections/objects/26347",
+      "commons_file": "File:Parau Parau Whispered Words by Paul Gauguin 1892.jpeg",
+      "source_status": "ACTUAL_IMAGE_AND_SOURCE_PDM_QA_COMMITTED_PR",
+      "admitted": true,
+      "webp_sha256": "5e6666edaccc03c982d3aafa600a1edacc703e79d8bdf2d6124fcc255c4f489e",
+      "source_run": "https://github.com/riccardopinato/ArtDrift-Infinite-Art-Gallery/actions/runs/46621909196",
+      "image_id": "14441952"
+    },
+    {
+      "lane": "yale",
+      "source_key": "museum3:yale_paradise_lost:1971.114",
+      "museum": "Yale University Art Gallery, New Haven",
+      "official_object_url": "https://artgallery.yale.edu/collections/objects/9448",
+      "commons_file": "File:Paul Gauguin - Le Paradis Perdu (ca.1890).jpg",
+      "source_status": "ACTUAL_IMAGE_AND_SOURCE_PDM_QA_COMMITTED_PR",
+      "admitted": true,
+      "webp_sha256": "62956b5eca055e013fd9c6062d4f7d84809d5aad3ad106ba5ae0b2f68f47177e",
+      "source_run": "https://github.com/riccardopinato/ArtDrift-Infinite-Art-Gallery/actions/runs/46621909196",
+      "image_id": "32850567"
+    },
+    {
+      "lane": "yale",
+      "source_key": "museum3:yale_cezanne_still_life:2006.140.2",
+      "museum": "Yale University Art Gallery, New Haven",
+      "official_object_url": "https://artgallery.yale.edu/collections/objects/112770",
+      "commons_file": "File:Paul Cézanne - Still Life with Bottle, Glass, and Lemon - 2006.140.2 - Yale University Art Gallery.jpg",
+      "source_status": "ACTUAL_IMAGE_AND_SOURCE_PDM_QA_COMMITTED_PR",
+      "admitted": true,
+      "webp_sha256": "56c16a6731175257e19406712fc79787a2e50a2f978d16464829a1f01cc4bbc0",
+      "source_run": "https://github.com/riccardopinato/ArtDrift-Infinite-Art-Gallery/actions/runs/46621909196",
+      "image_id": "66630706"
+    },
+    {
+      "lane": "yale",
+      "source_key": "museum3:yale_cezanne_picnic:1983.7.6",
+      "museum": "Yale University Art Gallery, New Haven",
+      "official_object_url": "https://artgallery.yale.edu/collections/objects/25543",
+      "commons_file": "File:Paul Cézanne - Picnic on a Riverbank - 1983.7.6 - Yale University Art Gallery.jpg",
+      "source_status": "ACTUAL_IMAGE_AND_SOURCE_PDM_QA_COMMITTED_PR",
+      "admitted": true,
+      "webp_sha256": "5c78721d19003e0f9ae8721963fbb0e253aca4d3ae3a9362205eabe382eb39ba",
+      "source_run": "https://github.com/riccardopinato/ArtDrift-Infinite-Art-Gallery/actions/runs/46621909196",
+      "image_id": "66630739"
+    },
+    {
+      "lane": "yale",
+      "source_key": "museum3:yale_monet_giverny_garden:1983.7.12",
+      "museum": "Yale University Art Gallery, New Haven",
+      "official_object_url": "https://artgallery.yale.edu/collections/objects/25976",
+      "commons_file": "File:Claude Monet - The Artist’s Garden in Giverny - 1983.7.12 - Yale University Art Gallery.jpg",
+      "source_status": "ACTUAL_IMAGE_AND_SOURCE_PDM_QA_COMMITTED_PR",
+      "admitted": true,
+      "webp_sha256": "5afc45ab12ac5a6dee63369e3472113f0929b698957dce1830fc8fc8cd390182",
+      "source_run": "https://github.com/riccardopinato/ArtDrift-Infinite-Art-Gallery/actions/runs/46621909196",
+      "image_id": "80548151"
+    },
+    {
+      "lane": "yale",
+      "source_key": "museum3:yale_monet_boulevard:1983.7.11",
+      "museum": "Yale University Art Gallery, New Haven",
+      "official_object_url": "https://artgallery.yale.edu/collections/objects/25965",
+      "commons_file": "File:Claude Monet - Boulevard Héloise, Argenteuil - 1983.7.11 - Yale University Art Gallery.jpg",
+      "source_status": "ACTUAL_IMAGE_AND_SOURCE_PDM_QA_COMMITTED_PR",
+      "admitted": true,
+      "webp_sha256": "fb61933c8a4f3c697e45fe9d87c08e33f4302b9ed889d63c44ea9adbd957341f",
+      "source_run": "https://github.com/riccardopinato/ArtDrift-Infinite-Art-Gallery/actions/runs/46621909196",
+      "image_id": "80548160"
+    },
+    {
+      "lane": "yale",
+      "source_key": "museum3:yale_monet_port_domois:1983.7.10",
+      "museum": "Yale University Art Gallery, New Haven",
+      "official_object_url": "https://artgallery.yale.edu/collections/objects/25955",
+      "commons_file": "File:Claude Monet - Port-Domois, Belle-Isle - 1983.7.10 - Yale University Art Gallery.jpg",
+      "source_status": "ACTUAL_IMAGE_AND_SOURCE_PDM_QA_COMMITTED_PR",
+      "admitted": true,
+      "webp_sha256": "267947423d42c829f354cbd7ee691cde28a6706b40dc8d6fb3097905cd9aecfc",
+      "source_run": "https://github.com/riccardopinato/ArtDrift-Infinite-Art-Gallery/actions/runs/46621909196",
+      "image_id": "80548168"
+    },
+    {
+      "lane": "europe",
+      "source_key": "museum3:khm_hunters_in_snow:GG_1838",
+      "museum": "Kunsthistorisches Museum, Vienna",
+      "official_object_url": "https://www.khm.at/en/artworks/jaeger-im-schnee-winter-1511910",
+      "commons_file": "File:Pieter Bruegel d. Ä., , Kunsthistorisches Museum Wien, Gemäldegalerie - Jäger im Schnee (Winter) - GG 1838 - Kunsthistorisches Museum.jpg",
+      "source_status": "ACTUAL_IMAGE_AND_SOURCE_PDM_QA_COMMITTED_PR",
+      "admitted": true,
+      "webp_sha256": "14eb4e1a4cc152aeb3904847579a036ad02388c8a16d1c3e36f4fac8856e9481",
+      "source_run": "https://github.com/riccardopinato/ArtDrift-Infinite-Art-Gallery/actions/runs/46621909196",
+      "image_id": "91958734"
     },
     {
       "lane": "europe",
@@ -62,9 +158,9 @@
     }
   ],
   "notes": "This is a deterministic source inventory. A URL, Commons category or Core source-only pilot is not licensed app content. The independent GitHub Action verifies current Commons file metadata and real WebP SHA for each candidate before PR admission. Australia retains individual HOLD; never confound YCBA with Yale University Art Gallery. No main integration or licensed Store release implied.",
-  "actual_app_pr_head_before_final_ci": "b4632c02ce4a31fb4b257d7163191186d2cc9bd4",
-  "current_pr_source_verified_works": 5453,
+  "actual_app_pr_head_before_final_ci": "6a9e1ccc32bd87f98b6d622ca74b30cd32dea0c9",
+  "current_pr_source_verified_works": 5461,
   "current_pr_named_museums": 25,
-  "fasttrack3_image_backed_new": 2,
+  "fasttrack3_image_backed_new": 10,
   "fasttrack3_source_proofs_url": "docs/evidence/ARTDRIFT_FASTTRACK3_MUSEUM_IMAGE_RIGHTS_20261201.json"
 }

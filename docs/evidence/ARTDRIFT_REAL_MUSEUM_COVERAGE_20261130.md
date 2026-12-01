@@ -1,6 +1,6 @@
 # Art Drift — real integrated museum coverage
 
-Snapshot 2026-12-01, source head `b4632c02ce4a31fb4b257d7163191186d2cc9bd4`. PR #135 is **Draft and not merged**. This report is an evidence-backed snapshot, not an always-live counter.
+Snapshot 2026-12-01, source head `6a9e1ccc32bd87f98b6d622ca74b30cd32dea0c9`. PR #135 is **Draft and not merged**. This report is an evidence-backed snapshot, not an always-live counter.
 
 ## Real catalog works, by institution
 
@@ -16,7 +16,7 @@ Only records admitted in the actual `MuseumCatalog` packs and the original 72 `C
 | Rijksmuseum | 240 |
 | Smithsonian National Portrait Gallery | 225 |
 | Yale Center for British Art | 177 |
-| Yale University Art Gallery, New Haven | 1 |
+| Yale University Art Gallery, New Haven | 8 |
 | The Metropolitan Museum of Art | 169 |
 | Nationalmuseum, Stockholm | 228 |
 | The Walters Art Museum | 100 |
@@ -32,8 +32,8 @@ Only records admitted in the actual `MuseumCatalog` packs and the original 72 `C
 | Smithsonian National Museum of African Art | 3 |
 | Belvedere, Vienna | 2 |
 | J. Paul Getty Museum | 1 |
-| Kunsthistorisches Museum, Vienna | 2 |
-| **Total: 25 actual named institutions** | **5,453 works** |
+| Kunsthistorisches Museum, Vienna | 3 |
+| **Total: 25 actual named institutions** | **5,461 works** |
 
 ## Source reconciliation
 
@@ -48,12 +48,12 @@ Earlier verified baseline: **5,222 works across 18 institutions**, retaining the
 | Belvedere (`catalog_fasttrack_belvedere_20261130_001.json`) | 2 | 1 |
 | Wellcome (`catalog_fasttrack_wellcome_20261130_001.json`) | 16 | 1 |
 | Kunsthistorisches Museum (`catalog_fasttrack_eu_four_museums_20261130_001.json`) | 1 | 1 |
-| Fast Track IA 3.0 real Yale Art Gallery + KHM paintings (`catalog_fasttrack_museum3_20261201_001.json`) | 2 (1 Yale University Art Gallery; 1 KHM Vienna) | 1 |
-| **New since prior evidence** | **231** | **7** |
+| Fast Track IA 3.0 real Yale Art Gallery + KHM paintings (`catalog_fasttrack_museum3_20261201_001.json`) | 10 (8 Yale University Art Gallery; 2 KHM Vienna) | 1 |
+| **New since prior evidence** | **239** | **7** |
 
-Formula: `5,222 + 30 + 99 + 77 + 4 + 2 + 16 + 1 + 2 = 5,453`. The catalog tests assert the matching pack total and preserve the original 72 gallery works in order. Nationalmuseum increases from 99 to 228 works while remaining one institution. The third-wave 99 exact source-image SHA256 records were published in `9f1437e`; the subsequent successful CI commit `cacbbfb` reconciled the catalogue thumbnail dimensions against the actual 32KB WebP bitmaps without modifying original images or license records.
+Formula: `5,222 + 30 + 99 + 77 + 4 + 2 + 16 + 1 + 10 = 5,461`. The catalog tests assert the matching pack total and preserve the original 72 gallery works in order. Nationalmuseum increases from 99 to 228 works while remaining one institution. The third-wave 99 exact source-image SHA256 records were published in `9f1437e`; the subsequent successful CI commit `cacbbfb` reconciled the catalogue thumbnail dimensions against the actual 32KB WebP bitmaps without modifying original images or license records.
 
-Relevant provenance: **`docs/evidence/ARTDRIFT_FASTTRACK3_MUSEUM_IMAGE_RIGHTS_20261201.json`** (2 source-specific Public Domain Commons images, actual WebP SHA256, Yale Art Gallery and KHM independent source identities), `docs/evidence/ARTDRIFT_PARISMUSEES_SOURCE_IMAGE_RIGHTS_20261130.json`, Nationalmuseum wave-2 source rights and **`docs/evidence/ARTDRIFT_NATIONALMUSEUM_WAVE3_SOURCE_IMAGE_RIGHTS_20261130.json` (99 independent source IDs and 99 WebP SHA-256 digests)**, Detroit/Belvedere/Wellcome/European source-rights files, `test/museum_catalog_test.dart`, `test/nationalmuseum_wave3_catalog_test.dart`, `tools/test_artdrift_nationalmuseum_wave3_published.py`, and `test/support/fasttrack_counts.dart`.
+Relevant provenance: **`docs/evidence/ARTDRIFT_FASTTRACK3_MUSEUM_IMAGE_RIGHTS_20261201.json`** (10 source-specific Public Domain Commons images, actual WebP SHA256, Yale Art Gallery and KHM independent source identities), `docs/evidence/ARTDRIFT_PARISMUSEES_SOURCE_IMAGE_RIGHTS_20261130.json`, Nationalmuseum wave-2 source rights and **`docs/evidence/ARTDRIFT_NATIONALMUSEUM_WAVE3_SOURCE_IMAGE_RIGHTS_20261130.json` (99 independent source IDs and 99 WebP SHA-256 digests)**, Detroit/Belvedere/Wellcome/European source-rights files, `test/museum_catalog_test.dart`, `test/nationalmuseum_wave3_catalog_test.dart`, `tools/test_artdrift_nationalmuseum_wave3_published.py`, and `test/support/fasttrack_counts.dart`.
 
 ## Certification limits
 
