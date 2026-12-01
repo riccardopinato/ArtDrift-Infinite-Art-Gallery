@@ -231,11 +231,20 @@ def build(root):
         except Exception as exc:
             holds.append({"museum":key,"error":type(exc).__name__,"details":str(exc)[:120]})
             print("EUROPE_MUSEUM_HOLD",key,type(exc).__name__,flush=True)
-    if not records:
-        print("EUROPE_NEW_MUSEUMS_ZERO_SOURCE_LICENSED_IMAGES",flush=True)
-        return
+    # Persist the exact reason for every unadmitted object, even when zero
+    # images qualify. A previous zero-result run silently discarded HOLD data,
+    # leaving no actionable evidence in CI artifacts or the PR.
+    proof_path.parent.mkdir(parents=True,exist_ok=True)
+    audit_payload={"schema":"artdrift.europe.four_museum_verified.v1",
+        "generated_utc":datetime.now(timezone.utc).isoformat(),
+        "verified_paintings":len(records),
+        "distinct_museums":len({x["museum_name"] for x in records}),
+        "records":evidence,"held":holds,
+        "newly_integrated_in_run":len(records)-len(old)}
     if len(old)==len(records):
-        print("EUROPE_FOUR_MUSEUMS_NO_NEW_VERIFIED_PAINTINGS",flush=True)
+        proof_path.write_text(json.dumps(audit_payload,ensure_ascii=False,indent=2)+"\\n")
+        print("EUROPE_FOUR_MUSEUMS_NO_NEW_VERIFIED_PAINTINGS",
+              "held",len(holds),"existing",len(old),flush=True)
         return
     for key,bits in assets.items():
         dest=root/key
