@@ -1,0 +1,81 @@
+name: Art Drift — Fast Track IA 4.3 real Walters + Wave 1-B rights HOLD
+
+on:
+  pull_request:
+    paths:
+      - 'tools/artdrift_fasttrack43_wave1b_adapter.py'
+      - 'tools/test_artdrift_fasttrack43_wave1b_adapter.py'
+      - 'tools/artdrift_fasttrack43_wave1b_run.py'
+      - 'docs/evidence/ARTDRIFT_FASTTRACK4_WAVE1_OFFICIAL_REVIEW_QUEUE_20261201.json'
+      - 'docs/evidence/ARTDRIFT_FASTTRACK4_WAVE1B_OFFICIAL_RESEARCH_20261201.json'
+      - 'docs/evidence/ARTDRIFT_FASTTRACK4_WAVE1B_PROVIDER_MEDIA_POLICY_20261201.json'
+      - 'assets/gallery/editorial_walters_6lang.json'
+      - 'docs/ARTDRIFT_FASTTRACK43_WAVE1B_ADOPTION_20261201.md'
+      - '.github/workflows/artdrift-fasttrack43-wave1b.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  source-only-activation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - name: Checkout exact consumer PR head
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+
+      - name: Checkout immutable App Factory 4.3 main source
+        uses: actions/checkout@v4
+        with:
+          repository: riccardopinato/App-Factory-Core
+          ref: 44bdca48b0c27ee4692780ff666102dac2221b2b
+          path: build/appfactorycore
+          persist-credentials: false
+          sparse-checkout: |
+            capability/fasttrack4
+
+      - name: Python 3.12 stdlib executor
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Verify pinned Core and unchanged original editorial source
+        run: |
+          test "$(git -C build/appfactorycore rev-parse HEAD)" = "44bdca48b0c27ee4692780ff666102dac2221b2b"
+          test "$(git hash-object assets/gallery/editorial_walters_6lang.json)" = "fe7037badf562d90a2ee03fd902ea9db58c8eb33"
+          echo "PYTHONPATH=$PWD/build/appfactorycore/capability/fasttrack4:$PWD/tools" >> "$GITHUB_ENV"
+
+      - name: Run actual Art-only source/rights regression tests
+        run: |
+          python3 -m py_compile tools/artdrift_fasttrack43_wave1b_adapter.py tools/artdrift_fasttrack43_wave1b_run.py
+          python3 -m unittest discover -s tools -p 'test_artdrift_fasttrack43_wave1b_adapter.py' -v
+
+      - name: Execute the actual Core 4.3 incremental pipeline on real source
+        run: |
+          python3 tools/artdrift_fasttrack43_wave1b_run.py \
+            --art-source assets/gallery/editorial_walters_6lang.json \
+            --queue docs/evidence/ARTDRIFT_FASTTRACK4_WAVE1_OFFICIAL_REVIEW_QUEUE_20261201.json \
+            --policy docs/evidence/ARTDRIFT_FASTTRACK4_WAVE1B_PROVIDER_MEDIA_POLICY_20261201.json \
+            --research docs/evidence/ARTDRIFT_FASTTRACK4_WAVE1B_OFFICIAL_RESEARCH_20261201.json \
+            --out build/ft43-art-consumer
+
+      - name: Preserve source-only receipts without app asset publication
+        uses: actions/upload-artifact@v4
+        with:
+          name: artdrift-fasttrack43-100-walters-52-rights-hold-receipts
+          path: |
+            build/ft43-art-consumer/consumer-provenance.json
+            build/ft43-art-consumer/rights-hold-index.json
+            build/ft43-art-consumer/partial.json
+            build/ft43-art-consumer/resumed.json
+            build/ft43-art-consumer/unchanged.json
+            build/ft43-art-consumer/one-italian-demo.json
+            build/ft43-art-consumer/reverted.json
+            build/ft43-art-consumer/cache-dry-run.json
+            build/ft43-art-consumer/execution-receipt.json
+          if-no-files-found: error
+          retention-days: 20
