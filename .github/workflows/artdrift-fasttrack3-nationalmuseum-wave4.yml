@@ -74,6 +74,19 @@ jobs:
           python3 -u tools/artdrift_nationalmuseum_wave4.py --root . --out build/nationalmuseum/wave4
       - name: Check committed images and source ID metadata before app admission
         run: python3 -m unittest discover -s tools -p 'test_artdrift_nationalmuseum_wave4.py' -v
+      - name: Save original source evidence and all verified WebP bytes BEFORE Flutter CI
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: artdrift-nationalmuseum-wave4-recoverable-bitmap-stage
+          path: |
+            build/nationalmuseum/wave4/nationalmuseum_verified_paintings.json
+            build/nationalmuseum/wave4/nationalmuseum_source_image_audit.json
+            build/nationalmuseum/wave4/thumbs/*.webp
+            assets/museums/catalog_fasttrack_nationalmuseum_20261201_004.json
+            docs/evidence/ARTDRIFT_NATIONALMUSEUM_WAVE4_SOURCE_IMAGE_RIGHTS_20261201.json
+          if-no-files-found: warn
+          retention-days: 30
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
