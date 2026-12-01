@@ -1,6 +1,6 @@
 {
   "schema": "artdrift.europe.four_museum_verified.v1",
-  "generated_utc": "2026-11-30T21:36:58.702056+00:00",
+  "generated_utc": "2026-12-01T00:48:17.221947+00:00",
   "verified_paintings": 1,
   "distinct_museums": 1,
   "records": [
@@ -56,5 +56,6 @@
       "error": "ValueError",
       "details": "HOLD_ITALIAN_HERITAGE_COMMERCIAL_REUSE_PERMISSION"
     }
-  ]
+  ],
+  "newly_integrated_in_run": 0
 }
