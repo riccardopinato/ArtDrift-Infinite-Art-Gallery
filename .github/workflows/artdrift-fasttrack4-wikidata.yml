@@ -1,0 +1,88 @@
+name: Art Drift Fast Track IA 4.0 — Wikidata object identity leads
+
+on:
+  pull_request:
+    paths:
+      - 'tools/artdrift_fasttrack4_wikidata.py'
+      - 'tools/test_artdrift_fasttrack4_wikidata.py'
+      - '.github/workflows/artdrift-fasttrack4-wikidata.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: artdrift-fasttrack4-wikidata-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  crosswalk-shards:
+    name: Query Wikidata depicts/collection/inventory hints, shard ${{ matrix.shard }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: [0,1,2,3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Confirm independent source, accession and rights HOLD
+        run: |
+          python3 -m py_compile tools/artdrift_fasttrack4_wikidata.py
+          python3 -m unittest discover -s tools -p 'test_artdrift_fasttrack4_wikidata.py' -v
+      - name: Query only previously observed Commons depicts QIDs, no image downloads
+        run: |
+          python3 -u tools/artdrift_fasttrack4_wikidata.py \
+            --source docs/evidence/ARTDRIFT_FASTTRACK4_WAVE1_LIVE_SOURCE_HOLD_20261201.json \
+            --shard ${{ matrix.shard }} \
+            --out build/fasttrack4/wikidata/wikidata_shard_${{ matrix.shard }}.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: artdrift-fasttrack4-wikidata-shard-${{ matrix.shard }}
+          path: build/fasttrack4/wikidata/wikidata_shard_${{ matrix.shard }}.json
+          if-no-files-found: warn
+          retention-days: 30
+  consolidate:
+    name: Verify all 100 source-hold candidates without importing images
+    needs: [crosswalk-shards]
+    if: needs.crosswalk-shards.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: artdrift-fasttrack4-wikidata-shard-*
+          merge-multiple: true
+          path: build/fasttrack4/wikidata
+      - name: Consolidate item-level Wikidata claim hints and repeated depicted objects
+        run: |
+          python3 tools/artdrift_fasttrack4_wikidata.py \
+            --source docs/evidence/ARTDRIFT_FASTTRACK4_WAVE1_LIVE_SOURCE_HOLD_20261201.json \
+            --consolidate build/fasttrack4/wikidata \
+            --out build/fasttrack4/wikidata/report.json
+          python3 - <<'PY'
+          import json
+          r=json.load(open('build/fasttrack4/wikidata/report.json'))
+          assert r['source_file_count']==100 and r['app_artworks_added']==0
+          assert all(x['official_museum_accession_verified'] is False
+                     and x['commercial_image_rights_verified'] is False
+                     and x['app_artwork_admitted'] is False for x in r['records'])
+          assert r['wikidata_crosswalk_lead_counts'].get('wikidata_entity_claims_observed',0) > 0, 'No live Wikidata source claims'
+          print('FASTTRACK4_WIKIDATA_SOURCE_ONLY_PASS',r['wikidata_crosswalk_lead_counts'])
+          print('FASTTRACK4_POTENTIAL_REPEATED_DEPICTED',r['potential_repeated_depicted_items'])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: artdrift-fasttrack4-wikidata-full-100-object-leads-hold
+          path: build/fasttrack4/wikidata/report.json
+          if-no-files-found: error
+          retention-days: 30
