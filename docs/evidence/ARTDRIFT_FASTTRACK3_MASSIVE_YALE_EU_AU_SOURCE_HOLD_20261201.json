@@ -1,0 +1,776 @@
+{
+  "schema": "artdrift.fasttrack3.massive.source_only.v1",
+  "generated_utc": "2026-12-01T11:20:35.479683+00:00",
+  "museum_lanes": 20,
+  "shards": 5,
+  "max_candidate_ids": 2000,
+  "source_file_hypotheses_before_global_dedup": 848,
+  "distinct_commons_file_hypotheses": 847,
+  "cross_museum_duplicate_file_ids": 1,
+  "samples_of_duplicate_source_ids": [
+    "commons:180821769"
+  ],
+  "region_counts": {
+    "australia": 191,
+    "europe": 557,
+    "yale_university_art_gallery": 100
+  },
+  "hold_reasons": {
+    "HOLD_OBJECT_ARTIST_RIGHTS_IMAGE_PIXELS": 848
+  },
+  "artworks_added_to_app": 0,
+  "new_museums_integrated": 0,
+  "images_downloaded_to_app": 0,
+  "source_only": true,
+  "requires_for_admission": [
+    "verified official museum native accession and object ownership",
+    "independent original painting copyright status",
+    "item-level lawful commercial photographic reproduction license",
+    "decoded real authorized WebP binary and SHA-256",
+    "Flutter and exact-head Android/Web source CI"
+  ],
+  "museum_source_lanes": [
+    {
+      "museum_key": "yalemuseum_newhaven",
+      "museum": "Yale University Art Gallery, New Haven",
+      "region": "yale_university_art_gallery",
+      "source_hypotheses": 100,
+      "status": "HOLD_MUSEUM_OBJECT_ARTIST_IMAGE_LICENSE",
+      "source_response_pages": 2,
+      "candidate_sample": [
+        {
+          "source_id": "commons:66596870",
+          "commons_file": "File:Adolphe Joseph Thomas Monticelli - Garden Scene - 1949.233 - Yale University Art Gallery.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Adolphe_Joseph_Thomas_Monticelli_-_Garden_Scene_-_1949.233_-_Yale_University_Art_Gallery.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:80482783",
+          "commons_file": "File:Alexander Drewin - Suprematism (formerly) Abstraction - 1941.445 - Yale University Art Gallery.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Alexander_Drewin_-_Suprematism_(formerly)_Abstraction_-_1941.445_-_Yale_University_Art_Gallery.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:80485525",
+          "commons_file": "File:Alexei Jawlensky - Head - 1941.507 - Yale University Art Gallery.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Alexei_Jawlensky_-_Head_-_1941.507_-_Yale_University_Art_Gallery.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:66592663",
+          "commons_file": "File:Andras Marko - Mountain Landscape - 1950.786.2 - Yale University Art Gallery.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Andras_Marko_-_Mountain_Landscape_-_1950.786.2_-_Yale_University_Art_Gallery.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:98038273",
+          "commons_file": "File:Andries Dirksz Both - The Poor Painter in his Studio - ILE1994.2.1 - Yale University Art Gallery.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Andries_Dirksz_Both_-_The_Poor_Painter_in_his_Studio_-_ILE1994.2.1_-_Yale_University_Art_Gallery.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:77665327",
+          "commons_file": "File:Anonymous - Autumn - 1959.69.3 - Yale University Art Gallery.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Anonymous_-_Autumn_-_1959.69.3_-_Yale_University_Art_Gallery.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        }
+      ]
+    },
+    {
+      "museum_key": "national_gallery_ireland",
+      "museum": "National Gallery of Ireland, Dublin",
+      "region": "europe",
+      "source_hypotheses": 2,
+      "status": "HOLD_MUSEUM_OBJECT_ARTIST_IMAGE_LICENSE",
+      "source_response_pages": 1,
+      "candidate_sample": [
+        {
+          "source_id": "commons:100607678",
+          "commons_file": "File:A Horse with Child Holding Reins .PNG",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:A_Horse_with_Child_Holding_Reins_.PNG",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:101684569",
+          "commons_file": "File:A Mare and Foal.PNG",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:A_Mare_and_Foal.PNG",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        }
+      ]
+    },
+    {
+      "museum_key": "kunsthistorisches_vienna",
+      "museum": "Kunsthistorisches Museum, Vienna",
+      "region": "europe",
+      "source_hypotheses": 100,
+      "status": "HOLD_MUSEUM_OBJECT_ARTIST_IMAGE_LICENSE",
+      "source_response_pages": 2,
+      "candidate_sample": [
+        {
+          "source_id": "commons:91960453",
+          "commons_file": "File:Andrea Meldolla, gen. Schiavone - Lesender Eremit - GG 6652 - Kunsthistorisches Museum.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Andrea_Meldolla,_gen._Schiavone_-_Lesender_Eremit_-_GG_6652_-_Kunsthistorisches_Museum.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:91947814",
+          "commons_file": "File:Andrea Meldolla, gen. Schiavone - Marius Curius Dentatus - GG 1568 - Kunsthistorisches Museum.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Andrea_Meldolla,_gen._Schiavone_-_Marius_Curius_Dentatus_-_GG_1568_-_Kunsthistorisches_Museum.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:91954041",
+          "commons_file": "File:Andrea Meldolla, gen. Schiavone - Scipio Africanus (^) - GG 1558 - Kunsthistorisches Museum.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Andrea_Meldolla,_gen._Schiavone_-_Scipio_Africanus_(%5E)_-_GG_1558_-_Kunsthistorisches_Museum.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:173932265",
+          "commons_file": "File:Angelo Solimena - Heilige Familie - GG 6570 - Kunsthistorisches Museum.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Angelo_Solimena_-_Heilige_Familie_-_GG_6570_-_Kunsthistorisches_Museum.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:120420083",
+          "commons_file": "File:Anoniem 1617-1620 naar ontwerp van Peter Paul Rubens - Daniel in de leeuwenkuil door de leeuwen ongemoeid gelaten (Daniel 6, 17-18) - GG 1695 - Kunsthistorisches Museum.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Anoniem_1617-1620_naar_ontwerp_van_Peter_Paul_Rubens_-_Daniel_in_de_leeuwenkuil_door_de_leeuwen_ongemoeid_gelaten_(Daniel_6,_17-18)_-_GG_1695_-_Kunsthistorisches_Museum.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:120419591",
+          "commons_file": "File:Anoniem Nederlanden (historische regio) 16de eeuw - De verzoeking van de H. Antonius - GG 958 - Kunsthistorisches Museum.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Anoniem_Nederlanden_(historische_regio)_16de_eeuw_-_De_verzoeking_van_de_H._Antonius_-_GG_958_-_Kunsthistorisches_Museum.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        }
+      ]
+    },
+    {
+      "museum_key": "mauritshuis_hague",
+      "museum": "Mauritshuis, The Hague",
+      "region": "europe",
+      "source_hypotheses": 100,
+      "status": "HOLD_MUSEUM_OBJECT_ARTIST_IMAGE_LICENSE",
+      "source_response_pages": 2,
+      "candidate_sample": [
+        {
+          "source_id": "commons:86345730",
+          "commons_file": "File:Pauwels van Hillegaert - De prinsen van Oranje met familieleden te paard, uitrijdend vanaf het Buitenhof, Den Haag - 546 - Mauritshuis.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Pauwels_van_Hillegaert_-_De_prinsen_van_Oranje_met_familieleden_te_paard,_uitrijdend_vanaf_het_Buitenhof,_Den_Haag_-_546_-_Mauritshuis.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:67857586",
+          "commons_file": "File:Bartholomeus van Bassen - De Ridderzaal op het Binnenhof tijdens de Grote Vergadering van 1651 - 26 - Mauritshuis.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Bartholomeus_van_Bassen_-_De_Ridderzaal_op_het_Binnenhof_tijdens_de_Grote_Vergadering_van_1651_-_26_-_Mauritshuis.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:76753980",
+          "commons_file": "File:A.C. Beeldemaker - De vossenjacht - B477 - Mauritshuis.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:A.C._Beeldemaker_-_De_vossenjacht_-_B477_-_Mauritshuis.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:86337831",
+          "commons_file": "File:Abraham Bloemaert - Theagenes Receiving the Palm of Honour from Chariclea - 16 - Mauritshuis.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Abraham_Bloemaert_-_Theagenes_Receiving_the_Palm_of_Honour_from_Chariclea_-_16_-_Mauritshuis.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:86340103",
+          "commons_file": "File:Adriaen van Nieulandt - Maurits (1567-1625) and Frederik Hendrik (1584-1647), Princes of Orange, on the Beach at Scheveningen - 476 - Mauritshuis.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Adriaen_van_Nieulandt_-_Maurits_(1567-1625)_and_Frederik_Hendrik_(1584-1647),_Princes_of_Orange,_on_the_Beach_at_Scheveningen_-_476_-_Mauritshuis.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:75038751",
+          "commons_file": "File:Ambushing an Army Convoy by Pieter Post Mauritshuis 766.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Ambushing_an_Army_Convoy_by_Pieter_Post_Mauritshuis_766.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        }
+      ]
+    },
+    {
+      "museum_key": "prado_madrid",
+      "museum": "Museo del Prado, Madrid",
+      "region": "europe",
+      "source_hypotheses": 9,
+      "status": "HOLD_MUSEUM_OBJECT_ARTIST_IMAGE_LICENSE",
+      "source_response_pages": 1,
+      "candidate_sample": [
+        {
+          "source_id": "commons:94878541",
+          "commons_file": "File:Catálogo de los cuadros que existen colocados en el Real Museo del Prado (IA catalogodeloscua00muse 2).pdf",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Cat%C3%A1logo_de_los_cuadros_que_existen_colocados_en_el_Real_Museo_del_Prado_(IA_catalogodeloscua00muse_2).pdf",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:74599297",
+          "commons_file": "File:Antonio Campi, Saint Jérôme (vers 1566), huile sur bois, 183 x 122 - Madrid, Museo Nacional del Prado (37029407482).jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Antonio_Campi,_Saint_J%C3%A9r%C3%B4me_(vers_1566),_huile_sur_bois,_183_x_122_-_Madrid,_Museo_Nacional_del_Prado_(37029407482).jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:94896745",
+          "commons_file": "File:A catalogue of the paintings in the Museo del Prado at Madrid (IA catalogueofpaint00muse 0).pdf",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:A_catalogue_of_the_paintings_in_the_Museo_del_Prado_at_Madrid_(IA_catalogueofpaint00muse_0).pdf",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:173395418",
+          "commons_file": "File:Copia de Velázquez, Diego Rodríguez de Silva y (Sevilla, 1599 - Madrid, 1660) - El rey Felipe IV de medio cuerpo - P004164 - Museo del Prado.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Copia_de_Vel%C3%A1zquez,_Diego_Rodr%C3%ADguez_de_Silva_y_(Sevilla,_1599_-_Madrid,_1660)_-_El_rey_Felipe_IV_de_medio_cuerpo_-_P004164_-_Museo_del_Prado.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:97730256",
+          "commons_file": "File:The art of the Prado; a survey of the contents of the gallery, together with detailed criticisms of its masterpieces and biographical sketches of the famous painters who produced them (IA cu31924020702902).pdf",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:The_art_of_the_Prado;_a_survey_of_the_contents_of_the_gallery,_together_with_detailed_criticisms_of_its_masterpieces_and_biographical_sketches_of_the_famous_painters_who_produced_them_(IA_cu31924020702902).pdf",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:98053498",
+          "commons_file": "File:The Prado; a description of the principal pictures in the Madrid gallery (IA cu31924031227568).pdf",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:The_Prado;_a_description_of_the_principal_pictures_in_the_Madrid_gallery_(IA_cu31924031227568).pdf",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        }
+      ]
+    },
+    {
+      "museum_key": "louvre_paris",
+      "museum": "Musée du Louvre, Paris",
+      "region": "europe",
+      "source_hypotheses": 15,
+      "status": "HOLD_MUSEUM_OBJECT_ARTIST_IMAGE_LICENSE",
+      "source_response_pages": 1,
+      "candidate_sample": [
+        {
+          "source_id": "commons:186018503",
+          "commons_file": "File:0000769979 OG.JPG",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:0000769979_OG.JPG",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:15418150",
+          "commons_file": "File:17th-century unknown painters - Portrait of a Couple - WGA23678.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:17th-century_unknown_painters_-_Portrait_of_a_Couple_-_WGA23678.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:130937194",
+          "commons_file": "File:Colombel Saint Hyacinthe Louvre.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Colombel_Saint_Hyacinthe_Louvre.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:128678613",
+          "commons_file": "File:Fanny Charrin par Nori MR d'après Augusin.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Fanny_Charrin_par_Nori_MR_d%27apr%C3%A8s_Augusin.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:95177481",
+          "commons_file": "File:Notice des tableaux exposés dans la galerie du Musée Royal (IA gri 33125012279309).pdf",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Notice_des_tableaux_expos%C3%A9s_dans_la_galerie_du_Mus%C3%A9e_Royal_(IA_gri_33125012279309).pdf",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:169343107",
+          "commons_file": "File:Jean-Baptiste Pater - L'Escarpolette, 0000643917 OG.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Jean-Baptiste_Pater_-_L%27Escarpolette,_0000643917_OG.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        }
+      ]
+    },
+    {
+      "museum_key": "orsay_paris",
+      "museum": "Musée d'Orsay, Paris",
+      "region": "europe",
+      "source_hypotheses": 49,
+      "status": "HOLD_MUSEUM_OBJECT_ARTIST_IMAGE_LICENSE",
+      "source_response_pages": 2,
+      "candidate_sample": [
+        {
+          "source_id": "commons:47392996",
+          "commons_file": "File:Alexandre sergejewitsch borisoff, i blocchi di ghiaccio, mare di kara, 1906.JPG",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Alexandre_sergejewitsch_borisoff,_i_blocchi_di_ghiaccio,_mare_di_kara,_1906.JPG",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:54662232",
+          "commons_file": "File:Alfred Smith - Mère de l'artiste.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Alfred_Smith_-_M%C3%A8re_de_l%27artiste.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:156456299",
+          "commons_file": "File:Anonyme - L'empereur Napoléon III (1808-1873) en pied - INV 20654 - Musée d'Orsay.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Anonyme_-_L%27empereur_Napol%C3%A9on_III_(1808-1873)_en_pied_-_INV_20654_-_Mus%C3%A9e_d%27Orsay.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:156456293",
+          "commons_file": "File:Anonyme - L'impératrice Eugénie (1826-1920) en pied - INV 20523 - Musée d'Orsay.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Anonyme_-_L%27imp%C3%A9ratrice_Eug%C3%A9nie_(1826-1920)_en_pied_-_INV_20523_-_Mus%C3%A9e_d%27Orsay.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:156456281",
+          "commons_file": "File:Anonyme - L'impératrice Eugénie (1826-1920), en buste - INV 20389 - Musée d'Orsay.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Anonyme_-_L%27imp%C3%A9ratrice_Eug%C3%A9nie_(1826-1920),_en_buste_-_INV_20389_-_Mus%C3%A9e_d%27Orsay.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:156456267",
+          "commons_file": "File:Anonyme - L'impératrice Eugénie (1826-1920), en buste - INV 20390 - Musée d'Orsay.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Anonyme_-_L%27imp%C3%A9ratrice_Eug%C3%A9nie_(1826-1920),_en_buste_-_INV_20390_-_Mus%C3%A9e_d%27Orsay.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        }
+      ]
+    },
+    {
+      "museum_key": "uffizi_florence",
+      "museum": "Uffizi Gallery, Florence",
+      "region": "europe",
+      "source_hypotheses": 5,
+      "status": "HOLD_MUSEUM_OBJECT_ARTIST_IMAGE_LICENSE",
+      "source_response_pages": 1,
+      "candidate_sample": [
+        {
+          "source_id": "commons:115845325",
+          "commons_file": "File:Oration (The prayer) (1866), by Giuseppe Abbati.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Oration_(The_prayer)_(1866),_by_Giuseppe_Abbati.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:161571576",
+          "commons_file": "File:Salvator Rosa - Landscape with figures - (MeisterDrucke-658756).jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Salvator_Rosa_-_Landscape_with_figures_-_(MeisterDrucke-658756).jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:161583182",
+          "commons_file": "File:Salvator rosa, battaglia con rovine, 1642-45 ca., uffizi.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Salvator_rosa,_battaglia_con_rovine,_1642-45_ca.,_uffizi.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:161583488",
+          "commons_file": "File:Salvator rosa, paesaggio con soldati in riva a un fiume, 1645-48 ca., uffizi.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Salvator_rosa,_paesaggio_con_soldati_in_riva_a_un_fiume,_1645-48_ca.,_uffizi.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:161583340",
+          "commons_file": "File:Salvator rosa, paesaggio con tre figure (spavento), 1645-48 ca., uffizi.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Salvator_rosa,_paesaggio_con_tre_figure_(spavento),_1645-48_ca.,_uffizi.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        }
+      ]
+    },
+    {
+      "museum_key": "national_gallery_london",
+      "museum": "National Gallery, London",
+      "region": "europe",
+      "source_hypotheses": 100,
+      "status": "HOLD_MUSEUM_OBJECT_ARTIST_IMAGE_LICENSE",
+      "source_response_pages": 2,
+      "candidate_sample": [
+        {
+          "source_id": "commons:34796629",
+          "commons_file": "File:A Young Astronomer.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:A_Young_Astronomer.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:126454294",
+          "commons_file": "File:Abraham van Calraet - IJsgezicht bij Dordrecht - NG3024 - National Gallery.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Abraham_van_Calraet_-_IJsgezicht_bij_Dordrecht_-_NG3024_-_National_Gallery.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:195265325",
+          "commons_file": "File:Achilles discovered among the Daughters of Lycomedes - Angelica Kauffmann (National Gallery NG6710).jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Achilles_discovered_among_the_Daughters_of_Lycomedes_-_Angelica_Kauffmann_(National_Gallery_NG6710).jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:203637571",
+          "commons_file": "File:Achilles discovered among the Daughters of Lycomedes by Angelica Kauffmann.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Achilles_discovered_among_the_Daughters_of_Lycomedes_by_Angelica_Kauffmann.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:164162237",
+          "commons_file": "File:Ambrose McEvoy (1877-1927) - Bessborough Street, Pimlico - NG6080 - National Gallery.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Ambrose_McEvoy_(1877-1927)_-_Bessborough_Street,_Pimlico_-_NG6080_-_National_Gallery.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:164162694",
+          "commons_file": "File:Ambrose McEvoy (1877-1927) - Mother and Son - NG5611 - National Gallery.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Ambrose_McEvoy_(1877-1927)_-_Mother_and_Son_-_NG5611_-_National_Gallery.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        }
+      ]
+    },
+    {
+      "museum_key": "kunst_museum_basel",
+      "museum": "Kunstmuseum Basel",
+      "region": "europe",
+      "source_hypotheses": 44,
+      "status": "HOLD_MUSEUM_OBJECT_ARTIST_IMAGE_LICENSE",
+      "source_response_pages": 1,
+      "candidate_sample": [
+        {
+          "source_id": "commons:152108",
+          "commons_file": "File:Asmodea (boceto) por Goya.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Asmodea_(boceto)_por_Goya.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:80923062",
+          "commons_file": "File:Conrad Schnitt - Das Urteil Salomos, Inv. 1531.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Conrad_Schnitt_-_Das_Urteil_Salomos,_Inv._1531.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:82375109",
+          "commons_file": "File:Couple with Matchmaker by Johann Georg Platzer.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Couple_with_Matchmaker_by_Johann_Georg_Platzer.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:137272148",
+          "commons_file": "File:Couple with Matchmaker by Johann Georg PlatzerFXD.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Couple_with_Matchmaker_by_Johann_Georg_PlatzerFXD.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:103666562",
+          "commons_file": "File:Die Blütezeit des Mittelalters, 1829.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Die_Bl%C3%BCtezeit_des_Mittelalters,_1829.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:103247649",
+          "commons_file": "File:Frauen opfern dem Schutzherren der Freiheit–Pierre-François Delauney.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Frauen_opfern_dem_Schutzherren_der_Freiheit%E2%80%93Pierre-Fran%C3%A7ois_Delauney.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        }
+      ]
+    },
+    {
+      "museum_key": "thyssen_madrid",
+      "museum": "Museo Thyssen-Bornemisza, Madrid",
+      "region": "europe",
+      "source_hypotheses": 0,
+      "status": "HOLD_MUSEUM_OBJECT_ARTIST_IMAGE_LICENSE",
+      "source_response_pages": 1,
+      "candidate_sample": []
+    },
+    {
+      "museum_key": "musee_orangerie",
+      "museum": "Musée de l'Orangerie, Paris",
+      "region": "europe",
+      "source_hypotheses": 8,
+      "status": "HOLD_MUSEUM_OBJECT_ARTIST_IMAGE_LICENSE",
+      "source_response_pages": 1,
+      "candidate_sample": [
+        {
+          "source_id": "commons:2471919",
+          "commons_file": "File:Alfred Sisley - Le Chemin de Montbuisson à Louveciennes.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Alfred_Sisley_-_Le_Chemin_de_Montbuisson_%C3%A0_Louveciennes.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:6064252",
+          "commons_file": "File:Alfred Sisley IMG 2099.JPG",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Alfred_Sisley_IMG_2099.JPG",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:79725675",
+          "commons_file": "File:Le Chemin de Montbuisson à Louveciennes (Sisley).jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Le_Chemin_de_Montbuisson_%C3%A0_Louveciennes_(Sisley).jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:8786499",
+          "commons_file": "File:Gauguin paysage 1901.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Gauguin_paysage_1901.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:2471902",
+          "commons_file": "File:Paul Gauguin - Paysage (Musée Orangerie).jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Paul_Gauguin_-_Paysage_(Mus%C3%A9e_Orangerie).jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:47312106",
+          "commons_file": "File:Paul gauguin, paesaggio, 1901, 03.JPG",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Paul_gauguin,_paesaggio,_1901,_03.JPG",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        }
+      ]
+    },
+    {
+      "museum_key": "belvedere_vienna",
+      "museum": "Österreichische Galerie Belvedere, Vienna",
+      "region": "europe",
+      "source_hypotheses": 100,
+      "status": "HOLD_MUSEUM_OBJECT_ARTIST_IMAGE_LICENSE",
+      "source_response_pages": 3,
+      "candidate_sample": [
+        {
+          "source_id": "commons:157433729",
+          "commons_file": "File:Adam Ludwig Kunz - Aprikosenzweig - 1687 - Belvedere.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Adam_Ludwig_Kunz_-_Aprikosenzweig_-_1687_-_Belvedere.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:80548642",
+          "commons_file": "File:Alexander Koester - In der Abendsonne - 473 - Österreichische Galerie Belvedere.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Alexander_Koester_-_In_der_Abendsonne_-_473_-_%C3%96sterreichische_Galerie_Belvedere.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:127239622",
+          "commons_file": "File:Alfred Zoff - Dorfstraße mit Gehöft unter Bäumen - 5090 - Belvedere.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Alfred_Zoff_-_Dorfstra%C3%9Fe_mit_Geh%C3%B6ft_unter_B%C3%A4umen_-_5090_-_Belvedere.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:157433720",
+          "commons_file": "File:Alphons Leopold Mielich - Schule in Benassa - 508a - Belvedere.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Alphons_Leopold_Mielich_-_Schule_in_Benassa_-_508a_-_Belvedere.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:74353159",
+          "commons_file": "File:Andreas Nesselthaler - Alter Sänger - 3555 - Kunsthistorisches Museum.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Andreas_Nesselthaler_-_Alter_S%C3%A4nger_-_3555_-_Kunsthistorisches_Museum.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:74378590",
+          "commons_file": "File:Anonymous - Kind mit Wickenblüte - 2415 - Österreichische Galerie Belvedere.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Anonymous_-_Kind_mit_Wickenbl%C3%BCte_-_2415_-_%C3%96sterreichische_Galerie_Belvedere.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        }
+      ]
+    },
+    {
+      "museum_key": "pinacoteca_brera",
+      "museum": "Pinacoteca di Brera, Milan",
+      "region": "europe",
+      "source_hypotheses": 0,
+      "status": "HOLD_MUSEUM_OBJECT_ARTIST_IMAGE_LICENSE",
+      "source_response_pages": 1,
+      "candidate_sample": []
+    },
+    {
+      "museum_key": "fine_arts_brussels",
+      "museum": "Royal Museums of Fine Arts of Belgium, Brussels",
+      "region": "europe",
+      "source_hypotheses": 25,
+      "status": "HOLD_MUSEUM_OBJECT_ARTIST_IMAGE_LICENSE",
+      "source_response_pages": 1,
+      "candidate_sample": [
+        {
+          "source_id": "commons:174313298",
+          "commons_file": "File:Adam van Noort. Laat de kinderen tot mij komen, GD003410.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Adam_van_Noort._Laat_de_kinderen_tot_mij_komen,_GD003410.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:165598310",
+          "commons_file": "File:Alexandre II de Bournonville.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Alexandre_II_de_Bournonville.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:121348355",
+          "commons_file": "File:Jean Baptiste de Champaigne - Portrait of Ferdinand van Boisschot.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Jean_Baptiste_de_Champaigne_-_Portrait_of_Ferdinand_van_Boisschot.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:128914614",
+          "commons_file": "File:Cornelis Schernier van Coninxloo - Les parents de la Vierg, Inv. 2591.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Cornelis_Schernier_van_Coninxloo_-_Les_parents_de_la_Vierg,_Inv._2591.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:103107079",
+          "commons_file": "File:Delville, Jean (Belgian, 1867-1953)2.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Delville,_Jean_(Belgian,_1867-1953)2.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:117288031",
+          "commons_file": "File:Derick Baegert (1440-1502) - Altarflügel mit sechs Aposteln - 3663 - Führermuseum.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Derick_Baegert_(1440-1502)_-_Altarfl%C3%BCgel_mit_sechs_Aposteln_-_3663_-_F%C3%BChrermuseum.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        }
+      ]
+    },
+    {
+      "museum_key": "dresden_old_masters",
+      "museum": "Gemäldegalerie Alte Meister, Dresden",
+      "region": "europe",
+      "source_hypotheses": 0,
+      "status": "HOLD_MUSEUM_OBJECT_ARTIST_IMAGE_LICENSE",
+      "source_response_pages": 1,
+      "candidate_sample": []
+    },
+    {
+      "museum_key": "staedel_frankfurt",
+      "museum": "Städel Museum, Frankfurt",
+      "region": "europe",
+      "source_hypotheses": 0,
+      "status": "HOLD_MUSEUM_OBJECT_ARTIST_IMAGE_LICENSE",
+      "source_response_pages": 1,
+      "candidate_sample": []
+    },
+    {
+      "museum_key": "national_gallery_australia",
+      "museum": "National Gallery of Australia, Canberra",
+      "region": "australia",
+      "source_hypotheses": 49,
+      "status": "HOLD_MUSEUM_OBJECT_ARTIST_IMAGE_LICENSE",
+      "source_response_pages": 1,
+      "candidate_sample": [
+        {
+          "source_id": "commons:22152246",
+          "commons_file": "File:Abraham Solomon - Second Class - the parting- 'Thus part we rich in sorrow parting poor' - Google Art Project.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Abraham_Solomon_-_Second_Class_-_the_parting-_%27Thus_part_we_rich_in_sorrow_parting_poor%27_-_Google_Art_Project.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:143289058",
+          "commons_file": "File:Albert Gleizes, 1920, Femme au gant noir (Woman with Black Glove), oil on canvas, 126 x 100 cm. Private collection.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Albert_Gleizes,_1920,_Femme_au_gant_noir_(Woman_with_Black_Glove),_oil_on_canvas,_126_x_100_cm._Private_collection.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:21998397",
+          "commons_file": "File:Alexander Schramm - Adelaide, a tribe of natives on the banks of the river Torrens - Google Art Project.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Alexander_Schramm_-_Adelaide,_a_tribe_of_natives_on_the_banks_of_the_river_Torrens_-_Google_Art_Project.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:124855577",
+          "commons_file": "File:Alexandra Exter - The Music Lesson.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Alexandra_Exter_-_The_Music_Lesson.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:22267613",
+          "commons_file": "File:Alfred Sisley - Un sentier aux Sablons (A path at Les Sablons) - Google Art Project.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Alfred_Sisley_-_Un_sentier_aux_Sablons_(A_path_at_Les_Sablons)_-_Google_Art_Project.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:23301953",
+          "commons_file": "File:Arthur Merric Boyd - not titled (gathering seaweed before the storm, Sandringham beach) - Google Art Project.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Arthur_Merric_Boyd_-_not_titled_(gathering_seaweed_before_the_storm,_Sandringham_beach)_-_Google_Art_Project.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        }
+      ]
+    },
+    {
+      "museum_key": "national_gallery_victoria",
+      "museum": "National Gallery of Victoria, Melbourne",
+      "region": "australia",
+      "source_hypotheses": 42,
+      "status": "HOLD_MUSEUM_OBJECT_ARTIST_IMAGE_LICENSE",
+      "source_response_pages": 1,
+      "candidate_sample": [
+        {
+          "source_id": "commons:190152818",
+          "commons_file": "File:A girl with a basket of tulips, lilacs and other flowers, on a balcony before a landscape - Emma Soyer.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:A_girl_with_a_basket_of_tulips,_lilacs_and_other_flowers,_on_a_balcony_before_a_landscape_-_Emma_Soyer.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:64557180",
+          "commons_file": "File:Artur Loureiro, The Spirit of the New Moon and the Spirit of the Southern Cross (1888).jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Artur_Loureiro,_The_Spirit_of_the_New_Moon_and_the_Spirit_of_the_Southern_Cross_(1888).jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:64557208",
+          "commons_file": "File:Artur Loureiro, The Spirit of the Southern Cross, 1888.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Artur_Loureiro,_The_Spirit_of_the_Southern_Cross,_1888.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:73400830",
+          "commons_file": "File:Arnold Böcklin - Im Frühling (1873).jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Arnold_B%C3%B6cklin_-_Im_Fr%C3%BChling_(1873).jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:23687528",
+          "commons_file": "File:Rupert Bunny - Endormies - Google Art Project.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Rupert_Bunny_-_Endormies_-_Google_Art_Project.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:62651112",
+          "commons_file": "File:Charles Conder Coogee Bay.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Charles_Conder_Coogee_Bay.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        }
+      ]
+    },
+    {
+      "museum_key": "gallery_south_australia",
+      "museum": "Art Gallery of South Australia, Adelaide",
+      "region": "australia",
+      "source_hypotheses": 100,
+      "status": "HOLD_MUSEUM_OBJECT_ARTIST_IMAGE_LICENSE",
+      "source_response_pages": 2,
+      "candidate_sample": [
+        {
+          "source_id": "commons:93529585",
+          "commons_file": "File:A woman seated in a tree, Julian Ashton, 1888.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:A_woman_seated_in_a_tree,_Julian_Ashton,_1888.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:23600284",
+          "commons_file": "File:Adam Gustavus Ball - Dog chasing a kangaroo - Google Art Project.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Adam_Gustavus_Ball_-_Dog_chasing_a_kangaroo_-_Google_Art_Project.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:515791",
+          "commons_file": "File:Adelaide North Tce 1839.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Adelaide_North_Tce_1839.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:19406080",
+          "commons_file": "File:Admella painting.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Admella_painting.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:23601538",
+          "commons_file": "File:Adriaen Hendricksz. Verboom - Landscape with hunters - Google Art Project.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:Adriaen_Hendricksz._Verboom_-_Landscape_with_hunters_-_Google_Art_Project.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        },
+        {
+          "source_id": "commons:8628067",
+          "commons_file": "File:After the Bath.jpg",
+          "commons_page": "https://commons.wikimedia.org/wiki/File:After_the_Bath.jpg",
+          "status": "HOLD_MUSEUM_OBJECT_ID_ARTIST_RIGHTS_AND_IMAGE_VALIDATION"
+        }
+      ]
+    }
+  ]
+}
