@@ -4,6 +4,8 @@ on:
     paths:
       - 'tools/artdrift_nationalmuseum_wave4.py'
       - 'tools/test_artdrift_nationalmuseum_wave4.py'
+      - 'tools/artdrift_nationalmuseum_wave4_recover.py'
+      - 'tools/test_artdrift_nationalmuseum_wave4_recover.py'
       - 'test/nationalmuseum_wave4_catalog_test.dart'
       - '.github/workflows/artdrift-fasttrack3-nationalmuseum-wave4.yml'
       - 'lib/museums/museum_catalog.dart'
@@ -65,13 +67,32 @@ jobs:
         run: python3 -m pip install Pillow==11.3.0
       - name: Unit test original 228 source IDs, illegal duplicates, real image hashes
         run: |
-          python3 -m py_compile tools/artdrift_nationalmuseum_wave4.py
+          python3 -m py_compile tools/artdrift_nationalmuseum_wave4.py tools/artdrift_nationalmuseum_wave4_recover.py
+          python3 -m unittest discover -s tools -p 'test_artdrift_nationalmuseum_wave4_recover.py' -v
           python3 -m unittest discover -s tools -p 'test_artdrift_nationalmuseum_wave4.py' -v
           python3 -m unittest discover -s tools -p 'test_artdrift_nationalmuseum_acquire.py' -v
           python3 -m unittest discover -s tools -p 'test_artdrift_nationalmuseum_wave3_published.py' -v
-      - name: Search 40 source pages and download no more than 100 new vetted images
+      - name: Recover original 99 source-verified IDs, not an unbounded rescan
+        uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          name: artdrift-fasttrack3-nationalmuseum-wave4-real-image-proof
+          run-id: 46634996889
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: build/fasttrack3-wave4-proof-from-first-run
+      - name: Refetch only source-validated file IDs with current per-image PD rights
+        shell: bash
         run: |
-          python3 -u tools/artdrift_nationalmuseum_wave4.py --root . --out build/nationalmuseum/wave4
+          set -euo pipefail
+          proof="$(find build/fasttrack3-wave4-proof-from-first-run -type f -name 'ARTDRIFT_NATIONALMUSEUM_WAVE4_SOURCE_IMAGE_RIGHTS_20261201.json' -print -quit 2>/dev/null || true)"
+          if [ -n "$proof" ]; then
+            echo FASTTRACK3_WAVE4_RECOVERY_ORIGINAL_99_SOURCE_IDS
+            python3 -u tools/artdrift_nationalmuseum_wave4_recover.py \
+              --root . --out build/nationalmuseum/wave4 --proof "$proof"
+          else
+            echo FASTTRACK3_WAVE4_CHECKPOINT_ABSENT_FALLBACK_SOURCE_SCAN
+            python3 -u tools/artdrift_nationalmuseum_wave4.py --root . --out build/nationalmuseum/wave4
+          fi
       - name: Check committed images and source ID metadata before app admission
         run: python3 -m unittest discover -s tools -p 'test_artdrift_nationalmuseum_wave4.py' -v
       - name: Save original source evidence and all verified WebP bytes BEFORE Flutter CI
