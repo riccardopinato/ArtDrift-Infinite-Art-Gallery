@@ -7,6 +7,9 @@ on:
       - 'tools/test_artdrift_fasttrack4_wave1b.py'
       - 'tools/artdrift_fasttrack4_wave1b_policy.py'
       - 'tools/test_artdrift_fasttrack4_wave1b_policy.py'
+      - 'tools/artdrift_fasttrack4_wave1b_belvedere.py'
+      - 'tools/test_artdrift_fasttrack4_wave1b_belvedere.py'
+      - 'docs/ARTDRIFT_FASTTRACK4_WAVE1B_POLICY_20261201.md'
       - 'docs/evidence/ARTDRIFT_FASTTRACK4_WAVE1B_PROVIDER_MEDIA_POLICY_20261201.json'
       - 'tools/artdrift_fasttrack4_wave1b_live_probe.py'
       - 'tools/artdrift_fasttrack4_wave1b_media_probe.py'
@@ -57,6 +60,21 @@ jobs:
             --queue docs/evidence/ARTDRIFT_FASTTRACK4_WAVE1_OFFICIAL_REVIEW_QUEUE_20261201.json \
             --policy docs/evidence/ARTDRIFT_FASTTRACK4_WAVE1B_PROVIDER_MEDIA_POLICY_20261201.json \
             --out build/fasttrack4/wave1b_provider_policy.json
+      - name: Probe two Belvedere inventory hints against official museum source
+        run: |
+          python3 -m py_compile tools/artdrift_fasttrack4_wave1b_belvedere.py
+          python3 -m unittest discover -s tools -p 'test_artdrift_fasttrack4_wave1b_belvedere.py' -v
+          python3 tools/artdrift_fasttrack4_wave1b_belvedere.py \
+            --queue docs/evidence/ARTDRIFT_FASTTRACK4_WAVE1_OFFICIAL_REVIEW_QUEUE_20261201.json \
+            --out build/fasttrack4/wave1b_belvedere_probe.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path("build/fasttrack4/wave1b_belvedere_probe.json").read_text())
+          assert r["official_hypotheses_probed"]==2
+          assert r["licensed_photographs"]==r["app_artworks_added"]==0
+          assert all(not x["individual_CC0_image_rights_verified"] for x in r["results"])
+          PY
       - name: Read-only official museum URLs and Yale IIIF availability
         run: |
           python3 tools/artdrift_fasttrack4_wave1b_live_probe.py \
@@ -97,6 +115,7 @@ jobs:
           path: |
             build/fasttrack4/wave1b_review.json
             build/fasttrack4/wave1b_provider_policy.json
+            build/fasttrack4/wave1b_belvedere_probe.json
             build/fasttrack4/wave1b_live_probe.json
             build/fasttrack4/wave1b_media_evidence.json
             build/fasttrack4/yale_yuag_stage/*
