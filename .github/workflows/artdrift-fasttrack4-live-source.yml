@@ -31,78 +31,7 @@ jobs:
         run: |
           set -euo pipefail
           if git diff-tree --no-commit-id --name-only -r HEAD |
-              grep -Eq '^(tools/artdrift_fasttrack4_live_source[.]py|[.]github/workflows/artdrift-fasttrack4-live-source[.]yml)
-    name: Query original Commons file and MediaInfo, shard ${{ matrix.shard }}
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
-    strategy:
-      fail-fast: false
-      max-parallel: 4
-      matrix:
-        shard: [0, 1, 2, 3]
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - name: Validate fail-closed rights, MIME, source IDs and MediaInfo hints
-        run: |
-          python3 -m py_compile tools/artdrift_fasttrack4_live_source.py
-          python3 -m unittest discover -s tools -p 'test_artdrift_fasttrack4_live_source.py' -v
-      - name: Live lookup of 25 Commons IDs and MediaInfo claims, no images or app imports
-        run: |
-          python3 -u tools/artdrift_fasttrack4_live_source.py \
-            --manifest docs/evidence/ARTDRIFT_FASTTRACK4_WAVE1_HOLD_20261201.json \
-            --shard ${{ matrix.shard }} \
-            --out build/fasttrack4/live/source_shard_${{ matrix.shard }}.json
-      - name: Retain every individually blocked source and query response digest
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: artdrift-fasttrack4-live-source-shard-${{ matrix.shard }}
-          path: build/fasttrack4/live/source_shard_${{ matrix.shard }}.json
-          if-no-files-found: warn
-          retention-days: 30
-
-  consolidate:
-    name: All 100 source candidates tracked; no rights bypass
-    needs: [scope, source-shards]
-    if: needs.scope.outputs.research == 'true' && needs.source-shards.result == 'success'
-    runs-on: ubuntu-24.04
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - uses: actions/download-artifact@v4
-        with:
-          pattern: artdrift-fasttrack4-live-source-shard-*
-          merge-multiple: true
-          path: build/fasttrack4/live
-      - name: Assert complete source-HOLD output, require at least one real query
-        run: |
-          python3 tools/artdrift_fasttrack4_live_source.py \
-            --manifest docs/evidence/ARTDRIFT_FASTTRACK4_WAVE1_HOLD_20261201.json \
-            --consolidate build/fasttrack4/live \
-            --out build/fasttrack4/live/report.json
-          python3 - <<'PY'
-          import json
-          r=json.load(open("build/fasttrack4/live/report.json"))
-          assert r["records_audited"] == 100 and r["artworks_added"] == 0
-          assert all(x["commercial_reuse_approved"] is False for x in r["records"])
-          assert sum(r["live_lookup_counts"].values()) == 100
-          assert r["live_lookup_counts"].get("SOURCE_FILE_INFO_OBSERVED",0) > 0, "External API never delivered verified file metadata"
-          print("FASTTRACK4_LIVE_TRIAGE_100_HOLD_PASS",r["file_triage_counts"])
-          PY
-      - name: Preserve full 100-source result as artifact, not another PR bot commit
-        uses: actions/upload-artifact@v4
-        with:
-          name: artdrift-fasttrack4-wave1-all-100-live-fileinfo-hold
-          path: build/fasttrack4/live/report.json
-          if-no-files-found: error
-          retention-days: 30
-; then
+              grep -Eq '^(tools/artdrift_fasttrack4_live_source[.]py|[.]github/workflows/artdrift-fasttrack4-live-source[.]yml)$'; then
             echo research=true >> "$GITHUB_OUTPUT"
             echo FASTTRACK4_NEW_SOURCE_CODE_REQUIRES_LOOKUP
           else
@@ -147,8 +76,8 @@ jobs:
 
   consolidate:
     name: All 100 source candidates tracked; no rights bypass
-    needs: [source-shards]
-    if: needs.source-shards.result == 'success'
+    needs: [scope, source-shards]
+    if: needs.scope.outputs.research == 'true' && needs.source-shards.result == 'success'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
