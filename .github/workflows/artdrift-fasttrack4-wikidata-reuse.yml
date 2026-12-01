@@ -1,0 +1,76 @@
+name: Art Drift Fast Track IA 4.0 — archive Wikidata object leads
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/artdrift-fasttrack4-wikidata-reuse.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: artdrift-fasttrack4-wikidata-archive-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  archive:
+    name: Archive pinned Wikidata source crosswalk, no API requests
+    if: github.event_name == 'pull_request' && github.head_ref == 'feature/artdrift-fasttrack4-wave1-source-crosswalk-20261201'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 46657608280
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          name: artdrift-fasttrack4-wikidata-full-100-object-leads-hold
+          path: build/fasttrack4/wikidata-reuse
+      - name: Validate source-only claims against prior 100-file manifest
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import json,shutil
+          r=json.loads(Path('build/fasttrack4/wikidata-reuse/report.json').read_text(encoding='utf-8'))
+          m=json.loads(Path('docs/evidence/ARTDRIFT_FASTTRACK4_WAVE1_HOLD_20261201.json').read_text(encoding='utf-8'))
+          assert r['schema']=='artdrift.fasttrack4.wave1.wikidata_crosswalk_hold.v1'
+          assert r['source_only'] is True and r['source_file_count']==100
+          assert r['app_artworks_added']==r['museum_additions']==0
+          expected={x['source_id'] for s in m['shards'] for x in s['records']}
+          observed={x['source_id'] for x in r['records']}
+          assert len(expected)==len(observed)==100 and expected==observed
+          assert all(x['official_museum_accession_verified'] is False
+                     and x['underlying_artwork_rights_verified'] is False
+                     and x['commercial_image_rights_verified'] is False
+                     and x['app_artwork_admitted'] is False for x in r['records'])
+          assert r['wikidata_crosswalk_lead_counts'].get('painting_type_claims')==54
+          assert r['wikidata_crosswalk_lead_counts'].get('inventory_hint_count')==56
+          assert r['wikidata_crosswalk_lead_counts'].get('collection_hint_count')==56
+          assert r['wikidata_crosswalk_lead_counts'].get('wikidata_entity_claims_observed')==59
+          dest=Path('docs/evidence/ARTDRIFT_FASTTRACK4_WAVE1_WIKIDATA_HOLD_20261201.json')
+          dest.parent.mkdir(parents=True,exist_ok=True)
+          shutil.copyfile('build/fasttrack4/wikidata-reuse/report.json',dest)
+          print('FASTTRACK4_WIKIDATA_SOURCE_HOLD_REUSE_100_PASS')
+          PY
+      - name: Commit only evidence snapshot to the same draft PR
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/evidence/ARTDRIFT_FASTTRACK4_WAVE1_WIKIDATA_HOLD_20261201.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "docs(art): preserve 100 Wikidata crosswalk leads and 54 painting claims (rights HOLD)"
+          git fetch origin "${GITHUB_HEAD_REF}"
+          git rebase "origin/${GITHUB_HEAD_REF}"
+          git push origin "HEAD:${GITHUB_HEAD_REF}"
