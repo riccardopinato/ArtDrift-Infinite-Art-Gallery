@@ -115,6 +115,15 @@ def review(queue: dict, evidence: dict) -> dict:
                        "individual_photo_license_verified": False,
                        "admission_status": "HOLD_PHOTO_RIGHTS_PIXELS_AND_APP_DEDUP",
                        "hold_reason": row["hold_reason"]})
+    research_staged = [r for r in rows if r.get("research_staged_webp_sha256")]
+    for item in research_staged:
+        require(re.fullmatch(r"[a-f0-9]{64}", item["research_staged_webp_sha256"])
+                and re.fullmatch(r"[a-f0-9]{64}", item["research_staged_jpeg_sha256"])
+                and item.get("research_staged_source_run_id")
+                and item.get("research_staged_webp_bytes", 0) > 200
+                and item.get("individual_photo_license_verified") is False
+                and item.get("publication_approved") is False,
+                "Research pixel evidence must not imply image reuse rights")
     count = sum(x["official_object_record_verified"] for x in states)
     require(count == evidence.get("verified_museum_native_object_records")
             and evidence.get("individually_verified_photo_licenses") == 0
@@ -128,6 +137,7 @@ def review(queue: dict, evidence: dict) -> dict:
             "new_app_artworks": 0, "new_app_museums": 0,
             "unreviewed_candidates": EXPECTED - PRIORITY,
             "reviewed_hold_count": PRIORITY,
+            "research_webps_staged_rights_hold": len(research_staged),
             "source_only": True, "publication_authorized": False,
             "review_records": states}
 

@@ -25,7 +25,8 @@ Checkpoint del 1 dicembre 2026. Continuazione della PR #137: nessuna seconda PR,
 | Prima corsia controllata | 5 |
 | Identità museali confermate direttamente | 3 |
 | Licenze individuali delle fotografie confermate | 0 |
-| Immagini originali scaricate e validate in WebP | 0 |
+| Immagini WebP acquisite e decodificate in staging di ricerca | 1 |
+| Immagini autorizzate per import in catalogo | 0 |
 | Opere ammesse all'import | 0 |
 | Nuovi musei integrati in questa wave | 0 |
 | Opere ancora da esaminare | 47 |
@@ -42,3 +43,11 @@ Checkpoint del 1 dicembre 2026. Continuazione della PR #137: nessuna seconda PR,
 Per ciascuna opera occorrono verifica inventario e identità, copyright dell'originale nelle giurisdizioni pertinenti, licenza individuale della fotografia per uso commerciale, acquisizione di pixel reali, WebP decodificato e hash SHA-256, confronto con tutte le opere esistenti, e successivo import versionato sullo stesso branch. Gli elementi HOLD non bloccano il resto della wave, ma non si possono rendere pubblicabili per analogia.
 
 PR #137: mantenere Draft finché non sarà completato un import realmente autorizzato e verificato con i controlli finali Android/Web sullo stesso HEAD.
+
+## Evidenza fisica dell'immagine Yale (HOLD)
+
+- GitHub Actions #46680868255 ha scaricato la vera miniatura IIIF Yale *Winter Landscape*, 480×358 pixel, e l'ha convertita in WebP (21.288 byte).
+- SHA-256 WebP verificato anche fuori GitHub Actions: `9c3e857acdb83892bd9dad2f311c414807542d2cb04e38bd90c11f54fa77b0ec`.
+- SHA-256 JPEG originale richiesto al servizio IIIF: `6dc68d5415785efed960f6f9e10d6998ebeebede61cb89dbcf9363ad79b46873`.
+- Il file si trova **soltanto** nell'artifact Actions `artdrift-fasttrack4-wave1b-official-rights-evidence` della run indicata, sotto `yale_yuag_stage/`. Non è stato aggiunto negli asset dell'app.
+- La stringa `rights: CC0` nel manifest Yale riguarda il livello manifest/dati, ma il `requiredStatement` avverte espressamente che restrizioni possono riguardare opere o immagini. Non interpretarlo come autorizzazione alla redistribuzione commerciale della fotografia.
