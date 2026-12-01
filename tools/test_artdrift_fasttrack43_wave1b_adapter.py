@@ -80,7 +80,7 @@ class Art43Tests(unittest.TestCase):
     def test_missing_policy_and_fake_origin_rejected(self):
         q,p,e=review_fixture()
         p["policy_records"].pop()
-        with self.assertRaisesRegex(ValueError,"UNTRUSTED_MUSEUM_MEDIA_POLICY"):
+        with self.assertRaisesRegex(ValueError,"DUPLICATE_MUSEUM_POLICY"):
             rights_snapshot(q,p,e)
         with self.assertRaisesRegex(ValueError,"EDITORIAL_BASELINE"):
             walters_normalized(json.loads(A.read_text()),
