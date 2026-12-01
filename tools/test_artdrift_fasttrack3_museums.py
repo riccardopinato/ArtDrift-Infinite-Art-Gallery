@@ -52,6 +52,64 @@ class FastTrack3MuseumSourceTests(unittest.TestCase):
                              (record["thumbnail"]["width"],
                               record["thumbnail"]["height"]))
 
+    def test_second_wave_exact_yale_monet_cezanne_gauguin_and_khm_source_pairs(self):
+        expected = {
+          "yale_whispered_words": {
+            "native": "1982.111.5",
+            "lane": "yale",
+            "official": "https://artgallery.yale.edu/collections/objects/26347"
+          },
+          "yale_paradise_lost": {
+            "native": "1971.114",
+            "lane": "yale",
+            "official": "https://artgallery.yale.edu/collections/objects/9448"
+          },
+          "yale_monet_boulevard": {
+            "native": "1983.7.11",
+            "lane": "yale",
+            "official": "https://artgallery.yale.edu/collections/objects/25965"
+          },
+          "yale_monet_port_domois": {
+            "native": "1983.7.10",
+            "lane": "yale",
+            "official": "https://artgallery.yale.edu/collections/objects/25955"
+          },
+          "yale_monet_giverny_garden": {
+            "native": "1983.7.12",
+            "lane": "yale",
+            "official": "https://artgallery.yale.edu/collections/objects/25976"
+          },
+          "yale_cezanne_picnic": {
+            "native": "1983.7.6",
+            "lane": "yale",
+            "official": "https://artgallery.yale.edu/collections/objects/25543"
+          },
+          "yale_cezanne_still_life": {
+            "native": "2006.140.2",
+            "lane": "yale",
+            "official": "https://artgallery.yale.edu/collections/objects/112770"
+          },
+          "khm_hunters_in_snow": {
+            "native": "GG_1838",
+            "lane": "europe",
+            "official": "https://www.khm.at/en/artworks/jaeger-im-schnee-winter-1511910"
+          }
+        }
+        self.assertEqual(len(expected), 8)
+        self.assertEqual(len(m.SOURCES), 10)
+        for key, pin in expected.items():
+            obj, page, get = self.make_source(key)
+            self.assertEqual(obj["native_id"], pin["native"])
+            self.assertEqual(obj["lane"], pin["lane"])
+            self.assertEqual(obj["official"], pin["official"])
+            record, pixels, audit = m.source_verified(key, obj, page, get=get)
+            self.assertEqual(record["museum_native_id"], pin["native"])
+            self.assertEqual(record["remote_museum_url"], pin["official"])
+            self.assertEqual(audit["webp_sha256"], hashlib.sha256(pixels).hexdigest())
+            self.assertEqual(record["rights_license"], "Public Domain")
+        self.assertEqual({key for key, item in m.SOURCES.items()
+                          if item["lane"] == "australia"}, set())
+
     def test_unlicensed_files_and_bad_hosts_are_rejected(self):
         obj, page, get = self.make_source(license_="CC BY-NC 4.0")
         with self.assertRaisesRegex(ValueError, "NOT_PD"):

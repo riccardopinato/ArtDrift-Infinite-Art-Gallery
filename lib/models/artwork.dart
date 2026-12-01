@@ -358,6 +358,46 @@ class Artwork {
           museumNativeId == 'GG_1027' &&
           remoteMuseumUrl ==
             'https://www.khm.at/en/artworks/peasant-wedding-the-joy-of-peasants-1893';
+      case 'yale_whispered_words':
+        return museumName == 'Yale University Art Gallery, New Haven' &&
+          museumNativeId == '1982.111.5' &&
+          remoteMuseumUrl ==
+            'https://artgallery.yale.edu/collections/objects/26347';
+      case 'yale_paradise_lost':
+        return museumName == 'Yale University Art Gallery, New Haven' &&
+          museumNativeId == '1971.114' &&
+          remoteMuseumUrl ==
+            'https://artgallery.yale.edu/collections/objects/9448';
+      case 'yale_monet_boulevard':
+        return museumName == 'Yale University Art Gallery, New Haven' &&
+          museumNativeId == '1983.7.11' &&
+          remoteMuseumUrl ==
+            'https://artgallery.yale.edu/collections/objects/25965';
+      case 'yale_monet_port_domois':
+        return museumName == 'Yale University Art Gallery, New Haven' &&
+          museumNativeId == '1983.7.10' &&
+          remoteMuseumUrl ==
+            'https://artgallery.yale.edu/collections/objects/25955';
+      case 'yale_monet_giverny_garden':
+        return museumName == 'Yale University Art Gallery, New Haven' &&
+          museumNativeId == '1983.7.12' &&
+          remoteMuseumUrl ==
+            'https://artgallery.yale.edu/collections/objects/25976';
+      case 'yale_cezanne_picnic':
+        return museumName == 'Yale University Art Gallery, New Haven' &&
+          museumNativeId == '1983.7.6' &&
+          remoteMuseumUrl ==
+            'https://artgallery.yale.edu/collections/objects/25543';
+      case 'yale_cezanne_still_life':
+        return museumName == 'Yale University Art Gallery, New Haven' &&
+          museumNativeId == '2006.140.2' &&
+          remoteMuseumUrl ==
+            'https://artgallery.yale.edu/collections/objects/112770';
+      case 'khm_hunters_in_snow':
+        return museumName == 'Kunsthistorisches Museum, Vienna' &&
+          museumNativeId == 'GG_1838' &&
+          remoteMuseumUrl ==
+            'https://www.khm.at/en/artworks/jaeger-im-schnee-winter-1511910';
       default:
         return false;
     }

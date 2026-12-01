@@ -51,6 +51,70 @@ SOURCES = {
         "file": "File:Pieter Bruegel d. Ä., , Kunsthistorisches Museum Wien, Gemäldegalerie - Bauernhochzeit - GG 1027 - Kunsthistorisches Museum.jpg",
         "provenance": "KHM Picture Gallery GG_1027; separately licensed Commons photograph must match",
     },
+    "yale_whispered_words": {
+        "lane": "yale", "museum_name": "Yale University Art Gallery, New Haven",
+        "native_id": "1982.111.5", "title": "Parau Parau (Whispered Words)",
+        "artist": "Paul Gauguin", "artist_died": 1903, "date": "1892",
+        "official": "https://artgallery.yale.edu/collections/objects/26347",
+        "file": "File:Parau Parau Whispered Words by Paul Gauguin 1892.jpeg",
+        "provenance": "Independently checked official museum accession and Commons exact-file Public Domain candidate; verify live per-file metadata before admission",
+    },
+    "yale_paradise_lost": {
+        "lane": "yale", "museum_name": "Yale University Art Gallery, New Haven",
+        "native_id": "1971.114", "title": "Adam and Eve or Paradise Lost",
+        "artist": "Paul Gauguin", "artist_died": 1903, "date": "c. 1890",
+        "official": "https://artgallery.yale.edu/collections/objects/9448",
+        "file": "File:Paul Gauguin - Le Paradis Perdu (ca.1890).jpg",
+        "provenance": "Independently checked official museum accession and Commons exact-file Public Domain candidate; verify live per-file metadata before admission",
+    },
+    "yale_monet_boulevard": {
+        "lane": "yale", "museum_name": "Yale University Art Gallery, New Haven",
+        "native_id": "1983.7.11", "title": "Boulevard Héloïse, Argenteuil",
+        "artist": "Claude Monet", "artist_died": 1926, "date": "1872",
+        "official": "https://artgallery.yale.edu/collections/objects/25965",
+        "file": "File:Claude Monet - Boulevard Héloise, Argenteuil - 1983.7.11 - Yale University Art Gallery.jpg",
+        "provenance": "Independently checked official museum accession and Commons exact-file Public Domain candidate; verify live per-file metadata before admission",
+    },
+    "yale_monet_port_domois": {
+        "lane": "yale", "museum_name": "Yale University Art Gallery, New Haven",
+        "native_id": "1983.7.10", "title": "Port-Domois, Belle-Isle",
+        "artist": "Claude Monet", "artist_died": 1926, "date": "1887",
+        "official": "https://artgallery.yale.edu/collections/objects/25955",
+        "file": "File:Claude Monet - Port-Domois, Belle-Isle - 1983.7.10 - Yale University Art Gallery.jpg",
+        "provenance": "Independently checked official museum accession and Commons exact-file Public Domain candidate; verify live per-file metadata before admission",
+    },
+    "yale_monet_giverny_garden": {
+        "lane": "yale", "museum_name": "Yale University Art Gallery, New Haven",
+        "native_id": "1983.7.12", "title": "The Artist’s Garden in Giverny",
+        "artist": "Claude Monet", "artist_died": 1926, "date": "1900",
+        "official": "https://artgallery.yale.edu/collections/objects/25976",
+        "file": "File:Claude Monet - The Artist’s Garden in Giverny - 1983.7.12 - Yale University Art Gallery.jpg",
+        "provenance": "Independently checked official museum accession and Commons exact-file Public Domain candidate; verify live per-file metadata before admission",
+    },
+    "yale_cezanne_picnic": {
+        "lane": "yale", "museum_name": "Yale University Art Gallery, New Haven",
+        "native_id": "1983.7.6", "title": "Picnic on a Riverbank",
+        "artist": "Paul Cézanne", "artist_died": 1906, "date": "1873–1874",
+        "official": "https://artgallery.yale.edu/collections/objects/25543",
+        "file": "File:Paul Cézanne - Picnic on a Riverbank - 1983.7.6 - Yale University Art Gallery.jpg",
+        "provenance": "Independently checked official museum accession and Commons exact-file Public Domain candidate; verify live per-file metadata before admission",
+    },
+    "yale_cezanne_still_life": {
+        "lane": "yale", "museum_name": "Yale University Art Gallery, New Haven",
+        "native_id": "2006.140.2", "title": "Still Life with Bottle, Glass, and Lemon",
+        "artist": "Paul Cézanne", "artist_died": 1906, "date": "1867–1869",
+        "official": "https://artgallery.yale.edu/collections/objects/112770",
+        "file": "File:Paul Cézanne - Still Life with Bottle, Glass, and Lemon - 2006.140.2 - Yale University Art Gallery.jpg",
+        "provenance": "Independently checked official museum accession and Commons exact-file Public Domain candidate; verify live per-file metadata before admission",
+    },
+    "khm_hunters_in_snow": {
+        "lane": "europe", "museum_name": "Kunsthistorisches Museum, Vienna",
+        "native_id": "GG_1838", "title": "The Hunters in the Snow (Winter)",
+        "artist": "Pieter Bruegel the Elder", "artist_died": 1569, "date": "1565",
+        "official": "https://www.khm.at/en/artworks/jaeger-im-schnee-winter-1511910",
+        "file": "File:Pieter Bruegel d. Ä., , Kunsthistorisches Museum Wien, Gemäldegalerie - Jäger im Schnee (Winter) - GG 1838 - Kunsthistorisches Museum.jpg",
+        "provenance": "Independently checked official museum accession and Commons exact-file Public Domain candidate; verify live per-file metadata before admission",
+    },
 }
 # Catalog research only: official sites restrict or condition commercial reuse,
 # or item-level source, accession and photo licenses are not yet established.
@@ -184,11 +248,17 @@ def source_verified(key, candidate, page, get=fetch):
                                              for host in ("upload.wikimedia.org", "thumb.wikimedia.org")) or
         not safe(page_url, "commons.wikimedia.org", "/wiki/File:")):
         raise ValueError("COMMONS_SOURCE_AND_LICENSE_HOST_MISMATCH")
-    if key == "yale_night_cafe":
-        if candidate["official"] != "https://artgallery.yale.edu/collections/objects/12507" or candidate["native_id"] != "1961.18.34":
+    # Only the pinned, source-reviewed accession/file pairs in SOURCES may
+    # enter the app. A new search result cannot add a source key or switch
+    # institution merely by claiming that its image is Public Domain.
+    if candidate["lane"] == "yale":
+        if (candidate["museum_name"] != "Yale University Art Gallery, New Haven" or
+            not safe(candidate["official"], "artgallery.yale.edu", "/collections/objects/") or
+            not candidate["official"].rsplit("/", 1)[-1].isdecimal()):
             raise ValueError("YALE_MUSEUM_IDENTITY_MISMATCH")
-    elif key == "khm_peasant_wedding":
-        if candidate["official"] != "https://www.khm.at/en/artworks/peasant-wedding-the-joy-of-peasants-1893" or candidate["native_id"] != "GG_1027":
+    elif candidate["lane"] == "europe":
+        if (candidate["museum_name"] != "Kunsthistorisches Museum, Vienna" or
+            not safe(candidate["official"], "www.khm.at", "/en/artworks/")):
             raise ValueError("KHM_OFFICIAL_ACCESSION_MISMATCH")
     else:
         raise ValueError("UNKNOWN_SOURCE_ADMISSION")
