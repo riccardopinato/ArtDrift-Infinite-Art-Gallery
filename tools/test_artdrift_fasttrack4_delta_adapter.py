@@ -28,6 +28,8 @@ class ArtAdapterTests(unittest.TestCase):
         self.assertEqual(row["rights"]["imageRightsCertifiedByAdapter"], False)
 
     def test_localized_copy_changes_only_one_digest(self):
+        if not (ROOT / 'build/fasttrack4_core/capability/fasttrack4/fasttrack4_engine.py').is_file():
+            self.skipTest('Core module is tested by the separately pinned source-only workflow')
         sys.path.insert(0, str(ROOT / "build/fasttrack4_core/capability/fasttrack4"))
         from fasttrack4_engine import inventory,plan
         base=adapter.records()[0]
@@ -38,6 +40,8 @@ class ArtAdapterTests(unittest.TestCase):
         self.assertEqual(delta["reused"],5)
 
     def test_source_fingerprint_change_requires_all_locales_qa(self):
+        if not (ROOT / 'build/fasttrack4_core/capability/fasttrack4/fasttrack4_engine.py').is_file():
+            self.skipTest('Core module is tested by the separately pinned source-only workflow')
         sys.path.insert(0, str(ROOT / "build/fasttrack4_core/capability/fasttrack4"))
         from fasttrack4_engine import inventory,plan
         before=adapter.records()[0]
