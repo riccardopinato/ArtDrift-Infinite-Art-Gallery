@@ -4,6 +4,7 @@ on:
     paths:
       - "tools/artdrift_fasttrack4_delta_adapter.py"
       - "tools/test_artdrift_fasttrack4_delta_adapter.py"
+      - "assets/gallery/editorial_walters_6lang.json"
       - ".github/workflows/artdrift-fasttrack41-delta.yml"
   workflow_dispatch:
 permissions:
