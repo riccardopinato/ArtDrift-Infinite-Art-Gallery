@@ -25,10 +25,9 @@ STATES = {
 }
 EXPECTED = {
     "MUSEUM_MEDIA_NONCOMMERCIAL_ONLY": 20,
-    "MUSEUM_MEDIA_PERMISSION_REVIEW": 9,
+    "MUSEUM_MEDIA_PERMISSION_REVIEW": 24,
     "INDIVIDUAL_OPEN_CONTENT_CHECK": 4,
     "CONDITIONAL_PUBLIC_DOMAIN_REUSE_CHECK": 4,
-    "POLICY_NOT_RESEARCHED": 15,
 }
 
 def require(ok, message):
@@ -63,10 +62,10 @@ def triage(queue, policy):
             and policy.get("per_image_clearance_automatic") is False,
             "Policy cannot authorize images by itself")
     records = policy.get("policy_records")
-    require(isinstance(records, list) and len(records) == policy.get("source_only_policy_count") == 10,
+    require(isinstance(records, list) and len(records) == policy.get("source_only_policy_count") == 16,
             "Exactly ten independently researched museum policies expected")
     lookup = {p["museum"]: p for p in records}
-    require(len(lookup) == 10, "Duplicate museum policy")
+    require(len(lookup) == 16, "Duplicate museum policy")
     require(set(lookup).issubset({m for r in items for m in r["museum_category_hints"]}),
             "Policy does not apply to a work in the review queue")
     for p in records:

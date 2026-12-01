@@ -4,7 +4,7 @@
   "review_date": "2026-12-01",
   "commercial_app_intended": true,
   "per_image_clearance_automatic": false,
-  "source_only_policy_count": 10,
+  "source_only_policy_count": 16,
   "source_queue": "docs/evidence/ARTDRIFT_FASTTRACK4_WAVE1_OFFICIAL_REVIEW_QUEUE_20261201.json",
   "policy_records": [
     {
@@ -76,7 +76,49 @@
       "source_url": "https://ogc.yale.edu/ogc-rcg/art-images",
       "scope": "Yale University Art Gallery artwork and image rights",
       "reason": "A public-domain artwork and collection manifest-level CC0 data cannot replace an individual photo-rights determination."
+    },
+    {
+      "museum": "kunst_museum_basel",
+      "state": "MUSEUM_MEDIA_PERMISSION_REVIEW",
+      "source_url": "https://kunstmuseumbasel.ch/en/site-notice",
+      "scope": "Museum images and publications",
+      "reason": "The museum's terms require prior written approval for commercial publication; alternative independently licensed photographs need separate analysis."
+    },
+    {
+      "museum": "fine_arts_brussels",
+      "state": "MUSEUM_MEDIA_PERMISSION_REVIEW",
+      "source_url": "https://fine-arts-museum.be/fr/disclaimer-copyrights",
+      "scope": "Royal Museums of Fine Arts of Belgium website imagery",
+      "reason": "The museum asserts rights over site images unless otherwise indicated; no standing licence for commercial app reuse is provided."
+    },
+    {
+      "museum": "prado_madrid",
+      "state": "MUSEUM_MEDIA_PERMISSION_REVIEW",
+      "source_url": "https://www.imagebankmuseodelprado.com/solicitudes.html",
+      "scope": "Museo del Prado official image bank",
+      "reason": "Commercial image use is governed by a dedicated rights request and approval process; free museum image reuse is not established."
+    },
+    {
+      "museum": "gallery_south_australia",
+      "state": "MUSEUM_MEDIA_PERMISSION_REVIEW",
+      "source_url": "https://www.agsa.sa.gov.au/collection-publications/copyright-reproductions/",
+      "scope": "Art Gallery of South Australia supplied image reproduction",
+      "reason": "The institution provides an image licensing and reproduction service with fees/conditions; no blanket commercial licence is evidenced."
+    },
+    {
+      "museum": "uffizi_florence",
+      "state": "MUSEUM_MEDIA_PERMISSION_REVIEW",
+      "source_url": "https://www.uffizi.it/servizi-professionali/uso-di-immagini-di-opere",
+      "scope": "Uffizi images including Italian cultural heritage reproduction",
+      "reason": "Official Uffizi procedure requires concessions and authorization for promotional/commercial reproduction; no default commercial permission."
+    },
+    {
+      "museum": "louvre_paris",
+      "state": "MUSEUM_MEDIA_PERMISSION_REVIEW",
+      "source_url": "https://collections.louvre.fr/en/page/cgu",
+      "scope": "Louvre official collection images",
+      "reason": "Commercial use outside permitted scholarly contexts requires a reproduction request according to the Louvre's official collection terms."
     }
   ],
-  "note": "These policies apply to museum-supplied photographs, not necessarily third-party independently licensed artwork photographs. No new image rights or artwork identities approved; all 52 remain HOLD until per-image and work rights."
+  "note": "All 16 institutions classified for museum-origin media reuse. Neither legal permission nor image-download rights are certified for an individual work; all 52 remain HOLD. Independently licensed third-party photographs require separate review."
 }

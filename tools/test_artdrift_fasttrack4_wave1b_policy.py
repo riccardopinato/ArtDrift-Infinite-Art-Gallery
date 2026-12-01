@@ -22,10 +22,10 @@ class PolicyTests(unittest.TestCase):
         self.assertEqual(result["distinct_museums"], 16)
         self.assertEqual(result["policy_bucket_counts"],
                          {"MUSEUM_MEDIA_NONCOMMERCIAL_ONLY":20,
-                          "MUSEUM_MEDIA_PERMISSION_REVIEW":9,
+                          "MUSEUM_MEDIA_PERMISSION_REVIEW":24,
                           "INDIVIDUAL_OPEN_CONTENT_CHECK":4,
-                          "CONDITIONAL_PUBLIC_DOMAIN_REUSE_CHECK":4,
-                          "POLICY_NOT_RESEARCHED":15})
+                          "CONDITIONAL_PUBLIC_DOMAIN_REUSE_CHECK":4
+})
         self.assertEqual(result["per_image_reuse_approved"], 0)
         self.assertTrue(all(not r["photo_rights_confirmed_for_this_work"]
                             and r["admission_status"].startswith("HOLD")
