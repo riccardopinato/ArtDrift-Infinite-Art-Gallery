@@ -1,0 +1,91 @@
+name: Art Drift Fast Track 4.3 — massive color catalog import
+on:
+  push:
+    branches: [feature/artdrift-fasttrack4-wave1-source-crosswalk-20261201]
+    paths:
+      - '.github/workflows/artdrift-fasttrack43-color-massive.yml'
+      - 'tools/artdrift_fasttrack43_color_massive.py'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: artdrift-color-massive-pr137
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: test "$GITHUB_REF_NAME" = "feature/artdrift-fasttrack4-wave1-source-crosswalk-20261201"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install decoder and verify source-only and pixel gates
+        run: |
+          pip install Pillow==11.3.0
+          python -m unittest discover -s tools -p 'test_artdrift_fasttrack43_color_massive.py' -v
+      - name: Acquire two independent bounded color-priority lanes
+        run: |
+          python - <<'PY'
+          import json
+          assert json.load(open("assets/museums/catalog_fasttrack_color_20261201_001.json"))==[]
+          PY
+          python -u tools/artdrift_fasttrack43_color_massive.py --root . --out build/color-massive --target 100 --lookahead 180
+      - name: Retain verified candidate pack and real images
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: artdrift-massive-color-real-webps
+          path: build/color-massive/
+          if-no-files-found: warn
+      - name: Integrate selected images and counts without overwriting existing assets
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import json,hashlib,shutil
+          p=Path("build/color-massive")
+          catalog=p/"catalog_fasttrack_color_20261201_001.json"
+          audit=p/"ARTDRIFT_FASTTRACK43_COLOR_MASSIVE_20261201.json"
+          rows=json.loads(catalog.read_text()); report=json.loads(audit.read_text())
+          assert 0<len(rows)<=200 and report["import_ready"]==len(rows)
+          assert len({r["source_identity"] for r in rows})==len(rows)
+          assert len({r["id"] for r in rows})==len(rows)
+          for r in rows:
+              dest=Path(r["bootstrap_asset"])
+              assert not dest.exists(),dest
+              assert r["rights_license"]=="CC0"
+              shutil.copyfile(p/"thumbs"/dest.name,dest)
+          shutil.copyfile(catalog,Path("assets/museums")/catalog.name)
+          shutil.copyfile(audit,Path("docs/evidence")/audit.name)
+          count=Path("test/support/fasttrack_counts.dart")
+          s=count.read_text()
+          for provider in ("Walters","Cleveland"):
+              n=report["counts"].get(provider.lower(),0)
+              old="const int fastTrackColor"+provider+"Count = 0;"
+              assert s.count(old)==1
+              s=s.replace(old,"const int fastTrackColor"+provider+"Count = "+str(n)+";")
+          count.write_text(s)
+          print("MASSIVE_READY_TO_TEST",len(rows),report["counts"],report["bytes"])
+          PY
+          python -m unittest discover -s tools -p 'test_artdrift_fasttrack43_color_massive.py' -v
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.1'
+          channel: stable
+          cache: true
+      - name: Full Flutter catalog regression suite
+        run: |
+          flutter pub get
+          flutter test
+      - name: Commit only independently verified new assets to PR 137
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/museums/catalog_fasttrack_color_20261201_001.json assets/museums/thumbs/ docs/evidence/ARTDRIFT_FASTTRACK43_COLOR_MASSIVE_20261201.json test/support/fasttrack_counts.dart
+          git commit -m "data(art): integrate massive color-priority real CC0 museum images"
+          git fetch origin "$GITHUB_REF_NAME"
+          test "$(git rev-parse HEAD^)" = "$(git rev-parse origin/$GITHUB_REF_NAME)"
+          git push origin "HEAD:$GITHUB_REF_NAME"
