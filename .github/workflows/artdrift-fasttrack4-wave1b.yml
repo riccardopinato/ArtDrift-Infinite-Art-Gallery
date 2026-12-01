@@ -6,6 +6,7 @@ on:
       - 'tools/artdrift_fasttrack4_wave1b.py'
       - 'tools/test_artdrift_fasttrack4_wave1b.py'
       - 'tools/artdrift_fasttrack4_wave1b_live_probe.py'
+      - 'tools/artdrift_fasttrack4_wave1b_media_probe.py'
       - 'docs/evidence/ARTDRIFT_FASTTRACK4_WAVE1B_OFFICIAL_RESEARCH_20261201.json'
       - 'docs/ARTDRIFT_FASTTRACK4_WAVE1B_CHECKPOINT_20261201.md'
       - '.github/workflows/artdrift-fasttrack4-wave1b.yml'
@@ -57,6 +58,15 @@ jobs:
           assert r["app_artworks_added"]==r["image_downloads"]==0
           assert r["image_rights_automatically_certified"]==0
           PY
+      - name: Extract rights and source-image clues from museum-native records
+        run: |
+          python3 tools/artdrift_fasttrack4_wave1b_media_probe.py
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path("build/fasttrack4/wave1b_media_evidence.json").read_text())
+          assert len(r["records"])==3 and r["app_imports"]==0 and r["source_only"]
+          PY
       - name: Save review artifact; no catalog or repository writes
         uses: actions/upload-artifact@v4
         with:
@@ -64,5 +74,6 @@ jobs:
           path: |
             build/fasttrack4/wave1b_review.json
             build/fasttrack4/wave1b_live_probe.json
+            build/fasttrack4/wave1b_media_evidence.json
           if-no-files-found: error
           retention-days: 30
