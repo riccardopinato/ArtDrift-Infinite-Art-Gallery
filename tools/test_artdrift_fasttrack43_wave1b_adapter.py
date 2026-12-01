@@ -1,6 +1,7 @@
 """Fast Track 4.3 Art Drift consumer: 100 genuine texts and 52 rights HOLD."""
 from __future__ import annotations
 import copy
+import importlib.util
 import json
 from pathlib import Path
 import sys
@@ -21,7 +22,10 @@ def review_fixture():
     return (json.loads(Q.read_text()),json.loads(P.read_text()),
             json.loads(E.read_text()))
 
+HAS_PINNED_CORE = importlib.util.find_spec("fasttrack43_real_source_pilot") is not None
+
 class Art43Tests(unittest.TestCase):
+    @unittest.skipUnless(HAS_PINNED_CORE, "Pinned App Factory Core only available in dedicated Fast Track 4.3 job")
     def test_exact_published_editorial_100x6_staged_only(self):
         rows, rights, report=prepare(A,Q,P,E,source_commit=BASE_ORIGIN_SHA,
                                     variant="baseline")
@@ -33,6 +37,7 @@ class Art43Tests(unittest.TestCase):
         self.assertFalse(report["runtimePublished"])
         self.assertTrue(all(not r["approvedForRuntime"] for r in rows))
 
+    @unittest.skipUnless(HAS_PINNED_CORE, "Pinned App Factory Core only available in dedicated Fast Track 4.3 job")
     def test_italian_demo_edit_changes_one_source_locale(self):
         data=json.loads(A.read_text())
         old=walters_normalized(data,source_commit=BASE_ORIGIN_SHA,variant="baseline")
