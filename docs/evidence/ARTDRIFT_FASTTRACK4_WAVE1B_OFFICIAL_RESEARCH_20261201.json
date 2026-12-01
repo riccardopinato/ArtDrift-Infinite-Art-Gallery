@@ -1,0 +1,130 @@
+{
+  "schema": "artdrift.fasttrack4.wave1b.first_party_research.v1",
+  "source_only": true,
+  "wave1_queue_file": "docs/evidence/ARTDRIFT_FASTTRACK4_WAVE1_OFFICIAL_REVIEW_QUEUE_20261201.json",
+  "wave1_queue_blob_sha": "3f025c126e47632b89420521f3ab353debd1dde1",
+  "starting_candidate_count": 52,
+  "priority_review_count": 5,
+  "verified_museum_native_object_records": 1,
+  "individually_verified_photo_licenses": 0,
+  "real_images_imported": 0,
+  "new_museums_integrated": 0,
+  "remaining_research_count": 47,
+  "records": [
+    {
+      "wikidata_item": "Q49174616",
+      "title_hint": "A Zouave",
+      "source_ids": [
+        "commons:66591530"
+      ],
+      "museum_key": "yalemuseum_newhaven",
+      "provisional_accession": "1988.39.1",
+      "official_object_record_url": null,
+      "official_object_record_verified": false,
+      "official_artist_observed": null,
+      "official_year_observed": null,
+      "official_artwork_copyright_statement": null,
+      "museum_policy_url": "https://artgallery.yale.edu/using-collection",
+      "commons_uploader_claim_url": null,
+      "individual_photo_license_verified": false,
+      "original_image_sha256": null,
+      "decoded_webp_sha256": null,
+      "app_artwork_deduplicated": false,
+      "publication_approved": false,
+      "hold_reason": "The Yale individual object page and photograph-specific permission have not been independently confirmed.",
+      "reviewed_at": "2026-12-01"
+    },
+    {
+      "wikidata_item": "Q49182319",
+      "title_hint": "Winter Landscape",
+      "source_ids": [
+        "commons:66591746"
+      ],
+      "museum_key": "yalemuseum_newhaven",
+      "provisional_accession": "1932.281",
+      "official_object_record_url": "https://artgallery.yale.edu/collections/objects/5484",
+      "official_object_record_verified": true,
+      "official_artist_observed": "George Henry Durrie (1820–1863)",
+      "official_year_observed": "1859",
+      "official_artwork_copyright_statement": "No Copyright - United States",
+      "museum_policy_url": "https://artgallery.yale.edu/using-collection",
+      "commons_uploader_claim_url": null,
+      "individual_photo_license_verified": false,
+      "original_image_sha256": null,
+      "decoded_webp_sha256": null,
+      "app_artwork_deduplicated": false,
+      "publication_approved": false,
+      "hold_reason": "The Yale official object record confirms title, artist, accession and the US object-copyright statement; it does not prove individual photograph rights.",
+      "reviewed_at": "2026-12-01"
+    },
+    {
+      "wikidata_item": "Q49202837",
+      "title_hint": "Cranberry Picker",
+      "source_ids": [
+        "commons:66592215"
+      ],
+      "museum_key": "yalemuseum_newhaven",
+      "provisional_accession": "1970.56.1",
+      "official_object_record_url": null,
+      "official_object_record_verified": false,
+      "official_artist_observed": null,
+      "official_year_observed": null,
+      "official_artwork_copyright_statement": null,
+      "museum_policy_url": "https://artgallery.yale.edu/using-collection",
+      "commons_uploader_claim_url": null,
+      "individual_photo_license_verified": false,
+      "original_image_sha256": null,
+      "decoded_webp_sha256": null,
+      "app_artwork_deduplicated": false,
+      "publication_approved": false,
+      "hold_reason": "The Yale individual object page and photograph-specific permission have not been independently confirmed.",
+      "reviewed_at": "2026-12-01"
+    },
+    {
+      "wikidata_item": "Q77954853",
+      "title_hint": "A Horse with Child Holding Reins",
+      "source_ids": [
+        "commons:100607678"
+      ],
+      "museum_key": "national_gallery_ireland",
+      "provisional_accession": "NGI.4223",
+      "official_object_record_url": "https://onlinecollection.nationalgallery.ie/objects/8366",
+      "official_object_record_verified": false,
+      "official_artist_observed": null,
+      "official_year_observed": null,
+      "official_artwork_copyright_statement": null,
+      "museum_policy_url": "https://www.nationalgallery.ie/explore-and-learn/creative-commons-download-artwork",
+      "commons_uploader_claim_url": "https://commons.wikimedia.org/wiki/File:A_Horse_with_Child_Holding_Reins_.PNG",
+      "individual_photo_license_verified": false,
+      "original_image_sha256": null,
+      "decoded_webp_sha256": null,
+      "app_artwork_deduplicated": false,
+      "publication_approved": false,
+      "hold_reason": "Commons attributes CC BY 4.0 to the Gallery but the museum's individual CC mark and official object record could not be inspected.",
+      "reviewed_at": "2026-12-01"
+    },
+    {
+      "wikidata_item": "Q77957981",
+      "title_hint": "A Mare and Foal",
+      "source_ids": [
+        "commons:101684569"
+      ],
+      "museum_key": "national_gallery_ireland",
+      "provisional_accession": "NGI.4325",
+      "official_object_record_url": "https://onlinecollection.nationalgallery.ie/objects/8477",
+      "official_object_record_verified": false,
+      "official_artist_observed": null,
+      "official_year_observed": null,
+      "official_artwork_copyright_statement": null,
+      "museum_policy_url": "https://www.nationalgallery.ie/explore-and-learn/creative-commons-download-artwork",
+      "commons_uploader_claim_url": "https://commons.wikimedia.org/wiki/File:A_Mare_and_Foal.PNG",
+      "individual_photo_license_verified": false,
+      "original_image_sha256": null,
+      "decoded_webp_sha256": null,
+      "app_artwork_deduplicated": false,
+      "publication_approved": false,
+      "hold_reason": "Commons attributes CC BY 4.0 to the Gallery but the museum's individual CC mark and official object record could not be inspected.",
+      "reviewed_at": "2026-12-01"
+    }
+  ]
+}
