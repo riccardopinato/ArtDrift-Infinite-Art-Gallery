@@ -4,6 +4,8 @@ on:
     paths:
       - 'tools/artdrift_fasttrack4_resume.py'
       - 'tools/test_artdrift_fasttrack4_resume.py'
+      - 'tools/artdrift_fasttrack4_overlap.py'
+      - 'tools/test_artdrift_fasttrack4_overlap.py'
       - '.github/workflows/artdrift-fasttrack4-resume.yml'
   workflow_dispatch:
 
@@ -36,6 +38,7 @@ jobs:
         run: |
           python3 -m py_compile tools/artdrift_fasttrack4_resume.py
           python3 -m unittest discover -s tools -p 'test_artdrift_fasttrack4_resume.py' -v
+          python3 -m unittest discover -s tools -p 'test_artdrift_fasttrack4_overlap.py' -v
       - name: Reuse pinned original Fast Track 3.0 source artifacts
         uses: actions/download-artifact@v4
         with:
@@ -60,11 +63,20 @@ jobs:
           assert d['app_artworks_integrated']==d['new_museums_integrated']==0
           assert len({x for b in d['review_batches'] for x in b['source_ids']})==847
           PY
+      - name: Reconcile exact Commons file overlap without claiming new artworks
+        run: |
+          python3 tools/artdrift_fasttrack4_overlap.py \
+            --ledger docs/evidence/ARTDRIFT_FASTTRACK4_FULL_LEDGER_20261201.json \
+            --catalog-dir assets/museums \
+            --gallery assets/gallery/catalog.json \
+            --out docs/evidence/ARTDRIFT_FASTTRACK4_CATALOG_OVERLAP_20261201.json
       - name: Keep source evidence even if pull-request writes are restricted
         uses: actions/upload-artifact@v4
         with:
           name: artdrift-fasttrack4-full-847-source-hold-ledger
-          path: docs/evidence/ARTDRIFT_FASTTRACK4_FULL_LEDGER_20261201.json
+          path: |
+            docs/evidence/ARTDRIFT_FASTTRACK4_FULL_LEDGER_20261201.json
+            docs/evidence/ARTDRIFT_FASTTRACK4_CATALOG_OVERLAP_20261201.json
           if-no-files-found: error
           retention-days: 30
       - name: Commit only source-HOLD ledger to same cumulative Draft PR
@@ -73,7 +85,8 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/evidence/ARTDRIFT_FASTTRACK4_FULL_LEDGER_20261201.json
+          git add docs/evidence/ARTDRIFT_FASTTRACK4_FULL_LEDGER_20261201.json \
+            docs/evidence/ARTDRIFT_FASTTRACK4_CATALOG_OVERLAP_20261201.json
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "data(art): retain all 847 research IDs in nine immutable rights-HOLD batches"
           git fetch origin "${GITHUB_HEAD_REF}"
