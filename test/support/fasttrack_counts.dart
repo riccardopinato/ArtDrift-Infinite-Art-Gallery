@@ -53,3 +53,8 @@ const int fastTrackMuseum3PinnedCount = 10;
 /// Source IDs are always distinct from the original three waves (228 works).
 const int fastTrackNationalmuseumWave4NetNewCount = 99;
 const int fastTrackNationalmuseumWave4PinnedCount = 99;
+
+/// Additional pixel-ranked, source-verified local CC0 images.
+const int fastTrackColorWaltersCount = 0;
+const int fastTrackColorClevelandCount = 0;
+const int fastTrackColorCount = fastTrackColorWaltersCount + fastTrackColorClevelandCount;

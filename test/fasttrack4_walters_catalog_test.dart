@@ -66,12 +66,12 @@ void main() {
       () async {
     final works = await const MuseumCatalog().bundled();
     final own = works.where((x) => x.museumSource == 'walters').toList();
-    expect(own.length, 100 + fastTrackWaltersWave2Count);
+    expect(own.length, 100 + fastTrackWaltersWave2Count + fastTrackColorWaltersCount);
     expect(own.map((e) => e.catalogKey).toSet().length,
-        100 + fastTrackWaltersWave2Count);
+        100 + fastTrackWaltersWave2Count + fastTrackColorWaltersCount);
     final all = ArtMuseumDiversity.select(works, maxPerMuseum: 160);
     final walters = all.where((e) => e.museumSource == 'walters').toList();
-    expect(walters.length, 100 + fastTrackWaltersWave2Count);
+    expect(walters.length, (100 + fastTrackWaltersWave2Count + fastTrackColorWaltersCount).clamp(0, 160));
     expect(all.map((e) => e.catalogKey).toSet().length, all.length);
   });
 }

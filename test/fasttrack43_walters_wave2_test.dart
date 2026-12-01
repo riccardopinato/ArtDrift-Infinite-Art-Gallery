@@ -53,7 +53,7 @@ void main() {
       () async {
     final works = await const MuseumCatalog().bundled();
     final own = works.where((x) => x.museumSource=='walters').toList();
-    expect(own.length, 100 + fastTrackWaltersWave2Count);
+    expect(own.length, 100 + fastTrackWaltersWave2Count + fastTrackColorWaltersCount);
     expect(own.map((x) => x.catalogKey).toSet().length, own.length);
   });
 }

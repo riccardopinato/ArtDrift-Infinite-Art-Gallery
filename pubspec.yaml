@@ -52,6 +52,7 @@ flutter:
     - assets/museums/catalog_fasttrack_cleveland_20261129_003.json
     - assets/museums/catalog_fasttrack_walters_20261130_001.json
     - assets/museums/catalog_fasttrack_walters_20261201_002.json
+    - assets/museums/catalog_fasttrack_color_20261201_001.json
     - assets/museums/catalog_fasttrack_yale_20261130_001.json
     - assets/museums/catalog_curated_commons.json
     - assets/museums/catalog_nga_openaccess_20261127.json
