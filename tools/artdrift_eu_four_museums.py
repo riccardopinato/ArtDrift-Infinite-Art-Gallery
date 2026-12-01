@@ -242,7 +242,7 @@ def build(root):
         "records":evidence,"held":holds,
         "newly_integrated_in_run":len(records)-len(old)}
     if len(old)==len(records):
-        proof_path.write_text(json.dumps(audit_payload,ensure_ascii=False,indent=2)+"\\n")
+        proof_path.write_text(json.dumps(audit_payload,ensure_ascii=False,indent=2)+"\n")
         print("EUROPE_FOUR_MUSEUMS_NO_NEW_VERIFIED_PAINTINGS",
               "held",len(holds),"existing",len(old),flush=True)
         return
@@ -252,11 +252,7 @@ def build(root):
         dest.write_bytes(bits)
     p.write_text(json.dumps(sorted(records,key=lambda item:item["id"]),ensure_ascii=False,indent=2)+"\n")
     proof_path.parent.mkdir(parents=True,exist_ok=True)
-    proof_path.write_text(json.dumps({"schema":"artdrift.europe.four_museum_verified.v1",
-        "generated_utc":datetime.now(timezone.utc).isoformat(),
-        "verified_paintings":len(records),
-        "distinct_museums":len({x["museum_name"] for x in records}),
-        "records":evidence,"held":holds},ensure_ascii=False,indent=2)+"\n")
+    proof_path.write_text(json.dumps(audit_payload,ensure_ascii=False,indent=2)+"\n")
     cp=root/"test/support/fasttrack_counts.dart"
     text=cp.read_text()
     for symbol in ("fastTrackEuMultiNetNewCount","fastTrackEuMultiPinnedCount"):
