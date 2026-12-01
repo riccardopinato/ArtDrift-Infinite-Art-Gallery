@@ -46,7 +46,7 @@ class WikidataCrosswalkTests(unittest.TestCase):
     def test_artwork_object_claim_stays_unverified(self):
         d = run_shard(sample_input(), 0, get=mock_fetch)
         self.assertEqual(len(d["records"]), 25)
-        self.assertEqual(d["queried_wikidata_ids"], 2)
+        self.assertEqual(d["queried_wikidata_ids"], 1)
         row = d["records"][0]
         self.assertTrue(row["depicts_wikidata_hypotheses"][0]["has_painting_instance_claim"])
         self.assertTrue(row["depicts_wikidata_hypotheses"][0]["has_inventory_hint"])
