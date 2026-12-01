@@ -1,1 +1,602 @@
-[]
+[
+  {
+    "id": 7000001589,
+    "museum_source": "walters",
+    "museum_native_id": "1589",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:1589",
+    "title": "The Suicide",
+    "artist_title": "Alexandre-Gabriel Decamps",
+    "date_display": "ca. 1836",
+    "artwork_type_title": "Painting",
+    "medium_display": "oil on canvas",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "H: 15 3/4 x W: 22 1/16 in. (40 x 56 cm); Framed H: 28 1/8 x W: 34 3/8 x D: 5 in. (71.44 x 87.31 x 12.7 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PL1_37.42_Fnt_TR_T99IV.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PL1_37.42_Fnt_TR_T99IV.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.42",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000001589.webp",
+    "thumbnail": {
+      "width": 1799,
+      "height": 1247
+    },
+    "subject_terms": [
+      "oil paintings (visual works)"
+    ],
+    "pixel_manifest_additive": true
+  },
+  {
+    "id": 7000002710,
+    "museum_source": "walters",
+    "museum_native_id": "2710",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:2710",
+    "title": "A Gentleman",
+    "artist_title": "American",
+    "date_display": "ca. 1775",
+    "artwork_type_title": "Painting",
+    "medium_display": "watercolor on ivory",
+    "credit_line": "Walters Art Museum, 1963, by gift.",
+    "dimensions_display": "H: 1 3/8 x W: 1 7/8 in. (3.49 x 4.76 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PS3_38.430_Fnt_DD_T12.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PS3_38.430_Fnt_DD_T12.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/38.430",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000002710.webp",
+    "thumbnail": {
+      "width": 1321,
+      "height": 1800
+    },
+    "subject_terms": [
+      "miniatures (paintings); portraits"
+    ],
+    "pixel_manifest_additive": true
+  },
+  {
+    "id": 7000006834,
+    "museum_source": "walters",
+    "museum_native_id": "6834",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:6834",
+    "title": "Madonna and Child with St. Lawrence and St. Stephen",
+    "artist_title": "Angelo Caroselli",
+    "date_display": "1620-1629 (Renaissance)",
+    "artwork_type_title": "Painting",
+    "medium_display": "oil on panel",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "Painted surface H: 23 3/4 x W: 17 x D excluding molding on reverse: 5/16 in. (60.3 x 43.2 x 0.8 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PS1_37.1896_Fnt_DD_T10.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PS1_37.1896_Fnt_DD_T10.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.1896",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000006834.webp",
+    "thumbnail": {
+      "width": 1295,
+      "height": 1800
+    },
+    "subject_terms": [
+      "oil paintings (visual works); panel paintings"
+    ],
+    "pixel_manifest_additive": true
+  },
+  {
+    "id": 7000009159,
+    "museum_source": "walters",
+    "museum_native_id": "9159",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:9159",
+    "title": "Mary Magdalene",
+    "artist_title": "Anthony van Dyck",
+    "date_display": "ca. 1650 (Baroque)",
+    "artwork_type_title": "Painting",
+    "medium_display": "oil on panel",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "25 1/2 x 19 3/8 in. (64.8 x 49.2 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PL1_37.372_Fnt_TR_T04III.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PL1_37.372_Fnt_TR_T04III.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.372",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000009159.webp",
+    "thumbnail": {
+      "width": 1397,
+      "height": 1800
+    },
+    "subject_terms": [
+      "paintings; portraits"
+    ],
+    "pixel_manifest_additive": true
+  },
+  {
+    "id": 7000017151,
+    "museum_source": "walters",
+    "museum_native_id": "17151",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:17151",
+    "title": "Madonna and Child with St. Michael and Other Saints",
+    "artist_title": "Antonio Vivarini",
+    "date_display": "ca. 1440 (Renaissance)",
+    "artwork_type_title": "Painting",
+    "medium_display": "oil and gold leaf on wood panel",
+    "credit_line": "Walters Art Museum, 1940, by purchase.",
+    "dimensions_display": "H: 80 7/8 x W: 71 1/4 in. (205.5 x 181 cm); Center bottom panel (St. Michael) H: 38 1/2 x W: 19 7/16 x D excluding cradle: 1/4 in. (97.8 x 49.4 x 0.6 cm); Lower row panels (Four Saints), each H: 35 11/16 x W: 11 x D excluding cradle: 3/8 in. (90.7 x 28 x 1 cm); Center top panel (Madonna and Child) H: 22 13/16 x W: 19 3/8 x D excluding cradle: 1/4 in. (57.9 x 49.2 x 0.6 cm); Top row panels (Four Evangelists), each H: 18 7/8 x W: 10 15/16 x D excluding cradle: 3/8 in. (47.9 x 27.8 x 1 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PS1_37.1691_Fnt_DD_T11.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PS1_37.1691_Fnt_DD_T11.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.1691",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000017151.webp",
+    "thumbnail": {
+      "width": 1566,
+      "height": 1800
+    },
+    "subject_terms": [
+      "panel paintings, polyptychs; altarpieces"
+    ],
+    "pixel_manifest_additive": true
+  },
+  {
+    "id": 7000017375,
+    "museum_source": "walters",
+    "museum_native_id": "17375",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:17375",
+    "title": "Christ Before Caiaphas",
+    "artist_title": "Antonio della Corna",
+    "date_display": "1470-1475 (Renaissance)",
+    "artwork_type_title": "Painting",
+    "medium_display": "tempera and gold leaf on wood panel",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "Painted surface H: 15 3/8 x W: 13 1/8 x D excluding auxiliary wood support and cradle: 1/4 in. (39.1 x 33.3 x 0.6 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PS1_37.481_FntAftTrt_DD_T08.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PS1_37.481_FntAftTrt_DD_T08.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.481",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000017375.webp",
+    "thumbnail": {
+      "width": 1523,
+      "height": 1799
+    },
+    "subject_terms": [
+      "panel paintings"
+    ],
+    "pixel_manifest_additive": true
+  },
+  {
+    "id": 7000017873,
+    "museum_source": "walters",
+    "museum_native_id": "17873",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:17873",
+    "title": "Communion and Consecration of Santa Francesca Romana",
+    "artist_title": "Antonio da Viterbo the Elder",
+    "date_display": "ca. 1445 (Renaissance)",
+    "artwork_type_title": "Painting",
+    "medium_display": "tempera and gold leaf on wood",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "Painted surface H: 21 9/16 x W: 14 3/4 in. (54.8 x 37.4 cm); Panel H: 21 15/16 x W: 15 1/8 x D excluding cradle: 1/4 in. (55.8 x 38.4 x 0.6 cm); Framed H: 27 11/16 × W: 20 13/16 × D: 1 7/16 in. (70.4 × 52.9 × 3.7 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PS1_37.742_Fnt_DD_T12.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PS1_37.742_Fnt_DD_T12.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.742",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000017873.webp",
+    "thumbnail": {
+      "width": 1235,
+      "height": 1800
+    },
+    "subject_terms": [
+      "paintings"
+    ],
+    "pixel_manifest_additive": true
+  },
+  {
+    "id": 7000019760,
+    "museum_source": "walters",
+    "museum_native_id": "19760",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:19760",
+    "title": "Clearing Up--Coast of Sicily",
+    "artist_title": "Andreas Achenbach",
+    "date_display": "1847",
+    "artwork_type_title": "Painting",
+    "medium_display": "oil on canvas",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "H: 32 1/2 x W: 45 11/16 in. (82.5 x 116.1 cm); Framed H: 48 1/4 x W: 65 x D: 5 3/4 in. (122.6 x 165.1 x 14.6 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PL1_37.116_Fnt_TR_T95.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PL1_37.116_Fnt_TR_T95.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.116",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000019760.webp",
+    "thumbnail": {
+      "width": 1800,
+      "height": 1298
+    },
+    "subject_terms": [
+      "oil paintings (visual works)"
+    ],
+    "pixel_manifest_additive": true
+  },
+  {
+    "id": 7000022705,
+    "museum_source": "walters",
+    "museum_native_id": "22705",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:22705",
+    "title": "A Gentleman",
+    "artist_title": "Anna Claypoole Peale",
+    "date_display": "ca. 1825",
+    "artwork_type_title": "Painting",
+    "medium_display": "watercolor on ivory",
+    "credit_line": "Walters Art Museum, 1963, by gift.",
+    "dimensions_display": "H excluding frame: 3 in. (7.62 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PS3_38.473_Fnt_DD_T12.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PS3_38.473_Fnt_DD_T12.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/38.473",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000022705.webp",
+    "thumbnail": {
+      "width": 1448,
+      "height": 1800
+    },
+    "subject_terms": [
+      "miniatures (paintings)"
+    ],
+    "pixel_manifest_additive": true
+  },
+  {
+    "id": 7000023602,
+    "museum_source": "walters",
+    "museum_native_id": "23602",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:23602",
+    "title": "Snuffbox with Portrait of Madame de Grignan",
+    "artist_title": "Adrien Jean Maximilien Vachette",
+    "date_display": "Miniature: ca. 1670-1680; Snuffbox: ca. 1810",
+    "artwork_type_title": "Painting",
+    "medium_display": "painted enamel set in tortoiseshell and gold",
+    "credit_line": "by bequest to Walters Art Museum, 1931.",
+    "dimensions_display": "H: 1 7/8 × W: 3 11/16 × D: 15/16 in. (4.8 × 9.4 × 2.4 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PS1_57.234_Top_DD_T16-tms.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PS1_57.234_Top_DD_T16-tms.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/57.234",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000023602.webp",
+    "thumbnail": {
+      "width": 1800,
+      "height": 1021
+    },
+    "subject_terms": [
+      "miniatures (paintings); portraits; snuffboxes"
+    ],
+    "pixel_manifest_additive": true
+  },
+  {
+    "id": 7000024442,
+    "museum_source": "walters",
+    "museum_native_id": "24442",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:24442",
+    "title": "Portrait of a Noble Boy in Oriental Costume",
+    "artist_title": "Agostino Masucci",
+    "date_display": "1730-1758 (Baroque)",
+    "artwork_type_title": "Painting",
+    "medium_display": "oil on canvas",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "Painted surface H: 39 9/16 x W: 28 11/16 in. (100.5 x 72.8 cm); Framed H: 47 15/16 × W: 37 3/16 × D: 2 11/16 in. (121.8 × 94.5 × 6.8 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PL7_37.857_Fnt_BW.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PL7_37.857_Fnt_BW.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.857",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000024442.webp",
+    "thumbnail": {
+      "width": 1325,
+      "height": 1800
+    },
+    "subject_terms": [
+      "oil paintings (visual works); portraits"
+    ],
+    "pixel_manifest_additive": true
+  },
+  {
+    "id": 7000025333,
+    "museum_source": "walters",
+    "museum_native_id": "25333",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:25333",
+    "title": "Madonna and Child",
+    "artist_title": "Antonio da Tisoi",
+    "date_display": "late 15th-early 16th century (Renaissance)",
+    "artwork_type_title": "Painting",
+    "medium_display": "oil on wood panel",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "Painted surface H: 28 7/8 x W: 19 in. (73.3 x 48.3 cm); Panel H including original engaged frame: 31 13/16 x W: 21 9/16 x D: 1 9/16 in. (80.8 x 54.7 x 4 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PL7_37.1894_Fnt_BW_H63-tms.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PL7_37.1894_Fnt_BW_H63-tms.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.1894",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000025333.webp",
+    "thumbnail": {
+      "width": 1356,
+      "height": 1800
+    },
+    "subject_terms": [
+      "oil paintings (visual works)"
+    ],
+    "pixel_manifest_additive": true
+  },
+  {
+    "id": 7000026974,
+    "museum_source": "walters",
+    "museum_native_id": "26974",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:26974",
+    "title": "Last Supper",
+    "artist_title": "Antonio Orsini",
+    "date_display": "ca. 1440 (Renaissance)",
+    "artwork_type_title": "Painting",
+    "medium_display": "tempera and gold leaf on wood panel",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "Painted surface H: 9 1/4 x W: 11 5/8 x D excluding modern reinforcement: 1/4 in. (23.5 x 29.6 x 0.7 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PL7_37.753_Fnt_BW_H70.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PL7_37.753_Fnt_BW_H70.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.753",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000026974.webp",
+    "thumbnail": {
+      "width": 1800,
+      "height": 1449
+    },
+    "subject_terms": [
+      "panel paintings; fragments"
+    ],
+    "pixel_manifest_additive": true
+  },
+  {
+    "id": 7000027087,
+    "museum_source": "walters",
+    "museum_native_id": "27087",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:27087",
+    "title": "Saint Jerome in His Study",
+    "artist_title": "Antonio da Fabriano II",
+    "date_display": "1451 (Renaissance)",
+    "artwork_type_title": "Painting",
+    "medium_display": "tempera, oil (?), and gold leaf on wood panel",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "Painted surface H: 34 13/16 x W: 20 13/16 in. (88.4 x 52.8 cm); Panel H including original engaged frame: 37 13/16 x W: 23 5/8 x D: 1 3/16 in. (96 x 60 x 3 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PL1_37.439_Fnt_TR_T99IV.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PL1_37.439_Fnt_TR_T99IV.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.439",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000027087.webp",
+    "thumbnail": {
+      "width": 1078,
+      "height": 1799
+    },
+    "subject_terms": [
+      "paintings"
+    ],
+    "pixel_manifest_additive": true
+  },
+  {
+    "id": 7000030825,
+    "museum_source": "walters",
+    "museum_native_id": "30825",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:30825",
+    "title": "St. Peter Baptizing the Centurion, Cornelius",
+    "artist_title": "Alberto Carlieri",
+    "date_display": "1st quarter 18th century (Renaissance)",
+    "artwork_type_title": "Painting",
+    "medium_display": "oil on canvas",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "Painted surface H: 38 3/16 x W: 28 7/8 in. (97 x 73.4 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PL7_37.503_Fnt_BW_H43.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PL7_37.503_Fnt_BW_H43.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.503",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000030825.webp",
+    "thumbnail": {
+      "width": 1395,
+      "height": 1800
+    },
+    "subject_terms": [
+      "oil paintings (visual works)"
+    ],
+    "pixel_manifest_additive": true
+  },
+  {
+    "id": 7000031435,
+    "museum_source": "walters",
+    "museum_native_id": "31435",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:31435",
+    "title": "Portrait of Pope Clement XIII",
+    "artist_title": "Anton Raphael Mengs",
+    "date_display": "1759 (Baroque)",
+    "artwork_type_title": "Painting",
+    "medium_display": "oil on canvas",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "Pained surface H: 54 3/16 x W: 38 11/16 in. (137.7 x 98.2 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PL9_37.1700_Fnt_SL.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PL9_37.1700_Fnt_SL.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.1700",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000031435.webp",
+    "thumbnail": {
+      "width": 1273,
+      "height": 1800
+    },
+    "subject_terms": [
+      "oil paintings (visual works); portraits"
+    ],
+    "pixel_manifest_additive": true
+  },
+  {
+    "id": 7000033090,
+    "museum_source": "walters",
+    "museum_native_id": "33090",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:33090",
+    "title": "Madonna and Child with Two Angels",
+    "artist_title": "Agnolo di Domenico del Mazziere",
+    "date_display": "ca. 1500 (Renaissance)",
+    "artwork_type_title": "Painting",
+    "medium_display": "oil on wood panel",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "Painted surface H: 43 3/16 x W: 42 3/8 x D excluding cradle: 5/8 in. (109.7 x 107.7 x 1.6 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PL1_37.432_Fnt_TR.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PL1_37.432_Fnt_TR.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.432",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000033090.webp",
+    "thumbnail": {
+      "width": 1759,
+      "height": 1800
+    },
+    "subject_terms": [
+      "tondi"
+    ],
+    "pixel_manifest_additive": true
+  },
+  {
+    "id": 7000038060,
+    "museum_source": "walters",
+    "museum_native_id": "38060",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:38060",
+    "title": "The Resurrection",
+    "artist_title": "Andrea di Bartolo",
+    "date_display": "ca. 1390-1410 (late Medieval)",
+    "artwork_type_title": "Painting",
+    "medium_display": "tempera paint and gold leaf on panel",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "Painted surface H: 20 13/16 x W: 18 11/16 x D: 1/4 in. (52.8 x 47.5 x 0.7 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PL1_37.741_Fnt_TR_T03II.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PL1_37.741_Fnt_TR_T03II.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.741",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000038060.webp",
+    "thumbnail": {
+      "width": 1618,
+      "height": 1800
+    },
+    "subject_terms": [
+      "panel paintings; altarpieces; predellas"
+    ],
+    "pixel_manifest_additive": true
+  },
+  {
+    "id": 7000040631,
+    "museum_source": "walters",
+    "museum_native_id": "40631",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:40631",
+    "title": "Madonna and St. John the Baptist Adoring the Christ Child",
+    "artist_title": "Antoniazzo Romano",
+    "date_display": "ca. 1500 (Renaissance)",
+    "artwork_type_title": "Painting",
+    "medium_display": "oil and gold leaf on panel",
+    "credit_line": "Walters Art Museum, 1931, by bequest.",
+    "dimensions_display": "Painted surface H: 18 1/2 x W: 13 7/16 x D: 1 in. (47 x 34.2 x 2.5 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PL7_37.685_Fnt_BW.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PL7_37.685_Fnt_BW.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/37.685",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000040631.webp",
+    "thumbnail": {
+      "width": 1429,
+      "height": 1800
+    },
+    "subject_terms": [
+      "panel paintings"
+    ],
+    "pixel_manifest_additive": true
+  },
+  {
+    "id": 7000091850,
+    "museum_source": "walters",
+    "museum_native_id": "91850",
+    "museum_name": "The Walters Art Museum",
+    "source_identity": "walters:91850",
+    "title": "Landscape",
+    "artist_title": "Aoki Mokubei",
+    "date_display": "ca. 1810",
+    "artwork_type_title": "Painting",
+    "medium_display": "ink and pigments on paper",
+    "credit_line": "purchased by Walters Art Museum, 2013.",
+    "dimensions_display": "H: 58 1/4 × W with knobs: 14 3/4 in. (148 × 37.4 cm); Image H: 14 1/8 × W: 8 1/4 in. (35.8 × 21 cm)",
+    "is_public_domain": true,
+    "rights_license": "CC0",
+    "rights_evidence_url": "https://thewalters.org/about/policies/rights-reproductions/",
+    "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "remote_preview_url": "https://art.thewalters.org/images/raw/PS1_TL.2013.11.2_FntA_DD_T13.jpg",
+    "remote_full_url": "https://art.thewalters.org/images/raw/PS1_TL.2013.11.2_FntA_DD_T13.jpg",
+    "remote_museum_url": "https://purl.thewalters.org/art/35.313",
+    "bootstrap_asset": "assets/museums/thumbs/walters_7000091850.webp",
+    "thumbnail": {
+      "width": 1558,
+      "height": 1800
+    },
+    "subject_terms": [
+      "kakemono; scroll paintings"
+    ],
+    "pixel_manifest_additive": true
+  }
+]

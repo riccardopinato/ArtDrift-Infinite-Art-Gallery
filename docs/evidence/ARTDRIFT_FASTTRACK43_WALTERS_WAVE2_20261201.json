@@ -1,0 +1,508 @@
+{
+  "schema": "artdrift.fasttrack43.walters.wave2.realimage.v1",
+  "source_provider": "The Walters Art Museum",
+  "verified_at_utc": "2026-12-01T19:32:29.766953+00:00",
+  "imported_count": 20,
+  "actual_decoded_webps": 20,
+  "max_underlying_artwork_date": 1850,
+  "original_existing_walters_count": 100,
+  "source_csv_sha256": {
+    "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+    "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+    "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+  },
+  "source_repository": "https://github.com/WaltersArtMuseum/api-thewalters-org",
+  "rights_evidence": "https://thewalters.org/about/policies/rights-reproductions/",
+  "new_museum_count": 0,
+  "wave1b_52_hold_remain_unchanged": true,
+  "catalog_file": "assets/museums/catalog_fasttrack_walters_20261201_002.json",
+  "rejected_by_cause": {
+    "DecompressionBombError:Image size (61181289 pixels) exceeds limit of 60000000 pixels, co": 1,
+    "DecompressionBombError:Image size (69261746 pixels) exceeds limit of 60000000 pixels, co": 1,
+    "InvalidURL:URL can't contain control characters. '/images/raw/PS4_37.1218_Fn": 1,
+    "InvalidURL:URL can't contain control characters. '/images/raw/PS4_37.2123_Fn": 1,
+    "InvalidURL:URL can't contain control characters. '/images/raw/PS4_37.552_ BT": 1
+  },
+  "evidence": [
+    {
+      "museum_native_id": "1589",
+      "source_identity": "walters:1589",
+      "title": "The Suicide",
+      "date": "ca. 1836",
+      "official_object_url": "https://purl.thewalters.org/art/37.42",
+      "official_image_url": "https://art.thewalters.org/images/raw/PL1_37.42_Fnt_TR_T99IV.jpg",
+      "source_csv_art_sha256": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+      "photo_rights_policy": "https://thewalters.org/about/policies/rights-reproductions/",
+      "photo_rights": "CC0 for qualified Walters public-domain collection images",
+      "underlying_artwork_year_no_later_than": 1850,
+      "source_image_sha256": "bc84ea1a33f51310a1b0746a2034311492f7edfa682bf5b7894197496ba41a8e",
+      "thumbnail_sha256": "37926e7923c4a50dc4a9c407ba66f3b4f029b15d29a18cbee53194e83e12a382",
+      "thumbnail_bytes": 12008,
+      "source_dimensions": [
+        1799,
+        1247
+      ],
+      "decoded_webp_dimensions": [
+        480,
+        333
+      ],
+      "status": "SOURCE_IMAGE_AND_ITEM_VALIDATED"
+    },
+    {
+      "museum_native_id": "2710",
+      "source_identity": "walters:2710",
+      "title": "A Gentleman",
+      "date": "ca. 1775",
+      "official_object_url": "https://purl.thewalters.org/art/38.430",
+      "official_image_url": "https://art.thewalters.org/images/raw/PS3_38.430_Fnt_DD_T12.jpg",
+      "source_csv_art_sha256": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+      "photo_rights_policy": "https://thewalters.org/about/policies/rights-reproductions/",
+      "photo_rights": "CC0 for qualified Walters public-domain collection images",
+      "underlying_artwork_year_no_later_than": 1850,
+      "source_image_sha256": "ec31f24393745b4dded0dbdd4040f6aab430093cdb95407d9db81eb8ad222fc8",
+      "thumbnail_sha256": "42e4526705972cb0e804ad480f25ad7d8bb4729ff23dcb6db543323fee2739db",
+      "thumbnail_bytes": 16204,
+      "source_dimensions": [
+        1321,
+        1800
+      ],
+      "decoded_webp_dimensions": [
+        352,
+        480
+      ],
+      "status": "SOURCE_IMAGE_AND_ITEM_VALIDATED"
+    },
+    {
+      "museum_native_id": "6834",
+      "source_identity": "walters:6834",
+      "title": "Madonna and Child with St. Lawrence and St. Stephen",
+      "date": "1620-1629 (Renaissance)",
+      "official_object_url": "https://purl.thewalters.org/art/37.1896",
+      "official_image_url": "https://art.thewalters.org/images/raw/PS1_37.1896_Fnt_DD_T10.jpg",
+      "source_csv_art_sha256": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+      "photo_rights_policy": "https://thewalters.org/about/policies/rights-reproductions/",
+      "photo_rights": "CC0 for qualified Walters public-domain collection images",
+      "underlying_artwork_year_no_later_than": 1850,
+      "source_image_sha256": "fafc31b0ce8e84b7cb23836db5b9f7b1182bee61353bf033b2f98eedc7aa53ce",
+      "thumbnail_sha256": "8d622736d842c45733d97e5742568f50b9dcb6bc7ebb929b6b84d4beb196cc2a",
+      "thumbnail_bytes": 10060,
+      "source_dimensions": [
+        1295,
+        1800
+      ],
+      "decoded_webp_dimensions": [
+        345,
+        480
+      ],
+      "status": "SOURCE_IMAGE_AND_ITEM_VALIDATED"
+    },
+    {
+      "museum_native_id": "9159",
+      "source_identity": "walters:9159",
+      "title": "Mary Magdalene",
+      "date": "ca. 1650 (Baroque)",
+      "official_object_url": "https://purl.thewalters.org/art/37.372",
+      "official_image_url": "https://art.thewalters.org/images/raw/PL1_37.372_Fnt_TR_T04III.jpg",
+      "source_csv_art_sha256": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+      "photo_rights_policy": "https://thewalters.org/about/policies/rights-reproductions/",
+      "photo_rights": "CC0 for qualified Walters public-domain collection images",
+      "underlying_artwork_year_no_later_than": 1850,
+      "source_image_sha256": "949beeb06e3db91df6d1b629028f9d6f3e618702111db545b9a39b83237bad5a",
+      "thumbnail_sha256": "f003e4d890cc51060c8f50712ae8ea460dd572d7057fc2dfa3bc9e2a71a39ba6",
+      "thumbnail_bytes": 18744,
+      "source_dimensions": [
+        1397,
+        1800
+      ],
+      "decoded_webp_dimensions": [
+        373,
+        480
+      ],
+      "status": "SOURCE_IMAGE_AND_ITEM_VALIDATED"
+    },
+    {
+      "museum_native_id": "17151",
+      "source_identity": "walters:17151",
+      "title": "Madonna and Child with St. Michael and Other Saints",
+      "date": "ca. 1440 (Renaissance)",
+      "official_object_url": "https://purl.thewalters.org/art/37.1691",
+      "official_image_url": "https://art.thewalters.org/images/raw/PS1_37.1691_Fnt_DD_T11.jpg",
+      "source_csv_art_sha256": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+      "photo_rights_policy": "https://thewalters.org/about/policies/rights-reproductions/",
+      "photo_rights": "CC0 for qualified Walters public-domain collection images",
+      "underlying_artwork_year_no_later_than": 1850,
+      "source_image_sha256": "b95f659a98f139c1e05a99cb867c2455de9ec7f10b55ff7c27d67c4d5cb3d333",
+      "thumbnail_sha256": "1c8a9e5825713fc0ea3c494239cc40711435918776f3ed5da766e34c4d5d94fa",
+      "thumbnail_bytes": 28434,
+      "source_dimensions": [
+        1566,
+        1800
+      ],
+      "decoded_webp_dimensions": [
+        418,
+        480
+      ],
+      "status": "SOURCE_IMAGE_AND_ITEM_VALIDATED"
+    },
+    {
+      "museum_native_id": "17375",
+      "source_identity": "walters:17375",
+      "title": "Christ Before Caiaphas",
+      "date": "1470-1475 (Renaissance)",
+      "official_object_url": "https://purl.thewalters.org/art/37.481",
+      "official_image_url": "https://art.thewalters.org/images/raw/PS1_37.481_FntAftTrt_DD_T08.jpg",
+      "source_csv_art_sha256": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+      "photo_rights_policy": "https://thewalters.org/about/policies/rights-reproductions/",
+      "photo_rights": "CC0 for qualified Walters public-domain collection images",
+      "underlying_artwork_year_no_later_than": 1850,
+      "source_image_sha256": "b0b0e8b71886f849a7ebc9606381aec7aa0d748085cead4fc2d6cb537ad04ad3",
+      "thumbnail_sha256": "fbf7238cffcd2b17145b5311afe92aea2a6e078f1f546aa3478c2661ce2451fa",
+      "thumbnail_bytes": 25412,
+      "source_dimensions": [
+        1523,
+        1799
+      ],
+      "decoded_webp_dimensions": [
+        406,
+        480
+      ],
+      "status": "SOURCE_IMAGE_AND_ITEM_VALIDATED"
+    },
+    {
+      "museum_native_id": "17873",
+      "source_identity": "walters:17873",
+      "title": "Communion and Consecration of Santa Francesca Romana",
+      "date": "ca. 1445 (Renaissance)",
+      "official_object_url": "https://purl.thewalters.org/art/37.742",
+      "official_image_url": "https://art.thewalters.org/images/raw/PS1_37.742_Fnt_DD_T12.jpg",
+      "source_csv_art_sha256": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+      "photo_rights_policy": "https://thewalters.org/about/policies/rights-reproductions/",
+      "photo_rights": "CC0 for qualified Walters public-domain collection images",
+      "underlying_artwork_year_no_later_than": 1850,
+      "source_image_sha256": "79f6d87a1cf4b0dc7ccb69cf16fbd5ba4a1b7039fedf5c0dd10432b394d1ab3f",
+      "thumbnail_sha256": "049ded3fcab23cf36a15fe2db7d0d78a71f18f4383804df148ced68cefcacefc",
+      "thumbnail_bytes": 29298,
+      "source_dimensions": [
+        1235,
+        1800
+      ],
+      "decoded_webp_dimensions": [
+        329,
+        480
+      ],
+      "status": "SOURCE_IMAGE_AND_ITEM_VALIDATED"
+    },
+    {
+      "museum_native_id": "19760",
+      "source_identity": "walters:19760",
+      "title": "Clearing Up--Coast of Sicily",
+      "date": "1847",
+      "official_object_url": "https://purl.thewalters.org/art/37.116",
+      "official_image_url": "https://art.thewalters.org/images/raw/PL1_37.116_Fnt_TR_T95.jpg",
+      "source_csv_art_sha256": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+      "photo_rights_policy": "https://thewalters.org/about/policies/rights-reproductions/",
+      "photo_rights": "CC0 for qualified Walters public-domain collection images",
+      "underlying_artwork_year_no_later_than": 1850,
+      "source_image_sha256": "2ee155575a6175ac85d66c2ae19b420e90dbfbc6ec18f00b7b3824ae5848cfe8",
+      "thumbnail_sha256": "a350775cf5cf59dad4cf5b33a24e98611d06c01d6bb363ba404a56c2fa00234a",
+      "thumbnail_bytes": 15222,
+      "source_dimensions": [
+        1800,
+        1298
+      ],
+      "decoded_webp_dimensions": [
+        480,
+        346
+      ],
+      "status": "SOURCE_IMAGE_AND_ITEM_VALIDATED"
+    },
+    {
+      "museum_native_id": "22705",
+      "source_identity": "walters:22705",
+      "title": "A Gentleman",
+      "date": "ca. 1825",
+      "official_object_url": "https://purl.thewalters.org/art/38.473",
+      "official_image_url": "https://art.thewalters.org/images/raw/PS3_38.473_Fnt_DD_T12.jpg",
+      "source_csv_art_sha256": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+      "photo_rights_policy": "https://thewalters.org/about/policies/rights-reproductions/",
+      "photo_rights": "CC0 for qualified Walters public-domain collection images",
+      "underlying_artwork_year_no_later_than": 1850,
+      "source_image_sha256": "e5e54cb74d6ccd34c544010683e6e9adc5382d1a4f259edce0b2093ca9106149",
+      "thumbnail_sha256": "991dd12954ea1fc2c252d661ceef287f56efd465b79d96fec0be7ae664369bff",
+      "thumbnail_bytes": 15982,
+      "source_dimensions": [
+        1448,
+        1800
+      ],
+      "decoded_webp_dimensions": [
+        386,
+        480
+      ],
+      "status": "SOURCE_IMAGE_AND_ITEM_VALIDATED"
+    },
+    {
+      "museum_native_id": "23602",
+      "source_identity": "walters:23602",
+      "title": "Snuffbox with Portrait of Madame de Grignan",
+      "date": "Miniature: ca. 1670-1680; Snuffbox: ca. 1810",
+      "official_object_url": "https://purl.thewalters.org/art/57.234",
+      "official_image_url": "https://art.thewalters.org/images/raw/PS1_57.234_Top_DD_T16-tms.jpg",
+      "source_csv_art_sha256": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+      "photo_rights_policy": "https://thewalters.org/about/policies/rights-reproductions/",
+      "photo_rights": "CC0 for qualified Walters public-domain collection images",
+      "underlying_artwork_year_no_later_than": 1850,
+      "source_image_sha256": "534ab7bcbea1d9ecb85868d7ce6c6053160c1aaf0eb048d199f1692766f7a580",
+      "thumbnail_sha256": "63a02aeee79e08591ebc1613b10a144dcaeeedcb7714d72dfbab4c4a10fdfb08",
+      "thumbnail_bytes": 9254,
+      "source_dimensions": [
+        1800,
+        1021
+      ],
+      "decoded_webp_dimensions": [
+        480,
+        272
+      ],
+      "status": "SOURCE_IMAGE_AND_ITEM_VALIDATED"
+    },
+    {
+      "museum_native_id": "24442",
+      "source_identity": "walters:24442",
+      "title": "Portrait of a Noble Boy in Oriental Costume",
+      "date": "1730-1758 (Baroque)",
+      "official_object_url": "https://purl.thewalters.org/art/37.857",
+      "official_image_url": "https://art.thewalters.org/images/raw/PL7_37.857_Fnt_BW.jpg",
+      "source_csv_art_sha256": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+      "photo_rights_policy": "https://thewalters.org/about/policies/rights-reproductions/",
+      "photo_rights": "CC0 for qualified Walters public-domain collection images",
+      "underlying_artwork_year_no_later_than": 1850,
+      "source_image_sha256": "576ce9dea1b2a4884bafa4d239a2d0c2da398f0c16ffa6edbb46eb448d92ecd9",
+      "thumbnail_sha256": "f4576d55947f19522749dc129cace5b3de2e5c9afe2accc04f235b2c661f6176",
+      "thumbnail_bytes": 23386,
+      "source_dimensions": [
+        1325,
+        1800
+      ],
+      "decoded_webp_dimensions": [
+        353,
+        480
+      ],
+      "status": "SOURCE_IMAGE_AND_ITEM_VALIDATED"
+    },
+    {
+      "museum_native_id": "25333",
+      "source_identity": "walters:25333",
+      "title": "Madonna and Child",
+      "date": "late 15th-early 16th century (Renaissance)",
+      "official_object_url": "https://purl.thewalters.org/art/37.1894",
+      "official_image_url": "https://art.thewalters.org/images/raw/PL7_37.1894_Fnt_BW_H63-tms.jpg",
+      "source_csv_art_sha256": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+      "photo_rights_policy": "https://thewalters.org/about/policies/rights-reproductions/",
+      "photo_rights": "CC0 for qualified Walters public-domain collection images",
+      "underlying_artwork_year_no_later_than": 1850,
+      "source_image_sha256": "ee7fc4cbe1732e29530a71a74344dece22a988e3de8d0b1ee7d4ccb4548810f6",
+      "thumbnail_sha256": "450562faf10b0a2009355cd9d4534a5e505b37594e29d1ae13eaf151539a9a98",
+      "thumbnail_bytes": 25542,
+      "source_dimensions": [
+        1356,
+        1800
+      ],
+      "decoded_webp_dimensions": [
+        362,
+        480
+      ],
+      "status": "SOURCE_IMAGE_AND_ITEM_VALIDATED"
+    },
+    {
+      "museum_native_id": "26974",
+      "source_identity": "walters:26974",
+      "title": "Last Supper",
+      "date": "ca. 1440 (Renaissance)",
+      "official_object_url": "https://purl.thewalters.org/art/37.753",
+      "official_image_url": "https://art.thewalters.org/images/raw/PL7_37.753_Fnt_BW_H70.jpg",
+      "source_csv_art_sha256": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+      "photo_rights_policy": "https://thewalters.org/about/policies/rights-reproductions/",
+      "photo_rights": "CC0 for qualified Walters public-domain collection images",
+      "underlying_artwork_year_no_later_than": 1850,
+      "source_image_sha256": "7e08c89dcf68721dc323426124d7ef96989568ebf9c6f7330a58e7c14ef8a486",
+      "thumbnail_sha256": "569497ed56590b1a9bec0a1bbb2635d5b08900a380700bf9141b887b90d1183d",
+      "thumbnail_bytes": 29454,
+      "source_dimensions": [
+        1800,
+        1449
+      ],
+      "decoded_webp_dimensions": [
+        480,
+        386
+      ],
+      "status": "SOURCE_IMAGE_AND_ITEM_VALIDATED"
+    },
+    {
+      "museum_native_id": "27087",
+      "source_identity": "walters:27087",
+      "title": "Saint Jerome in His Study",
+      "date": "1451 (Renaissance)",
+      "official_object_url": "https://purl.thewalters.org/art/37.439",
+      "official_image_url": "https://art.thewalters.org/images/raw/PL1_37.439_Fnt_TR_T99IV.jpg",
+      "source_csv_art_sha256": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+      "photo_rights_policy": "https://thewalters.org/about/policies/rights-reproductions/",
+      "photo_rights": "CC0 for qualified Walters public-domain collection images",
+      "underlying_artwork_year_no_later_than": 1850,
+      "source_image_sha256": "82783632eff516e4306f5d97b852e5507ae349c25eabad3c6ceb42def4813087",
+      "thumbnail_sha256": "12300520de035d7b3d69a5dece5e868de123604b0ce64715441f84427d1e647c",
+      "thumbnail_bytes": 17734,
+      "source_dimensions": [
+        1078,
+        1799
+      ],
+      "decoded_webp_dimensions": [
+        288,
+        480
+      ],
+      "status": "SOURCE_IMAGE_AND_ITEM_VALIDATED"
+    },
+    {
+      "museum_native_id": "30825",
+      "source_identity": "walters:30825",
+      "title": "St. Peter Baptizing the Centurion, Cornelius",
+      "date": "1st quarter 18th century (Renaissance)",
+      "official_object_url": "https://purl.thewalters.org/art/37.503",
+      "official_image_url": "https://art.thewalters.org/images/raw/PL7_37.503_Fnt_BW_H43.jpg",
+      "source_csv_art_sha256": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+      "photo_rights_policy": "https://thewalters.org/about/policies/rights-reproductions/",
+      "photo_rights": "CC0 for qualified Walters public-domain collection images",
+      "underlying_artwork_year_no_later_than": 1850,
+      "source_image_sha256": "6271986b045964c233fb5d3ebc8eaf662630a1f4e136c81a7e1b84d55d72c82d",
+      "thumbnail_sha256": "e641704adbe9a46f62b7722a28c8fe5623aa1d4441c3be422ce0af30da5a2f13",
+      "thumbnail_bytes": 30860,
+      "source_dimensions": [
+        1395,
+        1800
+      ],
+      "decoded_webp_dimensions": [
+        372,
+        480
+      ],
+      "status": "SOURCE_IMAGE_AND_ITEM_VALIDATED"
+    },
+    {
+      "museum_native_id": "31435",
+      "source_identity": "walters:31435",
+      "title": "Portrait of Pope Clement XIII",
+      "date": "1759 (Baroque)",
+      "official_object_url": "https://purl.thewalters.org/art/37.1700",
+      "official_image_url": "https://art.thewalters.org/images/raw/PL9_37.1700_Fnt_SL.jpg",
+      "source_csv_art_sha256": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+      "photo_rights_policy": "https://thewalters.org/about/policies/rights-reproductions/",
+      "photo_rights": "CC0 for qualified Walters public-domain collection images",
+      "underlying_artwork_year_no_later_than": 1850,
+      "source_image_sha256": "b99f527ffe1c710bcbc512cbb2100c6179ebee445ad176c7617ef157cc3c7cc2",
+      "thumbnail_sha256": "12fdc833f4d03dc99fc7b4d522b18f418da15b9cc7ef204f7ae9cc73792eb113",
+      "thumbnail_bytes": 21770,
+      "source_dimensions": [
+        1273,
+        1800
+      ],
+      "decoded_webp_dimensions": [
+        339,
+        480
+      ],
+      "status": "SOURCE_IMAGE_AND_ITEM_VALIDATED"
+    },
+    {
+      "museum_native_id": "33090",
+      "source_identity": "walters:33090",
+      "title": "Madonna and Child with Two Angels",
+      "date": "ca. 1500 (Renaissance)",
+      "official_object_url": "https://purl.thewalters.org/art/37.432",
+      "official_image_url": "https://art.thewalters.org/images/raw/PL1_37.432_Fnt_TR.jpg",
+      "source_csv_art_sha256": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+      "photo_rights_policy": "https://thewalters.org/about/policies/rights-reproductions/",
+      "photo_rights": "CC0 for qualified Walters public-domain collection images",
+      "underlying_artwork_year_no_later_than": 1850,
+      "source_image_sha256": "a8ec8594de3593455466e540d640e03040a28e04d7cf9c9dbf2c606fe4815052",
+      "thumbnail_sha256": "803a5dd8573cd6a5c32d58c78fb62db90a6cd04d7ef9ca2ac90a8fcf0ea0316f",
+      "thumbnail_bytes": 30064,
+      "source_dimensions": [
+        1759,
+        1800
+      ],
+      "decoded_webp_dimensions": [
+        469,
+        480
+      ],
+      "status": "SOURCE_IMAGE_AND_ITEM_VALIDATED"
+    },
+    {
+      "museum_native_id": "38060",
+      "source_identity": "walters:38060",
+      "title": "The Resurrection",
+      "date": "ca. 1390-1410 (late Medieval)",
+      "official_object_url": "https://purl.thewalters.org/art/37.741",
+      "official_image_url": "https://art.thewalters.org/images/raw/PL1_37.741_Fnt_TR_T03II.jpg",
+      "source_csv_art_sha256": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+      "photo_rights_policy": "https://thewalters.org/about/policies/rights-reproductions/",
+      "photo_rights": "CC0 for qualified Walters public-domain collection images",
+      "underlying_artwork_year_no_later_than": 1850,
+      "source_image_sha256": "cae53b38a23f6d3b0fe188a33cf10bb430d0d316268cd0e32dce48094354add8",
+      "thumbnail_sha256": "1246f596259eb7be88fd40292f619d2a79c6642a4994157152836e429af7dfeb",
+      "thumbnail_bytes": 29738,
+      "source_dimensions": [
+        1618,
+        1800
+      ],
+      "decoded_webp_dimensions": [
+        431,
+        480
+      ],
+      "status": "SOURCE_IMAGE_AND_ITEM_VALIDATED"
+    },
+    {
+      "museum_native_id": "40631",
+      "source_identity": "walters:40631",
+      "title": "Madonna and St. John the Baptist Adoring the Christ Child",
+      "date": "ca. 1500 (Renaissance)",
+      "official_object_url": "https://purl.thewalters.org/art/37.685",
+      "official_image_url": "https://art.thewalters.org/images/raw/PL7_37.685_Fnt_BW.jpg",
+      "source_csv_art_sha256": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+      "photo_rights_policy": "https://thewalters.org/about/policies/rights-reproductions/",
+      "photo_rights": "CC0 for qualified Walters public-domain collection images",
+      "underlying_artwork_year_no_later_than": 1850,
+      "source_image_sha256": "7fab0cad6e14fc9657341dd02593f940e4eff5dd182ed5532aff3172c522f7c5",
+      "thumbnail_sha256": "b6dc9d014b9fd0c5b5c4286022d1724018d3d849bb0f3d4003d5ed8c6cbddb44",
+      "thumbnail_bytes": 25524,
+      "source_dimensions": [
+        1429,
+        1800
+      ],
+      "decoded_webp_dimensions": [
+        381,
+        480
+      ],
+      "status": "SOURCE_IMAGE_AND_ITEM_VALIDATED"
+    },
+    {
+      "museum_native_id": "91850",
+      "source_identity": "walters:91850",
+      "title": "Landscape",
+      "date": "ca. 1810",
+      "official_object_url": "https://purl.thewalters.org/art/35.313",
+      "official_image_url": "https://art.thewalters.org/images/raw/PS1_TL.2013.11.2_FntA_DD_T13.jpg",
+      "source_csv_art_sha256": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+      "photo_rights_policy": "https://thewalters.org/about/policies/rights-reproductions/",
+      "photo_rights": "CC0 for qualified Walters public-domain collection images",
+      "underlying_artwork_year_no_later_than": 1850,
+      "source_image_sha256": "5e71571c844bf89de2f5dee09f2a007c95be98da37b71e110b0b022ec8b3ed59",
+      "thumbnail_sha256": "0fce75a6a39ab93da176bf1e339b157a3e19b60d06f9dc8b100961e6a6fdf972",
+      "thumbnail_bytes": 28172,
+      "source_dimensions": [
+        1558,
+        1800
+      ],
+      "decoded_webp_dimensions": [
+        415,
+        480
+      ],
+      "status": "SOURCE_IMAGE_AND_ITEM_VALIDATED"
+    }
+  ]
+}

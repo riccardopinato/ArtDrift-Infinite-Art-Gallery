@@ -7,7 +7,7 @@ const int fastTrackWaltersCount = 100;
 
 /// Additional verified Walters CC0 real WebPs in additive wave 2; 0 until CI
 /// has decoded the images, linked native IDs and committed the catalog.
-const int fastTrackWaltersWave2Count = 0;
+const int fastTrackWaltersWave2Count = 20;
 
 // Count admitted only after exact public-domain, image, dedup and catalogue gates.
 // This is *additive*: preserves Cleveland 300 and Walters 100 immutable packs.
