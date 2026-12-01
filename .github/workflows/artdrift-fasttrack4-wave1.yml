@@ -5,6 +5,9 @@ on:
     paths:
       - 'tools/artdrift_fasttrack4_wave1.py'
       - 'tools/test_artdrift_fasttrack4_wave1.py'
+      - 'tools/artdrift_fasttrack4_official_queue.py'
+      - 'tools/test_artdrift_fasttrack4_official_queue.py'
+      - 'docs/evidence/ARTDRIFT_FASTTRACK4_WAVE1_OFFICIAL_REVIEW_QUEUE_20261201.json'
       - 'docs/evidence/ARTDRIFT_FASTTRACK4_WAVE1_HOLD_20261201.json'
       - '.github/workflows/artdrift-fasttrack4-wave1.yml'
   workflow_dispatch:
@@ -30,6 +33,7 @@ jobs:
         run: |
           python3 -m py_compile tools/artdrift_fasttrack4_wave1.py
           python3 -m unittest discover -s tools -p 'test_artdrift_fasttrack4_wave1.py' -v
+          python3 -m unittest discover -s tools -p 'test_artdrift_fasttrack4_official_queue.py' -v
       - name: Regenerate deterministic source-only queue from pinned merged 4.0 ledger
         run: |
           python3 tools/artdrift_fasttrack4_wave1.py \
@@ -56,10 +60,34 @@ jobs:
                      for s in got['shards'] for x in s['records'])
           print('FASTTRACK4_WAVE1_ALL_HOLD_100_4x25_PASS')
           PY
+      - name: Reconcile 54 painting hints into 52 distinct official review tasks
+        run: |
+          python3 tools/artdrift_fasttrack4_official_queue.py \
+            --wikidata docs/evidence/ARTDRIFT_FASTTRACK4_WAVE1_WIKIDATA_HOLD_20261201.json \
+            --commons docs/evidence/ARTDRIFT_FASTTRACK4_WAVE1_LIVE_SOURCE_HOLD_20261201.json \
+            --out build/fasttrack4/official_queue.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          got=json.loads(Path('build/fasttrack4/official_queue.json').read_text())
+          want=json.loads(Path('docs/evidence/ARTDRIFT_FASTTRACK4_WAVE1_OFFICIAL_REVIEW_QUEUE_20261201.json').read_text())
+          assert got==want
+          assert got['distinct_painting_review_tasks']==52
+          assert got['potential_painting_file_mentions']==54
+          assert got['cross_file_repeated_painting_qids']==1
+          assert got['new_app_artworks_added']==got['new_museums_added']==0
+          assert [x['work_count'] for x in got['review_shards']]==[13,13,13,13]
+          assert all(not x['official_museum_native_id_verified']
+                     and not x['individual_photo_commercial_rights_verified']
+                     and x['decoded_webp_sha256'] is None for x in got['review_items'])
+          print('FASTTRACK4_52_OBJECT_HOLD_TASKS_4X13_PASS')
+          PY
       - name: Retain inspectable evidence; do not commit source or app assets
         uses: actions/upload-artifact@v4
         with:
           name: artdrift-fasttrack4-wave1-100-source-hold
-          path: build/fasttrack4/wave1_hold.json
+          path: |
+            build/fasttrack4/wave1_hold.json
+            build/fasttrack4/official_queue.json
           if-no-files-found: error
           retention-days: 30
