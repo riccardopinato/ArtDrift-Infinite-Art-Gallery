@@ -5,7 +5,7 @@
   "wave1_queue_blob_sha": "3f025c126e47632b89420521f3ab353debd1dde1",
   "starting_candidate_count": 52,
   "priority_review_count": 5,
-  "verified_museum_native_object_records": 1,
+  "verified_museum_native_object_records": 3,
   "individually_verified_photo_licenses": 0,
   "real_images_imported": 0,
   "new_museums_integrated": 0,
@@ -54,8 +54,10 @@
       "decoded_webp_sha256": null,
       "app_artwork_deduplicated": false,
       "publication_approved": false,
-      "hold_reason": "The Yale official object record confirms title, artist, accession and the US object-copyright statement; it does not prove individual photograph rights.",
-      "reviewed_at": "2026-12-01"
+      "hold_reason": "Yale IIIF manifest marks public domain metadata while requiredStatement expressly warns work/image rights may apply. Individual image open-access license/download still unverified.",
+      "reviewed_at": "2026-12-01",
+      "official_manifest_evidence_url": "https://manifests.collections.yale.edu/yuag/obj/5484",
+      "official_manifest_sha256": "76646eff03d8e72489a4af282067f35c4dd51ac356c518d50700fe45cb05e79a"
     },
     {
       "wikidata_item": "Q49202837",
@@ -89,7 +91,7 @@
       "museum_key": "national_gallery_ireland",
       "provisional_accession": "NGI.4223",
       "official_object_record_url": "https://onlinecollection.nationalgallery.ie/objects/8366",
-      "official_object_record_verified": false,
+      "official_object_record_verified": true,
       "official_artist_observed": null,
       "official_year_observed": null,
       "official_artwork_copyright_statement": null,
@@ -100,8 +102,12 @@
       "decoded_webp_sha256": null,
       "app_artwork_deduplicated": false,
       "publication_approved": false,
-      "hold_reason": "Commons attributes CC BY 4.0 to the Gallery but the museum's individual CC mark and official object record could not be inspected.",
-      "reviewed_at": "2026-12-01"
+      "hold_reason": "Official NGI object URL serves title and accession, but returned HTML has no explicit per-image CC BY 4.0 marking. The image remains unlicensed for admission.",
+      "reviewed_at": "2026-12-01",
+      "official_object_response_sha256": "549246e2275751d837161f6564539645fcb0acba576d7aee673bb91132efb6dd",
+      "official_record_inventory_observed": true,
+      "official_record_title_observed": true,
+      "official_evidence_workflow_run": 46680214369
     },
     {
       "wikidata_item": "Q77957981",
@@ -112,7 +118,7 @@
       "museum_key": "national_gallery_ireland",
       "provisional_accession": "NGI.4325",
       "official_object_record_url": "https://onlinecollection.nationalgallery.ie/objects/8477",
-      "official_object_record_verified": false,
+      "official_object_record_verified": true,
       "official_artist_observed": null,
       "official_year_observed": null,
       "official_artwork_copyright_statement": null,
@@ -123,8 +129,12 @@
       "decoded_webp_sha256": null,
       "app_artwork_deduplicated": false,
       "publication_approved": false,
-      "hold_reason": "Commons attributes CC BY 4.0 to the Gallery but the museum's individual CC mark and official object record could not be inspected.",
-      "reviewed_at": "2026-12-01"
+      "hold_reason": "Official NGI object URL serves title and accession, but returned HTML has no explicit per-image CC BY 4.0 marking. The image remains unlicensed for admission.",
+      "reviewed_at": "2026-12-01",
+      "official_object_response_sha256": "981c3b1bcc52f1082a35962e9748c86d5331d977209da405c364f1e7a1b3c283",
+      "official_record_inventory_observed": true,
+      "official_record_title_observed": true,
+      "official_evidence_workflow_run": 46680214369
     }
   ]
 }

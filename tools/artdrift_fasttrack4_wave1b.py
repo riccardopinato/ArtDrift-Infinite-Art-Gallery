@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 from collections import Counter
 import json
+import re
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -87,10 +88,21 @@ def review(queue: dict, evidence: dict) -> dict:
                 "Evidence is not linked to the exact museum object hypothesis")
         confirmed = row.get("official_object_record_verified") is True
         if confirmed:
-            require(official_url(row.get("official_object_record_url"), museum)
-                    and row.get("official_artist_observed")
-                    and row.get("official_artwork_copyright_statement"),
+            require(official_url(row.get("official_object_record_url"), museum),
                     "Unproven official object identity")
+            if museum == "national_gallery_ireland":
+                require(row.get("official_record_inventory_observed") is True
+                        and row.get("official_record_title_observed") is True
+                        and re.fullmatch(r"[a-f0-9]{64}", str(
+                            row.get("official_object_response_sha256", "")))
+                        and row.get("official_evidence_workflow_run"),
+                        "Missing first-party Irish object response evidence")
+            else:
+                require(row.get("official_artist_observed")
+                        and row.get("official_artwork_copyright_statement")
+                        and re.fullmatch(r"[a-f0-9]{64}", str(
+                            row.get("official_manifest_sha256", ""))),
+                        "Missing official Yale image/object evidence")
         require(row.get("individual_photo_license_verified") is False
                 and row.get("original_image_sha256") is None
                 and row.get("decoded_webp_sha256") is None

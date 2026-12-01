@@ -6,9 +6,9 @@ Checkpoint del 1 dicembre 2026. Continuazione della PR #137: nessuna seconda PR,
 
 - Restano 100 file Commons sorgente e 52 potenziali opere distinte, distribuite nelle quattro corsie già presenti.
 - Esaminati i cinque candidati prioritari: due National Gallery of Ireland e tre Yale University Art Gallery.
-- Identità museale confermata direttamente per una sola opera: Winter Landscape di George Henry Durrie (1859), inventario 1932.281, Yale University Art Gallery. Scheda ufficiale: https://artgallery.yale.edu/collections/objects/5484 . Il museo contrassegna il copyright dell'opera come No Copyright - United States, ma ciò non verifica i diritti della specifica fotografia.
+- Identità museali ora verificabili per tre opere (NGI.4223, NGI.4325, Yale 1932.281). La prima verifica Yale documenta: Winter Landscape di George Henry Durrie (1859), inventario 1932.281, Yale University Art Gallery. Scheda ufficiale: https://artgallery.yale.edu/collections/objects/5484 . Il museo contrassegna il copyright dell'opera come No Copyright - United States, ma ciò non verifica i diritti della specifica fotografia.
 - Gli altri due candidati Yale, A Zouave (1988.39.1) e Cranberry Picker (1970.56.1), restano privi di scheda museale individuale verificata in questa verifica. Il loro inventario resta un indizio da Commons/Wikidata.
-- I candidati irlandesi NGI.4223 e NGI.4325 presentano diciture CC BY 4.0 sulle pagine Commons, ma le rispettive schede ufficiali collection/objects/8366 e /8477 non sono state accessibili: non consideriamo la licenza verificata per ciascuna fotografia.
+- I candidati irlandesi NGI.4223 e NGI.4325 presentano diciture CC BY 4.0 sulle pagine Commons, e pagine ufficiali collection/objects/8366 e /8477 raggiunte in CI. Titoli e numeri inventario coincidono, ma nessuna licenza individuale CC BY 4.0 è stata osservata nelle rispettive risposte ufficiali.
 
 ## Licenze
 
@@ -23,7 +23,7 @@ Checkpoint del 1 dicembre 2026. Continuazione della PR #137: nessuna seconda PR,
 |---|---:|
 | Potenziali opere nel registro | 52 |
 | Prima corsia controllata | 5 |
-| Identità museali confermate direttamente | 1 |
+| Identità museali confermate direttamente | 3 |
 | Licenze individuali delle fotografie confermate | 0 |
 | Immagini originali scaricate e validate in WebP | 0 |
 | Opere ammesse all'import | 0 |

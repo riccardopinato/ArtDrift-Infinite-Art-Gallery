@@ -39,7 +39,7 @@ jobs:
           from pathlib import Path
           r=json.loads(Path("build/fasttrack4/wave1b_review.json").read_text())
           assert r["wave1_candidates"]==52 and r["priority_records_reviewed"]==5
-          assert r["first_party_object_records_confirmed"]==1
+          assert r["first_party_object_records_confirmed"]==3
           assert r["individual_photo_rights_confirmed"]==0
           assert r["new_app_artworks"]==r["new_app_museums"]==0
           assert r["unreviewed_candidates"]==47 and not r["publication_authorized"]

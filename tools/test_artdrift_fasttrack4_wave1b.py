@@ -23,7 +23,7 @@ class Wave1BTests(unittest.TestCase):
         result = gate.review(queue, evidence)
         self.assertEqual(result["wave1_candidates"], 52)
         self.assertEqual(result["priority_records_reviewed"], 5)
-        self.assertEqual(result["first_party_object_records_confirmed"], 1)
+        self.assertEqual(result["first_party_object_records_confirmed"], 3)
         self.assertEqual(result["individual_photo_rights_confirmed"], 0)
         self.assertEqual(result["unreviewed_candidates"], 47)
         self.assertEqual(result["new_app_artworks"], 0)
