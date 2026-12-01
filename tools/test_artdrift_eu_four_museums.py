@@ -25,6 +25,27 @@ class EuropeanMuseumSourceTests(unittest.TestCase):
                       "extmetadata":{"LicenseShortName":{"value":kind},
                                      "Copyrighted":{"value":"True"}}}]})
 
+    def test_replaying_identical_hold_evidence_does_not_change_timestamp_or_bytes(self):
+        # Real source retrieval is mocked: 8 configured objects all stay HOLD.
+        # This used to rewrite the report and generate endless bot commits.
+        import json
+        from pathlib import Path
+        import tempfile
+        from unittest.mock import patch
+        from artdrift_eu_four_museums import build, AUDIT
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            with patch("artdrift_eu_four_museums.source_pages", return_value={}):
+                build(root)
+                path = root / AUDIT
+                first = path.read_bytes()
+                report = json.loads(first)
+                self.assertEqual(report["verified_paintings"], 0)
+                self.assertEqual(len(report["held"]), len(OBJECTS))
+                build(root)
+                self.assertEqual(path.read_bytes(), first)
+
     def test_no_bad_hosts_or_unreadable_bitmaps(self):
         self.assertFalse(secure("https://commons.wikimedia.org.attacker.test/wiki/File:fake",
                                 {"commons.wikimedia.org"},"/wiki/File:"))
