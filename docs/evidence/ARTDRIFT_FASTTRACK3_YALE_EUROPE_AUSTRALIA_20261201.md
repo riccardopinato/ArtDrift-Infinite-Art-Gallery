@@ -1,0 +1,17 @@
+# Art Drift — Fast Track IA 3.0 museum admission
+
+Baseline App-Factory-Core `376a588608a3bbe32e01262c334e0ee9f6c5e50c` (CURRENT Master v27; Golden Index v31). The implemented Fast Track 3.0 profile is a **candidate**, not a licensed-image or museum certification. It specifies 500-ID logical batches (1,000 max), up to 8 logical coordinators and 25-ID physical LLM microbatches. This Art Drift adaptation has **no LLM inference**; network and physical images use much smaller bounded lanes.
+
+Three true independent GitHub Actions source lanes run Yale **University Art Gallery**, Europe, and Australia. Each writes a source-only staged artifact (source metadata, individually checked copyright evidence, downloaded/decoded WebP where allowed, SHA256, and HOLD list). A fourth, serial consolidation job validates unique museum/Commons IDs, absolute museum source URLs, per-image Public Domain, real image bytes and provenance before writing **one cumulative PR #135**. Australia has zero preapproved photos; the runner must not publish museum website images merely because the painting is historic.
+
+## Provenance and current commercial bounds
+
+- Yale University Art Gallery **The Night Café** (van Gogh, 1888; accession 1961.18.34; object 12507) is **not** Yale Center for British Art. Commons file `File:Van Gogh The Night Cafe.jpg` is a candidate; its live individual copyright, source-page ID and bitmap are checked by the runner. Original Yale published source: https://artgallery.yale.edu/collections/objects/12507
+- KHM Vienna **The Peasant Wedding** (Bruegel the Elder, c. 1567; accession GG_1027), official https://www.khm.at/en/artworks/peasant-wedding-the-joy-of-peasants-1893 ; Commons named file must be independently PDM. KHM's already integrated GG_1026 remains separate.
+- National Gallery of Ireland makes selected reproductions available under **CC BY 4.0**, including commercial reuse with credit: https://www.nationalgallery.ie/explore-and-learn/creative-commons-download-artwork . Do not import generic site images or omit artist/institution credit. Next candidate source lane needs a specific CC BY4 image, official accession and attribution record.
+- National Gallery of Australia website prohibits unauthorized commercial reproduction: https://nga.gov.au/about-us/website-copyright/ ; rights overview https://nga.gov.au/art-artists/copyright/ . National Gallery of Victoria and Art Gallery of South Australia likewise have source-specific restrictions. All remain **HOLD** pending individually legitimate commercial photo permissions or separate image sources. New Zealand's Auckland Gallery is not Australia.
+- Italy's art reproduction regime may require a concession separate from artwork copyright; Brera and Uffizi are not automatically allowed. London National Gallery and Mauritshuis official produced images remain noncommercial HOLD; do not bypass their terms.
+
+### Evidence and execution
+
+`tools/artdrift_fasttrack3_museums.py`: `--lane yale|europe|australia` produces isolated checked artifacts; `--merge` reads all three, validates every SHA and securely merges canonical IDs. No auto-merge to main, no new billing or API keys. Current source-only prepared inventory: `ARTDRIFT_FASTTRACK3_SOURCE_INVENTORY_20261201.json`. Final exact-head CI and user approval are still necessary for release. Existing catalog baseline before this task is **5,451 works across 24 institutions**; never increase until a verified source image actually commits and tests pass.

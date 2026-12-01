@@ -1,0 +1,63 @@
+{
+  "schema": "artdrift.fasttrack3.museum_campaign.v1",
+  "factory_baseline": "376a588608a3bbe32e01262c334e0ee9f6c5e50c",
+  "factory_master": "v27",
+  "fasttrack_profile": "reference_engines/fast_track/FAST_TRACK_3_PROFILE.md",
+  "consumer": "riccardopinato/ArtDrift-Infinite-Art-Gallery",
+  "campaign_max_ids": 10000,
+  "logical_batch_size": 500,
+  "actual_model_microbatch_max": 25,
+  "external_model_calls": 0,
+  "source_lanes": 3,
+  "per_lane_bitmap_cap": 100,
+  "status": "CANDIDATE_PREPARED_PENDING_LIVE_PER_IMAGE_LICENSE_AND_SHA",
+  "current_works_integrated_before_campaign": 5451,
+  "current_distinct_named_museums_before_campaign": 24,
+  "sources": [
+    {
+      "lane": "yale",
+      "source_key": "museum3:yale_night_cafe:1961.18.34",
+      "museum": "Yale University Art Gallery, New Haven",
+      "official_object_url": "https://artgallery.yale.edu/collections/objects/12507",
+      "commons_file": "File:Van Gogh The Night Cafe.jpg",
+      "artist_died": 1890,
+      "source_status": "READY_FOR_LIVE_INDIVIDUAL_PD_LICENSE_AND_REAL_IMAGE_QA",
+      "admitted": false
+    },
+    {
+      "lane": "europe",
+      "source_key": "museum3:khm_peasant_wedding:GG_1027",
+      "museum": "Kunsthistorisches Museum, Vienna",
+      "official_object_url": "https://www.khm.at/en/artworks/peasant-wedding-the-joy-of-peasants-1893",
+      "commons_file": "File:Pieter Bruegel d. Ä., , Kunsthistorisches Museum Wien, Gemäldegalerie - Bauernhochzeit - GG 1027 - Kunsthistorisches Museum.jpg",
+      "artist_died": 1569,
+      "source_status": "READY_FOR_LIVE_INDIVIDUAL_PD_LICENSE_AND_REAL_IMAGE_QA",
+      "admitted": false
+    },
+    {
+      "lane": "europe",
+      "museum": "National Gallery of Ireland, Dublin",
+      "official_policy": "https://www.nationalgallery.ie/explore-and-learn/creative-commons-download-artwork",
+      "status": "HOLD_EXACT_SELECTED_FILE_CC_BY_4_AND_ATTRIBUTION"
+    },
+    {
+      "lane": "australia",
+      "museum": "National Gallery of Australia, Canberra",
+      "official_policy": "https://nga.gov.au/about-us/website-copyright/",
+      "status": "HOLD_REPRODUCTION_COMMERCIAL_RIGHTS"
+    },
+    {
+      "lane": "australia",
+      "museum": "National Gallery of Victoria, Melbourne",
+      "official_policy": "https://www.ngv.vic.gov.au/explore/collection/copyrightreproductions/",
+      "status": "HOLD_DIRECT_MUSEUM_IMAGE_COMMERCIAL_RIGHTS"
+    },
+    {
+      "lane": "australia",
+      "museum": "Art Gallery of South Australia, Adelaide",
+      "official_policy": "https://www.agsa.sa.gov.au/collection-publications/copyright-reproductions/",
+      "status": "HOLD_DIRECT_MUSEUM_IMAGE_COMMERCIAL_RIGHTS"
+    }
+  ],
+  "notes": "This is a deterministic source inventory. A URL, Commons category or Core source-only pilot is not licensed app content. The independent GitHub Action verifies current Commons file metadata and real WebP SHA for each candidate before PR admission. Australia retains individual HOLD; never confound YCBA with Yale University Art Gallery. No main integration or licensed Store release implied."
+}

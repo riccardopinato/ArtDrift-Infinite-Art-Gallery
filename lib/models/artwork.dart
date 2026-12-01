@@ -319,6 +319,50 @@ class Artwork {
         : imageLicenseUrl == 'https://creativecommons.org/publicdomain/mark/1.0/';
   }
 
+  /// Distinct Yale University Art Gallery and European old paintings admitted
+  /// by Fast Track 3.0 only after current per-file Commons PD + decoded WebP SHA.
+  /// This cannot be enabled by category membership or an Australian museum page.
+  bool get fastTrack3RightsEvidenceComplete {
+    if (museumSource != 'museum3' || !publicDomain ||
+        artworkType.toLowerCase() != 'painting' ||
+        !pixelManifestAdditive || !hasBundledPreview ||
+        rightsLicense != 'Public Domain' ||
+        imageLicenseUrl != 'https://creativecommons.org/publicdomain/mark/1.0/' ||
+        rightsReviewReference !=
+          'docs/evidence/ARTDRIFT_FASTTRACK3_MUSEUM_IMAGE_RIGHTS_20261201.json' ||
+        !officialCommonsFilePage(rightsEvidenceUrl) ||
+        !officialImageUrl(remotePreviewUrl, 'museum3') ||
+        !officialImageUrl(remoteFullUrl, 'museum3') ||
+        remotePreviewUrl != remoteFullUrl ||
+        title.trim().isEmpty || artist.trim().isEmpty ||
+        imageWidth == null || imageHeight == null ||
+        (imageWidth ?? 0) < 90 || (imageHeight ?? 0) < 90 ||
+        (imageWidth ?? 1000) > 480 || (imageHeight ?? 1000) > 480) return false;
+    final parts = sourceIdentity.split(':');
+    if (parts.length != 3 || parts.first != 'museum3' ||
+        parts[2] != museumNativeId) return false;
+    final uri = Uri.tryParse(remoteMuseumUrl);
+    final commonsId = int.tryParse(imageId);
+    if (uri == null || commonsId == null || commonsId <= 0 ||
+        id != 17000000000 + commonsId ||
+        uri.scheme != 'https' || uri.userInfo.isNotEmpty ||
+        (uri.hasPort && uri.port != 443)) return false;
+    switch (parts[1]) {
+      case 'yale_night_cafe':
+        return museumName == 'Yale University Art Gallery, New Haven' &&
+          museumNativeId == '1961.18.34' &&
+          remoteMuseumUrl ==
+            'https://artgallery.yale.edu/collections/objects/12507';
+      case 'khm_peasant_wedding':
+        return museumName == 'Kunsthistorisches Museum, Vienna' &&
+          museumNativeId == 'GG_1027' &&
+          remoteMuseumUrl ==
+            'https://www.khm.at/en/artworks/peasant-wedding-the-joy-of-peasants-1893';
+      default:
+        return false;
+    }
+  }
+
   /// Source-qualified individual old paintings across four European museums.
   /// Every museum name must map to its own official source host and prefix.
   bool get europeanMuseumRightsEvidenceComplete {
@@ -441,13 +485,15 @@ class Artwork {
       'belvedere': {'upload.wikimedia.org','thumb.wikimedia.org'},
       'wellcome': {'iiif.wellcomecollection.org'},
       'europd': {'upload.wikimedia.org','thumb.wikimedia.org'},
+      'museum3': {'upload.wikimedia.org','thumb.wikimedia.org'},
       'parismusees': {'apicollections.parismusees.paris.fr',
         'parismuseescollections.paris.fr',
         'www.parismuseescollections.paris.fr'},
       'commons': {'upload.wikimedia.org', 'thumb.wikimedia.org'},
     };
     if ((museum == 'commons' || museum == 'nationalmuseum' ||
-         museum == 'fng' || museum == 'detroit' || museum == 'belvedere' || museum == 'europd') &&
+         museum == 'fng' || museum == 'detroit' || museum == 'belvedere' ||
+         museum == 'europd' || museum == 'museum3') &&
         !uri.path.startsWith('/wikipedia/commons/')) return false;
     if (museum == 'parismusees' &&
         !uri.path.startsWith('/sites/default/files/')) return false;
@@ -483,6 +529,7 @@ class Artwork {
     }
     if (museumSource == 'wellcome') return wellcomeRightsEvidenceComplete;
     if (museumSource == 'europd') return europeanMuseumRightsEvidenceComplete;
+    if (museumSource == 'museum3') return fastTrack3RightsEvidenceComplete;
     if (museumSource == 'parismusees') return parisMuseesRightsEvidenceComplete;
     if (!const <String>{'met','cleveland','rijks','nga','getty','smithsonian','smk','mia','walters','yale'}
         .contains(museumSource)) return false;
@@ -544,6 +591,7 @@ class Artwork {
       'belvedere': {'sammlung.belvedere.at'},
       'wellcome': {'wellcomecollection.org'},
       'europd': {'www.mauritshuis.nl', 'pinacotecabrera.org', 'www.nationalgallery.org.uk', 'www.khm.at', 'www.uffizi.it'},
+      'museum3': {'artgallery.yale.edu', 'www.khm.at'},
       'parismusees': {'parismuseescollections.paris.fr',
         'www.parismuseescollections.paris.fr'},
       'commons': {'commons.wikimedia.org'},
@@ -570,6 +618,7 @@ class Artwork {
       'belvedere':'https://sammlung.belvedere.at/',
       'wellcome':'https://wellcomecollection.org/works/',
       'europd':'https://commons.wikimedia.org/',
+      'museum3':'https://commons.wikimedia.org/',
       'parismusees':'https://parismuseescollections.paris.fr/',
       'commons':'https://commons.wikimedia.org/',
       'staedel':'https://sammlung.staedelmuseum.de/',

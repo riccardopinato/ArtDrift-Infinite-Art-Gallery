@@ -1,0 +1,39 @@
+{
+  "schema": "artdrift.fasttrack3.integrated_image_rights.v1",
+  "generated_utc": "2026-12-01",
+  "verified_images": 0,
+  "newly_verified": 0,
+  "distinct_museums": 0,
+  "records": [],
+  "held": [
+    {
+      "museum": "National Gallery of Australia, Canberra",
+      "status": "HOLD_WEBSITE_COMMERCIAL_IMAGE_REPRODUCTION",
+      "reason": "No per-item approved image from a lawful, separate source"
+    },
+    {
+      "museum": "National Gallery of Victoria, Melbourne",
+      "status": "HOLD_MUSEUM_MEDIA_COMMERCIAL_PERMISSION",
+      "reason": "Published site image permissions do not prove commercial republication"
+    },
+    {
+      "museum": "Art Gallery of South Australia, Adelaide",
+      "status": "HOLD_MUSEUM_MEDIA_COMMERCIAL_PERMISSION",
+      "reason": "Need authorization or demonstrably independent licensed image"
+    },
+    {
+      "museum": "National Gallery of Ireland, Dublin",
+      "status": "HOLD_ITEM_SPECIFIC_CC_BY_4_IMAGE_AND_ATTRIBUTION",
+      "reason": "Museum advertises CC BY 4.0 selected images; exact image and attribution not yet verified"
+    }
+  ],
+  "source_lanes": [
+    "yale",
+    "europe",
+    "australia"
+  ],
+  "logical_batch_size": 500,
+  "physical_image_cap_per_lane": 100,
+  "ai_editorial_generation": "NOT_PERFORMED",
+  "commercial_release_claim": "APP_SOURCE_QA_ONLY_NO_STORE_AUTHORIZATION"
+}

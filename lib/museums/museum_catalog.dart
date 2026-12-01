@@ -24,6 +24,7 @@ class MuseumCatalog {
       'assets/museums/catalog_fasttrack_nationalmuseum_20261130_003.json',
       'assets/museums/catalog_fasttrack_wellcome_20261130_001.json',
       'assets/museums/catalog_fasttrack_eu_four_museums_20261130_001.json',
+      'assets/museums/catalog_fasttrack_museum3_20261201_001.json',
       'assets/museums/catalog_fasttrack_parismusees_20261130_001.json',
       // Actual accession- and image-rights-verified Finnish institution pack.
       'assets/museums/catalog_fasttrack_fng_20261130_001.json',
@@ -54,6 +55,7 @@ class MuseumCatalog {
           file.contains('/catalog_fasttrack_belvedere_') ||
           file.contains('/catalog_fasttrack_wellcome_') ||
           file.contains('/catalog_fasttrack_eu_four_museums_') ||
+          file.contains('/catalog_fasttrack_museum3_') ||
           file.contains('/catalog_fasttrack_parismusees_');
       try {
         final decoded = jsonDecode(await source.loadString(file));
