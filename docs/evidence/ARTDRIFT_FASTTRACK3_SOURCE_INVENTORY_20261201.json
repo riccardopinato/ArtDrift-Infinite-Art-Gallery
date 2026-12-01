@@ -159,8 +159,30 @@
   ],
   "notes": "This is a deterministic source inventory. A URL, Commons category or Core source-only pilot is not licensed app content. The independent GitHub Action verifies current Commons file metadata and real WebP SHA for each candidate before PR admission. Australia retains individual HOLD; never confound YCBA with Yale University Art Gallery. No main integration or licensed Store release implied.",
   "actual_app_pr_head_before_final_ci": "6a9e1ccc32bd87f98b6d622ca74b30cd32dea0c9",
-  "current_pr_source_verified_works": 5461,
+  "current_pr_source_verified_works": 5560,
   "current_pr_named_museums": 25,
   "fasttrack3_image_backed_new": 10,
-  "fasttrack3_source_proofs_url": "docs/evidence/ARTDRIFT_FASTTRACK3_MUSEUM_IMAGE_RIGHTS_20261201.json"
+  "fasttrack3_source_proofs_url": "docs/evidence/ARTDRIFT_FASTTRACK3_MUSEUM_IMAGE_RIGHTS_20261201.json",
+  "massive_research_only": {
+    "source_report": "docs/evidence/ARTDRIFT_FASTTRACK3_MASSIVE_YALE_EU_AU_SOURCE_HOLD_20261201.json",
+    "museum_lanes": 20,
+    "candidate_file_ids": 848,
+    "unique_commons_ids": 847,
+    "image_assets_added": 0,
+    "areas": {
+      "yale": 100,
+      "europe": 557,
+      "australia": 191
+    }
+  },
+  "fourth_nationalmuseum_wave": {
+    "source": "Nationalmuseum, Stockholm",
+    "integrated": 99,
+    "preexisting_distinct_native_ids": 228,
+    "total_museum_images": 327,
+    "proof_file": "docs/evidence/ARTDRIFT_NATIONALMUSEUM_WAVE4_SOURCE_IMAGE_RIGHTS_20261201.json",
+    "published_sha": "741e83298155cb33931619350d6cece8c508d200",
+    "unit_test": "tools/test_artdrift_nationalmuseum_wave4_published.py"
+  },
+  "latest_physical_artifact_sha": "741e83298155cb33931619350d6cece8c508d200"
 }

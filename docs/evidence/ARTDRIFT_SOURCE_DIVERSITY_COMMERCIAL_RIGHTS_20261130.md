@@ -2,11 +2,11 @@
 Status 2026-12-01; current PR #135 draft; NOT in main, AdMob or Play Store.
 
 ## Audited, genuinely integrated
-- **5,461 catalog works across 25 genuinely named museum collections** at PR #135 snapshot `6a9e1cc`. See `ARTDRIFT_REAL_MUSEUM_COVERAGE_20261130.md` for the itemized source reconciliation; this is a snapshot, not auto-updating.
-- Since the 18-museum snapshot, real new institution packs include **Petit Palais 66; Musée de la Vie romantique 11; Detroit 4; Belvedere 2; Wellcome 16; Kunsthistorisches Museum 3; Yale University Art Gallery 8**. Stockholm Nationalmuseum gained 129 further image-backed works across two additional waves (total 228), but is not a new institution.
+- **5,560 catalog works across 25 genuinely named museum collections** at PR #135 snapshot `741e832`. See `ARTDRIFT_REAL_MUSEUM_COVERAGE_20261130.md` for the itemized source reconciliation; this is a snapshot, not auto-updating.
+- Since the 18-museum snapshot, real new institution packs include **Petit Palais 66; Musée de la Vie romantique 11; Detroit 4; Belvedere 2; Wellcome 16; Kunsthistorisches Museum 3; Yale University Art Gallery 8**. Stockholm Nationalmuseum gained 228 further image-backed works across three additional waves (total 327), but is not a new institution.
 - 16 actual WebP previews admitted only after separate archived accession, artist death, live file licence, decoded bitmap and SHA256 provenance QA. The extra 17th gallery inventory candidate remains on HOLD because its source image could not be decoded/retrieved. See `ARTDRIFT_FNG_SOURCE_IMAGE_RIGHTS_20261130.json`.
 - Core historic 4,500-key canvas color fingerprint is immutable and the 16 artworks are explicitly additive.
-- 50 research *category* queries, 1,190 Commons files and 27 museum categories with source leads DO NOT constitute 27 fully connected and rights-verified museums.
+- The additional Fast Track IA 3.0 **20-lane Yale/Europe/Australia batch** yielded **848 source candidate files, 847 unique Commons IDs** across 100 Yale, 557 Europe and 191 Australia. These are **HOLD source hypotheses**, not downloaded commercial image rights or new integrated institutions. Prior 50 research *category* queries (1,190 Commons files) also remain research-only.
 - Project target: 50 genuinely integrated institutions; **25 still missing** at the cited source snapshot.
 
 ## Current licensing decisions and order of future source integration
@@ -19,6 +19,10 @@ Status 2026-12-01; current PR #135 draft; NOT in main, AdMob or Play Store.
 | The National Gallery, London | https://www.nationalgallery.org.uk/documentation/ngacuk/licences | Official structured collection metadata CC0, editorial prose CC BY, but **museum-produced images CC BY-NC-ND 4.0**, incompatible with monetized, reencoded WebP gallery use. | **HOLD official images**. No commercial app download or WebP resizing from official IIIF. Independent legitimately licensed file-only sources need separate artwork and reproduction provenance. |
 | Getty Museum | https://data.getty.edu/museum/collection/docs/ | Source API data being open does NOT guarantee image licence. Only individual image classified as explicit CC0 can be added. | Reaudit 6 older Getty candidates separately; require true hosted preview bitmap, image rights evidence and correct museum object ID. |
 | National Gallery of Art Washington, Cleveland, Rijksmuseum, SMK, Smithsonian, Yale Center for British Art, Walters, Nationalmuseum Stockholm | Existing real museum provenance and source/right audit packs in PR | Existing source-backed catalogue contracts, not assumed universal rights for all images | Increment after NEW museums unless major factual/QA defects need repairs. |
+
+## Fast Track IA 3.0 MASSIVO — 99 authentic Stockholm images, 2026-12-01
+
+The fourth Nationalmuseum Stockholm source wave has **99 additional actual bundled WebPs**, 99 independently traced LIDO native IDs, individually licensed PD Commons file evidence, Pillow-decoded pixels and their SHA256. These were imported only after reusing the independently checked original GitHub Actions source checkpoint, and full 142/142 Flutter CI/source integration passed in run [46637717761](https://github.com/riccardopinato/ArtDrift-Infinite-Art-Gallery/actions/runs/46637717761). Current Draft PR physical images published in [741e832](https://github.com/riccardopinato/ArtDrift-Infinite-Art-Gallery/commit/741e83298155cb33931619350d6cece8c508d200). Distinct physical institutions still 25, Nationalmuseum total 327. The original 4,500-key source palette and shared Gallery Drift core remain unchanged. The source research (848 hypotheses) does not constitute 848 new app artworks.
 
 ## Fast Track IA 3.0 source result — 2026-12-01
 
