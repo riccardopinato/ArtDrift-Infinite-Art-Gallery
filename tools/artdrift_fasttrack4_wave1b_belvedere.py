@@ -48,7 +48,7 @@ def evidence(html,accession,title_hint):
     )
     title_hit=any(t.casefold() in plain.casefold() for t in terms)
     marker=re.search(r"creativecommons\.org/publicdomain/zero/1\.0|CC0",html,re.I)
-    links=re.findall(r'<a[^>]+href=["\\']([^"\\']+)["\\'][^>]*>',html,re.I)
+    links=re.findall(r"""<a[^>]+href=["\']([^"\']+)["\'][^>]*>""", html, re.I)
     downloads=[x[:240] for x in links if "download" in x.casefold() or "iiif" in x.casefold()]
     return {"inventory_token_present": bool(re.search(r"(?<![0-9])"+re.escape(accession)+r"(?![0-9])",plain)),
             "any_candidate_title_present":title_hit,
