@@ -47,5 +47,5 @@ const int fastTrackMuseum3PinnedCount = 10;
 
 /// Fourth independent Nationalmuseum Stockholm LIDO + Commons PDM bitmap wave.
 /// Source IDs are always distinct from the original three waves (228 works).
-const int fastTrackNationalmuseumWave4NetNewCount = 0;
-const int fastTrackNationalmuseumWave4PinnedCount = 0;
+const int fastTrackNationalmuseumWave4NetNewCount = 99;
+const int fastTrackNationalmuseumWave4PinnedCount = 99;
