@@ -20,7 +20,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: riccardopinato/App-Factory-Core
-          ref: 4fd84bf8cdf83e9c02e5c251f5e0362fe8cfb2c3
+          ref: 1138b48ab9314cd594fb785f2223976f4f314cb0
           path: build/fasttrack4_core
           persist-credentials: false
       - name: Test Art-only source adaptation and six-locales
