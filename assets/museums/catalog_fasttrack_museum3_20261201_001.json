@@ -1,1 +1,56 @@
-[]
+[
+  {
+    "id": 17001477680,
+    "museum_source": "museum3",
+    "museum_name": "Yale University Art Gallery, New Haven",
+    "museum_native_id": "1961.18.34",
+    "source_identity": "museum3:yale_night_cafe:1961.18.34",
+    "image_id": "1477680",
+    "title": "The Night Café",
+    "artist_title": "Vincent van Gogh",
+    "date_display": "1888",
+    "artwork_type_title": "Painting",
+    "is_public_domain": true,
+    "pixel_manifest_additive": true,
+    "rights_license": "Public Domain",
+    "image_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "rights_evidence_url": "https://commons.wikimedia.org/wiki/File:Van_Gogh_The_Night_Cafe.jpg",
+    "remote_museum_url": "https://artgallery.yale.edu/collections/objects/12507",
+    "remote_preview_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Van_Gogh_The_Night_Cafe.jpg/500px-Van_Gogh_The_Night_Cafe.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "remote_full_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Van_Gogh_The_Night_Cafe.jpg/500px-Van_Gogh_The_Night_Cafe.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit_line": "Yale University Art Gallery, New Haven; exact accession 1961.18.34; Wikimedia Commons Public Domain file",
+    "bootstrap_asset": "assets/museums/thumbs/museum3_17001477680.webp",
+    "rights_review_reference": "docs/evidence/ARTDRIFT_FASTTRACK3_MUSEUM_IMAGE_RIGHTS_20261201.json",
+    "thumbnail": {
+      "width": 480,
+      "height": 379
+    }
+  },
+  {
+    "id": 17091936931,
+    "museum_source": "museum3",
+    "museum_name": "Kunsthistorisches Museum, Vienna",
+    "museum_native_id": "GG_1027",
+    "source_identity": "museum3:khm_peasant_wedding:GG_1027",
+    "image_id": "91936931",
+    "title": "The Peasant Wedding",
+    "artist_title": "Pieter Bruegel the Elder",
+    "date_display": "c. 1567",
+    "artwork_type_title": "Painting",
+    "is_public_domain": true,
+    "pixel_manifest_additive": true,
+    "rights_license": "Public Domain",
+    "image_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "rights_evidence_url": "https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_d._%C3%84.,_,_Kunsthistorisches_Museum_Wien,_Gem%C3%A4ldegalerie_-_Bauernhochzeit_-_GG_1027_-_Kunsthistorisches_Museum.jpg",
+    "remote_museum_url": "https://www.khm.at/en/artworks/peasant-wedding-the-joy-of-peasants-1893",
+    "remote_preview_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Pieter_Bruegel_d._%C3%84.%2C_%2C_Kunsthistorisches_Museum_Wien%2C_Gem%C3%A4ldegalerie_-_Bauernhochzeit_-_GG_1027_-_Kunsthistorisches_Museum.jpg/500px-Pieter_Bruegel_d._%C3%84.%2C_%2C_Kunsthistorisches_Museum_Wien%2C_Gem%C3%A4ldegalerie_-_Bauernhochzeit_-_GG_1027_-_Kunsthistorisches_Museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "remote_full_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Pieter_Bruegel_d._%C3%84.%2C_%2C_Kunsthistorisches_Museum_Wien%2C_Gem%C3%A4ldegalerie_-_Bauernhochzeit_-_GG_1027_-_Kunsthistorisches_Museum.jpg/500px-Pieter_Bruegel_d._%C3%84.%2C_%2C_Kunsthistorisches_Museum_Wien%2C_Gem%C3%A4ldegalerie_-_Bauernhochzeit_-_GG_1027_-_Kunsthistorisches_Museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "credit_line": "Kunsthistorisches Museum, Vienna; exact accession GG_1027; Wikimedia Commons Public Domain file",
+    "bootstrap_asset": "assets/museums/thumbs/museum3_17091936931.webp",
+    "rights_review_reference": "docs/evidence/ARTDRIFT_FASTTRACK3_MUSEUM_IMAGE_RIGHTS_20261201.json",
+    "thumbnail": {
+      "width": 480,
+      "height": 335
+    }
+  }
+]

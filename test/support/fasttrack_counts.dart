@@ -42,5 +42,5 @@ const int fastTrackParisMuseesPinnedCount = 77;
 
 /// Fast Track 3.0: exact accession + individually PD photographed museum works.
 /// Yale University Art Gallery is NOT Yale Center for British Art.
-const int fastTrackMuseum3NetNewCount = 0;
-const int fastTrackMuseum3PinnedCount = 0;
+const int fastTrackMuseum3NetNewCount = 2;
+const int fastTrackMuseum3PinnedCount = 2;

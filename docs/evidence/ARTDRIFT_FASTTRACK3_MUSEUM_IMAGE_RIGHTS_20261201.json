@@ -1,30 +1,92 @@
 {
   "schema": "artdrift.fasttrack3.integrated_image_rights.v1",
-  "generated_utc": "2026-12-01",
-  "verified_images": 0,
-  "newly_verified": 0,
-  "distinct_museums": 0,
-  "records": [],
+  "generated_utc": "2026-12-01T09:46:19.106518+00:00",
+  "verified_images": 2,
+  "newly_verified": 2,
+  "distinct_museums": 2,
+  "records": [
+    {
+      "status": "SOURCE_IMAGE_VALIDATED",
+      "key": "khm_peasant_wedding",
+      "museum": "Kunsthistorisches Museum, Vienna",
+      "accession": "GG_1027",
+      "official_object_url": "https://www.khm.at/en/artworks/peasant-wedding-the-joy-of-peasants-1893",
+      "source_basis": "KHM Picture Gallery GG_1027; separately licensed Commons photograph must match",
+      "commons_title": "File:Pieter Bruegel d. Ä., , Kunsthistorisches Museum Wien, Gemäldegalerie - Bauernhochzeit - GG 1027 - Kunsthistorisches Museum.jpg",
+      "commons_id": 91936931,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_d._%C3%84.,_,_Kunsthistorisches_Museum_Wien,_Gem%C3%A4ldegalerie_-_Bauernhochzeit_-_GG_1027_-_Kunsthistorisches_Museum.jpg",
+      "file_license": "Public Domain",
+      "image_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "image_sha256": "dee7bf253c93ec4572bbdbe706d42dcde3907a48fa170cca8008cc001385a83c",
+      "webp_sha256": "e8aa6b904b1c2319afa36eee6f061684deb62db1d12c499d24484ad25211a0ef",
+      "webp_bytes": 29778
+    },
+    {
+      "status": "SOURCE_IMAGE_VALIDATED",
+      "key": "yale_night_cafe",
+      "museum": "Yale University Art Gallery, New Haven",
+      "accession": "1961.18.34",
+      "official_object_url": "https://artgallery.yale.edu/collections/objects/12507",
+      "source_basis": "Yale University Art Gallery object 12507; Bequest of Stephen Carlton Clark; Commons file Public Domain must be checked live",
+      "commons_title": "File:Van Gogh The Night Cafe.jpg",
+      "commons_id": 1477680,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Van_Gogh_The_Night_Cafe.jpg",
+      "file_license": "Public Domain",
+      "image_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "image_sha256": "54da83a9233c6c0501cd31986381da2f16fd969a129208e9805476ea5c0d2249",
+      "webp_sha256": "eb345ee22bd47488d6d63ae7ff08d88d8602975c910243cc54394d3c8989e349",
+      "webp_bytes": 30048
+    }
+  ],
   "held": [
     {
-      "museum": "National Gallery of Australia, Canberra",
-      "status": "HOLD_WEBSITE_COMMERCIAL_IMAGE_REPRODUCTION",
-      "reason": "No per-item approved image from a lawful, separate source"
-    },
-    {
-      "museum": "National Gallery of Victoria, Melbourne",
-      "status": "HOLD_MUSEUM_MEDIA_COMMERCIAL_PERMISSION",
-      "reason": "Published site image permissions do not prove commercial republication"
-    },
-    {
-      "museum": "Art Gallery of South Australia, Adelaide",
-      "status": "HOLD_MUSEUM_MEDIA_COMMERCIAL_PERMISSION",
-      "reason": "Need authorization or demonstrably independent licensed image"
+      "museum": "Yale University Art Gallery",
+      "status": "HOLD_MORE_EXACT_ACCESSIONS_AND_PER_IMAGE_RIGHTS",
+      "reason": "The 177 prior Yale works belong to Yale Center for British Art, a different institution"
     },
     {
       "museum": "National Gallery of Ireland, Dublin",
+      "official_rights": "https://www.nationalgallery.ie/explore-and-learn/creative-commons-download-artwork",
       "status": "HOLD_ITEM_SPECIFIC_CC_BY_4_IMAGE_AND_ATTRIBUTION",
-      "reason": "Museum advertises CC BY 4.0 selected images; exact image and attribution not yet verified"
+      "reason": "Open CC BY 4.0 gallery; individual artwork and file not downloaded or verified"
+    },
+    {
+      "museum": "Wien Museum",
+      "status": "HOLD_OBJECT_ACCESSION_AND_IMAGE_CC0_PROOF",
+      "reason": "Museum-wide open policy does not prove individual item or file"
+    },
+    {
+      "museum": "Pinacoteca di Brera",
+      "status": "HOLD_ITALIAN_HERITAGE_COMMERCIAL_REUSE_PERMISSION",
+      "reason": "Art/public-domain status does not waive applicable reproduction rules"
+    },
+    {
+      "museum": "The National Gallery, London",
+      "status": "HOLD_MUSEUM_IMAGE_NONCOMMERCIAL_LICENSE",
+      "reason": "Museum-produced image conditions do not allow unrestricted commercial derivatives"
+    },
+    {
+      "museum": "Mauritshuis, The Hague",
+      "status": "HOLD_MUSEUM_IMAGE_NONCOMMERCIAL_LICENSE",
+      "reason": "Official download restrictions require a separately lawful image source"
+    },
+    {
+      "museum": "National Gallery of Australia, Canberra",
+      "official_rights": "https://nga.gov.au/about-us/website-copyright/",
+      "status": "HOLD_WEBSITE_COMMERCIAL_IMAGE_REPRODUCTION",
+      "reason": "Website commercial reproduction restricted; no individual independently cleared image"
+    },
+    {
+      "museum": "National Gallery of Victoria, Melbourne",
+      "official_rights": "https://www.ngv.vic.gov.au/explore/collection/copyrightreproductions/",
+      "status": "HOLD_MUSEUM_MEDIA_COMMERCIAL_PERMISSION",
+      "reason": "PD object alone does not grant right to republish this museum's image"
+    },
+    {
+      "museum": "Art Gallery of South Australia, Adelaide",
+      "official_rights": "https://www.agsa.sa.gov.au/collection-publications/copyright-reproductions/",
+      "status": "HOLD_MUSEUM_MEDIA_COMMERCIAL_PERMISSION",
+      "reason": "Direct museum photo commercial use requires separate authorization"
     }
   ],
   "source_lanes": [
