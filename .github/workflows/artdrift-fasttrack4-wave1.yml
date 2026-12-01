@@ -1,0 +1,65 @@
+name: Art Drift Fast Track IA 4.0 — wave 1 source-HOLD crosswalk
+
+on:
+  pull_request:
+    paths:
+      - 'tools/artdrift_fasttrack4_wave1.py'
+      - 'tools/test_artdrift_fasttrack4_wave1.py'
+      - 'docs/evidence/ARTDRIFT_FASTTRACK4_WAVE1_HOLD_20261201.json'
+      - '.github/workflows/artdrift-fasttrack4-wave1.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: artdrift-fasttrack4-wave1-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  source-only-verify:
+    name: 100 independent Commons candidates remain four rights-HOLD queues
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate rights, source IDs, 4x25 lanes and zero app admissions
+        run: |
+          python3 -m py_compile tools/artdrift_fasttrack4_wave1.py
+          python3 -m unittest discover -s tools -p 'test_artdrift_fasttrack4_wave1.py' -v
+      - name: Regenerate deterministic source-only queue from pinned merged 4.0 ledger
+        run: |
+          python3 tools/artdrift_fasttrack4_wave1.py \
+            --ledger docs/evidence/ARTDRIFT_FASTTRACK4_FULL_LEDGER_20261201.json \
+            --overlap docs/evidence/ARTDRIFT_FASTTRACK4_CATALOG_OVERLAP_20261201.json \
+            --out build/fasttrack4/wave1_hold.json
+      - name: Reject edited claims or missing candidate evidence
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          expected=json.loads(Path('docs/evidence/ARTDRIFT_FASTTRACK4_WAVE1_HOLD_20261201.json').read_text())
+          got=json.loads(Path('build/fasttrack4/wave1_hold.json').read_text())
+          assert expected==got, 'Source-only wave1 snapshot is not reproducible'
+          assert got['review_item_count']==100
+          assert got['shard_count']==4
+          assert got['catalog_artworks_added']==got['new_museums_added']==0
+          assert got['commercial_release_approved'] is False
+          ids=[x['source_id'] for s in got['shards'] for x in s['records']]
+          assert len(ids)==len(set(ids))==100
+          assert all(s['review_item_count']==25 for s in got['shards'])
+          assert all(not x['verified_photo_commercial_rights'] and x['official_museum_native_accession'] is None
+                     and x['approved_image_webp_sha256'] is None
+                     for s in got['shards'] for x in s['records'])
+          print('FASTTRACK4_WAVE1_ALL_HOLD_100_4x25_PASS')
+          PY
+      - name: Retain inspectable evidence; do not commit source or app assets
+        uses: actions/upload-artifact@v4
+        with:
+          name: artdrift-fasttrack4-wave1-100-source-hold
+          path: build/fasttrack4/wave1_hold.json
+          if-no-files-found: error
+          retention-days: 30
