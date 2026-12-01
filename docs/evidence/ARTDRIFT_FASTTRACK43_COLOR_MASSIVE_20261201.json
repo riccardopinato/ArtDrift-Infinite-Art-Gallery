@@ -1,0 +1,3398 @@
+{
+  "schema": "artdrift.fasttrack43.massive.color.v1",
+  "created_utc": "2026-12-01T20:49:49.800972+00:00",
+  "target": 200,
+  "counts": {
+    "walters": 100,
+    "cleveland": 5
+  },
+  "providers": {
+    "walters": {
+      "eligible": 1362,
+      "attempted": 180,
+      "accepted_before_cross_lane_dedup": 100,
+      "rejected": {
+        "known_identity_or_probable_duplicate": 7,
+        "ValueError:INVALID_MUSEUM_BITMAP_GEOMETRY": 7,
+        "ValueError:WEBP_MOBILE_BUDGET_NOT_MET": 3,
+        "InvalidURL:URL can't contain control characters. '/images/raw/PS4_37.352_Fnt": 1,
+        "InvalidURL:URL can't contain control characters. '/images/raw/PS4_37.2950_Fn": 1,
+        "duplicate_or_artist_cap": 12
+      },
+      "source_checksums": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      }
+    },
+    "cleveland": {
+      "eligible": 5,
+      "attempted": 5,
+      "accepted_before_cross_lane_dedup": 5,
+      "rejected": {
+        "metadata": 255,
+        "subcomponent": 589,
+        "quality": 55,
+        "shape": 2,
+        "known_identity_or_probable_duplicate": 528
+      },
+      "source_checksums": {}
+    }
+  },
+  "import_ready": 105,
+  "bytes": 2103012,
+  "evidence": [
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "0",
+      "object_name": "kakemono; scroll paintings",
+      "source_image_sha256": "83bb34f8ffc8deadb34a6c61cd4d7206a1765b97343a766b94b07615adaa771f",
+      "thumbnail_sha256": "9a5923ee75f2ba2e56a43b150cf75ee68d642ab627f075ced96e6310e659fedd",
+      "thumbnail_bytes": 9626,
+      "source_dimensions": [
+        629,
+        1800
+      ],
+      "webp_dimensions": [
+        168,
+        480
+      ],
+      "score": 88.428,
+      "bright_fraction": 0.9507,
+      "vivid_fraction": 0.9949,
+      "dark_fraction": 0.0,
+      "hue_bins": 1,
+      "dominant_hue": 1,
+      "subject_priority": 2,
+      "source_identity": "walters:35175",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PS1_35.33_Fnt_DD_T09.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "River-scape"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1725",
+      "object_name": "kakemono; scroll paintings",
+      "source_image_sha256": "5b478e7e48a926b1f2f5068924d6f75ff515bb191fd7475ca2201f725a4bc8da",
+      "thumbnail_sha256": "f1f9c47fd7c2e80e7ae9da562a5367461d44b7f1485dcdf48aba4b68fae992d8",
+      "thumbnail_bytes": 11592,
+      "source_dimensions": [
+        1799,
+        1132
+      ],
+      "webp_dimensions": [
+        480,
+        302
+      ],
+      "score": 88.233,
+      "bright_fraction": 0.9412,
+      "vivid_fraction": 0.9998,
+      "dark_fraction": 0.0,
+      "hue_bins": 1,
+      "dominant_hue": 1,
+      "subject_priority": 2,
+      "source_identity": "walters:33858",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PS1_35.203_Fnt_DD_T07.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Mount Fuji in the Spring"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1797",
+      "object_name": "albums (books); paintings; folios (leaves)",
+      "source_image_sha256": "d3e8f3ce382fcbca0c2af32699455f94ef2addc4067336133bccf0f6b25eb67d",
+      "thumbnail_sha256": "d38e9e049b00602fa57a0806bee949bee811588a1a28452384cdaf621ac0d396",
+      "thumbnail_bytes": 20264,
+      "source_dimensions": [
+        1800,
+        1520
+      ],
+      "webp_dimensions": [
+        480,
+        405
+      ],
+      "score": 87.906,
+      "bright_fraction": 0.9812,
+      "vivid_fraction": 0.9543,
+      "dark_fraction": 0.0,
+      "hue_bins": 1,
+      "dominant_hue": 1,
+      "subject_priority": 2,
+      "source_identity": "walters:80149",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PS3_35.173M_Fnt_DD_T09.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Green Birds and Nandina"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1725",
+      "object_name": "kakemono; scroll paintings",
+      "source_image_sha256": "2b31c835483f4baf1eba84001b06885e2bc0247e0cbd5a955515d66a2f0ad38e",
+      "thumbnail_sha256": "4c82ec70ed5e6cef6161ac2dd3860a623fa9ebefb1878aeb4158fa155ac023b4",
+      "thumbnail_bytes": 10978,
+      "source_dimensions": [
+        1799,
+        1132
+      ],
+      "webp_dimensions": [
+        480,
+        302
+      ],
+      "score": 87.901,
+      "bright_fraction": 0.9333,
+      "vivid_fraction": 1.0,
+      "dark_fraction": 0.0,
+      "hue_bins": 1,
+      "dominant_hue": 1,
+      "subject_priority": 2,
+      "source_identity": "walters:21123",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PS1_35.204_Fnt_DD_T07.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Mount Fuji in the Summer"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1797",
+      "object_name": "albums (books); paintings; folios (leaves)",
+      "source_image_sha256": "a05ce3bc3f8f99d40b7b218d587dfe55b6f476dc9e98550cf0e4993449e3d17e",
+      "thumbnail_sha256": "b6ff35da13eb41688fcec1c9120c337bbee3700bff42f787d2885d7060365836",
+      "thumbnail_bytes": 19694,
+      "source_dimensions": [
+        1800,
+        1543
+      ],
+      "webp_dimensions": [
+        480,
+        411
+      ],
+      "score": 86.667,
+      "bright_fraction": 0.9832,
+      "vivid_fraction": 0.9255,
+      "dark_fraction": 0.0,
+      "hue_bins": 1,
+      "dominant_hue": 1,
+      "subject_priority": 2,
+      "source_identity": "walters:80141",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PS3_35.173E_Fnt_DD_T09.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Green Birds and Unknown Plant"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1797",
+      "object_name": "albums (books); paintings; folios (leaves)",
+      "source_image_sha256": "64a18f60082afd595258b4b972d2cd63721a8293ab2460fea690aa727d289640",
+      "thumbnail_sha256": "a62d3140d84dd119d233943c9952a0c895893d5e1fcd9ca71ad1264d4adb9101",
+      "thumbnail_bytes": 22192,
+      "source_dimensions": [
+        1800,
+        1543
+      ],
+      "webp_dimensions": [
+        480,
+        411
+      ],
+      "score": 86.399,
+      "bright_fraction": 0.9824,
+      "vivid_fraction": 0.9204,
+      "dark_fraction": 0.0,
+      "hue_bins": 1,
+      "dominant_hue": 1,
+      "subject_priority": 2,
+      "source_identity": "walters:80140",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PS3_35.173D_Fnt_DD_T09.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Yellow Birds and Peach Tree"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1700",
+      "object_name": "kakemono; scroll paintings",
+      "source_image_sha256": "07cb2aa5dd3642d0d2e28d64ff83784bf1bb14a3a80e7b13a4959ce4cb1685fd",
+      "thumbnail_sha256": "daf6a840dd6530c3fee16b37c3a3d66cf97c0adad599cc13e52a279818f78eb4",
+      "thumbnail_bytes": 15134,
+      "source_dimensions": [
+        988,
+        1800
+      ],
+      "webp_dimensions": [
+        263,
+        480
+      ],
+      "score": 75.719,
+      "bright_fraction": 0.7305,
+      "vivid_fraction": 0.9111,
+      "dark_fraction": 0.0,
+      "hue_bins": 2,
+      "dominant_hue": 0,
+      "subject_priority": 2,
+      "source_identity": "walters:9424",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PS1_35.59_Fnt_DD_T11.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Mountain Landscape with Scholar in a Pavilion and Two Figures Approaching"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1700",
+      "object_name": "kakemono; scroll paintings",
+      "source_image_sha256": "9f0335f8d04084eaa63101e9b4061fd4b63ee505fd6041c96cb2212e8ac3efeb",
+      "thumbnail_sha256": "7af5f233a3ba4254348e08deeb81ef5cc7fb0d6fbf3f1e094d981a7aba88c3ab",
+      "thumbnail_bytes": 10242,
+      "source_dimensions": [
+        719,
+        1799
+      ],
+      "webp_dimensions": [
+        192,
+        480
+      ],
+      "score": 84.962,
+      "bright_fraction": 0.9597,
+      "vivid_fraction": 0.9109,
+      "dark_fraction": 0.0,
+      "hue_bins": 1,
+      "dominant_hue": 1,
+      "subject_priority": 2,
+      "source_identity": "walters:15664",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PS1_35.12_Fnt_DD_T09.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Mountain and River Landscape with Boatmen"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1797",
+      "object_name": "albums (books); paintings; folios (leaves)",
+      "source_image_sha256": "2903d404f3cc547a7b30298bf89a1dc618c98a0249486d51507bbae05a687078",
+      "thumbnail_sha256": "c89fb640d49a6202c665fe918fc5dd5956534e6901b624f5823855878497fc25",
+      "thumbnail_bytes": 19250,
+      "source_dimensions": [
+        1799,
+        1549
+      ],
+      "webp_dimensions": [
+        480,
+        413
+      ],
+      "score": 84.837,
+      "bright_fraction": 0.9658,
+      "vivid_fraction": 0.9023,
+      "dark_fraction": 0.0,
+      "hue_bins": 1,
+      "dominant_hue": 1,
+      "subject_priority": 2,
+      "source_identity": "walters:80142",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PS3_35.173F_Fnt_DD_T09.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Green Birds and Camellia Branch"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1797",
+      "object_name": "albums (books); paintings; folios (leaves)",
+      "source_image_sha256": "2b9e77acd195f691229074a2ed30c7f68b56534b60448cd8948e6fe729d0e3d6",
+      "thumbnail_sha256": "720d9a0094e3b0cd7e434c08fa171af58b239675d048a1b4fdd10c9429958f54",
+      "thumbnail_bytes": 16698,
+      "source_dimensions": [
+        1800,
+        1520
+      ],
+      "webp_dimensions": [
+        480,
+        405
+      ],
+      "score": 84.33,
+      "bright_fraction": 0.989,
+      "vivid_fraction": 0.8691,
+      "dark_fraction": 0.0,
+      "hue_bins": 1,
+      "dominant_hue": 1,
+      "subject_priority": 2,
+      "source_identity": "walters:80150",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PS3_35.173N_Fnt_DD_T09.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Grey Birds and Dry Reeds"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1700",
+      "object_name": "kakemono; scroll paintings",
+      "source_image_sha256": "b8a216350c79256aaf3565f6218186a9b3c5941dbe5009ec7fabafe8e53ddeb1",
+      "thumbnail_sha256": "58292a91a6c8446982ced9653152751c8054d524848b0438b12366c5b46f1c32",
+      "thumbnail_bytes": 10050,
+      "source_dimensions": [
+        1026,
+        1799
+      ],
+      "webp_dimensions": [
+        274,
+        480
+      ],
+      "score": 81.375,
+      "bright_fraction": 0.8777,
+      "vivid_fraction": 0.9114,
+      "dark_fraction": 0.0,
+      "hue_bins": 1,
+      "dominant_hue": 1,
+      "subject_priority": 2,
+      "source_identity": "walters:9431",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PS1_35.17_Fnt_DD_T09.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Lakeside Pavilion"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1799",
+      "object_name": "kakemono; scroll paintings",
+      "source_image_sha256": "92580dd2fa86fdf30c3f4ef644763923b71a265ff8968687523d6cdf5e87f9b7",
+      "thumbnail_sha256": "a316566b915e2705e230a70aac2e2892b9993eb1fdf1677eb76d5dfaf780a7b5",
+      "thumbnail_bytes": 5936,
+      "source_dimensions": [
+        808,
+        1800
+      ],
+      "webp_dimensions": [
+        215,
+        480
+      ],
+      "score": 78.259,
+      "bright_fraction": 0.998,
+      "vivid_fraction": 0.7285,
+      "dark_fraction": 0.0,
+      "hue_bins": 1,
+      "dominant_hue": 1,
+      "subject_priority": 2,
+      "source_identity": "walters:37161",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PS1_35.26_Fnt_DD_T07.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Flowering Peach and Peonies"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1800",
+      "object_name": "kakemono; scroll paintings",
+      "source_image_sha256": "970a665c739980fd831f398e7e051baf687fd80f567c5d9512796992f1694819",
+      "thumbnail_sha256": "36aa789f149e69499c3774ce12e573ae9a1c834a457d18a944d45edaff1f6873",
+      "thumbnail_bytes": 8226,
+      "source_dimensions": [
+        750,
+        1800
+      ],
+      "webp_dimensions": [
+        200,
+        480
+      ],
+      "score": 73.56,
+      "bright_fraction": 0.5974,
+      "vivid_fraction": 0.9915,
+      "dark_fraction": 0.0,
+      "hue_bins": 2,
+      "dominant_hue": 1,
+      "subject_priority": 2,
+      "source_identity": "walters:30703",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PS1_35.30_Fnt_DD_T09.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "River and Mountains Landscape"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1791",
+      "object_name": "kakemono; scroll paintings",
+      "source_image_sha256": "cb18e31193be35831679c4c55bb15e0e938400e473d5ba5b6a103ef828aa6547",
+      "thumbnail_sha256": "286f148085f80ab080669b28c21dab042a7afd84a0e67b66a4de125e2d4607e5",
+      "thumbnail_bytes": 8930,
+      "source_dimensions": [
+        596,
+        1800
+      ],
+      "webp_dimensions": [
+        159,
+        480
+      ],
+      "score": 72.631,
+      "bright_fraction": 0.9595,
+      "vivid_fraction": 0.6431,
+      "dark_fraction": 0.0,
+      "hue_bins": 1,
+      "dominant_hue": 1,
+      "subject_priority": 2,
+      "source_identity": "walters:91853",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PS1_TL.2013.11.4B_FntA_DD_T13.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Landscape"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1800",
+      "object_name": "kakemono; scroll paintings",
+      "source_image_sha256": "66d045a40c3c1a814c73c300f5cd194adbaa17d51b3d655f8e39416cd19b8d8a",
+      "thumbnail_sha256": "a6530610017a3055efbbce8471ace135b73d401b9526ca3c15f7cc8ca568fdcf",
+      "thumbnail_bytes": 10442,
+      "source_dimensions": [
+        814,
+        1799
+      ],
+      "webp_dimensions": [
+        217,
+        480
+      ],
+      "score": 72.057,
+      "bright_fraction": 0.5627,
+      "vivid_fraction": 0.9919,
+      "dark_fraction": 0.0,
+      "hue_bins": 2,
+      "dominant_hue": 1,
+      "subject_priority": 2,
+      "source_identity": "walters:31844",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PS1_35.13_Fnt_DD_T09.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Hangzhou Landscape"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1700",
+      "object_name": "kakemono; scroll paintings",
+      "source_image_sha256": "0056d629ea03a0641e173cf69f8bf947f7e9deac46d4f6cc16f97b315e02917e",
+      "thumbnail_sha256": "e8b041701b6e81a071a2617ce7df2bd619898e2b581189cf2b969d95204e880f",
+      "thumbnail_bytes": 15926,
+      "source_dimensions": [
+        913,
+        1799
+      ],
+      "webp_dimensions": [
+        244,
+        480
+      ],
+      "score": 70.343,
+      "bright_fraction": 0.5322,
+      "vivid_fraction": 0.9839,
+      "dark_fraction": 0.0,
+      "hue_bins": 2,
+      "dominant_hue": 1,
+      "subject_priority": 2,
+      "source_identity": "walters:29777",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PS1_35.36_Fnt_DD_T09.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Song Birds, Herons, Rock, and Flowering Plants and Tree"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1846",
+      "object_name": "kakemono; scroll paintings",
+      "source_image_sha256": "1203e3500de832678ea638a6d5e71916fbcf1086ad8f6b26d9ce2bb0ef646552",
+      "thumbnail_sha256": "08770f90ded24a4abc833178760949da2c18ffcbf26d822d29dc22aee3fe4f6b",
+      "thumbnail_bytes": 8394,
+      "source_dimensions": [
+        1005,
+        1800
+      ],
+      "webp_dimensions": [
+        268,
+        480
+      ],
+      "score": 45.518,
+      "bright_fraction": 0.9958,
+      "vivid_fraction": 0.0007,
+      "dark_fraction": 0.0,
+      "hue_bins": 2,
+      "dominant_hue": 8,
+      "subject_priority": 2,
+      "source_identity": "walters:35770",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PL1_35.134_Fnt_TR_T91III.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Fishing Alone on a Cold River"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1816",
+      "object_name": "kakemono; scroll paintings",
+      "source_image_sha256": "13e5db1cbc033e2e8aa5c666d8334e7df4135c94312cbf70e18ae19e6fee986a",
+      "thumbnail_sha256": "f4a95c063b18cde74dc85fad2659815fb7e4f5dbd24ef2709c6c79ee42fe4e3f",
+      "thumbnail_bytes": 10168,
+      "source_dimensions": [
+        693,
+        1800
+      ],
+      "webp_dimensions": [
+        185,
+        480
+      ],
+      "score": 43.577,
+      "bright_fraction": 0.9905,
+      "vivid_fraction": 0.0,
+      "dark_fraction": 0.0002,
+      "hue_bins": 0,
+      "dominant_hue": -1,
+      "subject_priority": 2,
+      "source_identity": "walters:11498",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PL9_35.39_Fnt_BW_C37.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "The Nymph of the Lo River"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1450",
+      "object_name": "kakemono; scroll paintings",
+      "source_image_sha256": "f36f13d04415d8e9bf93423978ecec86fd8aaa6c3e04156bf12f9f65db7d59cf",
+      "thumbnail_sha256": "3c6dc32895b08baa0b270d5fda00f6d268048b0579dc96d14774a5e0c8a61711",
+      "thumbnail_bytes": 9090,
+      "source_dimensions": [
+        767,
+        1799
+      ],
+      "webp_dimensions": [
+        205,
+        480
+      ],
+      "score": 66.051,
+      "bright_fraction": 0.4539,
+      "vivid_fraction": 0.9836,
+      "dark_fraction": 0.0,
+      "hue_bins": 1,
+      "dominant_hue": 1,
+      "subject_priority": 2,
+      "source_identity": "walters:8020",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PS1_35.10_Fnt_DD_T09.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Blue and Green Landscape"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1847",
+      "object_name": "oil paintings (visual works)",
+      "source_image_sha256": "824c8a6ae4278ed948d49ca5251c4ba238ede28175548b665944f122b50afea2",
+      "thumbnail_sha256": "9d67366d2b6beef850503469bebd768e5f6908458f80503f08e301de732d954b",
+      "thumbnail_bytes": 20654,
+      "source_dimensions": [
+        1504,
+        1800
+      ],
+      "webp_dimensions": [
+        401,
+        480
+      ],
+      "score": 42.022,
+      "bright_fraction": 0.603,
+      "vivid_fraction": 0.3181,
+      "dark_fraction": 0.1096,
+      "hue_bins": 3,
+      "dominant_hue": 7,
+      "subject_priority": 2,
+      "source_identity": "walters:3111",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PS1_37.96_ATFnt_DD_T12.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Landscape with Mosque"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1707",
+      "object_name": "paintings",
+      "source_image_sha256": "daa08da49ce877a7634e5b30ecbf06f22dc5d1015d08634688b10bf5c14d2f02",
+      "thumbnail_sha256": "fd968905af48eaf74b604d96d6ae8ab0dfb4db22c43c62899bafd347d7c5ab2f",
+      "thumbnail_bytes": 28214,
+      "source_dimensions": [
+        1455,
+        1800
+      ],
+      "webp_dimensions": [
+        388,
+        480
+      ],
+      "score": 43.025,
+      "bright_fraction": 0.47,
+      "vivid_fraction": 0.5232,
+      "dark_fraction": 0.2258,
+      "hue_bins": 2,
+      "dominant_hue": 0,
+      "subject_priority": 2,
+      "source_identity": "walters:13532",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PS4_37.1829_Fnt_DD_AT21_25582-tms.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Vase of Flowers"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1786",
+      "object_name": "kakemono; scroll paintings",
+      "source_image_sha256": "16617905f4192bb544fb6c1a819906c5702682ea6cdceba58449a241af0ef2d6",
+      "thumbnail_sha256": "e7ce30144d938062792b5860b602edeab1bf2d51d9207bfddbd597fdc8f1713d",
+      "thumbnail_bytes": 18448,
+      "source_dimensions": [
+        1080,
+        1800
+      ],
+      "webp_dimensions": [
+        288,
+        480
+      ],
+      "score": 42.926,
+      "bright_fraction": 0.9756,
+      "vivid_fraction": 0.0,
+      "dark_fraction": 0.0,
+      "hue_bins": 0,
+      "dominant_hue": -1,
+      "subject_priority": 2,
+      "source_identity": "walters:20893",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PL7_35.165_Fnt_BW_T92.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Mountain Trees after Rain"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1700",
+      "object_name": "kakemono; scroll paintings",
+      "source_image_sha256": "a8b15b3845e9794bb9a4433eef1f8e87513645f5824edd72a04697393d86f1d3",
+      "thumbnail_sha256": "002c458b4c03acca6b4064754fefc132038503636cc400a8331a46e419ad4554",
+      "thumbnail_bytes": 10420,
+      "source_dimensions": [
+        825,
+        1799
+      ],
+      "webp_dimensions": [
+        220,
+        480
+      ],
+      "score": 65.569,
+      "bright_fraction": 0.4543,
+      "vivid_fraction": 0.9546,
+      "dark_fraction": 0.0,
+      "hue_bins": 2,
+      "dominant_hue": 1,
+      "subject_priority": 2,
+      "source_identity": "walters:14918",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PS1_35.3_Fnt_DD_T09.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Autumn Landscape in Blue-and-Green Style"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1722",
+      "object_name": "paintings; fans ",
+      "source_image_sha256": "adcf20649410825a2ac62427f5e43303f0bbff33d4363debdd65dac72a9faeda",
+      "thumbnail_sha256": "73ad8740b1b80694b25e704ad494bcc7cdbf22fc775d4dad04b05c4196bde0ad",
+      "thumbnail_bytes": 14252,
+      "source_dimensions": [
+        1800,
+        879
+      ],
+      "webp_dimensions": [
+        480,
+        234
+      ],
+      "score": 41.5,
+      "bright_fraction": 0.9434,
+      "vivid_fraction": 0.0,
+      "dark_fraction": 0.0005,
+      "hue_bins": 0,
+      "dominant_hue": -1,
+      "subject_priority": 2,
+      "source_identity": "walters:8922",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PL2_35.297_Fnt_BW_T03.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Spring Landscape"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1825",
+      "object_name": "kakemono; scroll paintings",
+      "source_image_sha256": "084ea66ef0a6dc81de841c7890871426cb6d082c5481e2099021edd7a46e5120",
+      "thumbnail_sha256": "4c91663e330e2ee3693758ba6f726c8501b632c89e11c607f323659cbe75abb7",
+      "thumbnail_bytes": 14500,
+      "source_dimensions": [
+        930,
+        1799
+      ],
+      "webp_dimensions": [
+        248,
+        480
+      ],
+      "score": 65.464,
+      "bright_fraction": 0.4834,
+      "vivid_fraction": 0.9426,
+      "dark_fraction": 0.0,
+      "hue_bins": 1,
+      "dominant_hue": 1,
+      "subject_priority": 2,
+      "source_identity": "walters:38241",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PS1_35.8_Fnt_DD_T09.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Garden Recreations"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1800",
+      "object_name": "kakemono; scroll paintings",
+      "source_image_sha256": "616b4d36cc1a1504d8d0941c0e2ace064763f1f302e08a672d0ff587c47cfe45",
+      "thumbnail_sha256": "ab9b7bb11cf5fca773133eb71e5815c515aee6f2343245ddf9c0361f8c2eeb31",
+      "thumbnail_bytes": 20656,
+      "source_dimensions": [
+        599,
+        1039
+      ],
+      "webp_dimensions": [
+        277,
+        480
+      ],
+      "score": 41.293,
+      "bright_fraction": 0.9385,
+      "vivid_fraction": 0.0,
+      "dark_fraction": 0.0,
+      "hue_bins": 0,
+      "dominant_hue": -1,
+      "subject_priority": 2,
+      "source_identity": "walters:19162",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PL2_35.85_Fnt_NF_C37.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "White Heron and Sparrows among Flowers"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1820",
+      "object_name": "albums (books); paintings",
+      "source_image_sha256": "1bf71a00b60cd600c5d358dbd8d805e96093e83cc13b7107aaf2af555649467b",
+      "thumbnail_sha256": "ca45cfb52f218ae51673d8c03c54cad685149d010c2e1c6618dc58309eb09bb1",
+      "thumbnail_bytes": 29274,
+      "source_dimensions": [
+        1800,
+        1777
+      ],
+      "webp_dimensions": [
+        480,
+        474
+      ],
+      "score": 40.664,
+      "bright_fraction": 0.927,
+      "vivid_fraction": 0.0,
+      "dark_fraction": 0.0083,
+      "hue_bins": 0,
+      "dominant_hue": -1,
+      "subject_priority": 2,
+      "source_identity": "walters:31272",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PL2_35.162.001_Fnt_BW_T91.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Flowers"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1599",
+      "object_name": "paintings; tangkas; tankas; thangkas; thankas",
+      "source_image_sha256": "8de203a1ab5d8c80e8bf379067d90663d5c6f0819c00111bc5fa52db6b213327",
+      "thumbnail_sha256": "d0e966e9100b1a335a4755825d3b050de382de400df392ec28f567cce4875aad",
+      "thumbnail_bytes": 15930,
+      "source_dimensions": [
+        1040,
+        1799
+      ],
+      "webp_dimensions": [
+        277,
+        480
+      ],
+      "score": 36.211,
+      "bright_fraction": 0.6704,
+      "vivid_fraction": 0.1794,
+      "dark_fraction": 0.2139,
+      "hue_bins": 2,
+      "dominant_hue": 0,
+      "subject_priority": 2,
+      "source_identity": "walters:31805",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PL1_F.127_Fnt_SL.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Arhats in a Landscape"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1802",
+      "object_name": "kakemono; scroll paintings",
+      "source_image_sha256": "a21b42505b3df64fe7748e0c0e8538a9d0f0abcc28613901973c98e6c1989e7b",
+      "thumbnail_sha256": "6915e0d24b385dcd164ddfe6f004aeb66f449dd7a232b4a36b008f34232d4cf9",
+      "thumbnail_bytes": 11058,
+      "source_dimensions": [
+        701,
+        1799
+      ],
+      "webp_dimensions": [
+        187,
+        480
+      ],
+      "score": 77.728,
+      "bright_fraction": 0.6975,
+      "vivid_fraction": 0.9863,
+      "dark_fraction": 0.0,
+      "hue_bins": 2,
+      "dominant_hue": 1,
+      "subject_priority": 0,
+      "source_identity": "walters:10017",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PL1_35.74_Fnt_TR_T96III.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Puppies under a Maple Branch"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1600",
+      "object_name": "scroll paintings",
+      "source_image_sha256": "aad75d4609d26dca1dd5f49fa799fc5d17cb7724beef16c1764317d3ad21ca3b",
+      "thumbnail_sha256": "81e173f5fa8d80075945349fe25f86f4dc54462b3faf9e7f9cb950ffd2b2bcd4",
+      "thumbnail_bytes": 13678,
+      "source_dimensions": [
+        662,
+        1800
+      ],
+      "webp_dimensions": [
+        177,
+        480
+      ],
+      "score": 37.469,
+      "bright_fraction": 0.8516,
+      "vivid_fraction": 0.0,
+      "dark_fraction": 0.0,
+      "hue_bins": 0,
+      "dominant_hue": -1,
+      "subject_priority": 2,
+      "source_identity": "walters:40147",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PL7_35.1_Fnt_BW_5380.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Mountain Landscape"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1828",
+      "object_name": "paintings; albums; folios (leaves)",
+      "source_image_sha256": "2762af1ed43e53507577f651838c03e08a21a9ebde9be437fdb54ef261b4f6a1",
+      "thumbnail_sha256": "e8d27d6ed417f69b4d477737328ccfbc9b9af722f8e86cc337d3f74f3b6fb415",
+      "thumbnail_bytes": 8682,
+      "source_dimensions": [
+        1799,
+        1370
+      ],
+      "webp_dimensions": [
+        480,
+        366
+      ],
+      "score": 59.596,
+      "bright_fraction": 0.9353,
+      "vivid_fraction": 0.3828,
+      "dark_fraction": 0.0,
+      "hue_bins": 1,
+      "dominant_hue": 1,
+      "subject_priority": 2,
+      "source_identity": "walters:20052",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PS3_35.168.5_Fnt_DD_T09.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Misty Mountains"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1632",
+      "object_name": "paintings",
+      "source_image_sha256": "b7b18b8eac286cf198ef193dbbeca465ce6e20b4509f49d339ef72f1ec8242aa",
+      "thumbnail_sha256": "235d0a760a02fb687e985d83f87d381beee61659b22059f746d1cf4c2988fa41",
+      "thumbnail_bytes": 28648,
+      "source_dimensions": [
+        1800,
+        1054
+      ],
+      "webp_dimensions": [
+        480,
+        281
+      ],
+      "score": 36.885,
+      "bright_fraction": 0.8384,
+      "vivid_fraction": 0.0,
+      "dark_fraction": 0.0002,
+      "hue_bins": 0,
+      "dominant_hue": -1,
+      "subject_priority": 2,
+      "source_identity": "walters:9446",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PL7_37.1165_Rt_BW_H65.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Village Fair(?)"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1828",
+      "object_name": "paintings; albums; folios (leaves)",
+      "source_image_sha256": "f56c3b87b690133afe6cc6bf265e6c3faef098ecb1a2256d623923bfb9106c05",
+      "thumbnail_sha256": "f6c0336bef977febfd2262f3a6de3d63a471427fb29450e4342dc1bc0fa9ecb0",
+      "thumbnail_bytes": 19972,
+      "source_dimensions": [
+        1799,
+        1370
+      ],
+      "webp_dimensions": [
+        480,
+        366
+      ],
+      "score": 59.203,
+      "bright_fraction": 0.9182,
+      "vivid_fraction": 0.3906,
+      "dark_fraction": 0.0,
+      "hue_bins": 1,
+      "dominant_hue": 1,
+      "subject_priority": 2,
+      "source_identity": "walters:28979",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PS3_35.168.4_Fnt_DD_T09.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Landscape"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1828",
+      "object_name": "paintings; albums; folios (leaves)",
+      "source_image_sha256": "c64ba498b81f4f21408d3f1b6108da2967f37393d6e9b8942e07206480d0c171",
+      "thumbnail_sha256": "b6f6e0f798bb00aae4ad181cb9021320d2b3153fef2033be496c58b66ff5cb19",
+      "thumbnail_bytes": 9042,
+      "source_dimensions": [
+        1799,
+        1367
+      ],
+      "webp_dimensions": [
+        480,
+        365
+      ],
+      "score": 57.833,
+      "bright_fraction": 0.9868,
+      "vivid_fraction": 0.2771,
+      "dark_fraction": 0.0,
+      "hue_bins": 2,
+      "dominant_hue": 1,
+      "subject_priority": 2,
+      "source_identity": "walters:27173",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PS3_35.168.12_Fnt_DD_T09.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Coxcomb Flower"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1710",
+      "object_name": "oil paintings (visual works)",
+      "source_image_sha256": "e830528909523f66cc8cecbaced2af82a9e476a4656bc3b322c7cb548e18eefe",
+      "thumbnail_sha256": "ffd5af2f3e5a0bd178fa1a6bc9b70e53dcd2bbcfe77bb269e98487d390a538d7",
+      "thumbnail_bytes": 31742,
+      "source_dimensions": [
+        1262,
+        1800
+      ],
+      "webp_dimensions": [
+        337,
+        480
+      ],
+      "score": 28.787,
+      "bright_fraction": 0.3838,
+      "vivid_fraction": 0.2947,
+      "dark_fraction": 0.2214,
+      "hue_bins": 2,
+      "dominant_hue": 0,
+      "subject_priority": 2,
+      "source_identity": "walters:33606",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PL9_37.1674_Fnt_SL.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Still Life of Flowers and Fruits in a Garden"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1697",
+      "object_name": "kakemono; scroll paintings",
+      "source_image_sha256": "69dd983b54790200f3259b8d82a0fcfd9cf6179b5694dd9737267ed8c69aef39",
+      "thumbnail_sha256": "8735444087b7a892122d74036f02d1542f247488912864f1625fbb7ba47e0081",
+      "thumbnail_bytes": 25528,
+      "source_dimensions": [
+        852,
+        1800
+      ],
+      "webp_dimensions": [
+        227,
+        480
+      ],
+      "score": 34.108,
+      "bright_fraction": 0.7849,
+      "vivid_fraction": 0.0,
+      "dark_fraction": 0.0286,
+      "hue_bins": 0,
+      "dominant_hue": -1,
+      "subject_priority": 2,
+      "source_identity": "walters:11823",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PL7_35.31_Fnt_BW_C37.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Mountain Landscape with Houses and Figures"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1849",
+      "object_name": "watercolors (paintings)",
+      "source_image_sha256": "3861e16dde94bb1bb8fc032b2cd76867c36480466c7731d766a8e9bea38a29a1",
+      "thumbnail_sha256": "d04e1f5ee508db7b4a8f09e2a77fdd81884833615e69896afe6aff6bbaecfd6a",
+      "thumbnail_bytes": 23332,
+      "source_dimensions": [
+        1800,
+        1431
+      ],
+      "webp_dimensions": [
+        480,
+        382
+      ],
+      "score": 28.51,
+      "bright_fraction": 0.3843,
+      "vivid_fraction": 0.2925,
+      "dark_fraction": 0.2346,
+      "hue_bins": 2,
+      "dominant_hue": 0,
+      "subject_priority": 2,
+      "source_identity": "walters:27063",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PL1_37.2756_Fnt_TR_T02II.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "View of an Etruscan Tomb"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1757",
+      "object_name": "fans; paintings",
+      "source_image_sha256": "a098d7a43d95ed70f92bb23f200eb8b3b3bc2f54c1bbbe592558b32c5e87c767",
+      "thumbnail_sha256": "ed830d331d5901c6ae2119532d260f25f4a91bccb199a265c9bce65b3d895bae",
+      "thumbnail_bytes": 14580,
+      "source_dimensions": [
+        1800,
+        1212
+      ],
+      "webp_dimensions": [
+        480,
+        323
+      ],
+      "score": 33.489,
+      "bright_fraction": 0.7625,
+      "vivid_fraction": 0.0,
+      "dark_fraction": 0.0039,
+      "hue_bins": 0,
+      "dominant_hue": -1,
+      "subject_priority": 2,
+      "source_identity": "walters:34829",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PL2_35.139_Fnt_BW_T87.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Garden with Pavilion"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1600",
+      "object_name": "kakemono; scroll paintings",
+      "source_image_sha256": "8c6ce4da604721920f0ebf24db9039559520124b471430dc8837a5d29339bd14",
+      "thumbnail_sha256": "c1d9de77623067abae401f4bdf1803e5931469899b6227eeecb6691cd43ad2a0",
+      "thumbnail_bytes": 16476,
+      "source_dimensions": [
+        605,
+        1800
+      ],
+      "webp_dimensions": [
+        161,
+        480
+      ],
+      "score": 33.108,
+      "bright_fraction": 0.759,
+      "vivid_fraction": 0.0,
+      "dark_fraction": 0.0193,
+      "hue_bins": 0,
+      "dominant_hue": -1,
+      "subject_priority": 2,
+      "source_identity": "walters:13443",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PL2_35.109_Fnt_BW.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Cat Among Flowering Plants"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1747",
+      "object_name": "oil paintings (visual works)",
+      "source_image_sha256": "5dbdf5aa32b8ba3fa6e4e5b4543638a31ff28bda440e2c925743bc70d46283ad",
+      "thumbnail_sha256": "829026e6e9035737db278b30247e4210898e2723e0ef2287eb3e60dd1da5f550",
+      "thumbnail_bytes": 18642,
+      "source_dimensions": [
+        1800,
+        1088
+      ],
+      "webp_dimensions": [
+        480,
+        290
+      ],
+      "score": 50.427,
+      "bright_fraction": 0.6738,
+      "vivid_fraction": 0.4338,
+      "dark_fraction": 0.0007,
+      "hue_bins": 1,
+      "dominant_hue": 1,
+      "subject_priority": 2,
+      "source_identity": "walters:24100",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PL1_37.2367_Fnt_TR_C81I.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "View of the Colosseum"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1700",
+      "object_name": "kakemono; scroll paintings",
+      "source_image_sha256": "1d839fc24e7c876388cd466f5ef88ad172f2a865d85bb4d7ea1427994ad35774",
+      "thumbnail_sha256": "d0266c5270bbb5b528064c3c965585c2cdfcf035ba764cfe0a2d4ecb1499fe89",
+      "thumbnail_bytes": 28982,
+      "source_dimensions": [
+        1044,
+        1800
+      ],
+      "webp_dimensions": [
+        278,
+        480
+      ],
+      "score": 30.778,
+      "bright_fraction": 0.7048,
+      "vivid_fraction": 0.0,
+      "dark_fraction": 0.0156,
+      "hue_bins": 0,
+      "dominant_hue": -1,
+      "subject_priority": 2,
+      "source_identity": "walters:18607",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PL9_35.4_Fnt_BW_C37.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Mountain Landscape"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1630",
+      "object_name": "paintings",
+      "source_image_sha256": "976892b41d4a41e0ca6c24b1ea432196fa0883587b1dd2cf96341f199d11b7b6",
+      "thumbnail_sha256": "8398958456b9b732801237c2adac53b87f05d4d48e43621ec8ee40a25c3a602f",
+      "thumbnail_bytes": 18740,
+      "source_dimensions": [
+        1800,
+        1104
+      ],
+      "webp_dimensions": [
+        480,
+        294
+      ],
+      "score": 15.743,
+      "bright_fraction": 0.3635,
+      "vivid_fraction": 0.0955,
+      "dark_fraction": 0.4207,
+      "hue_bins": 2,
+      "dominant_hue": 7,
+      "subject_priority": 2,
+      "source_identity": "walters:6280",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PL7_37.350_Fnt_SL.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Landscape with Tobias and the Angel"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1629",
+      "object_name": "paintings",
+      "source_image_sha256": "f7cbeedb20c00e8c7160e68f317f6386b356d6d3f4f852cd18e9682d2745bd5a",
+      "thumbnail_sha256": "f286758e44307175aa7a7a492d7d39dd204f49b23e1021af28fe895c5f9e89a4",
+      "thumbnail_bytes": 30254,
+      "source_dimensions": [
+        1800,
+        1244
+      ],
+      "webp_dimensions": [
+        480,
+        332
+      ],
+      "score": 48.475,
+      "bright_fraction": 0.6836,
+      "vivid_fraction": 0.4177,
+      "dark_fraction": 0.1101,
+      "hue_bins": 1,
+      "dominant_hue": 1,
+      "subject_priority": 2,
+      "source_identity": "walters:22565",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PL9_37.363_Fnt_SL_C80.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Winter Landscape"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1699",
+      "object_name": "paintings",
+      "source_image_sha256": "cfd725547aad9d7645e6cec2f1689965a6cb49c68cd82318c5286527c0e1803c",
+      "thumbnail_sha256": "a0b79bd5c602fd6f9286ec2e53e5a0ccffd9ad387e9611533c2c9fe4a587eb19",
+      "thumbnail_bytes": 14622,
+      "source_dimensions": [
+        1800,
+        1325
+      ],
+      "webp_dimensions": [
+        480,
+        353
+      ],
+      "score": 28.832,
+      "bright_fraction": 0.7065,
+      "vivid_fraction": 0.0,
+      "dark_fraction": 0.1504,
+      "hue_bins": 0,
+      "dominant_hue": -1,
+      "subject_priority": 2,
+      "source_identity": "walters:7330",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PL2_37.2364_Fnt_BW_8590.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "View Of A River Town"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1830",
+      "object_name": "paintings",
+      "source_image_sha256": "ab06b1c07b0934515c94e10a19161beec9db0e1e14466fc6e66b3930dbc6dc14",
+      "thumbnail_sha256": "0367ea597fce74ea2731037057b42b4f487d33d33cc8bd0cf9ae7cb3510c0120",
+      "thumbnail_bytes": 25600,
+      "source_dimensions": [
+        1800,
+        1451
+      ],
+      "webp_dimensions": [
+        480,
+        387
+      ],
+      "score": 27.242,
+      "bright_fraction": 0.6521,
+      "vivid_fraction": 0.0,
+      "dark_fraction": 0.0967,
+      "hue_bins": 0,
+      "dominant_hue": -1,
+      "subject_priority": 2,
+      "source_identity": "walters:25487",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PL2_37.1785_Fnt_BW_H56.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Cattle by a Mountain Lake"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1747",
+      "object_name": "oil paintings (visual works)",
+      "source_image_sha256": "e62eecf8d77df4b477cfea3d3ade9cb5c8ef626c70809077789b7518fc0506a7",
+      "thumbnail_sha256": "a13d218f67f86b126308df51ec7e6c376b6b74861c6909bb0bf17421ec0756d9",
+      "thumbnail_bytes": 20960,
+      "source_dimensions": [
+        1799,
+        1104
+      ],
+      "webp_dimensions": [
+        480,
+        295
+      ],
+      "score": 45.974,
+      "bright_fraction": 0.6575,
+      "vivid_fraction": 0.3623,
+      "dark_fraction": 0.0303,
+      "hue_bins": 1,
+      "dominant_hue": 1,
+      "subject_priority": 2,
+      "source_identity": "walters:24230",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PL1_37.2366_Fnt_TR_T87III.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "View of the Roman Forum"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1787",
+      "object_name": "watercolors (paintings)",
+      "source_image_sha256": "2387ead67a0571f81a7f1b55a08319f7a3dcd331cc6570097b50afe6b1154dd8",
+      "thumbnail_sha256": "d121be51fed41fd684fe5be2a0fd70c8f4ddd6a12db67585c5f4e2cc37c5e9c8",
+      "thumbnail_bytes": 24654,
+      "source_dimensions": [
+        1800,
+        1059
+      ],
+      "webp_dimensions": [
+        480,
+        282
+      ],
+      "score": 26.199,
+      "bright_fraction": 0.6223,
+      "vivid_fraction": 0.0,
+      "dark_fraction": 0.0789,
+      "hue_bins": 0,
+      "dominant_hue": -1,
+      "subject_priority": 2,
+      "source_identity": "walters:21793",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PL7_37.891_Fnt_BW.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Village Fair"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1713",
+      "object_name": "paintings",
+      "source_image_sha256": "a17a5b20ba2609b2a9a18235b1eb1b681322541349de0c63b5269861164bc26e",
+      "thumbnail_sha256": "283b05aaef1bf356cdda2d5450761122e6bfa54c7cf8654cfdf4cc22b372fd76",
+      "thumbnail_bytes": 20950,
+      "source_dimensions": [
+        1800,
+        1384
+      ],
+      "webp_dimensions": [
+        480,
+        369
+      ],
+      "score": 44.948,
+      "bright_fraction": 0.9807,
+      "vivid_fraction": 0.0222,
+      "dark_fraction": 0.0039,
+      "hue_bins": 1,
+      "dominant_hue": 1,
+      "subject_priority": 2,
+      "source_identity": "walters:80536",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PS1_35.298A_Fnt_DD_T09.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Goddess of the Lo River"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1492",
+      "object_name": "paintings",
+      "source_image_sha256": "693bd350c6e3877a63e3633248d7a42ce6cfcc2e35d6ae15922dae8aef7688e0",
+      "thumbnail_sha256": "fa9d716ff7b50067903e189d60914d2fd3972ea1f3b6111ca4122acb4e192951",
+      "thumbnail_bytes": 31710,
+      "source_dimensions": [
+        1799,
+        1784
+      ],
+      "webp_dimensions": [
+        480,
+        476
+      ],
+      "score": 20.05,
+      "bright_fraction": 0.1238,
+      "vivid_fraction": 0.3113,
+      "dark_fraction": 0.1477,
+      "hue_bins": 3,
+      "dominant_hue": 0,
+      "subject_priority": 1,
+      "source_identity": "walters:33487",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PL1_37.1162_Fnt_TR_T99III.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Saint John the Baptist in a Landscape"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1749",
+      "object_name": "albums (books); folios (leaves); paintings",
+      "source_image_sha256": "e661ad38884018f5209ecb23b8ac9436e518e7e8312a793b533d85ac14dd0a1b",
+      "thumbnail_sha256": "e2c6760f5559c5340fc282a7e95b4264ba87c8a325d2b987e1734af612578e23",
+      "thumbnail_bytes": 24044,
+      "source_dimensions": [
+        1412,
+        1800
+      ],
+      "webp_dimensions": [
+        377,
+        480
+      ],
+      "score": 44.601,
+      "bright_fraction": 0.9141,
+      "vivid_fraction": 0.0771,
+      "dark_fraction": 0.0,
+      "hue_bins": 1,
+      "dominant_hue": 1,
+      "subject_priority": 2,
+      "source_identity": "walters:29783",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PS1_35.196.3A_Fnt_DD_T09.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Spring Dawn Over Lakes and Mountains"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1749",
+      "object_name": "albums (books); folios (leaves); paintings",
+      "source_image_sha256": "3a394acca2a116153b2a2780487a12c20f3ad92d2d9ae2ac39cfa49c1520f575",
+      "thumbnail_sha256": "ead3c640180d7a99019fc4d43fae1c6eca0acfe5925b6c529812a1f8aec70696",
+      "thumbnail_bytes": 31696,
+      "source_dimensions": [
+        1148,
+        1438
+      ],
+      "webp_dimensions": [
+        383,
+        480
+      ],
+      "score": 24.622,
+      "bright_fraction": 0.5806,
+      "vivid_fraction": 0.0,
+      "dark_fraction": 0.0615,
+      "hue_bins": 0,
+      "dominant_hue": -1,
+      "subject_priority": 2,
+      "source_identity": "walters:34393",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PL2_35.196.11A_Fnt_BW_T94.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Landscape"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1749",
+      "object_name": "albums (books); folios (leaves); paintings",
+      "source_image_sha256": "814ade949265e7a621d2ac3737bfa95edcd8c37bf7b56f8776d20b1b1b813d27",
+      "thumbnail_sha256": "7c76f0b9210d2943f0639e601311a660cd9e9862380bdd6c27c799f31246404f",
+      "thumbnail_bytes": 22286,
+      "source_dimensions": [
+        1411,
+        1799
+      ],
+      "webp_dimensions": [
+        376,
+        480
+      ],
+      "score": 43.67,
+      "bright_fraction": 0.9678,
+      "vivid_fraction": 0.0056,
+      "dark_fraction": 0.0002,
+      "hue_bins": 1,
+      "dominant_hue": 1,
+      "subject_priority": 2,
+      "source_identity": "walters:18286",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PS1_35.196.7A_Fnt_DD_T09.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Landscape"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1800",
+      "object_name": "paintings",
+      "source_image_sha256": "11c63f11ffc6ad11204aa4119f1cef219adff0b428ce25a8cc606da1aedd4a5e",
+      "thumbnail_sha256": "6c9272138eb216fa61bf4ce0c00c1cb8ed6268a07d7ddb907b1a94eceaacb041",
+      "thumbnail_bytes": 25908,
+      "source_dimensions": [
+        1800,
+        1096
+      ],
+      "webp_dimensions": [
+        480,
+        292
+      ],
+      "score": 24.38,
+      "bright_fraction": 0.5845,
+      "vivid_fraction": 0.0,
+      "dark_fraction": 0.0891,
+      "hue_bins": 0,
+      "dominant_hue": -1,
+      "subject_priority": 2,
+      "source_identity": "walters:39919",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PL7_37.602_Fnt_BW.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "View of St. Marks and Campanile from Canal"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1750",
+      "object_name": "oil paintings (visual works)",
+      "source_image_sha256": "7f1f37c54fd00116611fb8ffd7edfc9d396bb0ee905f5d212506a74a1f63e1d7",
+      "thumbnail_sha256": "e0790686ad8090ecdd65fe07b4490e138da26ccb147ebaa6c3c91ecd19ea1e53",
+      "thumbnail_bytes": 28488,
+      "source_dimensions": [
+        1800,
+        1374
+      ],
+      "webp_dimensions": [
+        480,
+        366
+      ],
+      "score": 24.037,
+      "bright_fraction": 0.5908,
+      "vivid_fraction": 0.0,
+      "dark_fraction": 0.1306,
+      "hue_bins": 0,
+      "dominant_hue": -1,
+      "subject_priority": 2,
+      "source_identity": "walters:29701",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PL7_37.1801_Fnt_BW.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Stormy Seacoast with Classical Ruins"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1699",
+      "object_name": "albums (books); folios (leaves); paintings",
+      "source_image_sha256": "70ed2ff25c1f30bfea260c54ff0bf07afefdfcc3a49e33bb0355609b27f3a757",
+      "thumbnail_sha256": "09601091567e15aa222615579b5fd5d6960a02a1a859af8eb1feebad7b5b4131",
+      "thumbnail_bytes": 31842,
+      "source_dimensions": [
+        1399,
+        1800
+      ],
+      "webp_dimensions": [
+        373,
+        480
+      ],
+      "score": 43.033,
+      "bright_fraction": 0.9568,
+      "vivid_fraction": 0.0024,
+      "dark_fraction": 0.0007,
+      "hue_bins": 1,
+      "dominant_hue": 1,
+      "subject_priority": 2,
+      "source_identity": "walters:16831",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PS1_35.208D_Fnt_DD_T09.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Landscape in the Style of Huang Gongwang [Huang Kung-wang]"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1699",
+      "object_name": "albums (books); folios (leaves); paintings",
+      "source_image_sha256": "48208d316fb9f4722d196077bac7928498b0435cb4fca99cab04bc96a503f89f",
+      "thumbnail_sha256": "af37785f50734d7c21ad3532c47a1e8faec1c4be6efc36098500eff741534ffe",
+      "thumbnail_bytes": 27136,
+      "source_dimensions": [
+        1381,
+        1800
+      ],
+      "webp_dimensions": [
+        368,
+        480
+      ],
+      "score": 42.463,
+      "bright_fraction": 0.9387,
+      "vivid_fraction": 0.0071,
+      "dark_fraction": 0.0,
+      "hue_bins": 1,
+      "dominant_hue": 1,
+      "subject_priority": 2,
+      "source_identity": "walters:34305",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PS1_35.208B_Fnt_DD_T09.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Mountains at Dawn"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1800",
+      "object_name": "paintings",
+      "source_image_sha256": "9d87da0472d4bd2bb69f4ebed672f63722a3b724f1d75e2b9d219b7ac71d6d37",
+      "thumbnail_sha256": "ac9684a4b8683db0e2716773a4e6d8db9efd3d31771923c1febee82d78332289",
+      "thumbnail_bytes": 22572,
+      "source_dimensions": [
+        1800,
+        1355
+      ],
+      "webp_dimensions": [
+        480,
+        361
+      ],
+      "score": 23.251,
+      "bright_fraction": 0.5781,
+      "vivid_fraction": 0.0,
+      "dark_fraction": 0.1458,
+      "hue_bins": 0,
+      "dominant_hue": -1,
+      "subject_priority": 2,
+      "source_identity": "walters:11122",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PL7_37.785_Fnt_BW_H48.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Village Scene on a River"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1834",
+      "object_name": "kakemono; scroll paintings",
+      "source_image_sha256": "86d9b0b3541ccbf089465af3d309789e8376218bbcc80bd1ef2e36fd3e270292",
+      "thumbnail_sha256": "53033e9623b64424d18c4346b54dcb1db62806582c1fc1ffb81010ce966c5f36",
+      "thumbnail_bytes": 15256,
+      "source_dimensions": [
+        1224,
+        1800
+      ],
+      "webp_dimensions": [
+        326,
+        480
+      ],
+      "score": 41.504,
+      "bright_fraction": 0.8904,
+      "vivid_fraction": 0.0325,
+      "dark_fraction": 0.0,
+      "hue_bins": 1,
+      "dominant_hue": 1,
+      "subject_priority": 2,
+      "source_identity": "walters:18795",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PL1_35.133_Fnt_TR_T91II.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Autumn Landscape"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1522",
+      "object_name": "oil paintings (visual works); panel paintings; fragments",
+      "source_image_sha256": "243120f690c6b6d384a5e5e00c81deadec107582bf10bac60cac2db3eb6c3d90",
+      "thumbnail_sha256": "8bae4a2ce2ce1d23366a89e924d3782c0782053ac4a99dab3e567d11f848c455",
+      "thumbnail_bytes": 28604,
+      "source_dimensions": [
+        1800,
+        1423
+      ],
+      "webp_dimensions": [
+        480,
+        379
+      ],
+      "score": 21.43,
+      "bright_fraction": 0.5315,
+      "vivid_fraction": 0.0,
+      "dark_fraction": 0.1304,
+      "hue_bins": 0,
+      "dominant_hue": -1,
+      "subject_priority": 2,
+      "source_identity": "walters:15683",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PL2_37.784_Fnt_BW_H70.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Fanciful Landscape"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1770",
+      "object_name": "oil paintings (visual works)",
+      "source_image_sha256": "a1b62bf9ab7209a967cb985986c374c1058f720dce120bb6cccd1213f8ccf572",
+      "thumbnail_sha256": "d08dd25ab70e6a44e0c1f7d0b41672d40f405bc36258ade41a58b066dd703a33",
+      "thumbnail_bytes": 26636,
+      "source_dimensions": [
+        1800,
+        1477
+      ],
+      "webp_dimensions": [
+        480,
+        394
+      ],
+      "score": 21.337,
+      "bright_fraction": 0.5518,
+      "vivid_fraction": 0.0,
+      "dark_fraction": 0.196,
+      "hue_bins": 0,
+      "dominant_hue": -1,
+      "subject_priority": 2,
+      "source_identity": "walters:28723",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PL7_37.875_Fnt_BW.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Fanciful View of the Neapolitan Coast"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1749",
+      "object_name": "albums (books); folios (leaves); paintings",
+      "source_image_sha256": "5bd0cf11587a4afd673419459dafa34698f9c4b87fb1d07ab14fb1c97fbc04b3",
+      "thumbnail_sha256": "e9fa5e0eb0f5c87c3fcb50a094f991e52ffdccecd9e3db7e977de17726e4143c",
+      "thumbnail_bytes": 28238,
+      "source_dimensions": [
+        1412,
+        1800
+      ],
+      "webp_dimensions": [
+        377,
+        480
+      ],
+      "score": 39.201,
+      "bright_fraction": 0.8596,
+      "vivid_fraction": 0.0129,
+      "dark_fraction": 0.0034,
+      "hue_bins": 1,
+      "dominant_hue": 1,
+      "subject_priority": 2,
+      "source_identity": "walters:29594",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PS1_35.196.4A_Fnt_DD_T09.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Landscape"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1700",
+      "object_name": "paintings",
+      "source_image_sha256": "ab6018aceedde8bf1fbd4ebb7d42afe5a28cb207b255e6441115bbd262d3eea2",
+      "thumbnail_sha256": "b4f0e3bd018b2979fb837299b0846b6250c56ab484079db8980fa9d7bc1aeab5",
+      "thumbnail_bytes": 30990,
+      "source_dimensions": [
+        1800,
+        1414
+      ],
+      "webp_dimensions": [
+        480,
+        377
+      ],
+      "score": 21.235,
+      "bright_fraction": 0.5215,
+      "vivid_fraction": 0.0,
+      "dark_fraction": 0.114,
+      "hue_bins": 0,
+      "dominant_hue": -1,
+      "subject_priority": 2,
+      "source_identity": "walters:22638",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PL2_37.1763_Fnt_BW_H50.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Landscape with Cattle"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1700",
+      "object_name": "paintings",
+      "source_image_sha256": "35e3ca923fe98234f14f212fc16e0e2da4e0005bc00b894e677634d8a4c37b1b",
+      "thumbnail_sha256": "9ceaff0cfa60b88cb91e5b3787f47eba2777dfdfa3101df741300e1eda5b6bb7",
+      "thumbnail_bytes": 17726,
+      "source_dimensions": [
+        1236,
+        848
+      ],
+      "webp_dimensions": [
+        480,
+        329
+      ],
+      "score": 20.506,
+      "bright_fraction": 0.5288,
+      "vivid_fraction": 0.0,
+      "dark_fraction": 0.1841,
+      "hue_bins": 0,
+      "dominant_hue": -1,
+      "subject_priority": 2,
+      "source_identity": "walters:20114",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PL2_37.1782_Fnt_BW_H51.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "River Landscape with Fishermen"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1662",
+      "object_name": "paintings",
+      "source_image_sha256": "84401d2bde18469a3ae314b77a2058391d24096935057daccf0b98eddc3b8856",
+      "thumbnail_sha256": "48e3ea93dc32587ca053f44d58a2e894c817b54170a15bf700fca2c4a5283f3e",
+      "thumbnail_bytes": 14852,
+      "source_dimensions": [
+        1800,
+        1320
+      ],
+      "webp_dimensions": [
+        480,
+        352
+      ],
+      "score": -3.993,
+      "bright_fraction": 0.0356,
+      "vivid_fraction": 0.0781,
+      "dark_fraction": 0.7214,
+      "hue_bins": 2,
+      "dominant_hue": 0,
+      "subject_priority": 2,
+      "source_identity": "walters:16995",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PS4_37.1754_Fnt_DD_AT20_18078-tms.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Still Life of Birds and a Butterfly"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1749",
+      "object_name": "albums (books); folios (leaves); paintings",
+      "source_image_sha256": "77e449b9d4d8082628c2b63ad6a0c81b9aa394e33e3419d40184ff7ed3664551",
+      "thumbnail_sha256": "0b5e61a5013e49e85f8ad4ef8e4b2266c3bd5c4f43faf1ed981232e88a22d00a",
+      "thumbnail_bytes": 30770,
+      "source_dimensions": [
+        1411,
+        1799
+      ],
+      "webp_dimensions": [
+        376,
+        480
+      ],
+      "score": 36.914,
+      "bright_fraction": 0.79,
+      "vivid_fraction": 0.0295,
+      "dark_fraction": 0.0027,
+      "hue_bins": 1,
+      "dominant_hue": 1,
+      "subject_priority": 2,
+      "source_identity": "walters:30048",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PS1_35.196.12A_Fnt_DD_T09.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Landscape"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1740",
+      "object_name": "oil paintings (visual works)",
+      "source_image_sha256": "d374ccc8c5b45e0ce5690b64e8e58d8f9db05b3198b150a710cfb3c75ac5a142",
+      "thumbnail_sha256": "4960ba6385ad869d26e2299144a1f608f28163332f12d91c631bbcff07df9d4d",
+      "thumbnail_bytes": 28026,
+      "source_dimensions": [
+        1800,
+        1356
+      ],
+      "webp_dimensions": [
+        480,
+        362
+      ],
+      "score": 20.468,
+      "bright_fraction": 0.5457,
+      "vivid_fraction": 0.0,
+      "dark_fraction": 0.2361,
+      "hue_bins": 0,
+      "dominant_hue": -1,
+      "subject_priority": 2,
+      "source_identity": "walters:6379",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PL7_37.1845_Fnt_BW.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "View of a Seaport"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1785",
+      "object_name": "miniatures (paintings); portraits",
+      "source_image_sha256": "a339520d451f3b39e650c785cba32b79c7cf5320196dcbff30b92cd19b6e84cd",
+      "thumbnail_sha256": "b72aa08f167afa93014b1d697e7c63f9a473816a489260f2228900c114d11133",
+      "thumbnail_bytes": 10144,
+      "source_dimensions": [
+        1382,
+        1800
+      ],
+      "webp_dimensions": [
+        369,
+        480
+      ],
+      "score": 36.65,
+      "bright_fraction": 0.8093,
+      "vivid_fraction": 0.0161,
+      "dark_fraction": 0.0356,
+      "hue_bins": 1,
+      "dominant_hue": 1,
+      "subject_priority": 2,
+      "source_identity": "walters:33784",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PS3_38.427_Fnt_DD_T13.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Judge Jonathan Bliss of Springfield, Massachusetts"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1637",
+      "object_name": "paintings",
+      "source_image_sha256": "4e4c79244d13f1936f6827f204dbb7585c13775d73167edf38a69a4cf1b9b136",
+      "thumbnail_sha256": "bb85527ca1442b5f77dbdf20ef104e24bd108bb4c66ebb1a63390a0ed5aa3bd7",
+      "thumbnail_bytes": 22200,
+      "source_dimensions": [
+        1800,
+        1067
+      ],
+      "webp_dimensions": [
+        480,
+        285
+      ],
+      "score": 19.915,
+      "bright_fraction": 0.5125,
+      "vivid_fraction": 0.0,
+      "dark_fraction": 0.1755,
+      "hue_bins": 0,
+      "dominant_hue": -1,
+      "subject_priority": 2,
+      "source_identity": "walters:4934",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PL2_37.2501_Fnt_BW_H76.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "A Scene along a River Bank"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1828",
+      "object_name": "paintings",
+      "source_image_sha256": "3c9f2cd1c04185c93dfe4dfa4151d7a40ef8ab35eec0dbcf7f70eef2da474e20",
+      "thumbnail_sha256": "10ce7d7fac701c16318c4b6cef968afda599d99d742a2a84568cfc868e27a344",
+      "thumbnail_bytes": 29294,
+      "source_dimensions": [
+        1019,
+        805
+      ],
+      "webp_dimensions": [
+        480,
+        379
+      ],
+      "score": 19.69,
+      "bright_fraction": 0.5247,
+      "vivid_fraction": 0.0,
+      "dark_fraction": 0.2263,
+      "hue_bins": 0,
+      "dominant_hue": -1,
+      "subject_priority": 2,
+      "source_identity": "walters:1498",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/ARG_37.1327_Fnt_BW.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Chapel in the Mountains"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1633",
+      "object_name": "paintings",
+      "source_image_sha256": "03a85a45b396a2640b56eb13d074660c7e4959006340ecca0ff77176bce2fc6f",
+      "thumbnail_sha256": "e14f4066ecbee2adefb67fb6900c042e16b538dc43ce42b5933fb2144179ae70",
+      "thumbnail_bytes": 16502,
+      "source_dimensions": [
+        1799,
+        1133
+      ],
+      "webp_dimensions": [
+        480,
+        302
+      ],
+      "score": 35.641,
+      "bright_fraction": 0.5981,
+      "vivid_fraction": 0.2097,
+      "dark_fraction": 0.0771,
+      "hue_bins": 1,
+      "dominant_hue": 1,
+      "subject_priority": 2,
+      "source_identity": "walters:35167",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PL1_37.351_Fnt_TR_T87III.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "River View with Fishermen"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1679",
+      "object_name": "panel paintings; oil paintings",
+      "source_image_sha256": "512e92fb7279ff4ba57145004b7ae780d91e4c7277901876af68d43d9190eab0",
+      "thumbnail_sha256": "406a1f492f3d83059513d2574dd7f8f0d733fd0d0eb33435875c5892a455d8c0",
+      "thumbnail_bytes": 11880,
+      "source_dimensions": [
+        1800,
+        963
+      ],
+      "webp_dimensions": [
+        480,
+        257
+      ],
+      "score": -8.919,
+      "bright_fraction": 0.0339,
+      "vivid_fraction": 0.0359,
+      "dark_fraction": 0.8042,
+      "hue_bins": 0,
+      "dominant_hue": 0,
+      "subject_priority": 2,
+      "source_identity": "walters:39662",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PS4_37.1856_Fnt_DD_AT19_7245-tms.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Flowers by a Pond with Frogs"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1700",
+      "object_name": "kakemono; scroll paintings",
+      "source_image_sha256": "f10f24f396ee3c864a146b099ddd6839fb7809d27220030ac7912b47e3cbd5aa",
+      "thumbnail_sha256": "2d1cb0f60d9bee16bd201c932e537c983e9b3dab75c09127308be07d0d3a3bde",
+      "thumbnail_bytes": 19200,
+      "source_dimensions": [
+        762,
+        1800
+      ],
+      "webp_dimensions": [
+        203,
+        480
+      ],
+      "score": 19.382,
+      "bright_fraction": 0.4451,
+      "vivid_fraction": 0.0,
+      "dark_fraction": 0.0134,
+      "hue_bins": 0,
+      "dominant_hue": -1,
+      "subject_priority": 2,
+      "source_identity": "walters:37985",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PL9_35.2_Fnt_BW_C37.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Landscape with a Precipitous Riverbank with Gnarled Pines and Three Men"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1700",
+      "object_name": "paintings",
+      "source_image_sha256": "479bed50321c0da03856010a4aa57f153186ebc143abe59e6eeb325be2c76aeb",
+      "thumbnail_sha256": "73eae03faad5cdf0476bc26d2b269e98dc2a1ac58a1cc50bf552f23859ddb55b",
+      "thumbnail_bytes": 31142,
+      "source_dimensions": [
+        1800,
+        1452
+      ],
+      "webp_dimensions": [
+        480,
+        387
+      ],
+      "score": 19.18,
+      "bright_fraction": 0.4746,
+      "vivid_fraction": 0.0,
+      "dark_fraction": 0.1135,
+      "hue_bins": 0,
+      "dominant_hue": -1,
+      "subject_priority": 2,
+      "source_identity": "walters:19288",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PL7_37.561_Fnt_BW_H46.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Landscape with Horsemen and Cattle"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1669",
+      "object_name": "paintings",
+      "source_image_sha256": "6a01a026f237b643c7ffad067cae2f12681552a19130c3835d79b893c3cf6228",
+      "thumbnail_sha256": "087d3920491a2cc4d49d706fb7fae515dfac0346d7548d2032e0e826d3abe201",
+      "thumbnail_bytes": 12624,
+      "source_dimensions": [
+        1800,
+        1417
+      ],
+      "webp_dimensions": [
+        480,
+        378
+      ],
+      "score": 31.947,
+      "bright_fraction": 0.7012,
+      "vivid_fraction": 0.0493,
+      "dark_fraction": 0.1338,
+      "hue_bins": 1,
+      "dominant_hue": 1,
+      "subject_priority": 2,
+      "source_identity": "walters:37794",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PL9_37.340_Fnt_SL_T86.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Dutch Ships in High Seas off the Dutch Coast"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1800",
+      "object_name": "miniatures (paintings)",
+      "source_image_sha256": "9a57b86ee6c591b8002a80913b333e07beab0ee49c5c79ea66edff2607a61cd0",
+      "thumbnail_sha256": "3c89cd5185a810d340c37bd14585d67b0c9b1b6ddb7cf36e9cdd0a1710c9cb9c",
+      "thumbnail_bytes": 20242,
+      "source_dimensions": [
+        1800,
+        2179
+      ],
+      "webp_dimensions": [
+        397,
+        480
+      ],
+      "score": 19.136,
+      "bright_fraction": 0.5183,
+      "vivid_fraction": 0.0,
+      "dark_fraction": 0.2446,
+      "hue_bins": 0,
+      "dominant_hue": -1,
+      "subject_priority": 2,
+      "source_identity": "walters:8573",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PL2_38.15_Fnt_BW.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Boy and Girl with Flowers"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1825",
+      "object_name": "watercolors (paintings)",
+      "source_image_sha256": "bfcaf3a92e4aac943c70cf2ba8d470484bb2e99919823bb6e81f52498b122ec3",
+      "thumbnail_sha256": "6d22f209091e1aec1205657c2f302714184c43467dc6d3b1ab4d7edc529f8c5d",
+      "thumbnail_bytes": 29310,
+      "source_dimensions": [
+        1800,
+        1402
+      ],
+      "webp_dimensions": [
+        480,
+        374
+      ],
+      "score": 19.045,
+      "bright_fraction": 0.4736,
+      "vivid_fraction": 0.0,
+      "dark_fraction": 0.1196,
+      "hue_bins": 0,
+      "dominant_hue": -1,
+      "subject_priority": 2,
+      "source_identity": "walters:10743",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PL2_37.1606_Fnt_BW_H63.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "View of St. Peters, Rome"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1775",
+      "object_name": "miniatures (paintings)",
+      "source_image_sha256": "7f9017eddf8c668f650b4dd0e1546f1f25ab8865c77f8c36502a4bbd4547867e",
+      "thumbnail_sha256": "50e53c2b496708383aaf66b33ee427933c39993a05712ae0ce101c350c031cc1",
+      "thumbnail_bytes": 27370,
+      "source_dimensions": [
+        1799,
+        1201
+      ],
+      "webp_dimensions": [
+        480,
+        320
+      ],
+      "score": 31.801,
+      "bright_fraction": 0.5547,
+      "vivid_fraction": 0.1248,
+      "dark_fraction": 0.0007,
+      "hue_bins": 2,
+      "dominant_hue": 1,
+      "subject_priority": 2,
+      "source_identity": "walters:22053",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PL1_W.860_Fnt_TR_AT98.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Krishna with Gopis on a Riverbank"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1793",
+      "object_name": "miniatures (paintings); portraits",
+      "source_image_sha256": "403009f0e46c3fdcc148c6e3c028edc6a427d6a1f48e3f22e69a32ae3f8d2c40",
+      "thumbnail_sha256": "daa44d05c14279b28831b90b5181b2768254f726febd6f8958c747874146f58d",
+      "thumbnail_bytes": 24650,
+      "source_dimensions": [
+        1691,
+        1800
+      ],
+      "webp_dimensions": [
+        451,
+        480
+      ],
+      "score": 18.904,
+      "bright_fraction": 0.4902,
+      "vivid_fraction": 0.0,
+      "dark_fraction": 0.1777,
+      "hue_bins": 0,
+      "dominant_hue": -1,
+      "subject_priority": 2,
+      "source_identity": "walters:12718",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PL7_38.3_Fnt_BW.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "A woman in a garden"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1780",
+      "object_name": "oil paintings (visual works)",
+      "source_image_sha256": "e324a615f25fd30ae7b42fdad43c0b518b4a062f050d107e5493ed8e579c7674",
+      "thumbnail_sha256": "649e42dfea4ec36c1a11702918d28c7f7b11731c00b776a34a5bdf39176e98c1",
+      "thumbnail_bytes": 29338,
+      "source_dimensions": [
+        1800,
+        1327
+      ],
+      "webp_dimensions": [
+        480,
+        354
+      ],
+      "score": 30.14,
+      "bright_fraction": 0.5728,
+      "vivid_fraction": 0.1116,
+      "dark_fraction": 0.124,
+      "hue_bins": 2,
+      "dominant_hue": 1,
+      "subject_priority": 2,
+      "source_identity": "walters:8830",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PL9_37.353_Fnt_SL_X74.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Landscape with Figures in a Storm"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1750",
+      "object_name": "paintings; oil paintings",
+      "source_image_sha256": "c94c49a87c80a971c8f439f59d906c9cb438a173b986263692e8499cd42d7173",
+      "thumbnail_sha256": "c2a7c4fc6c1286fc6df5e20b699367920915804d303aee31799057bfeda9c257",
+      "thumbnail_bytes": 30092,
+      "source_dimensions": [
+        1685,
+        1800
+      ],
+      "webp_dimensions": [
+        449,
+        480
+      ],
+      "score": 18.671,
+      "bright_fraction": 0.4602,
+      "vivid_fraction": 0.0,
+      "dark_fraction": 0.1052,
+      "hue_bins": 0,
+      "dominant_hue": -1,
+      "subject_priority": 2,
+      "source_identity": "walters:30009",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PL2_37.241_Fnt_BW_6489.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Italian Landscape"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1700",
+      "object_name": "kakemono; scroll paintings",
+      "source_image_sha256": "7e95d7d4b34b1f56df7ba3397cc12809fee5f930d91f0973ca2e841da80bfd30",
+      "thumbnail_sha256": "a2a6af3293ba422f34acd37f77d25d418aa7919ae51fa41b772f9db02223c91a",
+      "thumbnail_bytes": 26084,
+      "source_dimensions": [
+        984,
+        1800
+      ],
+      "webp_dimensions": [
+        262,
+        480
+      ],
+      "score": 17.654,
+      "bright_fraction": 0.408,
+      "vivid_fraction": 0.0,
+      "dark_fraction": 0.0198,
+      "hue_bins": 0,
+      "dominant_hue": -1,
+      "subject_priority": 2,
+      "source_identity": "walters:13427",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PL9_35.7_Fnt_BW_C37.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Scholar's Garden Party"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1710",
+      "object_name": "paintings",
+      "source_image_sha256": "d2dc4e70954a1c4b7d06fb48fbcebe44f98ba127bdaad34e44bb31c900a814b0",
+      "thumbnail_sha256": "9542cde88043971436e667399ed87afe2168aa805116ac7d73757e33a51a3f99",
+      "thumbnail_bytes": 20078,
+      "source_dimensions": [
+        1412,
+        1800
+      ],
+      "webp_dimensions": [
+        377,
+        480
+      ],
+      "score": -3.647,
+      "bright_fraction": 0.0515,
+      "vivid_fraction": 0.083,
+      "dark_fraction": 0.7043,
+      "hue_bins": 1,
+      "dominant_hue": 0,
+      "subject_priority": 0,
+      "source_identity": "walters:100991",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PS4_37.2938_Fnt_DD_AT19_14387-tms.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Balthazar"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1827",
+      "object_name": "paintings",
+      "source_image_sha256": "df3f1b25b132286cd2dd7fafcb02e322ad8fdf6083a1b62d1b1345904619ddda",
+      "thumbnail_sha256": "e264980870123c5bc4009112387acf777f40c3dfe65d29798eec7c3407d49e53",
+      "thumbnail_bytes": 21862,
+      "source_dimensions": [
+        768,
+        625
+      ],
+      "webp_dimensions": [
+        480,
+        391
+      ],
+      "score": 28.114,
+      "bright_fraction": 0.5789,
+      "vivid_fraction": 0.0779,
+      "dark_fraction": 0.2292,
+      "hue_bins": 3,
+      "dominant_hue": 1,
+      "subject_priority": 2,
+      "source_identity": "walters:20308",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/ARG_37.2649_Fnt_UK.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "View of Savoy"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1700",
+      "object_name": "paintings",
+      "source_image_sha256": "f4271889a430e391dfeaa172bae0d6d0dcf12086ee9eac43be2b7fe5bc68f69e",
+      "thumbnail_sha256": "49d10c557db4a2f9a712e1cddcc372fb5bd27f041319adcd9582fdabb2939994",
+      "thumbnail_bytes": 26044,
+      "source_dimensions": [
+        1800,
+        1418
+      ],
+      "webp_dimensions": [
+        480,
+        378
+      ],
+      "score": 17.424,
+      "bright_fraction": 0.4695,
+      "vivid_fraction": 0.0,
+      "dark_fraction": 0.2156,
+      "hue_bins": 0,
+      "dominant_hue": -1,
+      "subject_priority": 2,
+      "source_identity": "walters:16088",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PL2_37.1720_Fnt_BW_H58.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Landscape with Artists Sketching"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1751",
+      "object_name": "paintings; oil paintings",
+      "source_image_sha256": "96f18e86d5eedc77eba33483e29cb06ffb3233e4edf92fc595b1b6e4f72b58b6",
+      "thumbnail_sha256": "bd92e6f8370ddb55e638767b352cb0505c1ed34e16cb5629845352ceb929d879",
+      "thumbnail_bytes": 27374,
+      "source_dimensions": [
+        1486,
+        1800
+      ],
+      "webp_dimensions": [
+        396,
+        480
+      ],
+      "score": 17.396,
+      "bright_fraction": 0.4387,
+      "vivid_fraction": 0.0,
+      "dark_fraction": 0.1272,
+      "hue_bins": 0,
+      "dominant_hue": -1,
+      "subject_priority": 2,
+      "source_identity": "walters:21058",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PL7_37.218_Fnt_BW.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Italian landscape with figures"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1752",
+      "object_name": "oil paintings (visual works); panel paintings",
+      "source_image_sha256": "da1f97ad7b696683ff61729a26c7fa5132aeadee5a31a1303fd8bb5c6bc5505f",
+      "thumbnail_sha256": "fa9f5a119083c389077a23cfd7bb4bf67f77fa4dad3e992e82125adbc657d1c3",
+      "thumbnail_bytes": 27552,
+      "source_dimensions": [
+        1266,
+        1800
+      ],
+      "webp_dimensions": [
+        338,
+        480
+      ],
+      "score": 26.804,
+      "bright_fraction": 0.425,
+      "vivid_fraction": 0.1733,
+      "dark_fraction": 0.1025,
+      "hue_bins": 2,
+      "dominant_hue": 1,
+      "subject_priority": 2,
+      "source_identity": "walters:2823",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PL9_37.1143_Fnt_SL.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Landscape of the Roman \"\"Compagna\"\""
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1805",
+      "object_name": "paintings",
+      "source_image_sha256": "d74bed0fb62edf6f33e32e9137a873c42d3e1dd3222de97106338d1144beac84",
+      "thumbnail_sha256": "b065ecdf4ac7234411cee1a78a8e38e102b07f0681cff9ea23d5c3112c1731b5",
+      "thumbnail_bytes": 10074,
+      "source_dimensions": [
+        1456,
+        1800
+      ],
+      "webp_dimensions": [
+        388,
+        480
+      ],
+      "score": -7.26,
+      "bright_fraction": 0.0527,
+      "vivid_fraction": 0.0347,
+      "dark_fraction": 0.8005,
+      "hue_bins": 1,
+      "dominant_hue": 0,
+      "subject_priority": 0,
+      "source_identity": "walters:102577",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PS4_37.2945_Fnt_DD_AT21_27994-tms.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Child with Strawberries"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1712",
+      "object_name": "oil paintings (visual works)",
+      "source_image_sha256": "996d8972e3ef48932a3cd3fb4ae25f55bf48e4c2240723b3379b9089b20f6e40",
+      "thumbnail_sha256": "caa68503c6915b5e46f199eacddb607afcf7af5a07d94eac363457350d34ca3e",
+      "thumbnail_bytes": 23116,
+      "source_dimensions": [
+        1800,
+        1282
+      ],
+      "webp_dimensions": [
+        480,
+        342
+      ],
+      "score": 26.321,
+      "bright_fraction": 0.5227,
+      "vivid_fraction": 0.1064,
+      "dark_fraction": 0.2161,
+      "hue_bins": 2,
+      "dominant_hue": 1,
+      "subject_priority": 2,
+      "source_identity": "walters:11864",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PL9_37.1175_Fnt_SL.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "View of Tivoli"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1845",
+      "object_name": "oil paintings (visual works); panel paintings",
+      "source_image_sha256": "87306fbf035020d4f52ff0ccb866a5d0b9eb65cf2666559de30d986c6e31addd",
+      "thumbnail_sha256": "41e5c39956dc7c58662d47a51b36feb6e592c18e0068dbcf6309c7005c55179e",
+      "thumbnail_bytes": 26400,
+      "source_dimensions": [
+        1800,
+        1405
+      ],
+      "webp_dimensions": [
+        480,
+        375
+      ],
+      "score": 16.351,
+      "bright_fraction": 0.4504,
+      "vivid_fraction": 0.0,
+      "dark_fraction": 0.2312,
+      "hue_bins": 0,
+      "dominant_hue": -1,
+      "subject_priority": 2,
+      "source_identity": "walters:8538",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PL2_37.180_Fnt_BW.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Landscape With Windmill"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1675",
+      "object_name": "paintings",
+      "source_image_sha256": "acb21d3cfe6804cee8181558762f92f73f50be98dac97c8ff45f3381c39c7c76",
+      "thumbnail_sha256": "1cf9d87aca42388f61589832ebb3494c7cf88a23586c0cd995fb2d33af69c7d5",
+      "thumbnail_bytes": 29150,
+      "source_dimensions": [
+        1800,
+        1274
+      ],
+      "webp_dimensions": [
+        480,
+        340
+      ],
+      "score": 16.008,
+      "bright_fraction": 0.3987,
+      "vivid_fraction": 0.0,
+      "dark_fraction": 0.1023,
+      "hue_bins": 0,
+      "dominant_hue": -1,
+      "subject_priority": 2,
+      "source_identity": "walters:10347",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PL2_37.1799_Fnt_BW_H69.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Landscape with Figures"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1762",
+      "object_name": "kakemono; scroll paintings",
+      "source_image_sha256": "573a42b9a90815965bba99d51ee9fd9a910b498767ebd35d91197f3853ed5db8",
+      "thumbnail_sha256": "676b43ae679c2f54cebbdb2b3b61e5235bf76e2e63177c349629e19be3db6516",
+      "thumbnail_bytes": 13000,
+      "source_dimensions": [
+        705,
+        1800
+      ],
+      "webp_dimensions": [
+        188,
+        480
+      ],
+      "score": 24.763,
+      "bright_fraction": 0.4331,
+      "vivid_fraction": 0.075,
+      "dark_fraction": 0.0161,
+      "hue_bins": 3,
+      "dominant_hue": 1,
+      "subject_priority": 2,
+      "source_identity": "walters:91851",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PS1_TL.2013.11.3_FntA_DD_T13.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Landscape"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1700",
+      "object_name": "paintings",
+      "source_image_sha256": "dfed2035e2b328c2c1dd1179dd3e8ebbc78cdc66bc4f94a4920481fc230504a1",
+      "thumbnail_sha256": "f901f86832bb79853160680de0c2a9aa8aa1e084ca4a78a17309eec1fdc839e1",
+      "thumbnail_bytes": 28774,
+      "source_dimensions": [
+        1800,
+        1315
+      ],
+      "webp_dimensions": [
+        480,
+        351
+      ],
+      "score": 15.56,
+      "bright_fraction": 0.3994,
+      "vivid_fraction": 0.0,
+      "dark_fraction": 0.1343,
+      "hue_bins": 0,
+      "dominant_hue": -1,
+      "subject_priority": 2,
+      "source_identity": "walters:39169",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PL2_37.1909_Fnt_BW_H52.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Landscape with Ruins, Birds and Beasts"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1768",
+      "object_name": "oil paintings (visual works)",
+      "source_image_sha256": "0b6936cd45446146ae557ba88a0e1ddaacfb112f8996db8450d78b6a71f951bd",
+      "thumbnail_sha256": "e2957eb4482a581f36d3293ea82986a148cb3a0507e5e8b1bd227a296802150a",
+      "thumbnail_bytes": 28462,
+      "source_dimensions": [
+        1366,
+        1799
+      ],
+      "webp_dimensions": [
+        364,
+        480
+      ],
+      "score": 24.364,
+      "bright_fraction": 0.3582,
+      "vivid_fraction": 0.2554,
+      "dark_fraction": 0.3206,
+      "hue_bins": 2,
+      "dominant_hue": 1,
+      "subject_priority": 2,
+      "source_identity": "walters:13693",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PL1_37.2411_Fnt_TR_T87III.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Landscape with Waterfall and Figures"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1773",
+      "object_name": "oil paintings (visual works)",
+      "source_image_sha256": "7e3586eb68d07eeefee0de9a483485a8f4ea070af02e6bf5498733820353dfb8",
+      "thumbnail_sha256": "50254a2f1e957549056c29b5ffd631389b8d8dd0b519763a5cabeb903e3f2fb7",
+      "thumbnail_bytes": 22246,
+      "source_dimensions": [
+        1800,
+        1233
+      ],
+      "webp_dimensions": [
+        480,
+        329
+      ],
+      "score": 15.021,
+      "bright_fraction": 0.429,
+      "vivid_fraction": 0.0,
+      "dark_fraction": 0.2568,
+      "hue_bins": 0,
+      "dominant_hue": -1,
+      "subject_priority": 2,
+      "source_identity": "walters:35793",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PL7_37.1875_Fnt_BW.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "View of the Tiber with Il Ponte Rotto"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1699",
+      "object_name": "albums (books); paintings",
+      "source_image_sha256": "7906dd7dff95951e243391c37acfe354b7932b996cfe07b2baf2aaaa155683c6",
+      "thumbnail_sha256": "59ea3067de933512cfc6b6ec6c417ffc45f43a725bb1ab6f98d92e778fdab9d1",
+      "thumbnail_bytes": 31236,
+      "source_dimensions": [
+        1341,
+        1800
+      ],
+      "webp_dimensions": [
+        358,
+        480
+      ],
+      "score": 24.109,
+      "bright_fraction": 0.2495,
+      "vivid_fraction": 0.2537,
+      "dark_fraction": 0.0137,
+      "hue_bins": 2,
+      "dominant_hue": 1,
+      "subject_priority": 2,
+      "source_identity": "walters:13523",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PS1_35.208_Fnt_DD_T09.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Album of Landscapes"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1850",
+      "object_name": "miniatures (paintings); portrait",
+      "source_image_sha256": "592283565ee5e55b7a4568efb624501fc668723dbe44d42da2782d6a343276fc",
+      "thumbnail_sha256": "46970c90adf84fc037ad89a9ed7d5422b433c8ddea7017c1c80de4788eaff9b7",
+      "thumbnail_bytes": 13460,
+      "source_dimensions": [
+        1700,
+        1800
+      ],
+      "webp_dimensions": [
+        453,
+        480
+      ],
+      "score": 30.746,
+      "bright_fraction": 0.7334,
+      "vivid_fraction": 0.0,
+      "dark_fraction": 0.1016,
+      "hue_bins": 0,
+      "dominant_hue": -1,
+      "subject_priority": 0,
+      "source_identity": "walters:10232",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PL2_38.85_Fnt_BW_T85.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "A Woman"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1825",
+      "object_name": "miniatures (paintings)",
+      "source_image_sha256": "66d435aa3375dc852dda6e36f09a49173fff58a97cb17b923223da2d23153b5b",
+      "thumbnail_sha256": "8c22358e84066fd521824f67efc6309400571d345c19d9052e7115d0c6602598",
+      "thumbnail_bytes": 26678,
+      "source_dimensions": [
+        1244,
+        1799
+      ],
+      "webp_dimensions": [
+        332,
+        480
+      ],
+      "score": 39.8,
+      "bright_fraction": 0.7683,
+      "vivid_fraction": 0.1182,
+      "dark_fraction": 0.0183,
+      "hue_bins": 1,
+      "dominant_hue": 1,
+      "subject_priority": 0,
+      "source_identity": "walters:10042",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PL1_W.891_Fnt_TR_AJ98.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Kali"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1800",
+      "object_name": "paintings",
+      "source_image_sha256": "ede9a6644df5e9b0d4f5eea5ac77c93dc216709737c40facf27520ccd50b4a29",
+      "thumbnail_sha256": "9f12dcd6c4b32840161bcd5e724279dd9310eb0f4cf66a050881e229f7084f6c",
+      "thumbnail_bytes": 26746,
+      "source_dimensions": [
+        1800,
+        1208
+      ],
+      "webp_dimensions": [
+        480,
+        322
+      ],
+      "score": 14.182,
+      "bright_fraction": 0.3606,
+      "vivid_fraction": 0.0,
+      "dark_fraction": 0.1123,
+      "hue_bins": 0,
+      "dominant_hue": -1,
+      "subject_priority": 2,
+      "source_identity": "walters:21506",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PL7_37.648_Fnt_BW.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "View of San Giorgio, Venice"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1807",
+      "object_name": "miniatures (paintings); portraits",
+      "source_image_sha256": "0adc8086ee84dfc70c792ea9db5800184d53efb64b13d7a7fbee25d079181cdf",
+      "thumbnail_sha256": "c854cfb620719bf66bddb40a9d77f93d9a6ea3267cc1ac27bfa88d5168a7273c",
+      "thumbnail_bytes": 9918,
+      "source_dimensions": [
+        1308,
+        1800
+      ],
+      "webp_dimensions": [
+        349,
+        480
+      ],
+      "score": 37.764,
+      "bright_fraction": 0.7668,
+      "vivid_fraction": 0.0693,
+      "dark_fraction": 0.0,
+      "hue_bins": 1,
+      "dominant_hue": 1,
+      "subject_priority": 0,
+      "source_identity": "walters:10182",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PS3_38.462_Fnt_DD_T12.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Ann Brunton, the actress (Mrs. Rob Merry)"
+    },
+    {
+      "source": {
+        "art.csv": "bd3d85ba8c871948d269aea2a51947eda4dcde0a0f1da7e87c1a34e8fafa704b",
+        "media.csv": "a93cf8b2e7181416f301fa91f858d43742ecc4d98c0b7510d9a42b488bfa64d6",
+        "creators.csv": "ad5ce51931c9341fe8a3a93cbfc796bacb30bb9b4d0797d779cef649d52ab5f5"
+      },
+      "date_end_year": "1849",
+      "object_name": "oil paintings (visual works)",
+      "source_image_sha256": "c0c09e2ae189ecc4117d0370f092afbbed7bccaf35953e2c60687c6ac05f74ec",
+      "thumbnail_sha256": "92573c27127ebba3634ad3ba6364c586a3d49a922d9fe99e4d5ef0b1035375c4",
+      "thumbnail_bytes": 18690,
+      "source_dimensions": [
+        1800,
+        1339
+      ],
+      "webp_dimensions": [
+        480,
+        357
+      ],
+      "score": 13.58,
+      "bright_fraction": 0.3723,
+      "vivid_fraction": 0.0,
+      "dark_fraction": 0.1868,
+      "hue_bins": 0,
+      "dominant_hue": -1,
+      "subject_priority": 2,
+      "source_identity": "walters:5210",
+      "museum_source": "walters",
+      "image_url": "https://art.thewalters.org/images/raw/PL2_37.174_Fnt_BW_C82.jpg",
+      "rights_url": "https://thewalters.org/about/policies/rights-reproductions/",
+      "title": "Landscape"
+    },
+    {
+      "source_api_url": "https://openaccess-api.clevelandart.org/api/artworks/143992",
+      "source_record_sha256": "92f61d0dabde7fcbd04d63c1d268bd35735eabf12e34690efdb907f71f6971db",
+      "share_license_status": "CC0",
+      "accession_number": "1968.365",
+      "date_end_year": 1720,
+      "source_image_sha256": "4f402e9bfa76c2de321e538892156c198a97a6f73cbd0a79894efc360c050bde",
+      "thumbnail_sha256": "afa9791b9a965e458f7fec680159e4c8c82a2c4063e925a423b1bbf73b918438",
+      "thumbnail_bytes": 9620,
+      "source_dimensions": [
+        383,
+        900
+      ],
+      "webp_dimensions": [
+        204,
+        480
+      ],
+      "score": 77.121,
+      "bright_fraction": 0.9451,
+      "vivid_fraction": 0.7363,
+      "dark_fraction": 0.0,
+      "hue_bins": 2,
+      "dominant_hue": 0,
+      "subject_priority": 2,
+      "source_identity": "cleveland:143992",
+      "museum_source": "cleveland",
+      "image_url": "https://openaccess-cdn.clevelandart.org/1968.365/1968.365_web.jpg",
+      "rights_url": "https://openaccess-api.clevelandart.org/api/artworks/143992",
+      "title": "The Crossing of the Yangzi River"
+    },
+    {
+      "source_api_url": "https://openaccess-api.clevelandart.org/api/artworks/147009",
+      "source_record_sha256": "5fd7cba7ef42cdb9a880202f3c31bef1169cec818b22151adf981cfcdae636fc",
+      "share_license_status": "CC0",
+      "accession_number": "1972.42",
+      "date_end_year": 1788,
+      "source_image_sha256": "c1070e75d34a30783f342016a49ef56fc76dec3ce7e1d28a1ccbfa92150b45fa",
+      "thumbnail_sha256": "2f202f29f06da60f898232d0be9c953631730d5f8fe09af17609254c1ebf3574",
+      "thumbnail_bytes": 6748,
+      "source_dimensions": [
+        368,
+        893
+      ],
+      "webp_dimensions": [
+        198,
+        480
+      ],
+      "score": 62.51,
+      "bright_fraction": 0.5632,
+      "vivid_fraction": 0.7839,
+      "dark_fraction": 0.0,
+      "hue_bins": 2,
+      "dominant_hue": 1,
+      "subject_priority": 0,
+      "source_identity": "cleveland:147009",
+      "museum_source": "cleveland",
+      "image_url": "https://openaccess-cdn.clevelandart.org/1972.42/1972.42_web.jpg",
+      "rights_url": "https://openaccess-api.clevelandart.org/api/artworks/147009",
+      "title": "White Clouds and Red Trees"
+    },
+    {
+      "source_api_url": "https://openaccess-api.clevelandart.org/api/artworks/140338",
+      "source_record_sha256": "3c8ea9f6bb502755b49d210d0d209e69c59512199e9f863e335253fdc8a9bf18",
+      "share_license_status": "CC0",
+      "accession_number": "1964.289",
+      "date_end_year": 1866,
+      "source_image_sha256": "997787e879b76cb7de199b4bb9cf80598ccaa2838e4f3881f4344c3f09dd7b22",
+      "thumbnail_sha256": "9b0d804f1265748b2c2cdb248d18928a6e7780c740c0564dffc2acd45a61f779",
+      "thumbnail_bytes": 11232,
+      "source_dimensions": [
+        1263,
+        711
+      ],
+      "webp_dimensions": [
+        480,
+        270
+      ],
+      "score": 44.076,
+      "bright_fraction": 0.5225,
+      "vivid_fraction": 0.5264,
+      "dark_fraction": 0.2639,
+      "hue_bins": 1,
+      "dominant_hue": 1,
+      "subject_priority": 2,
+      "source_identity": "cleveland:140338",
+      "museum_source": "cleveland",
+      "image_url": "https://openaccess-cdn.clevelandart.org/1964.289/1964.289_web.jpg",
+      "rights_url": "https://openaccess-api.clevelandart.org/api/artworks/140338",
+      "title": "Sunset on the River Oise"
+    },
+    {
+      "source_api_url": "https://openaccess-api.clevelandart.org/api/artworks/79581",
+      "source_record_sha256": "2d3b0d14d90151d63ee89831d47299e764e55b6d9c2afe5347f4c26b153efe59",
+      "share_license_status": "CC0",
+      "accession_number": "2015.472",
+      "date_end_year": 1555,
+      "source_image_sha256": "0b0e9f2d5e690ab6f564f7001aa7fd054c7cfe2953d5bec01b0ff68e1c0d61f0",
+      "thumbnail_sha256": "cf0cf6037c7484d34d931d55cae7706133720e9ccb0abbc5331cc2b665d6fd2e",
+      "thumbnail_bytes": 6612,
+      "source_dimensions": [
+        453,
+        900
+      ],
+      "webp_dimensions": [
+        242,
+        480
+      ],
+      "score": 43.74,
+      "bright_fraction": 0.8965,
+      "vivid_fraction": 0.0571,
+      "dark_fraction": 0.0,
+      "hue_bins": 2,
+      "dominant_hue": 1,
+      "subject_priority": 0,
+      "source_identity": "cleveland:79581",
+      "museum_source": "cleveland",
+      "image_url": "https://openaccess-cdn.clevelandart.org/2015.472/2015.472_web.jpg",
+      "rights_url": "https://openaccess-api.clevelandart.org/api/artworks/79581",
+      "title": "Bodhidharma"
+    },
+    {
+      "source_api_url": "https://openaccess-api.clevelandart.org/api/artworks/150047",
+      "source_record_sha256": "af77defbe9ac89df86babe0f7f73b3af42a3373d92d237baf7cceb0bf61e0210",
+      "share_license_status": "CC0",
+      "accession_number": "1980.259",
+      "date_end_year": 1835,
+      "source_image_sha256": "013622f82649f4a186cafd4353a82a6baca96ac98eb85a151233af51ee47fd37",
+      "thumbnail_sha256": "085195d6a4ce74c44567a8564a21429049e5ba7238b38e57951c499e684bb9b0",
+      "thumbnail_bytes": 9766,
+      "source_dimensions": [
+        1263,
+        799
+      ],
+      "webp_dimensions": [
+        480,
+        304
+      ],
+      "score": 24.364,
+      "bright_fraction": 0.5293,
+      "vivid_fraction": 0.0662,
+      "dark_fraction": 0.1868,
+      "hue_bins": 1,
+      "dominant_hue": 1,
+      "subject_priority": 2,
+      "source_identity": "cleveland:150047",
+      "museum_source": "cleveland",
+      "image_url": "https://openaccess-cdn.clevelandart.org/1980.259/1980.259_web.jpg",
+      "rights_url": "https://openaccess-api.clevelandart.org/api/artworks/150047",
+      "title": "Cottage by the River with Washerwomen"
+    }
+  ],
+  "historical_52_holds_unchanged": true,
+  "pixel_metric_is_heuristic": true
+}

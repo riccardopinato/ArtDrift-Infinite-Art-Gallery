@@ -55,6 +55,6 @@ const int fastTrackNationalmuseumWave4NetNewCount = 99;
 const int fastTrackNationalmuseumWave4PinnedCount = 99;
 
 /// Additional pixel-ranked, source-verified local CC0 images.
-const int fastTrackColorWaltersCount = 0;
-const int fastTrackColorClevelandCount = 0;
+const int fastTrackColorWaltersCount = 100;
+const int fastTrackColorClevelandCount = 5;
 const int fastTrackColorCount = fastTrackColorWaltersCount + fastTrackColorClevelandCount;
