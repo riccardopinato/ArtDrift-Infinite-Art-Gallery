@@ -1,0 +1,82 @@
+{
+  "schema": "artdrift.fasttrack4.wave1b.provider_media_policy.v1",
+  "source_only": true,
+  "review_date": "2026-12-01",
+  "commercial_app_intended": true,
+  "per_image_clearance_automatic": false,
+  "source_only_policy_count": 10,
+  "source_queue": "docs/evidence/ARTDRIFT_FASTTRACK4_WAVE1_OFFICIAL_REVIEW_QUEUE_20261201.json",
+  "policy_records": [
+    {
+      "museum": "mauritshuis_hague",
+      "state": "MUSEUM_MEDIA_NONCOMMERCIAL_ONLY",
+      "source_url": "https://www.mauritshuis.nl/en/contact/requesting-visual-material",
+      "scope": "Museum-owned reproduction",
+      "reason": "The museum's digital images are expressly for noncommercial use; a third-party image is not automatically prohibited and needs independent rights evidence."
+    },
+    {
+      "museum": "national_gallery_london",
+      "state": "MUSEUM_MEDIA_NONCOMMERCIAL_ONLY",
+      "source_url": "https://www.nationalgallery.org.uk/documentation/ngacuk/licences",
+      "scope": "National Gallery collection images",
+      "reason": "Official images are CC BY-NC-ND, insufficient for a commercial app."
+    },
+    {
+      "museum": "musee_orangerie",
+      "state": "MUSEUM_MEDIA_NONCOMMERCIAL_ONLY",
+      "source_url": "https://group.musee-orsay.fr/legal-notice.html",
+      "scope": "Orangerie website reproductions",
+      "reason": "Official online images are restricted to strictly noncommercial use."
+    },
+    {
+      "museum": "orsay_paris",
+      "state": "MUSEUM_MEDIA_NONCOMMERCIAL_ONLY",
+      "source_url": "https://group.musee-orsay.fr/legal-notice.html",
+      "scope": "Orsay website reproductions",
+      "reason": "Official online images are restricted to strictly noncommercial use."
+    },
+    {
+      "museum": "national_gallery_victoria",
+      "state": "MUSEUM_MEDIA_NONCOMMERCIAL_ONLY",
+      "source_url": "https://www.ngv.vic.gov.au/explore/collection/copyrightreproductions/",
+      "scope": "NGV Open Access downloads",
+      "reason": "Open Access photo downloads are described for publications and noncommercial use; individual commercial rights not verified."
+    },
+    {
+      "museum": "kunsthistorisches_vienna",
+      "state": "MUSEUM_MEDIA_PERMISSION_REVIEW",
+      "source_url": "https://www.khm.at/en/artworks/freiermord-des-odysseus-sued-innen-west-a4-51468",
+      "scope": "KHM gallery-image reproduction pathway",
+      "reason": "Official sample object page requires reproduction request for commercial/academic purposes; not a free image licence for these candidates."
+    },
+    {
+      "museum": "national_gallery_australia",
+      "state": "MUSEUM_MEDIA_PERMISSION_REVIEW",
+      "source_url": "https://nga.gov.au/art-artists/research-archives/copyright/",
+      "scope": "National Gallery of Australia image supply",
+      "reason": "Institutional reproduction conditions include permissions and potential fees; inspect each image."
+    },
+    {
+      "museum": "belvedere_vienna",
+      "state": "INDIVIDUAL_OPEN_CONTENT_CHECK",
+      "source_url": "https://sammlung.belvedere.at/opencontent/images",
+      "scope": "Public-domain works individually in Open Content",
+      "reason": "Belvedere explicitly permits commercial reuse of qualifying CC0 Open Content images; artwork-specific page and exact download remain mandatory."
+    },
+    {
+      "museum": "national_gallery_ireland",
+      "state": "INDIVIDUAL_OPEN_CONTENT_CHECK",
+      "source_url": "https://www.nationalgallery.ie/explore-and-learn/creative-commons-download-artwork",
+      "scope": "Images individually marked CC BY 4.0",
+      "reason": "Commercial reuse is allowed only for a particular museum image with the orange Creative Commons mark; Commons uploader assertion alone is insufficient."
+    },
+    {
+      "museum": "yalemuseum_newhaven",
+      "state": "CONDITIONAL_PUBLIC_DOMAIN_REUSE_CHECK",
+      "source_url": "https://ogc.yale.edu/ogc-rcg/art-images",
+      "scope": "Yale University Art Gallery artwork and image rights",
+      "reason": "A public-domain artwork and collection manifest-level CC0 data cannot replace an individual photo-rights determination."
+    }
+  ],
+  "note": "These policies apply to museum-supplied photographs, not necessarily third-party independently licensed artwork photographs. No new image rights or artwork identities approved; all 52 remain HOLD until per-image and work rights."
+}
