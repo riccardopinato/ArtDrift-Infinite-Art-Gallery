@@ -55,7 +55,7 @@ void main(){
     final catalog=CatalogService();
     addTearDown(catalog.close);
     final all=await catalog.load();
-    expect(all.length,4500+fastTrackClevelandCount+fastTrackWaltersCount+fastTrackYaleCount+fastTrackSmithsonianNetNewCount+fastTrackNationalmuseumNetNewCount+fastTrackNationalmuseumWave2NetNewCount+fastTrackNationalmuseumWave3NetNewCount+fastTrackNationalmuseumWave4NetNewCount+fastTrackFngNetNewCount+fastTrackDetroitNetNewCount+fastTrackBelvedereNetNewCount+fastTrackWellcomeNetNewCount+fastTrackEuMultiNetNewCount+fastTrackMuseum3NetNewCount+fastTrackParisMuseesNetNewCount);
+    expect(all.length,4500+fastTrackClevelandCount+fastTrackWaltersCount+fastTrackWaltersWave2Count+fastTrackYaleCount+fastTrackSmithsonianNetNewCount+fastTrackNationalmuseumNetNewCount+fastTrackNationalmuseumWave2NetNewCount+fastTrackNationalmuseumWave3NetNewCount+fastTrackNationalmuseumWave4NetNewCount+fastTrackFngNetNewCount+fastTrackDetroitNetNewCount+fastTrackBelvedereNetNewCount+fastTrackWellcomeNetNewCount+fastTrackEuMultiNetNewCount+fastTrackMuseum3NetNewCount+fastTrackParisMuseesNetNewCount);
     final chosen=await ArtVisualColorSelection.select(all);
     expect(chosen.length,2400);
     expect(chosen.every((a)=>a.hasBundledPreview ||
