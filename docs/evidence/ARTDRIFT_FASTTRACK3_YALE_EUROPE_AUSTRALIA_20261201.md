@@ -15,3 +15,7 @@ Three true independent GitHub Actions source lanes run Yale **University Art Gal
 ### Evidence and execution
 
 `tools/artdrift_fasttrack3_museums.py`: `--lane yale|europe|australia` produces isolated checked artifacts; `--merge` reads all three, validates every SHA and securely merges canonical IDs. No auto-merge to main, no new billing or API keys. Current source-only prepared inventory: `ARTDRIFT_FASTTRACK3_SOURCE_INVENTORY_20261201.json`. Final exact-head CI and user approval are still necessary for release. Existing catalog baseline before this task is **5,451 works across 24 institutions**; never increase until a verified source image actually commits and tests pass.
+
+## Result of the actual first 3.0 execution (1 December 2026)
+
+[GitHub Actions source and consolidation run 46619756015](https://github.com/riccardopinato/ArtDrift-Infinite-Art-Gallery/actions/runs/46619756015) admitted **two real, decoded, SHA-256 verified source images** into Draft PR #135 in [commit b4632c0](https://github.com/riccardopinato/ArtDrift-Infinite-Art-Gallery/commit/b4632c02ce4a31fb4b257d7163191186d2cc9bd4): Yale University Art Gallery **The Night Café** (`1961.18.34`) and KHM Vienna **The Peasant Wedding** (`GG_1027`). The source-run was **SUCCESS**. Every Australian source remains HOLD. Full exact-head Android/Web/museum/WebP CI must be checked separately after this bot commit, which cannot trigger trusted PR workflows by itself. The resulting catalog count is **5,453 works across 25 institutions**, 25 institutions short of 50. No main merge or Play claim.

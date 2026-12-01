@@ -10,7 +10,7 @@
   "external_model_calls": 0,
   "source_lanes": 3,
   "per_lane_bitmap_cap": 100,
-  "status": "CANDIDATE_PREPARED_PENDING_LIVE_PER_IMAGE_LICENSE_AND_SHA",
+  "status": "TWO_SOURCE_VERIFIED_WEBPS_COMMITTED_IN_DRAFT_PR",
   "current_works_integrated_before_campaign": 5451,
   "current_distinct_named_museums_before_campaign": 24,
   "sources": [
@@ -21,8 +21,9 @@
       "official_object_url": "https://artgallery.yale.edu/collections/objects/12507",
       "commons_file": "File:Van Gogh The Night Cafe.jpg",
       "artist_died": 1890,
-      "source_status": "READY_FOR_LIVE_INDIVIDUAL_PD_LICENSE_AND_REAL_IMAGE_QA",
-      "admitted": false
+      "source_status": "ACTUAL_IMAGE_AND_SOURCE_PDM_QA_COMMITTED_PR",
+      "admitted": true,
+      "webp_sha256": "eb345ee22bd47488d6d63ae7ff08d88d8602975c910243cc54394d3c8989e349"
     },
     {
       "lane": "europe",
@@ -31,8 +32,9 @@
       "official_object_url": "https://www.khm.at/en/artworks/peasant-wedding-the-joy-of-peasants-1893",
       "commons_file": "File:Pieter Bruegel d. Ä., , Kunsthistorisches Museum Wien, Gemäldegalerie - Bauernhochzeit - GG 1027 - Kunsthistorisches Museum.jpg",
       "artist_died": 1569,
-      "source_status": "READY_FOR_LIVE_INDIVIDUAL_PD_LICENSE_AND_REAL_IMAGE_QA",
-      "admitted": false
+      "source_status": "ACTUAL_IMAGE_AND_SOURCE_PDM_QA_COMMITTED_PR",
+      "admitted": true,
+      "webp_sha256": "e8aa6b904b1c2319afa36eee6f061684deb62db1d12c499d24484ad25211a0ef"
     },
     {
       "lane": "europe",
@@ -59,5 +61,10 @@
       "status": "HOLD_DIRECT_MUSEUM_IMAGE_COMMERCIAL_RIGHTS"
     }
   ],
-  "notes": "This is a deterministic source inventory. A URL, Commons category or Core source-only pilot is not licensed app content. The independent GitHub Action verifies current Commons file metadata and real WebP SHA for each candidate before PR admission. Australia retains individual HOLD; never confound YCBA with Yale University Art Gallery. No main integration or licensed Store release implied."
+  "notes": "This is a deterministic source inventory. A URL, Commons category or Core source-only pilot is not licensed app content. The independent GitHub Action verifies current Commons file metadata and real WebP SHA for each candidate before PR admission. Australia retains individual HOLD; never confound YCBA with Yale University Art Gallery. No main integration or licensed Store release implied.",
+  "actual_app_pr_head_before_final_ci": "b4632c02ce4a31fb4b257d7163191186d2cc9bd4",
+  "current_pr_source_verified_works": 5453,
+  "current_pr_named_museums": 25,
+  "fasttrack3_image_backed_new": 2,
+  "fasttrack3_source_proofs_url": "docs/evidence/ARTDRIFT_FASTTRACK3_MUSEUM_IMAGE_RIGHTS_20261201.json"
 }
