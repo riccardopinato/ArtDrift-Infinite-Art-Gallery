@@ -29,7 +29,7 @@ void main() {
           'https://thewalters.org/about/policies/rights-reproductions/');
       expect(work.remotePreviewUrl,
           startsWith('https://art.thewalters.org/images/raw/'));
-      expect(work.sourceIdentity,'walters_${work.museumNativeId}');
+      expect(work.sourceIdentity,'walters:${work.museumNativeId}');
       expect(work.id, 7000000000 + int.parse(work.museumNativeId));
       expect(work.bootstrapAsset,
           'assets/museums/thumbs/walters_${work.id}.webp');
