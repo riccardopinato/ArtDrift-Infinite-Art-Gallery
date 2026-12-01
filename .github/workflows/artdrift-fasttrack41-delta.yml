@@ -1,0 +1,50 @@
+name: Art Drift Fast Track 4.1 editorial-only delta pilot
+on:
+  pull_request:
+    paths:
+      - "tools/artdrift_fasttrack4_delta_adapter.py"
+      - "tools/test_artdrift_fasttrack4_delta_adapter.py"
+      - ".github/workflows/artdrift-fasttrack41-delta.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source-only:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout Art Drift (never shared core or Gallery writes)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Checkout pinned offline Factory source engine
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: riccardopinato/App-Factory-Core
+          ref: 4fd84bf8cdf83e9c02e5c251f5e0362fe8cfb2c3
+          path: build/fasttrack4_core
+          persist-credentials: false
+      - name: Test Art-only source adaptation and six-locales
+        run: |
+          python3 -m py_compile tools/artdrift_fasttrack4_delta_adapter.py
+          python3 -m unittest discover -s tools -p test_artdrift_fasttrack4_delta_adapter.py -v
+      - name: Build non-publishing manifest from 100 existing Walters records
+        run: |
+          python3 tools/artdrift_fasttrack4_delta_adapter.py
+          python3 - <<'PY'
+          import json
+          r=json.load(open("build/fasttrack4_art/report.json"))
+          inv=r["inventory"]
+          assert inv["valid"] + inv["heldCount"] == 100
+          assert not r["imageRightsCertified"]
+          assert not r["artworkCatalogModified"]
+          assert not r["sharedDriftCoreModified"]
+          assert not r["galleryDriftAffected"]
+          assert not r["plan"]["automaticPublicationAllowed"]
+          print("FASTTRACK4_ARTDRIFT_SOURCE_ONLY_PASS",inv["valid"],inv["heldCount"])
+          PY
+      - name: Retain audit data only, no image or rights certification
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: artdrift-fasttrack4-edit-100-source-inventory
+          path: build/fasttrack4_art/report.json
+          if-no-files-found: error
+          retention-days: 10
