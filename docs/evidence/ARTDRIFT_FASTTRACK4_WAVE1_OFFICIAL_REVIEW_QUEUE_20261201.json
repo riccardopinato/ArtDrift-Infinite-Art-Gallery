@@ -1,0 +1,1729 @@
+{
+  "schema": "artdrift.fasttrack4.wave1.official_review_queue.v1",
+  "source_only": true,
+  "wave_1_source_files": 100,
+  "potential_painting_file_mentions": 54,
+  "distinct_painting_review_tasks": 52,
+  "cross_file_repeated_painting_qids": 1,
+  "remaining_source_files_not_painting_qualified": 46,
+  "new_app_artworks_added": 0,
+  "new_museums_added": 0,
+  "review_shards": [
+    {
+      "shard": 0,
+      "work_count": 13,
+      "source_only": true,
+      "wikidata_items": [
+        "Q104194033",
+        "Q12142541",
+        "Q130557566",
+        "Q17275740",
+        "Q17566770",
+        "Q19861802",
+        "Q26692556",
+        "Q27698540",
+        "Q28005530",
+        "Q28008726",
+        "Q28794232",
+        "Q49182319",
+        "Q67204597"
+      ]
+    },
+    {
+      "shard": 1,
+      "work_count": 13,
+      "source_only": true,
+      "wikidata_items": [
+        "Q104247621",
+        "Q124396072",
+        "Q131164491",
+        "Q17275965",
+        "Q17737613",
+        "Q19968975",
+        "Q26706023",
+        "Q27982747",
+        "Q28005918",
+        "Q28091974",
+        "Q28796793",
+        "Q49202837",
+        "Q77954853"
+      ]
+    },
+    {
+      "shard": 2,
+      "work_count": 13,
+      "source_only": true,
+      "wikidata_items": [
+        "Q104966980",
+        "Q124973441",
+        "Q135903874",
+        "Q17495441",
+        "Q18654839",
+        "Q20404129",
+        "Q26706428",
+        "Q28001258",
+        "Q28008201",
+        "Q28113750",
+        "Q29837073",
+        "Q49210731",
+        "Q77957981"
+      ]
+    },
+    {
+      "shard": 3,
+      "work_count": 13,
+      "source_only": true,
+      "wikidata_items": [
+        "Q114761145",
+        "Q126680712",
+        "Q17275735",
+        "Q17495469",
+        "Q19820384",
+        "Q20442350",
+        "Q26707938",
+        "Q28001926",
+        "Q28008482",
+        "Q28113766",
+        "Q49174616",
+        "Q50691698",
+        "Q90404576"
+      ]
+    }
+  ],
+  "review_items": [
+    {
+      "wikidata_item": "Q104194033",
+      "title_hint": "After the bath",
+      "source_ids": [
+        "commons:8628067"
+      ],
+      "commons_file_titles": [
+        "File:After the Bath.jpg"
+      ],
+      "museum_category_hints": [
+        "gallery_south_australia"
+      ],
+      "inventory_number_hints": [
+        "801P2"
+      ],
+      "wikidata_collection_hints": [
+        "Q705557"
+      ],
+      "wikidata_artist_hints": [
+        "Q2379882"
+      ],
+      "official_object_record_url": null,
+      "official_museum_native_id_verified": false,
+      "official_museum_ownership_verified": false,
+      "artwork_copyright_verified": false,
+      "individual_photo_commercial_rights_verified": false,
+      "decoded_webp_sha256": null,
+      "app_object_identity_deduplicated": false,
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ID_ART_RIGHTS_AND_PHOTOGRAPH_LICENSE",
+      "source_only": true
+    },
+    {
+      "wikidata_item": "Q104247621",
+      "title_hint": "The foam sprite",
+      "source_ids": [
+        "commons:10636498"
+      ],
+      "commons_file_titles": [
+        "File:Herbert James Draper, The Foam Sprite.jpg"
+      ],
+      "museum_category_hints": [
+        "gallery_south_australia"
+      ],
+      "inventory_number_hints": [
+        "0.354"
+      ],
+      "wikidata_collection_hints": [
+        "Q705557"
+      ],
+      "wikidata_artist_hints": [
+        "Q918605"
+      ],
+      "official_object_record_url": null,
+      "official_museum_native_id_verified": false,
+      "official_museum_ownership_verified": false,
+      "artwork_copyright_verified": false,
+      "individual_photo_commercial_rights_verified": false,
+      "decoded_webp_sha256": null,
+      "app_object_identity_deduplicated": false,
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ID_ART_RIGHTS_AND_PHOTOGRAPH_LICENSE",
+      "source_only": true
+    },
+    {
+      "wikidata_item": "Q104966980",
+      "title_hint": "Oration (The prayer)",
+      "source_ids": [
+        "commons:115845325"
+      ],
+      "commons_file_titles": [
+        "File:Oration (The prayer) (1866), by Giuseppe Abbati.jpg"
+      ],
+      "museum_category_hints": [
+        "uffizi_florence"
+      ],
+      "inventory_number_hints": [
+        "Giornale GAM 187",
+        "Acc. 414"
+      ],
+      "wikidata_collection_hints": [
+        "Q3094628"
+      ],
+      "wikidata_artist_hints": [
+        "Q1346145"
+      ],
+      "official_object_record_url": null,
+      "official_museum_native_id_verified": false,
+      "official_museum_ownership_verified": false,
+      "artwork_copyright_verified": false,
+      "individual_photo_commercial_rights_verified": false,
+      "decoded_webp_sha256": null,
+      "app_object_identity_deduplicated": false,
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ID_ART_RIGHTS_AND_PHOTOGRAPH_LICENSE",
+      "source_only": true
+    },
+    {
+      "wikidata_item": "Q114761145",
+      "title_hint": "Carrier-wagon on a hollow road",
+      "source_ids": [
+        "commons:5537464"
+      ],
+      "commons_file_titles": [
+        "File:Im Hohlweg–by Rudolf Koller.jpg"
+      ],
+      "museum_category_hints": [
+        "kunst_museum_basel"
+      ],
+      "inventory_number_hints": [
+        "398"
+      ],
+      "wikidata_collection_hints": [
+        "Q194626"
+      ],
+      "wikidata_artist_hints": [
+        "Q123734"
+      ],
+      "official_object_record_url": null,
+      "official_museum_native_id_verified": false,
+      "official_museum_ownership_verified": false,
+      "artwork_copyright_verified": false,
+      "individual_photo_commercial_rights_verified": false,
+      "decoded_webp_sha256": null,
+      "app_object_identity_deduplicated": false,
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ID_ART_RIGHTS_AND_PHOTOGRAPH_LICENSE",
+      "source_only": true
+    },
+    {
+      "wikidata_item": "Q12142541",
+      "title_hint": "Portrait of David Joris",
+      "source_ids": [
+        "commons:158851"
+      ],
+      "commons_file_titles": [
+        "File:Jan van Scorel 003.jpg"
+      ],
+      "museum_category_hints": [
+        "kunst_museum_basel"
+      ],
+      "inventory_number_hints": [
+        "561"
+      ],
+      "wikidata_collection_hints": [
+        "Q194626"
+      ],
+      "wikidata_artist_hints": [
+        "Q282708"
+      ],
+      "official_object_record_url": null,
+      "official_museum_native_id_verified": false,
+      "official_museum_ownership_verified": false,
+      "artwork_copyright_verified": false,
+      "individual_photo_commercial_rights_verified": false,
+      "decoded_webp_sha256": null,
+      "app_object_identity_deduplicated": false,
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ID_ART_RIGHTS_AND_PHOTOGRAPH_LICENSE",
+      "source_only": true
+    },
+    {
+      "wikidata_item": "Q124396072",
+      "title_hint": "View on Brussels",
+      "source_ids": [
+        "commons:20742807"
+      ],
+      "commons_file_titles": [
+        "File:Theodore van Heil-Vue de Bruxelles.jpg"
+      ],
+      "museum_category_hints": [
+        "fine_arts_brussels"
+      ],
+      "inventory_number_hints": [
+        "4433"
+      ],
+      "wikidata_collection_hints": [
+        "Q377500"
+      ],
+      "wikidata_artist_hints": [
+        "Q392237"
+      ],
+      "official_object_record_url": null,
+      "official_museum_native_id_verified": false,
+      "official_museum_ownership_verified": false,
+      "artwork_copyright_verified": false,
+      "individual_photo_commercial_rights_verified": false,
+      "decoded_webp_sha256": null,
+      "app_object_identity_deduplicated": false,
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ID_ART_RIGHTS_AND_PHOTOGRAPH_LICENSE",
+      "source_only": true
+    },
+    {
+      "wikidata_item": "Q124973441",
+      "title_hint": "Landscape",
+      "source_ids": [
+        "commons:2471902",
+        "commons:47312106",
+        "commons:8786499"
+      ],
+      "commons_file_titles": [
+        "File:Paul Gauguin - Paysage (Musée Orangerie).jpg",
+        "File:Paul gauguin, paesaggio, 1901, 03.JPG",
+        "File:Gauguin paysage 1901.jpg"
+      ],
+      "museum_category_hints": [
+        "musee_orangerie"
+      ],
+      "inventory_number_hints": [
+        "RF 1963 107"
+      ],
+      "wikidata_collection_hints": [
+        "Q60363894"
+      ],
+      "wikidata_artist_hints": [
+        "Q37693"
+      ],
+      "official_object_record_url": null,
+      "official_museum_native_id_verified": false,
+      "official_museum_ownership_verified": false,
+      "artwork_copyright_verified": false,
+      "individual_photo_commercial_rights_verified": false,
+      "decoded_webp_sha256": null,
+      "app_object_identity_deduplicated": false,
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ID_ART_RIGHTS_AND_PHOTOGRAPH_LICENSE",
+      "source_only": true
+    },
+    {
+      "wikidata_item": "Q126680712",
+      "title_hint": "The harvest.",
+      "source_ids": [
+        "commons:5531888"
+      ],
+      "commons_file_titles": [
+        "File:Zünd die Ernte 1860.jpg"
+      ],
+      "museum_category_hints": [
+        "kunst_museum_basel"
+      ],
+      "inventory_number_hints": [
+        "660"
+      ],
+      "wikidata_collection_hints": [
+        "Q194626"
+      ],
+      "wikidata_artist_hints": [
+        "Q563312"
+      ],
+      "official_object_record_url": null,
+      "official_museum_native_id_verified": false,
+      "official_museum_ownership_verified": false,
+      "artwork_copyright_verified": false,
+      "individual_photo_commercial_rights_verified": false,
+      "decoded_webp_sha256": null,
+      "app_object_identity_deduplicated": false,
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ID_ART_RIGHTS_AND_PHOTOGRAPH_LICENSE",
+      "source_only": true
+    },
+    {
+      "wikidata_item": "Q130557566",
+      "title_hint": "Vision",
+      "source_ids": [
+        "commons:152108"
+      ],
+      "commons_file_titles": [
+        "File:Asmodea (boceto) por Goya.jpg"
+      ],
+      "museum_category_hints": [
+        "kunst_museum_basel"
+      ],
+      "inventory_number_hints": [
+        "G 1958.75"
+      ],
+      "wikidata_collection_hints": [
+        "Q194626"
+      ],
+      "wikidata_artist_hints": [
+        "Q332725"
+      ],
+      "official_object_record_url": null,
+      "official_museum_native_id_verified": false,
+      "official_museum_ownership_verified": false,
+      "artwork_copyright_verified": false,
+      "individual_photo_commercial_rights_verified": false,
+      "decoded_webp_sha256": null,
+      "app_object_identity_deduplicated": false,
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ID_ART_RIGHTS_AND_PHOTOGRAPH_LICENSE",
+      "source_only": true
+    },
+    {
+      "wikidata_item": "Q131164491",
+      "title_hint": "Portrait of Joanna of Austria 1535-1573, daughter of emperor Charles V",
+      "source_ids": [
+        "commons:21034940"
+      ],
+      "commons_file_titles": [
+        "File:Joana, Princesa de Portugal - Cristóvão de Morais - 1551.jpg"
+      ],
+      "museum_category_hints": [
+        "fine_arts_brussels"
+      ],
+      "inventory_number_hints": [
+        "1296"
+      ],
+      "wikidata_collection_hints": [
+        "Q377500"
+      ],
+      "wikidata_artist_hints": [
+        "Q5186544"
+      ],
+      "official_object_record_url": null,
+      "official_museum_native_id_verified": false,
+      "official_museum_ownership_verified": false,
+      "artwork_copyright_verified": false,
+      "individual_photo_commercial_rights_verified": false,
+      "decoded_webp_sha256": null,
+      "app_object_identity_deduplicated": false,
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ID_ART_RIGHTS_AND_PHOTOGRAPH_LICENSE",
+      "source_only": true
+    },
+    {
+      "wikidata_item": "Q135903874",
+      "title_hint": "King Philip IV at half-length",
+      "source_ids": [
+        "commons:173395418"
+      ],
+      "commons_file_titles": [
+        "File:Copia de Velázquez, Diego Rodríguez de Silva y (Sevilla, 1599 - Madrid, 1660) - El rey Felipe IV de medio cuerpo - P004164 - Museo del Prado.jpg"
+      ],
+      "museum_category_hints": [
+        "prado_madrid"
+      ],
+      "inventory_number_hints": [
+        "P004164"
+      ],
+      "wikidata_collection_hints": [
+        "Q160112"
+      ],
+      "wikidata_artist_hints": [],
+      "official_object_record_url": null,
+      "official_museum_native_id_verified": false,
+      "official_museum_ownership_verified": false,
+      "artwork_copyright_verified": false,
+      "individual_photo_commercial_rights_verified": false,
+      "decoded_webp_sha256": null,
+      "app_object_identity_deduplicated": false,
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ID_ART_RIGHTS_AND_PHOTOGRAPH_LICENSE",
+      "source_only": true
+    },
+    {
+      "wikidata_item": "Q17275735",
+      "title_hint": "The Great Assembly of 1651",
+      "source_ids": [
+        "commons:67857586"
+      ],
+      "commons_file_titles": [
+        "File:Bartholomeus van Bassen - De Ridderzaal op het Binnenhof tijdens de Grote Vergadering van 1651 - 26 - Mauritshuis.jpg"
+      ],
+      "museum_category_hints": [
+        "mauritshuis_hague"
+      ],
+      "inventory_number_hints": [
+        "26",
+        "SK-C-1350"
+      ],
+      "wikidata_collection_hints": [
+        "Q221092",
+        "Q190804"
+      ],
+      "wikidata_artist_hints": [
+        "Q613336",
+        "Q245947"
+      ],
+      "official_object_record_url": null,
+      "official_museum_native_id_verified": false,
+      "official_museum_ownership_verified": false,
+      "artwork_copyright_verified": false,
+      "individual_photo_commercial_rights_verified": false,
+      "decoded_webp_sha256": null,
+      "app_object_identity_deduplicated": false,
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ID_ART_RIGHTS_AND_PHOTOGRAPH_LICENSE",
+      "source_only": true
+    },
+    {
+      "wikidata_item": "Q17275740",
+      "title_hint": "Shepherdess and Shepherd with Sheep and Goats",
+      "source_ids": [
+        "commons:45489575"
+      ],
+      "commons_file_titles": [
+        "File:Shepherdess and Shepherd with Sheep and Goats by Simon van der Does Mauritshuis 31.jpg"
+      ],
+      "museum_category_hints": [
+        "mauritshuis_hague"
+      ],
+      "inventory_number_hints": [
+        "31"
+      ],
+      "wikidata_collection_hints": [
+        "Q221092",
+        "Q190804"
+      ],
+      "wikidata_artist_hints": [
+        "Q866194"
+      ],
+      "official_object_record_url": null,
+      "official_museum_native_id_verified": false,
+      "official_museum_ownership_verified": false,
+      "artwork_copyright_verified": false,
+      "individual_photo_commercial_rights_verified": false,
+      "decoded_webp_sha256": null,
+      "app_object_identity_deduplicated": false,
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ID_ART_RIGHTS_AND_PHOTOGRAPH_LICENSE",
+      "source_only": true
+    },
+    {
+      "wikidata_item": "Q17275965",
+      "title_hint": "Interior of an Imaginary Catholic Church",
+      "source_ids": [
+        "commons:64951576"
+      ],
+      "commons_file_titles": [
+        "File:Emanuel de Witte 20171219 023.jpg"
+      ],
+      "museum_category_hints": [
+        "mauritshuis_hague"
+      ],
+      "inventory_number_hints": [
+        "473"
+      ],
+      "wikidata_collection_hints": [
+        "Q221092"
+      ],
+      "wikidata_artist_hints": [
+        "Q711203"
+      ],
+      "official_object_record_url": null,
+      "official_museum_native_id_verified": false,
+      "official_museum_ownership_verified": false,
+      "artwork_copyright_verified": false,
+      "individual_photo_commercial_rights_verified": false,
+      "decoded_webp_sha256": null,
+      "app_object_identity_deduplicated": false,
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ID_ART_RIGHTS_AND_PHOTOGRAPH_LICENSE",
+      "source_only": true
+    },
+    {
+      "wikidata_item": "Q17495441",
+      "title_hint": "",
+      "source_ids": [
+        "commons:5616900"
+      ],
+      "commons_file_titles": [
+        "File:James Wilson Morrice 1.jpg"
+      ],
+      "museum_category_hints": [
+        "orsay_paris"
+      ],
+      "inventory_number_hints": [
+        "RF 1980 146"
+      ],
+      "wikidata_collection_hints": [
+        "Q23402"
+      ],
+      "wikidata_artist_hints": [
+        "Q2775516"
+      ],
+      "official_object_record_url": null,
+      "official_museum_native_id_verified": false,
+      "official_museum_ownership_verified": false,
+      "artwork_copyright_verified": false,
+      "individual_photo_commercial_rights_verified": false,
+      "decoded_webp_sha256": null,
+      "app_object_identity_deduplicated": false,
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ID_ART_RIGHTS_AND_PHOTOGRAPH_LICENSE",
+      "source_only": true
+    },
+    {
+      "wikidata_item": "Q17495469",
+      "title_hint": "The Return from Fishing",
+      "source_ids": [
+        "commons:22472504"
+      ],
+      "commons_file_titles": [
+        "File:Joaquín Sorolla y Bastida - La vuelta de la pesca.jpg"
+      ],
+      "museum_category_hints": [
+        "orsay_paris"
+      ],
+      "inventory_number_hints": [
+        "RF 948"
+      ],
+      "wikidata_collection_hints": [
+        "Q23402"
+      ],
+      "wikidata_artist_hints": [
+        "Q351746"
+      ],
+      "official_object_record_url": null,
+      "official_museum_native_id_verified": false,
+      "official_museum_ownership_verified": false,
+      "artwork_copyright_verified": false,
+      "individual_photo_commercial_rights_verified": false,
+      "decoded_webp_sha256": null,
+      "app_object_identity_deduplicated": false,
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ID_ART_RIGHTS_AND_PHOTOGRAPH_LICENSE",
+      "source_only": true
+    },
+    {
+      "wikidata_item": "Q17566770",
+      "title_hint": "The Cicada",
+      "source_ids": [
+        "commons:21988455"
+      ],
+      "commons_file_titles": [
+        "File:Jules Lefebvre - The grasshopper - Google Art Project.jpg"
+      ],
+      "museum_category_hints": [
+        "national_gallery_victoria"
+      ],
+      "inventory_number_hints": [
+        "2005.237"
+      ],
+      "wikidata_collection_hints": [
+        "Q1464509"
+      ],
+      "wikidata_artist_hints": [
+        "Q433973"
+      ],
+      "official_object_record_url": null,
+      "official_museum_native_id_verified": false,
+      "official_museum_ownership_verified": false,
+      "artwork_copyright_verified": false,
+      "individual_photo_commercial_rights_verified": false,
+      "decoded_webp_sha256": null,
+      "app_object_identity_deduplicated": false,
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ID_ART_RIGHTS_AND_PHOTOGRAPH_LICENSE",
+      "source_only": true
+    },
+    {
+      "wikidata_item": "Q17737613",
+      "title_hint": "View of the Damrak in Amsterdam",
+      "source_ids": [
+        "commons:34609832"
+      ],
+      "commons_file_titles": [
+        "File:SB 6330-Het Damrak-Het Damrak naar het noorden gezien.jpg"
+      ],
+      "museum_category_hints": [
+        "mauritshuis_hague"
+      ],
+      "inventory_number_hints": [
+        "SB 6330",
+        "803"
+      ],
+      "wikidata_collection_hints": [
+        "Q1820897",
+        "Q221092"
+      ],
+      "wikidata_artist_hints": [
+        "Q213612"
+      ],
+      "official_object_record_url": null,
+      "official_museum_native_id_verified": false,
+      "official_museum_ownership_verified": false,
+      "artwork_copyright_verified": false,
+      "individual_photo_commercial_rights_verified": false,
+      "decoded_webp_sha256": null,
+      "app_object_identity_deduplicated": false,
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ID_ART_RIGHTS_AND_PHOTOGRAPH_LICENSE",
+      "source_only": true
+    },
+    {
+      "wikidata_item": "Q18654839",
+      "title_hint": "A Young Astronomer",
+      "source_ids": [
+        "commons:34796629"
+      ],
+      "commons_file_titles": [
+        "File:A Young Astronomer.jpg"
+      ],
+      "museum_category_hints": [
+        "national_gallery_london"
+      ],
+      "inventory_number_hints": [
+        "NG2589"
+      ],
+      "wikidata_collection_hints": [
+        "Q180788"
+      ],
+      "wikidata_artist_hints": [
+        "Q18643242"
+      ],
+      "official_object_record_url": null,
+      "official_museum_native_id_verified": false,
+      "official_museum_ownership_verified": false,
+      "artwork_copyright_verified": false,
+      "individual_photo_commercial_rights_verified": false,
+      "decoded_webp_sha256": null,
+      "app_object_identity_deduplicated": false,
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ID_ART_RIGHTS_AND_PHOTOGRAPH_LICENSE",
+      "source_only": true
+    },
+    {
+      "wikidata_item": "Q19820384",
+      "title_hint": "The Road from Montbuisson to Louveciennes",
+      "source_ids": [
+        "commons:2471919"
+      ],
+      "commons_file_titles": [
+        "File:Alfred Sisley - Le Chemin de Montbuisson à Louveciennes.jpg"
+      ],
+      "museum_category_hints": [
+        "musee_orangerie"
+      ],
+      "inventory_number_hints": [
+        "RF 1960-47"
+      ],
+      "wikidata_collection_hints": [
+        "Q60363894",
+        "Q726781"
+      ],
+      "wikidata_artist_hints": [
+        "Q175130"
+      ],
+      "official_object_record_url": null,
+      "official_museum_native_id_verified": false,
+      "official_museum_ownership_verified": false,
+      "artwork_copyright_verified": false,
+      "individual_photo_commercial_rights_verified": false,
+      "decoded_webp_sha256": null,
+      "app_object_identity_deduplicated": false,
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ID_ART_RIGHTS_AND_PHOTOGRAPH_LICENSE",
+      "source_only": true
+    },
+    {
+      "wikidata_item": "Q19861802",
+      "title_hint": "Hommage to Blériot",
+      "source_ids": [
+        "commons:23339931"
+      ],
+      "commons_file_titles": [
+        "File:Robert Delaunay, Hommage à Blériot, 1914.jpg"
+      ],
+      "museum_category_hints": [
+        "kunst_museum_basel"
+      ],
+      "inventory_number_hints": [
+        "G 1962.6"
+      ],
+      "wikidata_collection_hints": [
+        "Q194626"
+      ],
+      "wikidata_artist_hints": [
+        "Q33978"
+      ],
+      "official_object_record_url": null,
+      "official_museum_native_id_verified": false,
+      "official_museum_ownership_verified": false,
+      "artwork_copyright_verified": false,
+      "individual_photo_commercial_rights_verified": false,
+      "decoded_webp_sha256": null,
+      "app_object_identity_deduplicated": false,
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ID_ART_RIGHTS_AND_PHOTOGRAPH_LICENSE",
+      "source_only": true
+    },
+    {
+      "wikidata_item": "Q19968975",
+      "title_hint": "Night",
+      "source_ids": [
+        "commons:1210145"
+      ],
+      "commons_file_titles": [
+        "File:William Orpen Night No 2.jpg"
+      ],
+      "museum_category_hints": [
+        "national_gallery_victoria"
+      ],
+      "inventory_number_hints": [
+        "4237-3"
+      ],
+      "wikidata_collection_hints": [
+        "Q1464509"
+      ],
+      "wikidata_artist_hints": [
+        "Q922483"
+      ],
+      "official_object_record_url": null,
+      "official_museum_native_id_verified": false,
+      "official_museum_ownership_verified": false,
+      "artwork_copyright_verified": false,
+      "individual_photo_commercial_rights_verified": false,
+      "decoded_webp_sha256": null,
+      "app_object_identity_deduplicated": false,
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ID_ART_RIGHTS_AND_PHOTOGRAPH_LICENSE",
+      "source_only": true
+    },
+    {
+      "wikidata_item": "Q20404129",
+      "title_hint": "Ring gymnast I",
+      "source_ids": [
+        "commons:21988403"
+      ],
+      "commons_file_titles": [
+        "File:Eugène Jansson - Ring gymnast I - Google Art Project.jpg"
+      ],
+      "museum_category_hints": [
+        "national_gallery_victoria"
+      ],
+      "inventory_number_hints": [
+        "IC1-1987"
+      ],
+      "wikidata_collection_hints": [
+        "Q1464509"
+      ],
+      "wikidata_artist_hints": [
+        "Q647473"
+      ],
+      "official_object_record_url": null,
+      "official_museum_native_id_verified": false,
+      "official_museum_ownership_verified": false,
+      "artwork_copyright_verified": false,
+      "individual_photo_commercial_rights_verified": false,
+      "decoded_webp_sha256": null,
+      "app_object_identity_deduplicated": false,
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ID_ART_RIGHTS_AND_PHOTOGRAPH_LICENSE",
+      "source_only": true
+    },
+    {
+      "wikidata_item": "Q20442350",
+      "title_hint": "Slumbering sea, Mentone",
+      "source_ids": [
+        "commons:21997240"
+      ],
+      "commons_file_titles": [
+        "File:Tom Roberts - Slumbering sea, Mentone - Google Art Project.jpg"
+      ],
+      "museum_category_hints": [
+        "national_gallery_victoria"
+      ],
+      "inventory_number_hints": [
+        "A12-1980"
+      ],
+      "wikidata_collection_hints": [
+        "Q1464509"
+      ],
+      "wikidata_artist_hints": [
+        "Q1291901"
+      ],
+      "official_object_record_url": null,
+      "official_museum_native_id_verified": false,
+      "official_museum_ownership_verified": false,
+      "artwork_copyright_verified": false,
+      "individual_photo_commercial_rights_verified": false,
+      "decoded_webp_sha256": null,
+      "app_object_identity_deduplicated": false,
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ID_ART_RIGHTS_AND_PHOTOGRAPH_LICENSE",
+      "source_only": true
+    },
+    {
+      "wikidata_item": "Q26692556",
+      "title_hint": "Peasants making Music in an Inn",
+      "source_ids": [
+        "commons:80058302"
+      ],
+      "commons_file_titles": [
+        "File:Omgeving van David Teniers (II) - Musicerende boeren in een herberg - NG154 - National Gallery.jpg"
+      ],
+      "museum_category_hints": [
+        "national_gallery_london"
+      ],
+      "inventory_number_hints": [
+        "NG154"
+      ],
+      "wikidata_collection_hints": [
+        "Q180788"
+      ],
+      "wikidata_artist_hints": [],
+      "official_object_record_url": null,
+      "official_museum_native_id_verified": false,
+      "official_museum_ownership_verified": false,
+      "artwork_copyright_verified": false,
+      "individual_photo_commercial_rights_verified": false,
+      "decoded_webp_sha256": null,
+      "app_object_identity_deduplicated": false,
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ID_ART_RIGHTS_AND_PHOTOGRAPH_LICENSE",
+      "source_only": true
+    },
+    {
+      "wikidata_item": "Q26706023",
+      "title_hint": "Backgammon Players",
+      "source_ids": [
+        "commons:80057860"
+      ],
+      "commons_file_titles": [
+        "File:Toegeschreven aan David Teniers (II) - Triktrakkende mannen in een herberg - NG242 - National Gallery.jpg"
+      ],
+      "museum_category_hints": [
+        "national_gallery_london"
+      ],
+      "inventory_number_hints": [
+        "NG242"
+      ],
+      "wikidata_collection_hints": [
+        "Q180788"
+      ],
+      "wikidata_artist_hints": [],
+      "official_object_record_url": null,
+      "official_museum_native_id_verified": false,
+      "official_museum_ownership_verified": false,
+      "artwork_copyright_verified": false,
+      "individual_photo_commercial_rights_verified": false,
+      "decoded_webp_sha256": null,
+      "app_object_identity_deduplicated": false,
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ID_ART_RIGHTS_AND_PHOTOGRAPH_LICENSE",
+      "source_only": true
+    },
+    {
+      "wikidata_item": "Q26706428",
+      "title_hint": "Birds, Butterflies and a Frog among Plants and Fungi",
+      "source_ids": [
+        "commons:80052214"
+      ],
+      "commons_file_titles": [
+        "File:Melchior d' Hondecoeter - Bosstilleven met paddestoelen, vogels, vlinders en een pad - NG1222 - National Gallery.jpg"
+      ],
+      "museum_category_hints": [
+        "national_gallery_london"
+      ],
+      "inventory_number_hints": [
+        "NG1222"
+      ],
+      "wikidata_collection_hints": [
+        "Q180788"
+      ],
+      "wikidata_artist_hints": [
+        "Q304411"
+      ],
+      "official_object_record_url": null,
+      "official_museum_native_id_verified": false,
+      "official_museum_ownership_verified": false,
+      "artwork_copyright_verified": false,
+      "individual_photo_commercial_rights_verified": false,
+      "decoded_webp_sha256": null,
+      "app_object_identity_deduplicated": false,
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ID_ART_RIGHTS_AND_PHOTOGRAPH_LICENSE",
+      "source_only": true
+    },
+    {
+      "wikidata_item": "Q26707938",
+      "title_hint": "Portrait of Archbishop Fernando de Valdés",
+      "source_ids": [
+        "commons:6685867"
+      ],
+      "commons_file_titles": [
+        "File:Velazquez-ValdesL.jpg"
+      ],
+      "museum_category_hints": [
+        "national_gallery_london"
+      ],
+      "inventory_number_hints": [
+        "NG6380"
+      ],
+      "wikidata_collection_hints": [
+        "Q180788"
+      ],
+      "wikidata_artist_hints": [
+        "Q297"
+      ],
+      "official_object_record_url": null,
+      "official_museum_native_id_verified": false,
+      "official_museum_ownership_verified": false,
+      "artwork_copyright_verified": false,
+      "individual_photo_commercial_rights_verified": false,
+      "decoded_webp_sha256": null,
+      "app_object_identity_deduplicated": false,
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ID_ART_RIGHTS_AND_PHOTOGRAPH_LICENSE",
+      "source_only": true
+    },
+    {
+      "wikidata_item": "Q27698540",
+      "title_hint": "Saint Jerome",
+      "source_ids": [
+        "commons:74599297"
+      ],
+      "commons_file_titles": [
+        "File:Antonio Campi, Saint Jérôme (vers 1566), huile sur bois, 183 x 122 - Madrid, Museo Nacional del Prado (37029407482).jpg"
+      ],
+      "museum_category_hints": [
+        "prado_madrid"
+      ],
+      "inventory_number_hints": [
+        "P000059"
+      ],
+      "wikidata_collection_hints": [
+        "Q160112"
+      ],
+      "wikidata_artist_hints": [
+        "Q601175"
+      ],
+      "official_object_record_url": null,
+      "official_museum_native_id_verified": false,
+      "official_museum_ownership_verified": false,
+      "artwork_copyright_verified": false,
+      "individual_photo_commercial_rights_verified": false,
+      "decoded_webp_sha256": null,
+      "app_object_identity_deduplicated": false,
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ID_ART_RIGHTS_AND_PHOTOGRAPH_LICENSE",
+      "source_only": true
+    },
+    {
+      "wikidata_item": "Q27982747",
+      "title_hint": "Officer in a Cloth Shop",
+      "source_ids": [
+        "commons:15416911"
+      ],
+      "commons_file_titles": [
+        "File:Frans van Mieris (I) - The Cloth Shop - WGA15628.jpg"
+      ],
+      "museum_category_hints": [
+        "kunsthistorisches_vienna"
+      ],
+      "inventory_number_hints": [
+        "GG_586"
+      ],
+      "wikidata_collection_hints": [
+        "Q95569"
+      ],
+      "wikidata_artist_hints": [
+        "Q959236"
+      ],
+      "official_object_record_url": null,
+      "official_museum_native_id_verified": false,
+      "official_museum_ownership_verified": false,
+      "artwork_copyright_verified": false,
+      "individual_photo_commercial_rights_verified": false,
+      "decoded_webp_sha256": null,
+      "app_object_identity_deduplicated": false,
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ID_ART_RIGHTS_AND_PHOTOGRAPH_LICENSE",
+      "source_only": true
+    },
+    {
+      "wikidata_item": "Q28001258",
+      "title_hint": "",
+      "source_ids": [
+        "commons:74313826"
+      ],
+      "commons_file_titles": [
+        "File:Carl Johann Nepomuk Hemerlein - Ein Astrologe weissagt Rudolf von Habsburg - 3063 - Kunsthistorisches Museum.jpg"
+      ],
+      "museum_category_hints": [
+        "kunsthistorisches_vienna"
+      ],
+      "inventory_number_hints": [
+        "3063"
+      ],
+      "wikidata_collection_hints": [
+        "Q303139",
+        "Q95569"
+      ],
+      "wikidata_artist_hints": [
+        "Q19277127"
+      ],
+      "official_object_record_url": null,
+      "official_museum_native_id_verified": false,
+      "official_museum_ownership_verified": false,
+      "artwork_copyright_verified": false,
+      "individual_photo_commercial_rights_verified": false,
+      "decoded_webp_sha256": null,
+      "app_object_identity_deduplicated": false,
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ID_ART_RIGHTS_AND_PHOTOGRAPH_LICENSE",
+      "source_only": true
+    },
+    {
+      "wikidata_item": "Q28001926",
+      "title_hint": "",
+      "source_ids": [
+        "commons:74379241"
+      ],
+      "commons_file_titles": [
+        "File:Enrico Scuri - König Starno zeigt Fingal seine tote Tochter - 3749 - Kunsthistorisches Museum.jpg"
+      ],
+      "museum_category_hints": [
+        "kunsthistorisches_vienna"
+      ],
+      "inventory_number_hints": [
+        "3749"
+      ],
+      "wikidata_collection_hints": [
+        "Q303139",
+        "Q95569"
+      ],
+      "wikidata_artist_hints": [
+        "Q3726060"
+      ],
+      "official_object_record_url": null,
+      "official_museum_native_id_verified": false,
+      "official_museum_ownership_verified": false,
+      "artwork_copyright_verified": false,
+      "individual_photo_commercial_rights_verified": false,
+      "decoded_webp_sha256": null,
+      "app_object_identity_deduplicated": false,
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ID_ART_RIGHTS_AND_PHOTOGRAPH_LICENSE",
+      "source_only": true
+    },
+    {
+      "wikidata_item": "Q28005530",
+      "title_hint": "Washerwomen on the Nile",
+      "source_ids": [
+        "commons:28535635"
+      ],
+      "commons_file_titles": [
+        "File:Charles Wilda - Washerwomen on the Nile.jpg"
+      ],
+      "museum_category_hints": [
+        "belvedere_vienna"
+      ],
+      "inventory_number_hints": [
+        "6051"
+      ],
+      "wikidata_collection_hints": [
+        "Q303139"
+      ],
+      "wikidata_artist_hints": [
+        "Q1066423"
+      ],
+      "official_object_record_url": null,
+      "official_museum_native_id_verified": false,
+      "official_museum_ownership_verified": false,
+      "artwork_copyright_verified": false,
+      "individual_photo_commercial_rights_verified": false,
+      "decoded_webp_sha256": null,
+      "app_object_identity_deduplicated": false,
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ID_ART_RIGHTS_AND_PHOTOGRAPH_LICENSE",
+      "source_only": true
+    },
+    {
+      "wikidata_item": "Q28005918",
+      "title_hint": "",
+      "source_ids": [
+        "commons:3916685"
+      ],
+      "commons_file_titles": [
+        "File:Johann Peter Krafft -Manfred's Death.jpg"
+      ],
+      "museum_category_hints": [
+        "belvedere_vienna"
+      ],
+      "inventory_number_hints": [
+        "6642"
+      ],
+      "wikidata_collection_hints": [
+        "Q303139"
+      ],
+      "wikidata_artist_hints": [
+        "Q324683"
+      ],
+      "official_object_record_url": null,
+      "official_museum_native_id_verified": false,
+      "official_museum_ownership_verified": false,
+      "artwork_copyright_verified": false,
+      "individual_photo_commercial_rights_verified": false,
+      "decoded_webp_sha256": null,
+      "app_object_identity_deduplicated": false,
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ID_ART_RIGHTS_AND_PHOTOGRAPH_LICENSE",
+      "source_only": true
+    },
+    {
+      "wikidata_item": "Q28008201",
+      "title_hint": "The Foundling",
+      "source_ids": [
+        "commons:74352746"
+      ],
+      "commons_file_titles": [
+        "File:Ferdinand Mallitsch - Der Findling - 2186 - Kunsthistorisches Museum.jpg"
+      ],
+      "museum_category_hints": [
+        "kunsthistorisches_vienna"
+      ],
+      "inventory_number_hints": [
+        "2186"
+      ],
+      "wikidata_collection_hints": [
+        "Q303139",
+        "Q95569"
+      ],
+      "wikidata_artist_hints": [
+        "Q39160065"
+      ],
+      "official_object_record_url": null,
+      "official_museum_native_id_verified": false,
+      "official_museum_ownership_verified": false,
+      "artwork_copyright_verified": false,
+      "individual_photo_commercial_rights_verified": false,
+      "decoded_webp_sha256": null,
+      "app_object_identity_deduplicated": false,
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ID_ART_RIGHTS_AND_PHOTOGRAPH_LICENSE",
+      "source_only": true
+    },
+    {
+      "wikidata_item": "Q28008482",
+      "title_hint": "The Ploughman",
+      "source_ids": [
+        "commons:74352692"
+      ],
+      "commons_file_titles": [
+        "File:Carl Schweninger d. Ä. - Der Ackersmann - 2546 - Kunsthistorisches Museum.jpg"
+      ],
+      "museum_category_hints": [
+        "kunsthistorisches_vienna"
+      ],
+      "inventory_number_hints": [
+        "2546"
+      ],
+      "wikidata_collection_hints": [
+        "Q303139",
+        "Q95569"
+      ],
+      "wikidata_artist_hints": [
+        "Q19277148"
+      ],
+      "official_object_record_url": null,
+      "official_museum_native_id_verified": false,
+      "official_museum_ownership_verified": false,
+      "artwork_copyright_verified": false,
+      "individual_photo_commercial_rights_verified": false,
+      "decoded_webp_sha256": null,
+      "app_object_identity_deduplicated": false,
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ID_ART_RIGHTS_AND_PHOTOGRAPH_LICENSE",
+      "source_only": true
+    },
+    {
+      "wikidata_item": "Q28008726",
+      "title_hint": "",
+      "source_ids": [
+        "commons:74352643"
+      ],
+      "commons_file_titles": [
+        "File:Franz Brudermann - Kopals letzte Nacht mit Oberst Schlechta in einer italienischen Bauernhütte - 2769 - Kunsthistorisches Museum.jpg"
+      ],
+      "museum_category_hints": [
+        "kunsthistorisches_vienna"
+      ],
+      "inventory_number_hints": [
+        "2769"
+      ],
+      "wikidata_collection_hints": [
+        "Q303139",
+        "Q95569"
+      ],
+      "wikidata_artist_hints": [
+        "Q39446447"
+      ],
+      "official_object_record_url": null,
+      "official_museum_native_id_verified": false,
+      "official_museum_ownership_verified": false,
+      "artwork_copyright_verified": false,
+      "individual_photo_commercial_rights_verified": false,
+      "decoded_webp_sha256": null,
+      "app_object_identity_deduplicated": false,
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ID_ART_RIGHTS_AND_PHOTOGRAPH_LICENSE",
+      "source_only": true
+    },
+    {
+      "wikidata_item": "Q28091974",
+      "title_hint": "The Raven Robbed of the Feathers He Wore to Adorn Himself",
+      "source_ids": [
+        "commons:45610631"
+      ],
+      "commons_file_titles": [
+        "File:The Raven Robbed of the Feathers He Wore to Adorn Himself by Melchior d'Hondecoeter Mauritshuis 59.jpg"
+      ],
+      "museum_category_hints": [
+        "mauritshuis_hague"
+      ],
+      "inventory_number_hints": [
+        "B743",
+        "59",
+        "SK-C-1792"
+      ],
+      "wikidata_collection_hints": [
+        "Q18600731",
+        "Q221092",
+        "Q190804",
+        "Q99349995",
+        "Q107452829",
+        "Q692381"
+      ],
+      "wikidata_artist_hints": [
+        "Q304411"
+      ],
+      "official_object_record_url": null,
+      "official_museum_native_id_verified": false,
+      "official_museum_ownership_verified": false,
+      "artwork_copyright_verified": false,
+      "individual_photo_commercial_rights_verified": false,
+      "decoded_webp_sha256": null,
+      "app_object_identity_deduplicated": false,
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ID_ART_RIGHTS_AND_PHOTOGRAPH_LICENSE",
+      "source_only": true
+    },
+    {
+      "wikidata_item": "Q28113750",
+      "title_hint": "The Baptism of the Chamberlain of Queen Candace of Ethiopia",
+      "source_ids": [
+        "commons:71407075"
+      ],
+      "commons_file_titles": [
+        "File:The Baptism of Queen Candace's Eunuch attributed to Hendrick van Balen and Jan Brueghel (II) Mauritshuis 282.jpg"
+      ],
+      "museum_category_hints": [
+        "mauritshuis_hague"
+      ],
+      "inventory_number_hints": [
+        "282"
+      ],
+      "wikidata_collection_hints": [
+        "Q221092"
+      ],
+      "wikidata_artist_hints": [
+        "Q642071",
+        "Q285933"
+      ],
+      "official_object_record_url": null,
+      "official_museum_native_id_verified": false,
+      "official_museum_ownership_verified": false,
+      "artwork_copyright_verified": false,
+      "individual_photo_commercial_rights_verified": false,
+      "decoded_webp_sha256": null,
+      "app_object_identity_deduplicated": false,
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ID_ART_RIGHTS_AND_PHOTOGRAPH_LICENSE",
+      "source_only": true
+    },
+    {
+      "wikidata_item": "Q28113766",
+      "title_hint": "Stag Hunt",
+      "source_ids": [
+        "commons:46923597"
+      ],
+      "commons_file_titles": [
+        "File:Stag Hunt by Paul de Vos and Jan Wildens Mauritshuis 259.jpg"
+      ],
+      "museum_category_hints": [
+        "mauritshuis_hague"
+      ],
+      "inventory_number_hints": [
+        "259"
+      ],
+      "wikidata_collection_hints": [
+        "Q221092",
+        "Q107452829",
+        "Q19675"
+      ],
+      "wikidata_artist_hints": [
+        "Q2610964",
+        "Q1375268"
+      ],
+      "official_object_record_url": null,
+      "official_museum_native_id_verified": false,
+      "official_museum_ownership_verified": false,
+      "artwork_copyright_verified": false,
+      "individual_photo_commercial_rights_verified": false,
+      "decoded_webp_sha256": null,
+      "app_object_identity_deduplicated": false,
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ID_ART_RIGHTS_AND_PHOTOGRAPH_LICENSE",
+      "source_only": true
+    },
+    {
+      "wikidata_item": "Q28794232",
+      "title_hint": "A ti-tree glade",
+      "source_ids": [
+        "commons:14630749"
+      ],
+      "commons_file_titles": [
+        "File:Frederick McCubbin - A ti-tree glade, 1897.jpg"
+      ],
+      "museum_category_hints": [
+        "gallery_south_australia"
+      ],
+      "inventory_number_hints": [
+        "0.184"
+      ],
+      "wikidata_collection_hints": [
+        "Q705557"
+      ],
+      "wikidata_artist_hints": [
+        "Q965809"
+      ],
+      "official_object_record_url": null,
+      "official_museum_native_id_verified": false,
+      "official_museum_ownership_verified": false,
+      "artwork_copyright_verified": false,
+      "individual_photo_commercial_rights_verified": false,
+      "decoded_webp_sha256": null,
+      "app_object_identity_deduplicated": false,
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ID_ART_RIGHTS_AND_PHOTOGRAPH_LICENSE",
+      "source_only": true
+    },
+    {
+      "wikidata_item": "Q28796793",
+      "title_hint": "In the morning, Alpes Maritimes from Antibes",
+      "source_ids": [
+        "commons:21998338"
+      ],
+      "commons_file_titles": [
+        "File:John Russell - In the morning, Alpes Maritimes from Antibes - Google Art Project.jpg"
+      ],
+      "museum_category_hints": [
+        "national_gallery_australia"
+      ],
+      "inventory_number_hints": [
+        "NGA 65.25"
+      ],
+      "wikidata_collection_hints": [
+        "Q795228"
+      ],
+      "wikidata_artist_hints": [
+        "Q1365633"
+      ],
+      "official_object_record_url": null,
+      "official_museum_native_id_verified": false,
+      "official_museum_ownership_verified": false,
+      "artwork_copyright_verified": false,
+      "individual_photo_commercial_rights_verified": false,
+      "decoded_webp_sha256": null,
+      "app_object_identity_deduplicated": false,
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ID_ART_RIGHTS_AND_PHOTOGRAPH_LICENSE",
+      "source_only": true
+    },
+    {
+      "wikidata_item": "Q29837073",
+      "title_hint": "Portrait of a Couple",
+      "source_ids": [
+        "commons:15418150"
+      ],
+      "commons_file_titles": [
+        "File:17th-century unknown painters - Portrait of a Couple - WGA23678.jpg"
+      ],
+      "museum_category_hints": [
+        "louvre_paris"
+      ],
+      "inventory_number_hints": [
+        "RF 1967-9",
+        "RF 1967 9"
+      ],
+      "wikidata_collection_hints": [
+        "Q3044768"
+      ],
+      "wikidata_artist_hints": [],
+      "official_object_record_url": null,
+      "official_museum_native_id_verified": false,
+      "official_museum_ownership_verified": false,
+      "artwork_copyright_verified": false,
+      "individual_photo_commercial_rights_verified": false,
+      "decoded_webp_sha256": null,
+      "app_object_identity_deduplicated": false,
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ID_ART_RIGHTS_AND_PHOTOGRAPH_LICENSE",
+      "source_only": true
+    },
+    {
+      "wikidata_item": "Q49174616",
+      "title_hint": "A Zouave",
+      "source_ids": [
+        "commons:66591530"
+      ],
+      "commons_file_titles": [
+        "File:Thomas Couture - A Zouave - 1988.39.1 - Yale University Art Gallery.jpg"
+      ],
+      "museum_category_hints": [
+        "yalemuseum_newhaven"
+      ],
+      "inventory_number_hints": [
+        "1988.39.1"
+      ],
+      "wikidata_collection_hints": [
+        "Q1568434"
+      ],
+      "wikidata_artist_hints": [
+        "Q326434"
+      ],
+      "official_object_record_url": null,
+      "official_museum_native_id_verified": false,
+      "official_museum_ownership_verified": false,
+      "artwork_copyright_verified": false,
+      "individual_photo_commercial_rights_verified": false,
+      "decoded_webp_sha256": null,
+      "app_object_identity_deduplicated": false,
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ID_ART_RIGHTS_AND_PHOTOGRAPH_LICENSE",
+      "source_only": true
+    },
+    {
+      "wikidata_item": "Q49182319",
+      "title_hint": "Winter Landscape",
+      "source_ids": [
+        "commons:66591746"
+      ],
+      "commons_file_titles": [
+        "File:George Henry Durrie - Winter Landscape - 1932.281 - Yale University Art Gallery.jpg"
+      ],
+      "museum_category_hints": [
+        "yalemuseum_newhaven"
+      ],
+      "inventory_number_hints": [
+        "1932.281"
+      ],
+      "wikidata_collection_hints": [
+        "Q1568434"
+      ],
+      "wikidata_artist_hints": [
+        "Q5540446"
+      ],
+      "official_object_record_url": null,
+      "official_museum_native_id_verified": false,
+      "official_museum_ownership_verified": false,
+      "artwork_copyright_verified": false,
+      "individual_photo_commercial_rights_verified": false,
+      "decoded_webp_sha256": null,
+      "app_object_identity_deduplicated": false,
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ID_ART_RIGHTS_AND_PHOTOGRAPH_LICENSE",
+      "source_only": true
+    },
+    {
+      "wikidata_item": "Q49202837",
+      "title_hint": "Cranberry Picker",
+      "source_ids": [
+        "commons:66592215"
+      ],
+      "commons_file_titles": [
+        "File:Eastman Johnson - Cranberry Picker - 1970.56.1 - Yale University Art Gallery.jpg"
+      ],
+      "museum_category_hints": [
+        "yalemuseum_newhaven"
+      ],
+      "inventory_number_hints": [
+        "1970.56.1"
+      ],
+      "wikidata_collection_hints": [
+        "Q1568434"
+      ],
+      "wikidata_artist_hints": [
+        "Q1278282"
+      ],
+      "official_object_record_url": null,
+      "official_museum_native_id_verified": false,
+      "official_museum_ownership_verified": false,
+      "artwork_copyright_verified": false,
+      "individual_photo_commercial_rights_verified": false,
+      "decoded_webp_sha256": null,
+      "app_object_identity_deduplicated": false,
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ID_ART_RIGHTS_AND_PHOTOGRAPH_LICENSE",
+      "source_only": true
+    },
+    {
+      "wikidata_item": "Q49210731",
+      "title_hint": "Girl in the Sunshine",
+      "source_ids": [
+        "commons:57021135"
+      ],
+      "commons_file_titles": [
+        "File:Girl In The Sunshine.jpg"
+      ],
+      "museum_category_hints": [
+        "yalemuseum_newhaven"
+      ],
+      "inventory_number_hints": [
+        "1900.38"
+      ],
+      "wikidata_collection_hints": [
+        "Q1568434"
+      ],
+      "wikidata_artist_hints": [
+        "Q22002878"
+      ],
+      "official_object_record_url": null,
+      "official_museum_native_id_verified": false,
+      "official_museum_ownership_verified": false,
+      "artwork_copyright_verified": false,
+      "individual_photo_commercial_rights_verified": false,
+      "decoded_webp_sha256": null,
+      "app_object_identity_deduplicated": false,
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ID_ART_RIGHTS_AND_PHOTOGRAPH_LICENSE",
+      "source_only": true
+    },
+    {
+      "wikidata_item": "Q50691698",
+      "title_hint": "Weighing the fleece",
+      "source_ids": [
+        "commons:15091226"
+      ],
+      "commons_file_titles": [
+        "File:George Lambert - Weighing the Fleece, 1921.jpg"
+      ],
+      "museum_category_hints": [
+        "national_gallery_australia"
+      ],
+      "inventory_number_hints": [
+        "NGA 66.20"
+      ],
+      "wikidata_collection_hints": [
+        "Q795228"
+      ],
+      "wikidata_artist_hints": [
+        "Q2545507"
+      ],
+      "official_object_record_url": null,
+      "official_museum_native_id_verified": false,
+      "official_museum_ownership_verified": false,
+      "artwork_copyright_verified": false,
+      "individual_photo_commercial_rights_verified": false,
+      "decoded_webp_sha256": null,
+      "app_object_identity_deduplicated": false,
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ID_ART_RIGHTS_AND_PHOTOGRAPH_LICENSE",
+      "source_only": true
+    },
+    {
+      "wikidata_item": "Q67204597",
+      "title_hint": "The rescue of William D'Oyly",
+      "source_ids": [
+        "commons:21998314"
+      ],
+      "commons_file_titles": [
+        "File:John Wilson Carmichael - The rescue of William D'Oyly - Google Art Project.jpg"
+      ],
+      "museum_category_hints": [
+        "national_gallery_australia"
+      ],
+      "inventory_number_hints": [
+        "198663"
+      ],
+      "wikidata_collection_hints": [
+        "Q795228"
+      ],
+      "wikidata_artist_hints": [
+        "Q4215366"
+      ],
+      "official_object_record_url": null,
+      "official_museum_native_id_verified": false,
+      "official_museum_ownership_verified": false,
+      "artwork_copyright_verified": false,
+      "individual_photo_commercial_rights_verified": false,
+      "decoded_webp_sha256": null,
+      "app_object_identity_deduplicated": false,
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ID_ART_RIGHTS_AND_PHOTOGRAPH_LICENSE",
+      "source_only": true
+    },
+    {
+      "wikidata_item": "Q77954853",
+      "title_hint": "A Horse with Child Holding Reins",
+      "source_ids": [
+        "commons:100607678"
+      ],
+      "commons_file_titles": [
+        "File:A Horse with Child Holding Reins .PNG"
+      ],
+      "museum_category_hints": [
+        "national_gallery_ireland"
+      ],
+      "inventory_number_hints": [
+        "NGI.4223"
+      ],
+      "wikidata_collection_hints": [
+        "Q2018379"
+      ],
+      "wikidata_artist_hints": [
+        "Q458288"
+      ],
+      "official_object_record_url": null,
+      "official_museum_native_id_verified": false,
+      "official_museum_ownership_verified": false,
+      "artwork_copyright_verified": false,
+      "individual_photo_commercial_rights_verified": false,
+      "decoded_webp_sha256": null,
+      "app_object_identity_deduplicated": false,
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ID_ART_RIGHTS_AND_PHOTOGRAPH_LICENSE",
+      "source_only": true
+    },
+    {
+      "wikidata_item": "Q77957981",
+      "title_hint": "A Mare and Foal",
+      "source_ids": [
+        "commons:101684569"
+      ],
+      "commons_file_titles": [
+        "File:A Mare and Foal.PNG"
+      ],
+      "museum_category_hints": [
+        "national_gallery_ireland"
+      ],
+      "inventory_number_hints": [
+        "NGI.4325"
+      ],
+      "wikidata_collection_hints": [
+        "Q2018379"
+      ],
+      "wikidata_artist_hints": [
+        "Q41274350"
+      ],
+      "official_object_record_url": null,
+      "official_museum_native_id_verified": false,
+      "official_museum_ownership_verified": false,
+      "artwork_copyright_verified": false,
+      "individual_photo_commercial_rights_verified": false,
+      "decoded_webp_sha256": null,
+      "app_object_identity_deduplicated": false,
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ID_ART_RIGHTS_AND_PHOTOGRAPH_LICENSE",
+      "source_only": true
+    },
+    {
+      "wikidata_item": "Q90404576",
+      "title_hint": "Saint Sebastian",
+      "source_ids": [
+        "commons:83919414"
+      ],
+      "commons_file_titles": [
+        "File:Willem Panneels - Saint Sébastien, Inv. 4112.jpg"
+      ],
+      "museum_category_hints": [
+        "fine_arts_brussels"
+      ],
+      "inventory_number_hints": [
+        "4112"
+      ],
+      "wikidata_collection_hints": [
+        "Q377500"
+      ],
+      "wikidata_artist_hints": [
+        "Q2486261"
+      ],
+      "official_object_record_url": null,
+      "official_museum_native_id_verified": false,
+      "official_museum_ownership_verified": false,
+      "artwork_copyright_verified": false,
+      "individual_photo_commercial_rights_verified": false,
+      "decoded_webp_sha256": null,
+      "app_object_identity_deduplicated": false,
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ID_ART_RIGHTS_AND_PHOTOGRAPH_LICENSE",
+      "source_only": true
+    }
+  ],
+  "note": "Painting and accession metadata originate from Wikidata, not official museum collections. One review task is NOT one accepted artwork. Zero media downloaded; all records HOLD."
+}
