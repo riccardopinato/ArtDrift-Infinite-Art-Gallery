@@ -5,6 +5,10 @@ const int fastTrackClevelandCount = 300;
 /// Genuine image-backed CC0 paintings acquired from official Walters static CSV.
 const int fastTrackWaltersCount = 100;
 
+/// Additional verified Walters CC0 real WebPs in additive wave 2; 0 until CI
+/// has decoded the images, linked native IDs and committed the catalog.
+const int fastTrackWaltersWave2Count = 0;
+
 // Count admitted only after exact public-domain, image, dedup and catalogue gates.
 // This is *additive*: preserves Cleveland 300 and Walters 100 immutable packs.
 const int fastTrackYaleCount = 177;

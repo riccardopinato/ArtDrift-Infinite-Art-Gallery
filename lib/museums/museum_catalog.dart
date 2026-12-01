@@ -39,6 +39,8 @@ class MuseumCatalog {
       'assets/museums/catalog_fasttrack_cleveland_20261129_003.json',
       // 100 actual museum-licensed Walters images imported and decoded as WebP.
       'assets/museums/catalog_fasttrack_walters_20261130_001.json',
+      // A second additive pack: empty until the source-image admission run.
+      'assets/museums/catalog_fasttrack_walters_20261201_002.json',
       // Real Yale paintings with per-canvas CC0 image rights and decoded WebPs.
       'assets/museums/catalog_fasttrack_yale_20261130_001.json',
       // Intentionally empty until per-image provenance and rights approval.
