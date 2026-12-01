@@ -5,6 +5,7 @@ on:
     paths:
       - 'tools/artdrift_fasttrack4_wave1b.py'
       - 'tools/test_artdrift_fasttrack4_wave1b.py'
+      - 'tools/artdrift_fasttrack4_wave1b_live_probe.py'
       - 'docs/evidence/ARTDRIFT_FASTTRACK4_WAVE1B_OFFICIAL_RESEARCH_20261201.json'
       - 'docs/ARTDRIFT_FASTTRACK4_WAVE1B_CHECKPOINT_20261201.md'
       - '.github/workflows/artdrift-fasttrack4-wave1b.yml'
@@ -43,10 +44,25 @@ jobs:
           assert r["unreviewed_candidates"]==47 and not r["publication_authorized"]
           print("FASTTRACK4_WAVE1B_SOURCE_HOLD_PASS")
           PY
+      - name: Read-only official museum URLs and Yale IIIF availability
+        run: |
+          python3 tools/artdrift_fasttrack4_wave1b_live_probe.py \
+            --evidence docs/evidence/ARTDRIFT_FASTTRACK4_WAVE1B_OFFICIAL_RESEARCH_20261201.json \
+            --out build/fasttrack4/wave1b_live_probe.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path("build/fasttrack4/wave1b_live_probe.json").read_text())
+          assert r["official_object_or_manifest_urls_checked"]==4
+          assert r["app_artworks_added"]==r["image_downloads"]==0
+          assert r["image_rights_automatically_certified"]==0
+          PY
       - name: Save review artifact; no catalog or repository writes
         uses: actions/upload-artifact@v4
         with:
           name: artdrift-fasttrack4-wave1b-official-rights-evidence
-          path: build/fasttrack4/wave1b_review.json
+          path: |
+            build/fasttrack4/wave1b_review.json
+            build/fasttrack4/wave1b_live_probe.json
           if-no-files-found: error
           retention-days: 30
