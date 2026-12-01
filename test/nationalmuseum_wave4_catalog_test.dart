@@ -15,7 +15,7 @@ void main() {
     expect(rows.length, fastTrackNationalmuseumWave4PinnedCount);
     expect(rows.length, inInclusiveRange(0,100));
     final prior = <String>{};
-    for (final id in (1, 2, 3)) {
+    for (final id in [1, 2, 3]) {
       final index = id.toString().padLeft(3, '0');
       final old = jsonDecode(await rootBundle.loadString(
         'assets/museums/catalog_fasttrack_nationalmuseum_20261130_$index.json')) as List;

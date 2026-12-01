@@ -36,7 +36,91 @@ jobs:
         run: |
           set -euo pipefail
           if git diff-tree --no-commit-id --name-only -r HEAD |
-              grep -Eq '^(tools/artdrift_nationalmuseum_wave4[.]py|[.]github/workflows/artdrift-fasttrack3-nationalmuseum-wave4[.]yml)$'; then
+              grep -Eq '^(tools/artdrift_nationalmuseum_wave4[.]py|test/nationalmuseum_wave4_catalog_test[.]dart|[.]github/workflows/artdrift-fasttrack3-nationalmuseum-wave4[.]yml); then
+            echo "acquire=true" >> "$GITHUB_OUTPUT"
+            echo FASTTRACK3_WAVE4_SOURCE_CODE_CHANGED
+          else
+            echo "acquire=false" >> "$GITHUB_OUTPUT"
+            echo FASTTRACK3_WAVE4_REUSE_PREVIOUSLY_HASHED_ASSETS
+          fi
+
+  acquire-and-integrate:
+    name: Real LIDO accession and Commons PDM bitmap, bounded 100
+    needs: [scope]
+    if: needs.scope.outputs.acquire == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Pin real WebP decoder
+        run: python3 -m pip install Pillow==11.3.0
+      - name: Unit test original 228 source IDs, illegal duplicates, real image hashes
+        run: |
+          python3 -m py_compile tools/artdrift_nationalmuseum_wave4.py
+          python3 -m unittest discover -s tools -p 'test_artdrift_nationalmuseum_wave4.py' -v
+          python3 -m unittest discover -s tools -p 'test_artdrift_nationalmuseum_acquire.py' -v
+          python3 -m unittest discover -s tools -p 'test_artdrift_nationalmuseum_wave3_published.py' -v
+      - name: Search 40 source pages and download no more than 100 new vetted images
+        run: |
+          python3 -u tools/artdrift_nationalmuseum_wave4.py --root . --out build/nationalmuseum/wave4
+      - name: Check committed images and source ID metadata before app admission
+        run: python3 -m unittest discover -s tools -p 'test_artdrift_nationalmuseum_wave4.py' -v
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.50.1'
+          cache: true
+      - name: Source and Flutter catalog acceptance without changing shared core
+        run: |
+          flutter pub get
+          flutter analyze --no-fatal-infos
+          flutter test
+      - name: Commit only validated new photos, evidence and exact count to same PR
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/museums/catalog_fasttrack_nationalmuseum_20261201_004.json \
+            test/support/fasttrack_counts.dart
+          if [ -f docs/evidence/ARTDRIFT_NATIONALMUSEUM_WAVE4_SOURCE_IMAGE_RIGHTS_20261201.json ]; then
+            git add docs/evidence/ARTDRIFT_NATIONALMUSEUM_WAVE4_SOURCE_IMAGE_RIGHTS_20261201.json
+          fi
+          if [ -f docs/evidence/ARTDRIFT_NATIONALMUSEUM_WAVE4_SOURCE_HOLD_20261201.json ]; then
+            git add docs/evidence/ARTDRIFT_NATIONALMUSEUM_WAVE4_SOURCE_HOLD_20261201.json
+          fi
+          shopt -s nullglob
+          bitmap=(assets/museums/thumbs/nationalmuseum_*.webp)
+          if ((${#bitmap[@]})); then git add -- "${bitmap[@]}"; fi
+          if git diff --cached --quiet; then
+            echo FASTTRACK3_WAVE4_NO_NEW_PDM_IMAGES_HOLD
+            exit 0
+          fi
+          git commit -m "data(art): Nationalmuseum fourth 100-source-image bounded Fast Track 3.0 wave"
+          git fetch origin "${GITHUB_HEAD_REF}"
+          git rebase "origin/${GITHUB_HEAD_REF}"
+          git push origin "HEAD:${GITHUB_HEAD_REF}"
+      - name: Keep source LIDO, image SHA256 and all rejects inspectable
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: artdrift-fasttrack3-nationalmuseum-wave4-real-image-proof
+          path: |
+            build/nationalmuseum/wave4/nationalmuseum_source_image_audit.json
+            docs/evidence/ARTDRIFT_NATIONALMUSEUM_WAVE4_SOURCE_IMAGE_RIGHTS_20261201.json
+            docs/evidence/ARTDRIFT_NATIONALMUSEUM_WAVE4_SOURCE_HOLD_20261201.json
+          if-no-files-found: warn
+          retention-days: 30
+; then
             echo "acquire=true" >> "$GITHUB_OUTPUT"
             echo FASTTRACK3_WAVE4_SOURCE_CODE_CHANGED
           else
