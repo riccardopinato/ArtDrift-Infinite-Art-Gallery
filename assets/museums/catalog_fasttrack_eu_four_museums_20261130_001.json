@@ -1,0 +1,29 @@
+[
+  {
+    "id": 15091935609,
+    "museum_source": "europd",
+    "museum_native_id": "GG_1026",
+    "source_identity": "europd:khm_vienna:GG_1026",
+    "museum_name": "Kunsthistorisches Museum, Vienna",
+    "title": "The Tower of Babel",
+    "artist_title": "Pieter Bruegel the Elder",
+    "date_display": "1563",
+    "artwork_type_title": "Painting",
+    "is_public_domain": true,
+    "pixel_manifest_additive": true,
+    "rights_license": "Public Domain",
+    "rights_evidence_url": "https://commons.wikimedia.org/wiki/File:Pieter_Bruegel_d._%C3%84.,_Kunsthistorisches_Museum_Wien,_Gem%C3%A4ldegalerie_-_Turmbau_zu_Babel_-_GG_1026_-_Kunsthistorisches_Museum.jpg",
+    "image_license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "remote_preview_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Pieter_Bruegel_d._%C3%84.%2C_Kunsthistorisches_Museum_Wien%2C_Gem%C3%A4ldegalerie_-_Turmbau_zu_Babel_-_GG_1026_-_Kunsthistorisches_Museum.jpg/500px-Pieter_Bruegel_d._%C3%84.%2C_Kunsthistorisches_Museum_Wien%2C_Gem%C3%A4ldegalerie_-_Turmbau_zu_Babel_-_GG_1026_-_Kunsthistorisches_Museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "remote_full_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Pieter_Bruegel_d._%C3%84.%2C_Kunsthistorisches_Museum_Wien%2C_Gem%C3%A4ldegalerie_-_Turmbau_zu_Babel_-_GG_1026_-_Kunsthistorisches_Museum.jpg/500px-Pieter_Bruegel_d._%C3%84.%2C_Kunsthistorisches_Museum_Wien%2C_Gem%C3%A4ldegalerie_-_Turmbau_zu_Babel_-_GG_1026_-_Kunsthistorisches_Museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "remote_museum_url": "https://www.khm.at/objektdb/detail/323/",
+    "credit_line": "Kunsthistorisches Museum, Vienna; accession GG_1026; Commons source bitmap",
+    "bootstrap_asset": "assets/museums/thumbs/europd_15091935609.webp",
+    "image_id": "91935609",
+    "thumbnail": {
+      "width": 500,
+      "height": 368
+    },
+    "rights_review_reference": "docs/evidence/ARTDRIFT_FOUR_EUROPEAN_MUSEUMS_RIGHTS_20261130.json"
+  }
+]

@@ -1,0 +1,67 @@
+{
+  "schema": "artdrift.detroit.offical_object_commons_real_images.v1",
+  "checked_utc": "2026-11-30T16:44:22.972861+00:00",
+  "source_identity": "DIA exact accession + Commons individual live license and pixel SHA",
+  "verified_images": 4,
+  "verified_new_museums": 1,
+  "records": [
+    {
+      "official_object_url": "https://dia.org/collection/fifth-avenue-twilight/47557",
+      "official_accession": "10.21",
+      "artist_death_year": 1929,
+      "commons_file_id": 121990467,
+      "commons_file_title": "File:Birge Harrison - Fifth Avenue at Twilight (c. 1910).jpg",
+      "commons_license": "Public domain",
+      "commons_file_page": "https://commons.wikimedia.org/wiki/File:Birge_Harrison_-_Fifth_Avenue_at_Twilight_(c._1910).jpg",
+      "remote_bitmap_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Birge_Harrison_-_Fifth_Avenue_at_Twilight_%28c._1910%29.jpg/500px-Birge_Harrison_-_Fifth_Avenue_at_Twilight_%28c._1910%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "original_bitmap_sha256": "7e8f162b4ccf94603e2fd0b4c1ad332df34b79e6a57aff316911e2a1a8d86867",
+      "webp_sha256": "ee7974865086a111285e8001a0fda31d1e758ce7ed1d9ebe913e4a97621a24d4",
+      "webp_bytes": 14636,
+      "status": "IMAGE_AND_SOURCE_ID_VALIDATED"
+    },
+    {
+      "official_object_url": "https://dia.org/collection/refectory-san-damiano-assisi/58711",
+      "official_accession": "07.8",
+      "artist_death_year": 1930,
+      "commons_file_id": 177902303,
+      "commons_file_title": "File:The Refectory of San Damiano, Assisi by Julius Rolshoven.jpg",
+      "commons_license": "Public domain",
+      "commons_file_page": "https://commons.wikimedia.org/wiki/File:The_Refectory_of_San_Damiano,_Assisi_by_Julius_Rolshoven.jpg",
+      "remote_bitmap_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/The_Refectory_of_San_Damiano%2C_Assisi_by_Julius_Rolshoven.jpg/500px-The_Refectory_of_San_Damiano%2C_Assisi_by_Julius_Rolshoven.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "original_bitmap_sha256": "b107477a04f736efb2eeabd6c7ff39413d61a873ebbbbd7d1ab90ce5725232ef",
+      "webp_sha256": "b29353c9df5c238d87df9aade673f0d9667f122eabba6d79b681f7585dfc59ef",
+      "webp_bytes": 24150,
+      "status": "IMAGE_AND_SOURCE_ID_VALIDATED"
+    },
+    {
+      "official_object_url": "https://dia.org/collection/donna-tosca/58707",
+      "official_accession": "55.227",
+      "artist_death_year": 1930,
+      "commons_file_id": 24930837,
+      "commons_file_title": "File:Julius-Rolshoven-Donna-Tosca.jpg",
+      "commons_license": "Public domain",
+      "commons_file_page": "https://commons.wikimedia.org/wiki/File:Julius-Rolshoven-Donna-Tosca.jpg",
+      "remote_bitmap_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Julius-Rolshoven-Donna-Tosca.jpg/500px-Julius-Rolshoven-Donna-Tosca.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "original_bitmap_sha256": "c8262cb320a70ef5621d45d6ab2794081f006df86c6070ed2480a56e136f18d1",
+      "webp_sha256": "98f10d1254d3d560234e1f6d6ffa1045b1e40af0a6eab51e2f31c25ae8c28b7d",
+      "webp_bytes": 14526,
+      "status": "IMAGE_AND_SOURCE_ID_VALIDATED"
+    },
+    {
+      "official_object_url": "https://dia.org/collection/self-portrait/36832",
+      "official_accession": "16.16",
+      "artist_death_year": 1916,
+      "commons_file_id": 36546089,
+      "commons_file_title": "File:William Merritt Chase - Self-portrait (ca.1914).jpg",
+      "commons_license": "Public domain",
+      "commons_file_page": "https://commons.wikimedia.org/wiki/File:William_Merritt_Chase_-_Self-portrait_(ca.1914).jpg",
+      "remote_bitmap_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/William_Merritt_Chase_-_Self-portrait_%28ca.1914%29.jpg/500px-William_Merritt_Chase_-_Self-portrait_%28ca.1914%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+      "original_bitmap_sha256": "e888f674c13bb0fe5a138f0c43d793611144816aee7a5b8279ff5e66976c70a7",
+      "webp_sha256": "c7433221a2de08fadc6c6534fb14fb30b4d16d0d58caec24952edfbc12228fe8",
+      "webp_bytes": 9198,
+      "status": "IMAGE_AND_SOURCE_ID_VALIDATED"
+    }
+  ],
+  "held": [],
+  "not_a_broad_commons_category_license": true
+}

@@ -1,0 +1,55 @@
+name: Art Drift Fast Track 4 — Yale 1000 OAI IDs to 100 real paintings
+
+on:
+  push:
+    branches:
+      - feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130
+    paths:
+      - .github/workflows/artdrift-fasttrack4-yale-paintings.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  yale-100:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 110
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate OAI native-id and painting-only rights HOLD contract
+        run: |
+          python3 -m unittest discover -s tools -p 'test_artdrift_fasttrack4_yale_paintings.py' -v
+      - name: Collect up to 100 unique paintings from bounded 1000 official OAI LIDO records
+        run: |
+          python3 -u tools/artdrift_fasttrack4_yale_paintings.py \
+            --target 100 --scan-ids 1000 --workers 6 \
+            --out build/yale/yale_paintings_100_candidates.json
+      - name: Fail closed if downloaded IIIF image or review is falsely declared
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          x = json.loads(Path("build/yale/yale_paintings_100_candidates.json").read_text())
+          assert x["source_ids_crawled"] <= 1000
+          assert x["painting_candidates_selected"] <= 100
+          assert x["artworks_added_to_app"] == 0
+          assert x["images_verified"] == 0
+          assert x["publication"] == "HOLD"
+          ids = [row["source_id"] for row in x["candidates"]]
+          assert len(set(ids)) == len(ids)
+          assert all(row["is_painting"] for row in x["candidates"])
+          assert all(row["status"].startswith("HOLD_") for row in x["candidates"])
+          print("YCBA_REAL_PAINTING_CANDIDATES", x["painting_candidates_selected"])
+          PY
+      - name: Export original museum metadata, paintings and HOLD statuses
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: artdrift-yale-100-source-paintings-staged
+          path: build/yale
+          if-no-files-found: warn
+          retention-days: 30

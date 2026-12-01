@@ -14,6 +14,23 @@ class MuseumCatalog {
     final unique = <String, Artwork>{};
     for (final file in <String>[
       'assets/museums/catalog.json',
+      // Smithsonian 3-institution painting pack: staged empty until each
+      // official IDS bitmap and copyright gate passes. Earlier pinned art wins.
+      'assets/museums/catalog_fasttrack_smithsonian_paintings_20261130_001.json',
+      // Independent official Nationalmuseum LIDO + Commons image rights pack.
+      // Empty until exact museum ID and decoded image source gates pass.
+      'assets/museums/catalog_fasttrack_nationalmuseum_20261130_001.json',
+      'assets/museums/catalog_fasttrack_nationalmuseum_20261130_002.json',
+      'assets/museums/catalog_fasttrack_nationalmuseum_20261130_003.json',
+      'assets/museums/catalog_fasttrack_nationalmuseum_20261201_004.json',
+      'assets/museums/catalog_fasttrack_wellcome_20261130_001.json',
+      'assets/museums/catalog_fasttrack_eu_four_museums_20261130_001.json',
+      'assets/museums/catalog_fasttrack_museum3_20261201_001.json',
+      'assets/museums/catalog_fasttrack_parismusees_20261130_001.json',
+      // Actual accession- and image-rights-verified Finnish institution pack.
+      'assets/museums/catalog_fasttrack_fng_20261130_001.json',
+      'assets/museums/catalog_fasttrack_detroit_20261130_001.json',
+      'assets/museums/catalog_fasttrack_belvedere_20261130_001.json',
       'assets/museums/catalog_global.json',
       // Fast Track 2.0: 3 x 100 new CC0 official Cleveland paintings,
       // source-ID deduplicated and never bundled as phantom local WebPs.
@@ -22,13 +39,25 @@ class MuseumCatalog {
       'assets/museums/catalog_fasttrack_cleveland_20261129_003.json',
       // 100 actual museum-licensed Walters images imported and decoded as WebP.
       'assets/museums/catalog_fasttrack_walters_20261130_001.json',
+      // Real Yale paintings with per-canvas CC0 image rights and decoded WebPs.
+      'assets/museums/catalog_fasttrack_yale_20261130_001.json',
       // Intentionally empty until per-image provenance and rights approval.
       'assets/museums/catalog_curated_commons.json',
       // Official NGA image records: only visible with explicit release flag.
       'assets/museums/catalog_nga_openaccess_20261127.json',
     ]) {
       final isPreviewPack = file.endsWith('/catalog.json') ||
-          file.contains('/catalog_fasttrack_walters_');
+          file.contains('/catalog_fasttrack_walters_') ||
+          file.contains('/catalog_fasttrack_yale_') ||
+          file.contains('/catalog_fasttrack_smithsonian_paintings_') ||
+          file.contains('/catalog_fasttrack_nationalmuseum_') ||
+          file.contains('/catalog_fasttrack_fng_') ||
+          file.contains('/catalog_fasttrack_detroit_') ||
+          file.contains('/catalog_fasttrack_belvedere_') ||
+          file.contains('/catalog_fasttrack_wellcome_') ||
+          file.contains('/catalog_fasttrack_eu_four_museums_') ||
+          file.contains('/catalog_fasttrack_museum3_') ||
+          file.contains('/catalog_fasttrack_parismusees_');
       try {
         final decoded = jsonDecode(await source.loadString(file));
         if (decoded is! List) continue;

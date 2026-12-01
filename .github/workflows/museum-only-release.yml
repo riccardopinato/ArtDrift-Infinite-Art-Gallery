@@ -90,3 +90,620 @@ jobs:
           assert c.execute('SELECT COUNT(*) FROM artdrift_publishable_modern_art').fetchone()[0]==0
           print('MUSEUM_ONLY_LOCAL_D1_PASS')
           PY
+
+  modern-source-discover-50:
+    name: Commons museum-source research shard ${{ matrix.shard }}
+    if: github.event_name == 'pull_request' && github.head_ref == 'feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130' && !contains(github.event.pull_request.title, '[MERGE FREEZE]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        shard: [0,1,2,3,4,5,6,7,8,9]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+          fetch-depth: 0
+      - name: Gate expensive Commons discovery to latest 50-museum source changes
+        id: source_scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git diff-tree --no-commit-id --name-only -r HEAD | grep -Eq '^tools/artdrift_(multimuseum_commons_discovery|modern_museum_commons_lanes|modern_museum_batch_report)\.py$'; then
+            echo "research=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "research=false" >> "$GITHUB_OUTPUT"
+            echo ARTDRIFT_50_MUSEUM_SOURCE_UNCHANGED_SKIP_RESEARCH
+          fi
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate source-only/rights HOLD invariants
+        run: |
+          python3 -m unittest discover -s tools -p 'test_artdrift_modern_museum_commons_lanes.py' -v
+      - name: Research 5 independent institutions from the pinned 50-key source list
+        if: steps.source_scope.outputs.research == 'true'
+        run: |
+          python3 - <<'PY'
+          import subprocess
+          from pathlib import Path
+          from tools.artdrift_multimuseum_commons_discovery import MUSEUM_CATEGORIES
+          keys = list(MUSEUM_CATEGORIES)
+          shard = int("${{ matrix.shard }}")
+          assert len(keys) == 50 and 0 <= shard < 10
+          for key in keys[shard*5:(shard+1)*5]:
+              subprocess.run(["python3", "tools/artdrift_modern_museum_commons_lanes.py",
+                  "--museum", key, "--target", "100",
+                  "--out", f"build/modern50/{key}.json"], check=True)
+          PY
+      - name: Preserve actual retrieved source responses, never claim app integration
+        if: steps.source_scope.outputs.research == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: modern-museum50-shard-${{ matrix.shard }}
+          path: build/modern50/*.json
+          retention-days: 30
+          if-no-files-found: error
+  modern-source-report-50:
+    name: Deduplicated 50-museum source report (not an app release)
+    needs: modern-source-discover-50
+    if: github.event_name == 'pull_request' && github.head_ref == 'feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130' && !contains(github.event.pull_request.title, '[MERGE FREEZE]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+          fetch-depth: 0
+      - name: Gate expensive Commons discovery to latest 50-museum source changes
+        id: source_scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git diff-tree --no-commit-id --name-only -r HEAD | grep -Eq '^tools/artdrift_(multimuseum_commons_discovery|modern_museum_commons_lanes|modern_museum_batch_report)\.py$'; then
+            echo "research=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "research=false" >> "$GITHUB_OUTPUT"
+            echo ARTDRIFT_50_MUSEUM_SOURCE_UNCHANGED_SKIP_RESEARCH
+          fi
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        if: steps.source_scope.outputs.research == 'true'
+        with:
+          pattern: modern-museum50-shard-*
+          path: build/modern50-all
+          merge-multiple: true
+      - name: Verify all 50 lanes and reconcile unique Commons IDs
+        if: steps.source_scope.outputs.research == 'true'
+        run: |
+          python3 tools/artdrift_modern_museum_batch_report.py --root build/modern50-all --out build/artdrift-modern50-source-report.json
+      - uses: actions/upload-artifact@v4
+        if: steps.source_scope.outputs.research == 'true'
+        with:
+          name: artdrift-modern50-consolidated-source-rights-HOLD
+          path: build/artdrift-modern50-source-report.json
+          retention-days: 30
+
+  dia-verified-images:
+    name: Import source-verified Detroit modern paintings into the SAME PR
+    if: github.event_name == 'pull_request' && github.head_ref == 'feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130' && !contains(github.event.pull_request.title, '[MERGE FREEZE]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    permissions:
+      contents: write
+      actions: read
+    concurrency:
+      group: dia-real-image-import-pr135
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install exact real-image decoder
+        run: python3 -m pip install Pillow==11.3.0
+      - name: Test object identification, file-rights safeguards and corrupted bitmaps
+        run: python3 -m unittest discover -s tools -p 'test_artdrift_detroit_verified_import.py' -v
+      - name: Acquire only source-matched, licensed, decoded Detroit paintings
+        run: python3 tools/artdrift_detroit_verified_import.py --root .
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.50.1'
+          cache: true
+      - name: Validate Flutter art catalog, WebP assets and app tests
+        run: |
+          flutter pub get
+          flutter analyze --no-fatal-infos
+          flutter test
+      - name: Commit verified image bytes and rights evidence into PR 135 only
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/museums/catalog_fasttrack_detroit_20261130_001.json \
+            test/support/fasttrack_counts.dart \
+            docs/evidence/ARTDRIFT_DETROIT_SOURCE_IMAGE_RIGHTS_20261130.json
+          shopt -s nullglob
+          pictures=(assets/museums/thumbs/detroit_*.webp)
+          if [ "${#pictures[@]}" -gt 0 ]; then git add -- "${pictures[@]}"; fi
+          if git diff --cached --quiet; then
+            echo DIA_NO_NEW_SOURCE_IMAGES
+            exit 0
+          fi
+          git commit -m "data(art): source-verified 1907-1923 DIA paintings with licensed Commons WebP"
+          git fetch origin "${GITHUB_HEAD_REF}"
+          git rebase "origin/${GITHUB_HEAD_REF}"
+          git push origin "HEAD:${GITHUB_HEAD_REF}"
+      - name: Save independent source and SHA256 record
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: artdrift-detroit-new-museum-source-rights
+          path: docs/evidence/ARTDRIFT_DETROIT_SOURCE_IMAGE_RIGHTS_20261130.json
+          if-no-files-found: warn
+          retention-days: 30
+
+  belvedere-verified-images:
+    name: Import source-verified Belvedere paintings into the SAME PR
+    needs: [dia-verified-images]
+    if: always() && github.event_name == 'pull_request' && github.head_ref == 'feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130' && !contains(github.event.pull_request.title, '[MERGE FREEZE]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    permissions:
+      contents: write
+      actions: read
+    concurrency:
+      group: belvedere-real-image-import-pr135
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install exact real-image decoder
+        run: python3 -m pip install Pillow==11.3.0
+      - name: Run source and copyright import regression tests
+        run: python3 -m unittest discover -s tools -p 'test_artdrift_belvedere_verified_import.py' -v
+      - name: Resolve official Belvedere IDs, live Commons PD license and decoded WebPs
+        run: python3 tools/artdrift_belvedere_verified_import.py --root .
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.50.1'
+          cache: true
+      - name: Validate cumulative Flutter catalog and all admission tests
+        run: |
+          flutter pub get
+          flutter analyze --no-fatal-infos
+          flutter test
+      - name: Commit only source-reviewed image-backed European paintings to PR 135
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/museums/catalog_fasttrack_belvedere_20261130_001.json \
+            test/support/fasttrack_counts.dart \
+            docs/evidence/ARTDRIFT_BELVEDERE_SOURCE_IMAGE_RIGHTS_20261130.json
+          shopt -s nullglob
+          pictures=(assets/museums/thumbs/belvedere_*.webp)
+          if [ "${#pictures[@]}" -gt 0 ]; then git add -- "${pictures[@]}"; fi
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "data(art): Belvedere Vienna source-verified public domain Klimt paintings"
+          git fetch origin "${GITHUB_HEAD_REF}"
+          git rebase "origin/${GITHUB_HEAD_REF}"
+          git push origin "HEAD:${GITHUB_HEAD_REF}"
+      - name: Retain original image SHA and individual file rights proofs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: artdrift-belvedere-europe-real-images-evidence
+          path: docs/evidence/ARTDRIFT_BELVEDERE_SOURCE_IMAGE_RIGHTS_20261130.json
+          if-no-files-found: warn
+          retention-days: 30
+
+  nationalmuseum-wave2-real-images:
+    name: 100 new public-domain Nationalmuseum paintings, cumulative PR 135
+    needs: [belvedere-verified-images]
+    if: always() && github.event_name == 'pull_request' && github.head_ref == 'feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130' && !contains(github.event.pull_request.title, '[MERGE FREEZE]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    permissions:
+      contents: write
+      actions: read
+    concurrency:
+      group: nationalmuseum-second-wave-pr135
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install real image decoder
+        run: python3 -m pip install Pillow==11.3.0
+      - name: Test Nationalmuseum official ID, Commons image and second-wave exclusions
+        run: |
+          python3 -m unittest discover -s tools -p 'test_artdrift_nationalmuseum_acquire.py' -v
+          python3 -m unittest discover -s tools -p 'test_artdrift_nationalmuseum_integrate.py' -v
+          python3 -m unittest discover -s tools -p 'test_artdrift_nationalmuseum_wave2.py' -v
+      - name: Acquire up to 100 NEW original Nationalmuseum LIDO/Commons licensed images
+        run: python3 -u tools/artdrift_nationalmuseum_wave2.py --root . --out build/nationalmuseum/wave2
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.50.1'
+          cache: true
+      - name: Reconcile all cumulative source IDs and Flutter art/test admission
+        run: |
+          flutter pub get
+          flutter analyze --no-fatal-infos
+          flutter test
+      - name: Append only new source-verified Stockholm paintings to same PR
+        run: |
+          set -euo pipefail
+          if ! test -f docs/evidence/ARTDRIFT_NATIONALMUSEUM_WAVE2_SOURCE_IMAGE_RIGHTS_20261130.json; then
+            echo NATIONALMUSEUM_WAVE2_NO_NEW_IMAGES
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/museums/catalog_fasttrack_nationalmuseum_20261130_002.json \
+            test/support/fasttrack_counts.dart \
+            docs/evidence/ARTDRIFT_NATIONALMUSEUM_WAVE2_SOURCE_IMAGE_RIGHTS_20261130.json
+          shopt -s nullglob
+          pictures=(assets/museums/thumbs/nationalmuseum_*.webp)
+          if [ "${#pictures[@]}" -gt 0 ]; then git add -- "${pictures[@]}"; fi
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "data(art): second 100 verified Nationalmuseum public-domain paintings"
+          git fetch origin "${GITHUB_HEAD_REF}"
+          git rebase "origin/${GITHUB_HEAD_REF}"
+          git push origin "HEAD:${GITHUB_HEAD_REF}"
+      - name: Retain individual rights and SHA256 audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: artdrift-nationalmuseum-second-wave-real-image-source
+          path: |
+            build/nationalmuseum/wave2/nationalmuseum_source_image_audit.json
+            docs/evidence/ARTDRIFT_NATIONALMUSEUM_WAVE2_SOURCE_IMAGE_RIGHTS_20261130.json
+          if-no-files-found: warn
+          retention-days: 30
+
+  nationalmuseum-wave3-real-images:
+    name: 100 additional nonduplicated Stockholm public-domain painting images
+    needs: [nationalmuseum-wave2-real-images]
+    if: always() && github.event_name == 'pull_request' && github.head_ref == 'feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130' && !contains(github.event.pull_request.title, '[MERGE FREEZE]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    permissions:
+      contents: write
+      actions: read
+    concurrency:
+      group: nationalmuseum-third-wave-pr135
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+          fetch-depth: 0
+      - name: Gate third Stockholm API acquisition to source or cumulative-test changes
+        id: source_scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git diff-tree --no-commit-id --name-only -r HEAD | grep -Eq '^tools/artdrift_nationalmuseum_(wave3|acquire|integrate|reconcile_dimensions)\.py$|^test/nationalmuseum_wave2_catalog_test\.dart$'; then
+            echo "acquire=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "acquire=false" >> "$GITHUB_OUTPUT"
+            echo NATIONALMUSEUM_WAVE3_UNCHANGED_SKIP_SOURCE_API
+          fi
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install real image decoder
+        run: python3 -m pip install Pillow==11.3.0
+      - name: Verify primary object ID and individual bitmap source invariants
+        run: |
+          python3 -m unittest discover -s tools -p 'test_artdrift_nationalmuseum_acquire.py' -v
+          python3 -m unittest discover -s tools -p 'test_artdrift_nationalmuseum_integrate.py' -v
+      - name: Acquire up to 100 unique third-wave Nationalmuseum paintings
+        if: steps.source_scope.outputs.acquire == 'true'
+        run: python3 -u tools/artdrift_nationalmuseum_wave3.py --root . --out build/nationalmuseum/wave3
+      - name: Reconcile 99 physically hashed WebP dimensions without changing image bits
+        if: steps.source_scope.outputs.acquire == 'true'
+        run: python3 tools/artdrift_nationalmuseum_reconcile_dimensions.py --root .
+      - uses: subosito/flutter-action@v2
+        if: steps.source_scope.outputs.acquire == 'true'
+        with:
+          channel: stable
+          flutter-version: '3.50.1'
+          cache: true
+      - name: Reconcile historic 4500 palette and all added museum artwork packs
+        if: steps.source_scope.outputs.acquire == 'true'
+        run: |
+          flutter pub get
+          flutter analyze --no-fatal-infos
+          flutter test
+      - name: Append third real image-backed public-domain batch to PR 135 only
+        if: steps.source_scope.outputs.acquire == 'true'
+        run: |
+          set -euo pipefail
+          if ! test -f docs/evidence/ARTDRIFT_NATIONALMUSEUM_WAVE3_SOURCE_IMAGE_RIGHTS_20261130.json; then
+            echo NATIONALMUSEUM_WAVE3_NO_NEW_VERIFIED_PAINTINGS
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/museums/catalog_fasttrack_nationalmuseum_20261130_003.json \
+            test/support/fasttrack_counts.dart \
+            docs/evidence/ARTDRIFT_NATIONALMUSEUM_WAVE3_SOURCE_IMAGE_RIGHTS_20261130.json
+          shopt -s nullglob
+          pictures=(assets/museums/thumbs/nationalmuseum_*.webp)
+          if [ "${#pictures[@]}" -gt 0 ]; then git add -- "${pictures[@]}"; fi
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "data(art): third source-verified Nationalmuseum Stockholm PD paintings batch"
+          git fetch origin "${GITHUB_HEAD_REF}"
+          git rebase "origin/${GITHUB_HEAD_REF}"
+          git push origin "HEAD:${GITHUB_HEAD_REF}"
+      - name: Retain original image provenance and pixel audit
+        if: always() && steps.source_scope.outputs.acquire == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: artdrift-nationalmuseum-third-wave-real-image-source
+          path: |
+            build/nationalmuseum/wave3/nationalmuseum_source_image_audit.json
+            docs/evidence/ARTDRIFT_NATIONALMUSEUM_WAVE3_SOURCE_IMAGE_RIGHTS_20261130.json
+          if-no-files-found: warn
+          retention-days: 30
+
+  wellcome-london-real-paintings:
+    name: Wellcome London 80 old public-domain image-backed paintings in same PR
+    needs: [nationalmuseum-wave3-real-images]
+    if: always() && github.event_name == 'pull_request' && github.head_ref == 'feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130' && !contains(github.event.pull_request.title, '[MERGE FREEZE]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    permissions:
+      contents: write
+      actions: read
+    concurrency:
+      group: wellcome-real-image-paintings-pr135
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install official image decoder
+        run: python3 -m pip install Pillow==11.3.0
+      - name: Verify Wellcome individual image rights and source ID
+        run: python3 -m unittest discover -s tools -p 'test_artdrift_wellcome_paintings.py' -v
+      - name: Acquire up to 80 Wellcome official object and individually PD/CC0 licensed artworks
+        run: python3 -u tools/artdrift_wellcome_paintings.py --root . --pages 10 --target 80 --workers 6
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.50.1'
+          cache: true
+      - name: Confirm every historic and added artwork pack still meets Flutter admission tests
+        run: |
+          flutter pub get
+          flutter analyze --no-fatal-infos
+          flutter test
+      - name: Persist Wellcome source-audited WebPs only after whole-app PASS
+        run: |
+          set -euo pipefail
+          if ! test -f docs/evidence/ARTDRIFT_WELLCOME_IMAGE_RIGHTS_20261130.json; then
+            echo WELLCOME_NO_LICENSED_PAINTINGS_HELD
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/museums/catalog_fasttrack_wellcome_20261130_001.json \
+            test/support/fasttrack_counts.dart \
+            docs/evidence/ARTDRIFT_WELLCOME_IMAGE_RIGHTS_20261130.json
+          shopt -s nullglob
+          pictures=(assets/museums/thumbs/wellcome_*.webp)
+          if [ "${#pictures[@]}" -gt 0 ]; then git add -- "${pictures[@]}"; fi
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "data(art): Wellcome London independently licensed old paintings with SHA WebPs"
+          git fetch origin "${GITHUB_HEAD_REF}"
+          git rebase "origin/${GITHUB_HEAD_REF}"
+          git push origin "HEAD:${GITHUB_HEAD_REF}"
+      - name: Retain Wellcome museum source and exact individual image rights audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: artdrift-wellcome-london-pdm-source-image-audit
+          path: docs/evidence/ARTDRIFT_WELLCOME_IMAGE_RIGHTS_20261130.json
+          if-no-files-found: warn
+          retention-days: 30
+
+  europe-four-new-museums-images:
+    name: Import licensed painting images from four distinct European museums
+    needs: [wellcome-london-real-paintings]
+    if: always() && github.event_name == 'pull_request' && github.head_ref == 'feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130' && !contains(github.event.pull_request.title, '[MERGE FREEZE]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 70
+    permissions:
+      contents: write
+      actions: read
+    concurrency:
+      group: europe-four-new-verified-museums-pr135
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install original bitmap decoder
+        run: python3 -m pip install Pillow==11.3.0
+      - name: Test four independent museum inventories and strict rights gate
+        run: python3 -m unittest discover -s tools -p 'test_artdrift_eu_four_museums.py' -v
+      - name: Acquire only original exact accession Commons PD/CC0 real images
+        run: python3 -u tools/artdrift_eu_four_museums.py --root .
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.50.1'
+          cache: true
+      - name: Run full Flutter analyzer and tests on every old and new artwork
+        run: |
+          flutter pub get
+          flutter analyze --no-fatal-infos
+          flutter test
+      - name: Commit only source-validated new museum real WebPs into PR 135
+        run: |
+          set -euo pipefail
+          if ! test -f docs/evidence/ARTDRIFT_FOUR_EUROPEAN_MUSEUMS_RIGHTS_20261130.json; then
+            echo EUROPE_FOUR_SOURCE_MEDIA_HOLD
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/museums/catalog_fasttrack_eu_four_museums_20261130_001.json \
+            test/support/fasttrack_counts.dart \
+            docs/evidence/ARTDRIFT_FOUR_EUROPEAN_MUSEUMS_RIGHTS_20261130.json
+          shopt -s nullglob
+          pictures=(assets/museums/thumbs/europd_*.webp)
+          if [ "${#pictures[@]}" -gt 0 ]; then git add -- "${pictures[@]}"; fi
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "data(art): licensed painting sources at Brera, Mauritshuis, KHM and National Gallery"
+          git fetch origin "${GITHUB_HEAD_REF}"
+          git rebase "origin/${GITHUB_HEAD_REF}"
+          git push origin "HEAD:${GITHUB_HEAD_REF}"
+      - name: Save per-museum accession and source bitmap SHA256 proof
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: artdrift-four-eu-new-institution-licensed-webp
+          path: docs/evidence/ARTDRIFT_FOUR_EUROPEAN_MUSEUMS_RIGHTS_20261130.json
+          if-no-files-found: warn
+          retention-days: 30
+
+  parismusees-targeted-second-wave:
+    name: Paris Musées batch CC0 licensed paintings (fast source acquisition)
+    needs: [museum_only]
+    if: always() && github.event_name == 'pull_request' && github.head_ref == 'feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130' && !contains(github.event.pull_request.title, '[MERGE FREEZE]')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    permissions:
+      contents: write
+      actions: read
+    concurrency:
+      group: parismusees-targeted-bulk-pr135
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+          fetch-depth: 0
+      - name: Gate official API acquisition to the latest source-code changes
+        id: source_scope
+        shell: bash
+        run: |
+          set -euo pipefail
+          # An actual official API outage was observed in wave 3. The HOLD is
+          # removed only after a separately authorized connectivity check;
+          # source code/test edits must not burn the same daily budget again.
+          if [ -f docs/evidence/ARTDRIFT_PARISMUSEES_WAVE3_SOURCE_API_HOLD_20261201.json ]; then
+            echo "acquire=false" >> "$GITHUB_OUTPUT"
+            echo PARISMUSEES_WAVE3_API_UNAVAILABLE_HOLD_SKIP_SOURCE_CALLS
+          elif git diff-tree --no-commit-id --name-only -r HEAD | grep -Eq '^tools/artdrift_parismusees_(targeted_wave|verified_import|probe)\.py$'; then
+            echo "acquire=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "acquire=false" >> "$GITHUB_OUTPUT"
+            echo PARISMUSEES_SOURCE_CODE_UNCHANGED_SKIP_API
+          fi
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install source image decoder
+        run: python3 -m pip install Pillow==11.3.0
+      - name: Check targeted French artworks and per-image source licence logic
+        run: |
+          python3 -m py_compile tools/artdrift_parismusees_targeted_wave.py
+          python3 -m unittest discover -s tools -p 'test_artdrift_parismusees_targeted_wave.py' -v
+          python3 -m unittest discover -s tools -p 'test_artdrift_parismusees_reconcile.py' -v
+      - name: Source and convert additional officially CC0 paintings with SHA proofs
+        if: steps.source_scope.outputs.acquire == 'true'
+        env:
+          PARIS_MUSEES_API_KEY: ${{ secrets.PARIS_MUSEES_API_KEY }}
+        run: python3 -u tools/artdrift_parismusees_targeted_wave.py --target 125 --candidate-limit 3200 --workers 8 --search-wave 3
+      - uses: subosito/flutter-action@v2
+        if: steps.source_scope.outputs.acquire == 'true'
+        with:
+          channel: stable
+          flutter-version: '3.50.1'
+          cache: true
+      - name: Validate Paris image gates and aggregate museum catalog once
+        if: steps.source_scope.outputs.acquire == 'true'
+        run: |
+          flutter pub get
+          flutter analyze --no-fatal-infos
+          flutter test test/parismusees_verified_cc0_catalog_test.dart test/parismusees_rights_gate_test.dart test/museum_catalog_test.dart
+      - name: Persist reconciled source-qualified paintings within the SAME PR #135
+        if: steps.source_scope.outputs.acquire == 'true'
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- assets/museums/catalog_fasttrack_parismusees_20261130_001.json; then
+            echo PARISMUSEES_TARGETED_NO_NEW_VERIFIED_PAINTINGS_HOLD
+            exit 0
+          fi
+          # Preserve the already-tested source results outside Git before reading new HEAD.
+          mkdir -p build/parismusees-validated/thumbs
+          cp assets/museums/catalog_fasttrack_parismusees_20261130_001.json build/parismusees-validated/catalog.json
+          cp docs/evidence/ARTDRIFT_PARISMUSEES_SOURCE_IMAGE_RIGHTS_20261130.json build/parismusees-validated/audit.json
+          shopt -s nullglob
+          pictures=(assets/museums/thumbs/parismusees_*.webp)
+          if [ "${#pictures[@]}" -eq 0 ]; then echo MISSING_PARISMUSEES_SOURCE_WEBPS >&2; exit 1; fi
+          cp -- "${pictures[@]}" build/parismusees-validated/thumbs/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # The validated stage is immutable. Retry only Git consolidation, never API acquisition.
+          for attempt in 1 2 3; do
+            git fetch origin "${GITHUB_HEAD_REF}"
+            git reset --hard "origin/${GITHUB_HEAD_REF}"
+            python3 tools/artdrift_parismusees_reconcile.py --root . --stage build/parismusees-validated
+            if git diff --quiet -- assets/museums/catalog_fasttrack_parismusees_20261130_001.json; then
+              echo PARISMUSEES_RECONCILED_NO_NEW_ARTWORKS
+              exit 0
+            fi
+            flutter test test/parismusees_verified_cc0_catalog_test.dart test/parismusees_rights_gate_test.dart test/museum_catalog_test.dart
+            git add assets/museums/catalog_fasttrack_parismusees_20261130_001.json \
+              test/support/fasttrack_counts.dart \
+              docs/evidence/ARTDRIFT_PARISMUSEES_SOURCE_IMAGE_RIGHTS_20261130.json
+            git add -- assets/museums/thumbs/parismusees_*.webp
+            if git diff --cached --quiet; then exit 0; fi
+            git commit -m "data(art): reconcile concurrent Paris Musées CC0 WebPs and SHA evidence"
+            if git push origin "HEAD:${GITHUB_HEAD_REF}"; then exit 0; fi
+            sleep "$attempt"
+          done
+          echo PARISMUSEES_SAFE_PUSH_RETRIES_EXHAUSTED >&2
+          exit 1
+      - name: Retain verified individual-media CC0 rights and SHA256 provenance
+        if: always() && steps.source_scope.outputs.acquire == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: artdrift-parismusees-targeted-wave3-cc0-proof
+          path: docs/evidence/ARTDRIFT_PARISMUSEES_SOURCE_IMAGE_RIGHTS_20261130.json
+          if-no-files-found: warn
+          retention-days: 30

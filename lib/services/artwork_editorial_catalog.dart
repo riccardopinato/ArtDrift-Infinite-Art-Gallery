@@ -32,9 +32,10 @@ class ArtworkEditorialEntry {
 abstract final class ArtEditorialCatalog {
   static const assetPath = 'assets/gallery/editorial_approved.json';
   static const waltersAssetPath = 'assets/gallery/editorial_walters_6lang.json';
+  static const yaleAssetPath = 'assets/gallery/editorial_yale_6lang.json';
   static const locales = <String>{'it', 'en', 'fr', 'es', 'de', 'pt'};
   static final _sourceKey = RegExp(
-    r'^(aic|cleveland|met|nga|rijks|smithsonian|walters):[0-9]+$');
+    r'^(aic|cleveland|met|nga|rijks|smithsonian|walters|yale):[0-9]+$');
   static final _fingerprint = RegExp(r'^[0-9a-f]{64}$');
 
   static Future<Map<String, ArtworkEditorialEntry>> load({
@@ -44,7 +45,7 @@ abstract final class ArtEditorialCatalog {
     final result = <String, ArtworkEditorialEntry>{};
     // An optional pack fails closed without deleting other reviewed captions.
     // The second pack cannot overwrite an identical already-approved key.
-    for (final path in <String>[assetPath, waltersAssetPath]) {
+    for (final path in <String>[assetPath, waltersAssetPath, yaleAssetPath]) {
       try {
         final approved = parse(await source.loadString(path));
         if (approved.keys.any(result.containsKey)) continue;

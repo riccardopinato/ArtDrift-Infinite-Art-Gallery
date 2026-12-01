@@ -35,6 +35,7 @@ class Artwork {
     this.dimensions = '',
     this.technique = '',
     this.remoteFullUrl = '',
+    this.pixelManifestAdditive = false,
   });
 
   final int id;
@@ -71,6 +72,9 @@ class Artwork {
   final String dimensions;
   final String technique;
   final String remoteFullUrl;
+  /// Newly acquired image source ID, deliberately outside the exact 4,500-key
+  /// historical pixel-score manifest. Does not confer image/artist rights.
+  final bool pixelManifestAdditive;
   String get displayedMuseum => museumName.isNotEmpty ? museumName :
       museumSource == 'commons' ? 'Wikimedia Commons' :
       museumSource == 'staedel' ? 'Städel Museum' :
@@ -83,6 +87,13 @@ class Artwork {
       museumSource == 'smk' ? 'SMK – National Gallery of Denmark' :
       museumSource == 'mia' ? 'Minneapolis Institute of Art' :
       museumSource == 'walters' ? 'The Walters Art Museum' :
+      museumSource == 'yale' ? 'Yale Center for British Art' :
+      museumSource == 'nationalmuseum' ? 'Nationalmuseum, Stockholm' :
+      museumSource == 'detroit' ? 'Detroit Institute of Arts' :
+      museumSource == 'belvedere' ? 'Belvedere, Vienna' :
+      museumSource == 'wellcome' ? 'Wellcome Collection, London' :
+      museumSource == 'europd' ? museumName :
+      museumSource == 'parismusees' ? museumName :
       'Art Institute of Chicago';
   String get displayedLicense => rightsLicense.isNotEmpty ? rightsLicense :
       museumSource == 'aic' && publicDomain
@@ -181,10 +192,314 @@ class Artwork {
           'ARTDRIFT_ENABLE_INSTITUTIONAL_NGA', defaultValue: false) &&
       curatedNgaRightsEvidenceComplete;
 
+  /// Only images whose museum-native ID, metadata provenance and exact
+  /// original museum-contributed Commons file agree can render.
+  /// The independent import job validates each decoded WebP SHA256.
+  bool get nationalmuseumRightsEvidenceComplete {
+    if (museumSource != 'nationalmuseum' || !publicDomain ||
+        artworkType.toLowerCase() != 'painting' ||
+        rightsLicense != 'Public Domain' ||
+        !pixelManifestAdditive || !hasBundledPreview ||
+        museumName != 'Nationalmuseum, Stockholm' ||
+        !officialCommonsFilePage(rightsEvidenceUrl) ||
+        rightsEvidenceUrl != remoteMuseumUrl ||
+        !officialImageUrl(remotePreviewUrl, 'nationalmuseum') ||
+        !officialImageUrl(remoteFullUrl, 'nationalmuseum') ||
+        title.trim().isEmpty || artist.trim().isEmpty) {
+      return false;
+    }
+    final original = int.tryParse(museumNativeId);
+    return original != null && original > 0 &&
+        id == 10000000000 + original &&
+        sourceIdentity == 'nationalmuseum:' + museumNativeId;
+  }
+
+
+  /// Public-domain Finnish Gallery painting, matched to an archived official
+  /// Ateneum/Sinebrychoff accession and a separately licensed Commons bitmap.
+  /// This gate cannot be enabled by source-only metadata or a Commons category.
+  bool get fngRightsEvidenceComplete {
+    if (museumSource != 'fng' || !publicDomain ||
+        artworkType.toLowerCase() != 'painting' ||
+        !pixelManifestAdditive || !hasBundledPreview ||
+        !const <String>{
+          'Ateneum Art Museum, Helsinki',
+          'Sinebrychoff Art Museum, Helsinki',
+        }.contains(museumName) ||
+        !const <String>{'Public Domain', 'CC0'}.contains(rightsLicense) ||
+        title.trim().isEmpty || artist.trim().isEmpty ||
+        rightsReviewReference !=
+          'docs/evidence/ARTDRIFT_FNG_SOURCE_IMAGE_RIGHTS_20261130.json' ||
+        !officialCommonsFilePage(rightsEvidenceUrl) ||
+        remoteMuseumUrl != rightsEvidenceUrl ||
+        !officialImageUrl(remotePreviewUrl, 'fng') ||
+        !officialImageUrl(remoteFullUrl, 'fng') ||
+        remotePreviewUrl != remoteFullUrl ||
+        (rightsLicense == 'CC0' &&
+         imageLicenseUrl != 'https://creativecommons.org/publicdomain/zero/1.0/') ||
+        (rightsLicense == 'Public Domain' &&
+         imageLicenseUrl != 'https://creativecommons.org/publicdomain/mark/1.0/')) {
+      return false;
+    }
+    final commonsId = int.tryParse(imageId);
+    final native = museumNativeId.toUpperCase().replaceAll(
+        RegExp(r'[^A-Z0-9]'), '');
+    return commonsId != null && commonsId > 0 &&
+        id == 11000000000 + commonsId &&
+        native.length >= 4 &&
+        sourceIdentity == 'fng:' + native;
+  }
+
+  /// DIA accession, Commons public-domain file and a bundled preview are
+  /// all mandatory; a Commons category alone cannot make a row visible.
+  bool get detroitRightsEvidenceComplete {
+    if (museumSource != 'detroit' || !publicDomain ||
+        artworkType.toLowerCase() != 'painting' ||
+        !pixelManifestAdditive || !hasBundledPreview ||
+        museumName != 'Detroit Institute of Arts' ||
+        rightsLicense != 'Public Domain' ||
+        imageLicenseUrl != 'https://creativecommons.org/publicdomain/mark/1.0/' ||
+        rightsReviewReference !=
+          'docs/evidence/ARTDRIFT_DETROIT_SOURCE_IMAGE_RIGHTS_20261130.json' ||
+        !officialCommonsFilePage(rightsEvidenceUrl) ||
+        !officialImageUrl(remotePreviewUrl, 'detroit') ||
+        !officialImageUrl(remoteFullUrl, 'detroit') ||
+        !remoteMuseumUrl.startsWith('https://dia.org/collection/') ||
+        title.trim().isEmpty || artist.trim().isEmpty) return false;
+    final commonsId = int.tryParse(imageId);
+    return commonsId != null && commonsId > 0 &&
+        id == 12000000000 + commonsId &&
+        sourceIdentity == 'detroit:' + museumNativeId &&
+        museumNativeId.trim().isNotEmpty;
+  }
+
+  /// EU old-master Klimt from Belvedere: exact accession in audited pack,
+  /// individual Commons PD file plus a physically bundled preview required.
+  bool get belvedereRightsEvidenceComplete {
+    if (museumSource != 'belvedere' || !publicDomain ||
+        artworkType.toLowerCase() != 'painting' ||
+        !pixelManifestAdditive || !hasBundledPreview ||
+        museumName != 'Belvedere, Vienna' ||
+        rightsLicense != 'Public Domain' ||
+        imageLicenseUrl != 'https://creativecommons.org/publicdomain/mark/1.0/' ||
+        rightsReviewReference !=
+          'docs/evidence/ARTDRIFT_BELVEDERE_SOURCE_IMAGE_RIGHTS_20261130.json' ||
+        !officialCommonsFilePage(rightsEvidenceUrl) ||
+        !officialImageUrl(remotePreviewUrl, 'belvedere') ||
+        !officialImageUrl(remoteFullUrl, 'belvedere') ||
+        !remoteMuseumUrl.startsWith('https://sammlung.belvedere.at/objects/') ||
+        title.trim().isEmpty || artist.trim().isEmpty) return false;
+    final commonsId = int.tryParse(imageId);
+    return commonsId != null && commonsId > 0 &&
+        id == 13000000000 + commonsId &&
+        sourceIdentity == 'belvedere:' + museumNativeId &&
+        museumNativeId.trim().isNotEmpty;
+  }
+
+  /// Wellcome Collection: independently licensed image and exact official work.
+  bool get wellcomeRightsEvidenceComplete {
+    if (museumSource != 'wellcome' || !publicDomain ||
+        artworkType.toLowerCase() != 'painting' ||
+        !pixelManifestAdditive || !hasBundledPreview ||
+        museumName != 'Wellcome Collection, London' ||
+        !const <String>{'Public Domain','CC0'}.contains(rightsLicense) ||
+        rightsReviewReference != 'docs/evidence/ARTDRIFT_WELLCOME_IMAGE_RIGHTS_20261130.json' ||
+        !officialImageUrl(remotePreviewUrl,'wellcome') ||
+        !officialImageUrl(remoteFullUrl,'wellcome') ||
+        !remotePreviewUrl.endsWith('/full/480,/0/default.jpg') ||
+        !remoteMuseumUrl.startsWith('https://wellcomecollection.org/works/') ||
+        !rightsEvidenceUrl.startsWith('https://api.wellcomecollection.org/catalogue/v2/images/') ||
+        title.trim().isEmpty || artist.trim().isEmpty) return false;
+    final native = museumNativeId;
+    if (!RegExp(r'^[a-z0-9]{6,24}$').hasMatch(native) ||
+        sourceIdentity != 'wellcome:' + native ||
+        remoteMuseumUrl != 'https://wellcomecollection.org/works/' + native) return false;
+    return rightsLicense == 'CC0'
+        ? imageLicenseUrl == 'https://creativecommons.org/publicdomain/zero/1.0/'
+        : imageLicenseUrl == 'https://creativecommons.org/publicdomain/mark/1.0/';
+  }
+
+  /// Distinct Yale University Art Gallery and European old paintings admitted
+  /// by Fast Track 3.0 only after current per-file Commons PD + decoded WebP SHA.
+  /// This cannot be enabled by category membership or an Australian museum page.
+  bool get fastTrack3RightsEvidenceComplete {
+    if (museumSource != 'museum3' || !publicDomain ||
+        artworkType.toLowerCase() != 'painting' ||
+        !pixelManifestAdditive || !hasBundledPreview ||
+        rightsLicense != 'Public Domain' ||
+        imageLicenseUrl != 'https://creativecommons.org/publicdomain/mark/1.0/' ||
+        rightsReviewReference !=
+          'docs/evidence/ARTDRIFT_FASTTRACK3_MUSEUM_IMAGE_RIGHTS_20261201.json' ||
+        !officialCommonsFilePage(rightsEvidenceUrl) ||
+        !officialImageUrl(remotePreviewUrl, 'museum3') ||
+        !officialImageUrl(remoteFullUrl, 'museum3') ||
+        remotePreviewUrl != remoteFullUrl ||
+        title.trim().isEmpty || artist.trim().isEmpty ||
+        imageWidth == null || imageHeight == null ||
+        (imageWidth ?? 0) < 90 || (imageHeight ?? 0) < 90 ||
+        (imageWidth ?? 1000) > 480 || (imageHeight ?? 1000) > 480) return false;
+    final parts = sourceIdentity.split(':');
+    if (parts.length != 3 || parts.first != 'museum3' ||
+        parts[2] != museumNativeId) return false;
+    final uri = Uri.tryParse(remoteMuseumUrl);
+    final commonsId = int.tryParse(imageId);
+    if (uri == null || commonsId == null || commonsId <= 0 ||
+        id != 17000000000 + commonsId ||
+        uri.scheme != 'https' || uri.userInfo.isNotEmpty ||
+        (uri.hasPort && uri.port != 443)) return false;
+    switch (parts[1]) {
+      case 'yale_night_cafe':
+        return museumName == 'Yale University Art Gallery, New Haven' &&
+          museumNativeId == '1961.18.34' &&
+          remoteMuseumUrl ==
+            'https://artgallery.yale.edu/collections/objects/12507';
+      case 'khm_peasant_wedding':
+        return museumName == 'Kunsthistorisches Museum, Vienna' &&
+          museumNativeId == 'GG_1027' &&
+          remoteMuseumUrl ==
+            'https://www.khm.at/en/artworks/peasant-wedding-the-joy-of-peasants-1893';
+      case 'yale_whispered_words':
+        return museumName == 'Yale University Art Gallery, New Haven' &&
+          museumNativeId == '1982.111.5' &&
+          remoteMuseumUrl ==
+            'https://artgallery.yale.edu/collections/objects/26347';
+      case 'yale_paradise_lost':
+        return museumName == 'Yale University Art Gallery, New Haven' &&
+          museumNativeId == '1971.114' &&
+          remoteMuseumUrl ==
+            'https://artgallery.yale.edu/collections/objects/9448';
+      case 'yale_monet_boulevard':
+        return museumName == 'Yale University Art Gallery, New Haven' &&
+          museumNativeId == '1983.7.11' &&
+          remoteMuseumUrl ==
+            'https://artgallery.yale.edu/collections/objects/25965';
+      case 'yale_monet_port_domois':
+        return museumName == 'Yale University Art Gallery, New Haven' &&
+          museumNativeId == '1983.7.10' &&
+          remoteMuseumUrl ==
+            'https://artgallery.yale.edu/collections/objects/25955';
+      case 'yale_monet_giverny_garden':
+        return museumName == 'Yale University Art Gallery, New Haven' &&
+          museumNativeId == '1983.7.12' &&
+          remoteMuseumUrl ==
+            'https://artgallery.yale.edu/collections/objects/25976';
+      case 'yale_cezanne_picnic':
+        return museumName == 'Yale University Art Gallery, New Haven' &&
+          museumNativeId == '1983.7.6' &&
+          remoteMuseumUrl ==
+            'https://artgallery.yale.edu/collections/objects/25543';
+      case 'yale_cezanne_still_life':
+        return museumName == 'Yale University Art Gallery, New Haven' &&
+          museumNativeId == '2006.140.2' &&
+          remoteMuseumUrl ==
+            'https://artgallery.yale.edu/collections/objects/112770';
+      case 'khm_hunters_in_snow':
+        return museumName == 'Kunsthistorisches Museum, Vienna' &&
+          museumNativeId == 'GG_1838' &&
+          remoteMuseumUrl ==
+            'https://www.khm.at/en/artworks/jaeger-im-schnee-winter-1511910';
+      default:
+        return false;
+    }
+  }
+
+  /// Source-qualified individual old paintings across four European museums.
+  /// Every museum name must map to its own official source host and prefix.
+  bool get europeanMuseumRightsEvidenceComplete {
+    if (museumSource != 'europd' || !publicDomain ||
+        artworkType.toLowerCase() != 'painting' ||
+        !pixelManifestAdditive || !hasBundledPreview ||
+        !const <String>{'Public Domain','CC0'}.contains(rightsLicense) ||
+        rightsReviewReference !=
+          'docs/evidence/ARTDRIFT_FOUR_EUROPEAN_MUSEUMS_RIGHTS_20261130.json' ||
+        !officialCommonsFilePage(rightsEvidenceUrl) ||
+        !officialImageUrl(remotePreviewUrl,'europd') ||
+        !officialImageUrl(remoteFullUrl,'europd') ||
+        title.trim().isEmpty || artist.trim().isEmpty ||
+        (rightsLicense == 'CC0' &&
+         imageLicenseUrl != 'https://creativecommons.org/publicdomain/zero/1.0/') ||
+        (rightsLicense == 'Public Domain' &&
+         imageLicenseUrl != 'https://creativecommons.org/publicdomain/mark/1.0/')) {
+      return false;
+    }
+    const names = <String,String>{
+      'mauritshuis': 'Mauritshuis, The Hague',
+      'brera': 'Pinacoteca di Brera, Milan',
+      'national_gallery_london': 'The National Gallery, London',
+      'khm_vienna': 'Kunsthistorisches Museum, Vienna',
+      'mauritshuis_goldfinch': 'Mauritshuis, The Hague',
+      'mauritshuis_view_delft': 'Mauritshuis, The Hague',
+      'national_gallery_arnolfini': 'The National Gallery, London',
+      'uffizi_venus': 'Uffizi Gallery, Florence',
+    };
+    const hosts = <String,String>{
+      'mauritshuis': 'www.mauritshuis.nl',
+      'brera': 'pinacotecabrera.org',
+      'national_gallery_london': 'www.nationalgallery.org.uk',
+      'khm_vienna': 'www.khm.at',
+      'mauritshuis_goldfinch': 'www.mauritshuis.nl',
+      'mauritshuis_view_delft': 'www.mauritshuis.nl',
+      'national_gallery_arnolfini': 'www.nationalgallery.org.uk',
+      'uffizi_venus': 'www.uffizi.it',
+    };
+    const prefixes = <String,String>{
+      'mauritshuis': '/en/our-collection/artworks/',
+      'brera': '/collezioni/collezione-on-line/',
+      'national_gallery_london': '/paintings/',
+      'khm_vienna': '/objektdb/detail/',
+      'mauritshuis_goldfinch': '/en/our-collection/artworks/',
+      'mauritshuis_view_delft': '/en/our-collection/artworks/',
+      'national_gallery_arnolfini': '/paintings/',
+      'uffizi_venus': '/en/artworks/',
+    };
+    final parts=sourceIdentity.split(':');
+    if(parts.length!=3 || parts.first!='europd') return false;
+    final key=parts[1];
+    if(names[key]!=museumName || museumNativeId!=parts[2] ||
+       museumNativeId.trim().isEmpty) return false;
+    final uri=Uri.tryParse(remoteMuseumUrl);
+    final commonsId=int.tryParse(imageId);
+    return commonsId!=null && commonsId>0 &&
+        id==15000000000+commonsId &&
+        uri!=null && uri.scheme=='https' && uri.userInfo.isEmpty &&
+        (!uri.hasPort || uri.port==443) &&
+        uri.host==hosts[key] &&
+        uri.path.startsWith(prefixes[key]!);
+  }
+
+  /// Paris Musées: strictly a real WebP, authenticated official object,
+  /// museum inventory and per-image CC0 credit verified during source import.
+  bool get parisMuseesRightsEvidenceComplete {
+    if (museumSource != 'parismusees' || !publicDomain ||
+        artworkType.toLowerCase() != 'painting' ||
+        !pixelManifestAdditive || !hasBundledPreview ||
+        museumName.trim().isEmpty || museumNativeId.trim().isEmpty ||
+        title.trim().isEmpty || artist.trim().isEmpty ||
+        rightsLicense != 'CC0' ||
+        imageLicenseUrl != 'https://creativecommons.org/publicdomain/zero/1.0/' ||
+        rightsReviewReference !=
+            'docs/evidence/ARTDRIFT_PARISMUSEES_SOURCE_IMAGE_RIGHTS_20261130.json' ||
+        !officialImageUrl(remotePreviewUrl,'parismusees') ||
+        !officialImageUrl(remoteFullUrl,'parismusees') ||
+        remotePreviewUrl != remoteFullUrl ||
+        !commerciallyApproved || !provenanceVerified ||
+        !worldwideDistributionReviewed) return false;
+    final nid=int.tryParse(imageId);
+    final uri=Uri.tryParse(remoteMuseumUrl);
+    if(nid==null || nid<=0 || id!=16000000000+nid ||
+       sourceIdentity!='parismusees:' + imageId + ':' + museumNativeId ||
+       uri==null || uri.scheme!='https' || uri.userInfo.isNotEmpty ||
+       (uri.hasPort && uri.port!=443) ||
+       !const <String>{'parismuseescollections.paris.fr',
+                       'www.parismuseescollections.paris.fr'}.contains(uri.host) ||
+       uri.path!='/node/' + imageId ||
+       rightsEvidenceUrl!=remoteMuseumUrl) return false;
+    return true;
+  }
+
   bool get wallpaperAllowed =>
       museumSource != 'commons' && museumSource != 'staedel' &&
       !isCuratedOfficialNga;
-
   String get catalogKey => '$museumSource:$id';
 
   static bool officialImageUrl(String url, String museum) {
@@ -203,10 +518,25 @@ class Artwork {
       'smk': {'iip.smk.dk', 'iip-thumb.smk.dk'},
       'mia': {'api.artsmia.org'},
       'walters': {'images.thewalters.org', 'art.thewalters.org'},
+      'yale': {'images.collections.yale.edu'},
+      'nationalmuseum': {'upload.wikimedia.org','thumb.wikimedia.org'},
+      'fng': {'upload.wikimedia.org','thumb.wikimedia.org'},
+      'detroit': {'upload.wikimedia.org','thumb.wikimedia.org'},
+      'belvedere': {'upload.wikimedia.org','thumb.wikimedia.org'},
+      'wellcome': {'iiif.wellcomecollection.org'},
+      'europd': {'upload.wikimedia.org','thumb.wikimedia.org'},
+      'museum3': {'upload.wikimedia.org','thumb.wikimedia.org'},
+      'parismusees': {'apicollections.parismusees.paris.fr',
+        'parismuseescollections.paris.fr',
+        'www.parismuseescollections.paris.fr'},
       'commons': {'upload.wikimedia.org', 'thumb.wikimedia.org'},
     };
-    if (museum == 'commons' &&
+    if ((museum == 'commons' || museum == 'nationalmuseum' ||
+         museum == 'fng' || museum == 'detroit' || museum == 'belvedere' ||
+         museum == 'europd' || museum == 'museum3') &&
         !uri.path.startsWith('/wikipedia/commons/')) return false;
+    if (museum == 'parismusees' &&
+        !uri.path.startsWith('/sites/default/files/')) return false;
     return hosts[museum]?.contains(uri.host.toLowerCase()) ?? false;
   }
   bool get hasBundledPreview => museumSource == 'aic'
@@ -225,7 +555,23 @@ class Artwork {
           (artworkType.isEmpty || artworkType.toLowerCase() == 'painting') &&
           (remotePreviewUrl.isEmpty || officialImageUrl(remotePreviewUrl, 'aic'));
     }
-    if (!const <String>{'met','cleveland','rijks','nga','getty','smithsonian','smk','mia','walters'}
+    if (museumSource == 'nationalmuseum') {
+      return nationalmuseumRightsEvidenceComplete;
+    }
+    if (museumSource == 'fng') {
+      return fngRightsEvidenceComplete;
+    }
+    if (museumSource == 'detroit') {
+      return detroitRightsEvidenceComplete;
+    }
+    if (museumSource == 'belvedere') {
+      return belvedereRightsEvidenceComplete;
+    }
+    if (museumSource == 'wellcome') return wellcomeRightsEvidenceComplete;
+    if (museumSource == 'europd') return europeanMuseumRightsEvidenceComplete;
+    if (museumSource == 'museum3') return fastTrack3RightsEvidenceComplete;
+    if (museumSource == 'parismusees') return parisMuseesRightsEvidenceComplete;
+    if (!const <String>{'met','cleveland','rijks','nga','getty','smithsonian','smk','mia','walters','yale'}
         .contains(museumSource)) return false;
     return artworkType.toLowerCase() == 'painting' &&
         officialImageUrl(remotePreviewUrl, museumSource) &&
@@ -278,6 +624,16 @@ class Artwork {
       'mia': {'collections.artsmia.org'},
       'walters': {'art.thewalters.org', 'www.thewalters.org',
         'purl.thewalters.org'},
+      'yale': {'manifests.collections.yale.edu', 'britishart.yale.edu'},
+      'nationalmuseum': {'commons.wikimedia.org'},
+      'fng': {'commons.wikimedia.org'},
+      'detroit': {'dia.org', 'www.dia.org'},
+      'belvedere': {'sammlung.belvedere.at'},
+      'wellcome': {'wellcomecollection.org'},
+      'europd': {'www.mauritshuis.nl', 'pinacotecabrera.org', 'www.nationalgallery.org.uk', 'www.khm.at', 'www.uffizi.it'},
+      'museum3': {'artgallery.yale.edu', 'www.khm.at'},
+      'parismusees': {'parismuseescollections.paris.fr',
+        'www.parismuseescollections.paris.fr'},
       'commons': {'commons.wikimedia.org'},
       'staedel': {'sammlung.staedelmuseum.de'},
     };
@@ -295,6 +651,15 @@ class Artwork {
       'smk':'https://open.smk.dk/',
       'mia':'https://collections.artsmia.org/',
       'walters':'https://art.thewalters.org/',
+      'yale':'https://britishart.yale.edu/',
+      'nationalmuseum':'https://www.nationalmuseum.se/en/',
+      'fng':'https://www.kansallisgalleria.fi/en/',
+      'detroit':'https://dia.org/',
+      'belvedere':'https://sammlung.belvedere.at/',
+      'wellcome':'https://wellcomecollection.org/works/',
+      'europd':'https://commons.wikimedia.org/',
+      'museum3':'https://commons.wikimedia.org/',
+      'parismusees':'https://parismuseescollections.paris.fr/',
       'commons':'https://commons.wikimedia.org/',
       'staedel':'https://sammlung.staedelmuseum.de/',
     };
@@ -339,6 +704,7 @@ class Artwork {
       museumSource: _str(json['museum_source']).isEmpty ? 'aic' : _str(json['museum_source']),
       remotePreviewUrl: _str(json['remote_preview_url']),
       remoteFullUrl: _str(json['remote_full_url']),
+      pixelManifestAdditive: json['pixel_manifest_additive'] == true,
       museumName: _str(json['museum_name']),
       museumNativeId: _str(json['museum_native_id']),
       rightsLicense: _str(json['rights_license']),
@@ -380,6 +746,7 @@ class Artwork {
         if (remoteMuseumUrl.isNotEmpty) 'remote_museum_url': remoteMuseumUrl,
         if (subjectTerms.isNotEmpty) 'subject_terms': subjectTerms,
         if (remoteFullUrl.isNotEmpty) 'remote_full_url': remoteFullUrl,
+        if (pixelManifestAdditive) 'pixel_manifest_additive': true,
         if (museumName.isNotEmpty) 'museum_name': museumName,
         if (museumNativeId.isNotEmpty) 'museum_native_id': museumNativeId,
         if (rightsLicense.isNotEmpty) 'rights_license': rightsLicense,

@@ -1,0 +1,73 @@
+name: Art Drift Fast Track 4 — real per-object Getty Yale Belvedere verification
+
+on:
+  push:
+    branches:
+      - feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130
+    paths:
+      - .github/workflows/artdrift-fasttrack4-source-detail.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: artdrift-fasttrack4-detail-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  reconcile:
+    name: Real museum source and license details — ${{ matrix.provider }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      max-parallel: 3
+      fail-fast: false
+      matrix:
+        provider: [getty, yale, belvedere]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate source-only provider reconciliation
+        run: |
+          python3 -m unittest discover -s tools -p 'test_artdrift_fasttrack4_deep_validate.py' -v
+      - name: Retrieve genuine Getty Yale Belvedere first-pass candidate evidence
+        uses: actions/download-artifact@v4
+        with:
+          name: artdrift-fasttrack4-deep-${{ matrix.provider }}-source-candidates
+          run-id: 46398603555
+          github-token: ${{ github.token }}
+          path: build/fasttrack4_deep_seed
+      - name: Verify originals item-by-item and preserve HOLD boundaries
+        run: |
+          python3 -u tools/artdrift_fasttrack4_deep_validate.py \
+            --provider "${{ matrix.provider }}" \
+            --input "build/fasttrack4_deep_seed/${{ matrix.provider }}_candidate_wave.json" \
+            --out build/fasttrack4_detail
+      - name: Reject any missing evidence or false approval
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          name = os.environ["PROVIDER"]
+          result = json.loads((Path("build/fasttrack4_detail") / (name+"_detail_validation.json")).read_text())
+          assert result["provider"] == name
+          assert result["publication_gate"] == "HOLD_PUBLISH"
+          assert result["artworks_added_to_app"] == 0
+          assert result["publishing_allowed"] is False
+          print("FASTTRACK4_ITEM_SOURCE_AUDIT_PASS", name,
+                "sampled", len(result["rows"]), "visible", 0)
+          PY
+        env:
+          PROVIDER: ${{ matrix.provider }}
+      - name: Upload source-object audit for independent next-wave image admission
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: artdrift-fasttrack4-${{ matrix.provider }}-detail-audit
+          path: build/fasttrack4_detail
+          if-no-files-found: warn
+          retention-days: 30

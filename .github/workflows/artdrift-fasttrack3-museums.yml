@@ -1,0 +1,157 @@
+name: Art Drift Fast Track 3 — Yale, Europe, Australia licensed museum imports
+on:
+  pull_request:
+    paths:
+      - 'tools/artdrift_fasttrack3_museums.py'
+      - 'tools/test_artdrift_fasttrack3_museums.py'
+      - 'test/fasttrack3_museums_catalog_test.dart'
+      - 'lib/models/artwork.dart'
+      - 'lib/museums/museum_catalog.dart'
+      - 'pubspec.yaml'
+      - '.github/workflows/artdrift-fasttrack3-museums.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: artdrift-fasttrack3-pr135-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  scope:
+    name: Avoid duplicate API downloads on docs-only and bot commits
+    if: github.event_name == 'pull_request' && github.head_ref == 'feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    outputs:
+      acquire: ${{ steps.diff.outputs.acquire }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+          fetch-depth: 2
+      - id: diff
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git diff-tree --no-commit-id --name-only -r HEAD |
+              grep -Eq '^(tools/artdrift_fasttrack3_museums[.]py|[.]github/workflows/artdrift-fasttrack3-museums[.]yml)$'; then
+            echo "acquire=true" >> "$GITHUB_OUTPUT"
+            echo FASTTRACK3_NEW_SOURCE_LOGIC_REQUIRES_LICENSE_CHECK
+          else
+            echo "acquire=false" >> "$GITHUB_OUTPUT"
+            echo FASTTRACK3_SOURCE_UNCHANGED_SKIP_REDOWNLOAD
+          fi
+
+  source-lanes:
+    name: Source and independently verify ${{ matrix.lane }}
+    needs: [scope]
+    if: needs.scope.outputs.acquire == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        lane: [yale, europe, australia]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install bounded physical image decoder
+        run: python3 -m pip install Pillow==11.3.0
+      - name: Validate rights, duplicate IDs and invalid media before source access
+        run: |
+          python3 -m py_compile tools/artdrift_fasttrack3_museums.py
+          python3 -m unittest discover -s tools -p 'test_artdrift_fasttrack3_museums.py' -v
+      - name: Stage bounded source-image admissions or individual rights HOLD
+        run: |
+          python3 -u tools/artdrift_fasttrack3_museums.py --lane '${{ matrix.lane }}' --stage build/fasttrack3
+      - name: Save independent source-lane evidence, NOT app publication
+        uses: actions/upload-artifact@v4
+        with:
+          name: artdrift-fasttrack3-${{ matrix.lane }}
+          path: build/fasttrack3/${{ matrix.lane }}/
+          if-no-files-found: error
+          retention-days: 30
+
+  integrate:
+    name: Merge verified image bytes and rights into PR 135 only
+    needs: [scope, source-lanes]
+    if: needs.scope.outputs.acquire == 'true' && needs.source-lanes.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 75
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install verified image decoder
+        run: python3 -m pip install Pillow==11.3.0
+      - uses: actions/download-artifact@v4
+        with:
+          name: artdrift-fasttrack3-yale
+          path: build/fasttrack3/yale
+      - uses: actions/download-artifact@v4
+        with:
+          name: artdrift-fasttrack3-europe
+          path: build/fasttrack3/europe
+      - uses: actions/download-artifact@v4
+        with:
+          name: artdrift-fasttrack3-australia
+          path: build/fasttrack3/australia
+      - name: Consolidate disjoint source IDs, audit and SHA-256 WebPs
+        run: |
+          python3 tools/artdrift_fasttrack3_museums.py --merge --stage build/fasttrack3 --root .
+          python3 -m unittest discover -s tools -p 'test_artdrift_fasttrack3_museums.py' -v
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.50.1'
+          cache: true
+      - name: Verify native IDs, real bitmaps, rights and original app catalogs
+        run: |
+          flutter pub get
+          flutter analyze --no-fatal-infos
+          flutter test test/fasttrack3_museums_catalog_test.dart test/museum_catalog_test.dart
+      - name: Append only source-gated images and individual proof into cumulative PR
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/museums/catalog_fasttrack_museum3_20261201_001.json \
+            docs/evidence/ARTDRIFT_FASTTRACK3_MUSEUM_IMAGE_RIGHTS_20261201.json \
+            test/support/fasttrack_counts.dart
+          shopt -s nullglob
+          assets=(assets/museums/thumbs/museum3_*.webp)
+          if ((${#assets[@]})); then git add -- "${assets[@]}"; fi
+          if git diff --cached --quiet; then
+            echo FASTTRACK3_NO_NEW_VERIFIED_ARTWORKS
+            exit 0
+          fi
+          git commit -m "data(art): Fast Track 3.0 Yale and European PD paintings; Australian rights HOLD"
+          git fetch origin "${GITHUB_HEAD_REF}"
+          git rebase "origin/${GITHUB_HEAD_REF}"
+          git push origin "HEAD:${GITHUB_HEAD_REF}"
+      - name: Preserve exact sources, rights decisions and bitmap evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: artdrift-fasttrack3-cumulative-proof
+          path: |
+            docs/evidence/ARTDRIFT_FASTTRACK3_MUSEUM_IMAGE_RIGHTS_20261201.json
+            build/fasttrack3/*/audit.json
+          if-no-files-found: warn
+          retention-days: 30

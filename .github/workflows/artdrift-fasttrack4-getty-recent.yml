@@ -1,0 +1,56 @@
+name: Art Drift Fast Track 4 — Getty latest ActivityStream source candidates
+# 2026-11-30 follow VisualItem IDs and verify per-image CC0 instead of metadata CC0.
+# 2026-11-30 expand to 600 source objects for up to 100 verified-media paintings.
+# New sample: stratified epochs and max two folios per manuscript volume.
+
+on:
+  push:
+    branches:
+      - feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130
+    paths:
+      - .github/workflows/artdrift-fasttrack4-getty-recent.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  recent-getty:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate latest page discovery and CC0 per-VisualItem policy
+        run: |
+          python3 -m unittest discover -s tools -p 'test_artdrift_fasttrack4_deep_collect.py' -v
+      - name: Read current Getty activity stream last page and source painting rights
+        run: |
+          python3 -u tools/artdrift_fasttrack4_deep_collect.py \
+            --provider getty \
+            --target 100 \
+            --out build/getty-recent
+      - name: Do not promote images or historical claims without separate QA
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          x = json.loads(Path("build/getty-recent/getty_candidate_wave.json").read_text())
+          assert x["source_candidates"] <= 100
+          assert x["visible_artworks_integrated"] == 0
+          assert x["licensed_images_downloaded"] == 0
+          assert all(r["status"].startswith("HOLD_") for r in x["candidates"])
+          print("GETTY_RECENT_SOURCE_COUNT", x["source_candidates"])
+          print("GETTY_ACTIVITY_PAGES", len(x["source_evidence"].get("activity_pages_read", [])))
+          print("GETTY_ERRORS", x["source_evidence"].get("root_error", "")[:200])
+          PY
+      - name: Preserve exact recent Getty source results and HOLD reasons
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: artdrift-getty-recent-source-candidates
+          path: build/getty-recent
+          if-no-files-found: warn
+          retention-days: 30

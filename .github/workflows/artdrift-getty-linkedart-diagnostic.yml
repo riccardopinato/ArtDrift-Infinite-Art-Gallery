@@ -1,0 +1,62 @@
+name: Art Drift Getty — actual Linked Art classification and image rights diagnostic
+
+on:
+  push:
+    branches:
+      - feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130
+    paths:
+      - .github/workflows/artdrift-getty-linkedart-diagnostic.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-linked-art:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch canonical Getty Irises Linked Art object and diagnose painting+visual CC0
+        run: |
+          python3 - <<'PY'
+          import json, pathlib
+          import sys
+          sys.path.insert(0,"tools")
+          from artdrift_fasttrack4_deep_collect import get_json, rights_of_visuals, label_painting
+          url="https://data.getty.edu/museum/collection/object/c88b3df0-de91-4f5b-a9ef-7b2b9a6d8abb"
+          obj, evidence=get_json(url,"getty")
+          data={
+            "source":url,"sha256":evidence["sha256"],
+            "type":obj.get("type"),"label":obj.get("_label"),
+            "classification":obj.get("classified_as",[])[:5],
+            "representation_sample":obj.get("representation",[])[:1],
+            "shows_sample":obj.get("shows",[])[:1],
+            "subject_to_sample":obj.get("subject_to",[])[:2],
+            "production_sample":obj.get("produced_by",{}),
+            "identifiers_sample":obj.get("identified_by",[])[:6],
+            "made_of_sample":obj.get("made_of",[])[:6],
+            "cc0_visuals_found":rights_of_visuals(obj)[:5],
+            "painting_label_detected":label_painting(obj),
+            "keys":sorted(obj),
+            "publishable":False,
+          }
+          pathlib.Path("build").mkdir(exist_ok=True)
+          pathlib.Path("build/getty_linkedart_diagnostic.json").write_text(json.dumps(data,ensure_ascii=False,indent=2))
+          print("GETTY_LINKEDART_DIAGNOSTIC",json.dumps({k:v for k,v in data.items() if k not in ("representation_sample","classification")}))
+          print("GETTY_CLASSIFICATION",json.dumps(data["classification"],ensure_ascii=False)[:2000])
+          print("GETTY_REPRESENTATION",json.dumps(data["representation_sample"],ensure_ascii=False)[:2500])
+          print("GETTY_SHOWS",json.dumps(data["shows_sample"],ensure_ascii=False)[:4000])
+          print("GETTY_SUBJECT_TO",json.dumps(data["subject_to_sample"],ensure_ascii=False)[:1500])
+          print("GETTY_PRODUCTION",json.dumps(data["production_sample"],ensure_ascii=False)[:6000])
+          print("GETTY_MATERIAL",json.dumps(data["made_of_sample"],ensure_ascii=False)[:1000])
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: artdrift-getty-linkedart-real-image-rights-evidence
+          path: build/getty_linkedart_diagnostic.json
+          if-no-files-found: warn

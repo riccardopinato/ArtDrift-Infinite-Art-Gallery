@@ -1,0 +1,68 @@
+name: Art Drift Fast Track 4 — deep 100-candidate museum source lanes
+
+on:
+  push:
+    branches:
+      - feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130
+    paths:
+      - .github/workflows/artdrift-fasttrack4-deep-acquisition.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: artdrift-fasttrack4-deep-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  source-candidates:
+    name: 100 independent source candidates — ${{ matrix.provider }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 65
+    strategy:
+      max-parallel: 3
+      fail-fast: false
+      matrix:
+        provider: [getty, yale, belvedere]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Confirm no provider/language rights gate can be bypassed
+        run: |
+          python3 -m unittest discover -s tools -p 'test_artdrift_fasttrack4_deep_collect.py' -v
+      - name: Collect source-native IDs and machine-readable evidence
+        run: |
+          python3 -u tools/artdrift_fasttrack4_deep_collect.py \
+            --provider "${{ matrix.provider }}" \
+            --out build/fasttrack4_deep \
+            --target 100
+      - name: Verify source candidates are distinct and all HOLD
+        run: |
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          name = os.environ["PROVIDER"]
+          result = json.loads((Path("build/fasttrack4_deep") / (name+"_candidate_wave.json")).read_text())
+          records = result["candidates"]
+          assert result["provider"] == name
+          assert result["visible_artworks_integrated"] == 0
+          assert result["licensed_images_downloaded"] == 0
+          assert len(records) <= 100
+          ids = [r["source_id"] for r in records]
+          assert len(set(ids)) == len(ids)
+          assert all(r["status"].startswith("HOLD_") for r in records)
+          print("FASTTRACK4_SOURCE_DISCOVERY_SUCCESS", name, "candidates", len(records), "published", 0)
+          PY
+        env:
+          PROVIDER: ${{ matrix.provider }}
+      - name: Save actual museum response evidence, IDs, rights HOLD reasons
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: artdrift-fasttrack4-deep-${{ matrix.provider }}-source-candidates
+          path: build/fasttrack4_deep/
+          if-no-files-found: warn
+          retention-days: 30

@@ -1,0 +1,124 @@
+name: Art Drift — Smithsonian paintings 3 museums, real CC0 image gate
+on:
+  push:
+    branches:
+      - feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130
+    paths:
+      - .github/workflows/artdrift-smithsonian-3museums-real-images.yml
+      - tools/artdrift_smithsonian_painting_images.py
+      - tools/artdrift_smithsonian_integrate.py
+      - tools/test_artdrift_smithsonian_historic_icons.py
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: artdrift-smithsonian-realimages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify-source-images:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install source image decoder
+        run: pip install Pillow==11.3.0
+      - name: Test authors, CC0 rights, official images, WebP decode and no fakes
+        run: python3 -m unittest discover -s tools -p 'test_artdrift_smithsonian_painting_images.py' -v
+      - name: Verify only museum-dated pre-1800 Ethiopian icons pass unknown-artist gate
+        run: python3 -m unittest discover -s tools -p 'test_artdrift_smithsonian_historic_icons.py' -v
+      - name: Validate 33 source painting rows from 3 Smithsonian museums
+        run: |
+          python3 -u tools/artdrift_smithsonian_painting_images.py \
+            --source assets/museums/catalog_new_museums.json \
+            --out build/smithsonian-source-verified --workers 6
+      - name: Verify that only genuine verified image files enter the stage
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import json,hashlib
+          p=Path('build/smithsonian-source-verified')
+          audit=json.loads((p/'smithsonian_image_review.json').read_text())
+          records=json.loads((p/'smithsonian_verified_paintings.json').read_text())
+          assert len(records)==audit['verified_images']
+          assert len({r['id'] for r in records})==len(records)
+          verified={r['app_id']:r for r in audit['records']
+                    if r['status']=='SOURCE_IMAGE_VALIDATED'}
+          for row in records:
+            name='smithsonian_'+str(row['id'])+'.webp'
+            file=p/'thumbs'/name
+            content=file.read_bytes()
+            assert content[:4]==b'RIFF' and content[8:12]==b'WEBP'
+            assert len(content)<=32000
+            assert hashlib.sha256(content).hexdigest()==verified[row['id']]['webp_sha256']
+            assert row['rights_license']=='CC0'
+            assert row['artwork_type_title']=='Painting'
+            assert row['museum_name'] in {
+              'Hirshhorn Museum and Sculpture Garden',
+              'Smithsonian National Museum of African Art',
+              'Smithsonian National Museum of African American History and Culture'
+            }
+          print('SMITHSONIAN_PHYSICAL_WEBP_VALIDATION',len(records),
+                'SOURCE_MUSEUMS',len(audit['museum_counts']),
+                'APP_INTEGRATED',0)
+          PY
+      - name: Test safe bulk integration and original pinned preservation
+        run: python3 -m unittest discover -s tools -p 'test_artdrift_smithsonian_integrate.py' -v
+      - name: Reconcile exact CC0 verified official images into existing PR
+        run: |
+          python3 -u tools/artdrift_smithsonian_integrate.py \
+            --root . --staged build/smithsonian-source-verified
+      - name: Set up Flutter without production signing
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.50.1'
+          cache: true
+      # All 4,500 historical color scores are immutable; new painting IDs are
+      # labelled additive so they can be browsed without corrupting that map.
+      # Source-verified new WebP files use a 32 KB cap; historical previews
+      # preserve the original stricter cap and immutable pixel-score keys.
+      - name: Verify combined world catalog, original pinned sources and test suite
+        run: |
+          flutter pub get
+          (cd packages/drift_core && flutter pub get)
+          flutter analyze --no-fatal-infos
+          flutter test
+      - name: Build preview Web to verify real added painting assets
+        run: |
+          # This repository intentionally does not version Flutter's web shell.
+          # Rebuild it the same way as the existing ArtDrift Web CI.
+          flutter create --project-name artdrift --org com.riccardopinato --platforms=web .
+          flutter pub get
+          flutter build web --release --base-href /
+      - name: Commit ONLY verified new museum images to the same cumulative PR
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add \
+            assets/museums/catalog_fasttrack_smithsonian_paintings_20261130_001.json \
+            assets/museums/thumbs/smithsonian_*.webp \
+            docs/evidence/ARTDRIFT_SMITHSONIAN_PAINTINGS_IMAGE_RIGHTS_20261130.json \
+            test/support/fasttrack_counts.dart
+          if git diff --cached --quiet; then
+            echo "SMITHSONIAN_NEW_VERIFIED_ARTWORKS_NONE"
+          else
+            git commit -m "data(art): genuine rights-gated Smithsonian paintings across distinct museums"
+            git fetch origin "${GITHUB_REF_NAME}"
+            git rebase "origin/${GITHUB_REF_NAME}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi
+      - name: Retain audit and all genuine source-backed WebP candidates
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: artdrift-smithsonian-3museums-cc0-verified-images
+          path: build/smithsonian-source-verified/
+          if-no-files-found: warn
+          retention-days: 30

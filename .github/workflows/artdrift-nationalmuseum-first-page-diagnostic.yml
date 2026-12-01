@@ -1,0 +1,33 @@
+name: Art Drift — Nationalmuseum exact first-page identity and file-rights diagnostic
+on:
+  push:
+    branches:
+      - feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130
+    paths:
+      - .github/workflows/artdrift-nationalmuseum-first-page-diagnostic.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-source-file-diagnostic:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow==11.3.0
+      - name: Validate source-only source/file/license unit gates
+        run: python3 -m unittest discover -s tools -p 'test_artdrift_nationalmuseum_acquire.py' -v
+      - name: Capture current Commons image URL field gating for first 100 files
+        run: |
+          python3 -u tools/artdrift_nationalmuseum_acquire.py \
+            --target 100 --max-pages 1 --workers 4 \
+            --out build/nationalmuseum/first-page-diagnostic
+      - uses: actions/upload-artifact@v4
+        with:
+          name: artdrift-nationalmuseum-first-page-provenance-diagnostic
+          path: build/nationalmuseum/first-page-diagnostic/nationalmuseum_source_image_audit.json
+          if-no-files-found: error
+          retention-days: 10
