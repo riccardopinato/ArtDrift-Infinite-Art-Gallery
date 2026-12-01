@@ -125,7 +125,7 @@ void main() {
 
   test('original 4,428 museum paintings persist alongside admitted CC0 batch', () async {
     final list = await const MuseumCatalog().bundled();
-    expect(list.length, 4428+fastTrackClevelandCount+fastTrackWaltersCount+fastTrackYaleCount+fastTrackSmithsonianNetNewCount+fastTrackNationalmuseumNetNewCount+fastTrackNationalmuseumWave2NetNewCount+fastTrackNationalmuseumWave3NetNewCount+fastTrackFngNetNewCount+fastTrackDetroitNetNewCount+fastTrackBelvedereNetNewCount+fastTrackWellcomeNetNewCount+fastTrackEuMultiNetNewCount+fastTrackMuseum3NetNewCount+fastTrackParisMuseesNetNewCount);
+    expect(list.length, 4428+fastTrackClevelandCount+fastTrackWaltersCount+fastTrackYaleCount+fastTrackSmithsonianNetNewCount+fastTrackNationalmuseumNetNewCount+fastTrackNationalmuseumWave2NetNewCount+fastTrackNationalmuseumWave3NetNewCount+fastTrackNationalmuseumWave4NetNewCount+fastTrackFngNetNewCount+fastTrackDetroitNetNewCount+fastTrackBelvedereNetNewCount+fastTrackWellcomeNetNewCount+fastTrackEuMultiNetNewCount+fastTrackMuseum3NetNewCount+fastTrackParisMuseesNetNewCount);
     expect(list.where((w) => w.isCuratedCommons), isEmpty);
   });
 }

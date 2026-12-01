@@ -12,7 +12,7 @@ void main() {
     final art = await const MuseumCatalog().bundled();
     final pinned = art.where((a) => a.hasBundledPreview &&
         a.museumSource != 'walters' && a.museumSource != 'yale').toList();
-    expect(pinned.length, 385+fastTrackSmithsonianNewPinnedCount+fastTrackNationalmuseumNewPinnedCount+fastTrackNationalmuseumWave2PinnedCount+fastTrackNationalmuseumWave3PinnedCount+fastTrackFngNewPinnedCount+fastTrackDetroitNewPinnedCount+fastTrackBelvedereNewPinnedCount+fastTrackWellcomePinnedCount+fastTrackEuMultiPinnedCount+fastTrackMuseum3PinnedCount+fastTrackParisMuseesPinnedCount);
+    expect(pinned.length, 385+fastTrackSmithsonianNewPinnedCount+fastTrackNationalmuseumNewPinnedCount+fastTrackNationalmuseumWave2PinnedCount+fastTrackNationalmuseumWave3PinnedCount+fastTrackNationalmuseumWave4PinnedCount+fastTrackFngNewPinnedCount+fastTrackDetroitNewPinnedCount+fastTrackBelvedereNewPinnedCount+fastTrackWellcomePinnedCount+fastTrackEuMultiPinnedCount+fastTrackMuseum3PinnedCount+fastTrackParisMuseesPinnedCount);
     expect(pinned.map((a) => a.museumSource).toSet(),
       containsAll({'met','cleveland','rijks','nga','smithsonian','getty'}));
     var totalBytes = 0;
@@ -74,7 +74,7 @@ void main() {
     final all=await c.load();
     expect(originals.length,72);
     expect(all.length, originals.length+more.length);
-    expect(all.length, 4500+fastTrackClevelandCount+fastTrackWaltersCount+fastTrackYaleCount+fastTrackSmithsonianNetNewCount+fastTrackNationalmuseumNetNewCount+fastTrackNationalmuseumWave2NetNewCount+fastTrackNationalmuseumWave3NetNewCount+fastTrackFngNetNewCount+fastTrackDetroitNetNewCount+fastTrackBelvedereNetNewCount+fastTrackWellcomeNetNewCount+fastTrackEuMultiNetNewCount+fastTrackMuseum3NetNewCount+fastTrackParisMuseesNetNewCount);
+    expect(all.length, 4500+fastTrackClevelandCount+fastTrackWaltersCount+fastTrackYaleCount+fastTrackSmithsonianNetNewCount+fastTrackNationalmuseumNetNewCount+fastTrackNationalmuseumWave2NetNewCount+fastTrackNationalmuseumWave3NetNewCount+fastTrackNationalmuseumWave4NetNewCount+fastTrackFngNetNewCount+fastTrackDetroitNetNewCount+fastTrackBelvedereNetNewCount+fastTrackWellcomeNetNewCount+fastTrackEuMultiNetNewCount+fastTrackMuseum3NetNewCount+fastTrackParisMuseesNetNewCount);
     for (var i=0;i<72;i++) {
       expect(all[i].catalogKey,originals[i].catalogKey);
       expect(all[i].hasBundledPreview,isTrue);
