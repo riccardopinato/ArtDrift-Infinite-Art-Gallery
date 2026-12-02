@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "audit_date": "2026-11-29",
+  "source_dataset": "MuseumofModernArt/collection (metadata CC0 only; image rights excluded)",
+  "publication_default": "HOLD",
+  "status_summary": {
+    "moma_metadata_staged_existing": 253,
+    "new_images_published": 0,
+    "under_review": 4
+  },
+  "candidates": [
+    {
+      "source_key": "moma:78302",
+      "moma_work_id": 78302,
+      "title": "Simultaneous Contrasts: Sun and Moon",
+      "artist": "Robert Delaunay",
+      "artist_death_year": 1941,
+      "year": "1912–1913",
+      "artwork_type": "Painting",
+      "museum_accession": "1.1954",
+      "moma_page": "https://www.moma.org/collection/works/78302",
+      "candidate_image_source": "https://commons.wikimedia.org/wiki/File:Robert_Delaunay_-_Simultaneous_Contrasts-Sun_and_Moon_-_1912.jpg",
+      "source_pixel_dimensions": [
+        848,
+        836
+      ],
+      "commons_rights_claim": "PDM / PD-Art; underlying painting reported public domain including USA",
+      "image_license_not_from_moma_cc0": true,
+      "needs_review": [
+        "confirm source photograph origin and independent worldwide commercial reproduction rights",
+        "verify this is the complete painting, not a crop",
+        "image quality 848 px may be insufficient for HD detail"
+      ],
+      "publication_status": "HOLD",
+      "image_bytes_published": false,
+      "curation_tag": "abstract;colorful"
+    },
+    {
+      "source_key": "moma:80024",
+      "moma_work_id": 80024,
+      "title": "Windows",
+      "artist": "Robert Delaunay",
+      "artist_death_year": 1941,
+      "year": "1912",
+      "artwork_type": "Painting",
+      "museum_accession": "586.1967",
+      "moma_page": "https://www.moma.org/collection/works/80024",
+      "candidate_image_source": "https://commons.wikimedia.org/wiki/File:Robert_Delaunay_-_Windows_-_1912_-_Museum_of_Modern_Art.jpg",
+      "source_pixel_dimensions": [
+        1751,
+        2000
+      ],
+      "commons_rights_claim": "PDM / PD-Art; underlying painting reported public domain including USA",
+      "image_license_not_from_moma_cc0": true,
+      "needs_review": [
+        "confirm reproduction provenance and worldwide commercial reuse outside Commons' US stance",
+        "verify source's 1912 publication statement",
+        "visual QA of borders/full frame"
+      ],
+      "publication_status": "HOLD",
+      "image_bytes_published": false,
+      "curation_tag": "abstract;colorful"
+    },
+    {
+      "source_key": "moma:35648",
+      "moma_work_id": 35648,
+      "title": "Disks",
+      "artist": "Robert Delaunay",
+      "artist_death_year": 1941,
+      "year": "1930–1933",
+      "artwork_type": "Painting",
+      "museum_accession": "256.1957",
+      "moma_page": "https://www.moma.org/collection/works/35648",
+      "candidate_image_source": "https://commons.wikimedia.org/wiki/File:Robert_Delaunay_-_Disks_-_1930-33_-_Museum_of_Modern_Art.jpg",
+      "source_pixel_dimensions": [
+        1976,
+        2000
+      ],
+      "commons_rights_claim": "PDM / PD-Art, but Commons page explicitly requests additional US public-domain tag",
+      "image_license_not_from_moma_cc0": true,
+      "needs_review": [
+        "missing US public-domain rationale noted on Commons: do not approve",
+        "verify worldwide reuse",
+        "confirm official identity and photograph provenance"
+      ],
+      "publication_status": "HOLD",
+      "image_bytes_published": false,
+      "curation_tag": "abstract;colorful"
+    },
+    {
+      "source_key": "moma:78930",
+      "moma_work_id": 78930,
+      "title": "Still Life with Flowers",
+      "artist": "Juan Gris",
+      "artist_death_year": 1927,
+      "year": "1912",
+      "artwork_type": "Painting",
+      "museum_accession": "131.1947",
+      "moma_page": "https://www.moma.org/collection/works/78930",
+      "candidate_image_source": "https://commons.wikimedia.org/wiki/File:Juan_Gris,_1912,_Still_Life_with_Flowers,_oil_on_canvas,_112.1_x_70.2_cm,_Museum_of_Modern_Art.jpg",
+      "source_pixel_dimensions": [
+        1237,
+        1983
+      ],
+      "commons_rights_claim": "PDM / PD-Art; underlying painting reported public domain including USA",
+      "image_license_not_from_moma_cc0": true,
+      "needs_review": [
+        "independent reproduction provenance and worldwide commercial clearance",
+        "confirm whole painting and 1237px source sufficient for intended tile",
+        "review attribution and crop"
+      ],
+      "publication_status": "HOLD",
+      "image_bytes_published": false,
+      "curation_tag": "still-life;colorful"
+    }
+  ]
+}
