@@ -1,0 +1,24 @@
+name: Art Drift Research — Smithsonian modern paintings media rights
+on:
+  pull_request:
+    paths:
+      - 'tools/fasttrack2_smithsonian_modern_research.py'
+      - '.github/workflows/fasttrack2-smithsonian-modern-research.yml'
+permissions:
+  contents: read
+jobs:
+  source-probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      SMITHSONIAN_API_KEY: ${{ secrets.SMITHSONIAN_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Research official Smithsonian images with source-by-source CC0
+        run: python3 tools/fasttrack2_smithsonian_modern_research.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: ArtDrift-Smithsonian-Modern-CC0-Candidates
+          path: data/research/fasttrack2/smithsonian_modern_probe_20261129.json
+          if-no-files-found: ignore
