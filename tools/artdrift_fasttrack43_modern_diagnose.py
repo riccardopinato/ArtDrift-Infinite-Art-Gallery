@@ -45,7 +45,19 @@ def par():
             attempts.append({"id":r.get("entityId"),"status":"ADMITTED","bytes":len(blob)})
         except Exception as e:
             attempts.append({"id":r.get("entityId"),"status":core.hold_category(e)})
-    print("PARIS_DIAGNOSTIC",json.dumps({"search_ids":len(ids),"hydrated":len(rows),"museums":museums.most_common(12),"mam_all":len(mam),"mam_rights":rights,"relevant_paintings":len(relevant),"convert_samples":attempts},ensure_ascii=False),flush=True)
+    availability=Counter()
+    examples=[]
+    for r in relevant:
+        fields={
+            "title":bool(r.get("title")),
+            "artist":bool(r.get("fieldCartelAuteur")),
+            "inventory":bool(r.get("fieldOeuvreNumInventaire")),
+            "adlib":bool(r.get("fieldLrefAdlib")),
+            "image_cc0":bool(official_cc0_media(r)),
+        }
+        availability[tuple((k,v) for k,v in fields.items())]+=1
+        if len(examples)<8:examples.append({"nid":r.get("entityId"),"flags":fields,"adlib_type":type(r.get("fieldLrefAdlib")).__name__,"inventory_prefix":str(r.get("fieldOeuvreNumInventaire") or "")[:45],"author_prefix":str(r.get("fieldCartelAuteur") or "")[:45]})
+    print("PARIS_DIAGNOSTIC",json.dumps({"search_ids":len(ids),"hydrated":len(rows),"museums":museums.most_common(12),"mam_all":len(mam),"mam_rights":rights,"relevant_paintings":len(relevant),"convert_samples":attempts,"field_matrix":[{"flags":dict(k),"count":v} for k,v in availability.items()],"record_examples":examples},ensure_ascii=False),flush=True)
 if __name__=="__main__":
     for slug in (m.SEEDS[2],m.SEEDS[11],m.SEEDS[18]):page(slug)
     par()
