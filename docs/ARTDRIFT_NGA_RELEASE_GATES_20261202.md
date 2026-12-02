@@ -21,3 +21,5 @@ Branch: `feature/artdrift-fasttrack4-wave1-source-crosswalk-20261201`; PR #137. 
 **No external provider change:** no new paid AI API, no new billing/cloud, no Gallery Drift/shared Core edits. Walters/Cleveland not re-imported; Paris rights-HOLD candidates remain excluded.
 
 Known actual native contracts: original 2400-work canvas layout/camera unchanged; new museum content is additive. Pre-existing mobile prefetch maxConcurrent=3/maxQueued=18; real frame latency is not certified merely by that code.
+
+**2026-12-02 packaging correction:** exact held WebP `assets/museums/thumbs/ngamodern_18000046631.webp` deleted from app assets; retained proof hash in source manifest. 149 NGA modern WebPs remain eligible for Flutter packaging. CI/Android build and physical device still require fresh validation.

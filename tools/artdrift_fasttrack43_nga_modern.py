@@ -235,7 +235,9 @@ def acquire(root,out,target=150,lookahead=320,workers=8):
         if native in NGA_MEDIA_RIGHTS_HOLD_IDS:
             row["rights_hold_reason"]="NGA_OFFICIAL_OBJECT_PAGE_MEDIA_UNAVAILABLE_IN_2026_SOURCE_SNAPSHOT"
             row["remote_museum_url"]="https://www.nga.gov/artworks/46631-nude-seated"
-        (out/"thumbs"/Path(path).name).write_bytes(blob)
+            row["bootstrap_asset"]=""  # Evidence-only: not an app-distributed image.
+        else:
+            (out/"thumbs"/Path(path).name).write_bytes(blob)
         proof=dict(ev,source_identity=row["source_identity"],nga_native_id=native,
                    image_uuid=uuid,official_accession=get(obj,"accessionNum"),
                    official_image_url=url,official_iiif_base=get(img,"iiifURL"),

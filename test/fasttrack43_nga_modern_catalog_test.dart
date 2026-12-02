@@ -14,8 +14,9 @@ void main() {
     final keys=<String>{};
     for(final item in raw) {
       final work=Artwork.fromJson((item as Map).cast<String,dynamic>());
-      expect(work.hasBundledPreview,isTrue);
       if (work.museumNativeId == '46631') {
+        expect(work.hasBundledPreview, isFalse);
+        expect(work.bootstrapAsset, isEmpty);
         expect(item['commercially_approved'], isFalse);
         expect(work.ngaModernRightsEvidenceComplete, isFalse);
         expect(work.displayable, isFalse);
@@ -24,6 +25,7 @@ void main() {
           'worldwide_distribution_reviewed': true}).displayable, isFalse);
         continue;
       }
+      expect(work.hasBundledPreview,isTrue);
       expect(work.ngaModernRightsEvidenceComplete,isTrue,reason:work.catalogKey);
       expect(work.displayable,isTrue);
       expect(keys.add(work.sourceIdentity),isTrue);

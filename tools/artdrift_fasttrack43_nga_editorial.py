@@ -39,17 +39,19 @@ def verify(root):
         assert all(person["death"] <= 1955 for person in p["artist_lifespans"])
         assert art["rights_license"] == "CC0"
         assert art["rights_evidence_url"] == evidence["rights_policy_url"]
-        asset = (root / art["bootstrap_asset"])
-        blob = asset.read_bytes()
-        assert 200 < len(blob) <= 32000
-        assert blob[:4] == b"RIFF" and blob[8:12] == b"WEBP"
-        assert hashlib.sha256(blob).hexdigest() == p["thumbnail_sha256"]
         if native == HOLD_NATIVE_ID:
+            assert art["bootstrap_asset"] == ""
+            assert not (root / "assets/museums/thumbs/ngamodern_18000046631.webp").exists()
             assert not art["commercially_approved"]
             assert not art["worldwide_distribution_reviewed"]
             assert art["rights_hold_reason"].startswith("NGA_OFFICIAL")
             holds.add(key)
             continue
+        assert art["bootstrap_asset"].startswith("assets/museums/thumbs/ngamodern_")
+        blob = (root / art["bootstrap_asset"]).read_bytes()
+        assert 200 < len(blob) <= 32000
+        assert blob[:4] == b"RIFF" and blob[8:12] == b"WEBP"
+        assert hashlib.sha256(blob).hexdigest() == p["thumbnail_sha256"]
         assert art["commercially_approved"] and art["worldwide_distribution_reviewed"]
         facts = {"title": art["title"], "artist": art["artist_title"],
                  "date": art["date_display"], "medium": art["medium_display"],

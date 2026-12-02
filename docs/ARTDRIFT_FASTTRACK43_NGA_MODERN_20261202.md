@@ -22,3 +22,5 @@ The earlier separate 29-NGA curated records remain unchanged and behind their ex
 - **150 acquired genuine WebPs remain in the draft branch, 149 admitted into app listing.** The held WebP must be removed from a commercial artifact; keeping it inside a built APK is not permitted by our release gate.
 - `assets/gallery/editorial_nga_modern_6lang.json` adds source-bound factual captions for 149 visible NGA paintings, 894 locale records in six languages. See `docs/ARTDRIFT_FASTTRACK43_NGA_EDITORIAL_20261202.md`.
 - Physical-device QA, canonical art-object link sweeps, exact-head CI and public Play release are still distinct unverified steps.
+
+**Packaging gate completed:** held item 46631 has no `bootstrap_asset`; its WebP is removed from the Flutter asset directory on this PR head. The acquisition digest and source record remain in the pinned evidence manifest. This is a package-level exclusion, not a retroactive loss of the original 150 acquisitions.
