@@ -131,7 +131,7 @@ def select_records(data,known):
         r,url=images[ident]
         title=get(obj,"title").replace("_","").strip()
         key=("ngamodern",str(ident));label=semantic({"artist_title":author,"title":title})
-        if key in native or ("nga",str(ident)) in native or
+        if (key in native or ("nga",str(ident)) in native or
                 BASE_ID+ident in identifiers or url in urls or label in labels):
             stats["source_duplicate"]+=1;continue
         date=get(obj,"displayDate");year=modern_date(obj)
@@ -205,8 +205,8 @@ def acquire(root,out,target=150,lookahead=320,workers=8):
             -4*used_artist[v[0][4].casefold()]),v[0][2]))
         (priority,year,ident,obj,artist,creators,img,url),blob,ev=pending.pop(0)
         digest=ev["thumbnail_sha256"];label=semantic({"artist_title":artist,"title":get(obj,"title")})
-        if digest in used_hash or url in used_urls or label in labels or
-                used_artist[artist.casefold()]>=8:
+        if (digest in used_hash or url in used_urls or label in labels or
+                used_artist[artist.casefold()]>=8):
             holds["duplicate_or_artist_cap"]+=1;continue
         native=str(ident);uuid=get(img,"uuid").lower()
         mid=BASE_ID+ident
