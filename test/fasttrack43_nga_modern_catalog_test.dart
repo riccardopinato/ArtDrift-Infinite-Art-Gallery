@@ -14,9 +14,18 @@ void main() {
     final keys=<String>{};
     for(final item in raw) {
       final work=Artwork.fromJson((item as Map).cast<String,dynamic>());
+      expect(work.hasBundledPreview,isTrue);
+      if (work.museumNativeId == '46631') {
+        expect(item['commercially_approved'], isFalse);
+        expect(work.ngaModernRightsEvidenceComplete, isFalse);
+        expect(work.displayable, isFalse);
+        expect(Artwork.fromJson({...work.toJson(),
+          'commercially_approved': true,
+          'worldwide_distribution_reviewed': true}).displayable, isFalse);
+        continue;
+      }
       expect(work.ngaModernRightsEvidenceComplete,isTrue,reason:work.catalogKey);
       expect(work.displayable,isTrue);
-      expect(work.hasBundledPreview,isTrue);
       expect(keys.add(work.sourceIdentity),isTrue);
       expect(work.museumUrl,startsWith('https://www.nga.gov/artworks/'));
       expect(work.rightsLicense,'CC0');
@@ -32,6 +41,7 @@ void main() {
           'source_identity':'ngamodern:wrong'}).displayable,isFalse);
     }
     final catalog=await const MuseumCatalog().bundled();
-    expect(catalog.where((a)=>a.museumSource=='ngamodern').length,raw.length);
+    expect(catalog.where((a)=>a.museumSource=='ngamodern').length,
+        fastTrackNgaModernDisplayCount);
   });
 }

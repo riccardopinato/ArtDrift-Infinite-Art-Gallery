@@ -155,6 +155,8 @@ def get_image(url):
         raw=response.read(12_000_001)
     require(250<len(raw)<=12_000_000,"INVALID_IMAGE_DOWNLOAD_SIZE")
     return raw
+NGA_MEDIA_RIGHTS_HOLD_IDS = frozenset({'46631'})
+
 def acquire(root,out,target=150,lookahead=320,workers=8):
     require(1<=target<=200 and target<=lookahead<=480 and 1<=workers<=8,
             "UNBOUNDED_BATCH")
@@ -221,14 +223,18 @@ def acquire(root,out,target=150,lookahead=320,workers=8):
              "image_license_url":CC0,"rights_evidence_url":POLICY,
              "remote_museum_url":"https://www.nga.gov/artworks/"+native,
              "remote_preview_url":url,"remote_full_url":url.replace("!480,480","!1200,1200"),
-             "commercially_approved":True,"source_provenance_verified":True,
-             "worldwide_distribution_reviewed":True,
+             "commercially_approved":native not in NGA_MEDIA_RIGHTS_HOLD_IDS,
+             "source_provenance_verified":True,
+             "worldwide_distribution_reviewed":native not in NGA_MEDIA_RIGHTS_HOLD_IDS,
              "rights_review_reference":"docs/evidence/"+AUDIT,
              "image_creator":"National Gallery of Art, Washington",
              "image_attribution":artist+" — "+get(obj,"title")+" — National Gallery of Art (CC0)",
              "image_modifications":"Official IIIF JPEG converted to compact WebP",
              "bootstrap_asset":path,
              "thumbnail":{"width":ev["source_dimensions"][0],"height":ev["source_dimensions"][1]}}
+        if native in NGA_MEDIA_RIGHTS_HOLD_IDS:
+            row["rights_hold_reason"]="NGA_OFFICIAL_OBJECT_PAGE_MEDIA_UNAVAILABLE_IN_2026_SOURCE_SNAPSHOT"
+            row["remote_museum_url"]="https://www.nga.gov/artworks/46631-nude-seated"
         (out/"thumbs"/Path(path).name).write_bytes(blob)
         proof=dict(ev,source_identity=row["source_identity"],nga_native_id=native,
                    image_uuid=uuid,official_accession=get(obj,"accessionNum"),

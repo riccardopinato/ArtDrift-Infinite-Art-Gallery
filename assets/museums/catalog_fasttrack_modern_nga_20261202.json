@@ -17,12 +17,12 @@
     "rights_license": "CC0",
     "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
     "rights_evidence_url": "https://www.nga.gov/artworks/free-images-and-open-access",
-    "remote_museum_url": "https://www.nga.gov/artworks/46631",
+    "remote_museum_url": "https://www.nga.gov/artworks/46631-nude-seated",
     "remote_preview_url": "https://api.nga.gov/iiif/40d7c2c9-36f2-47d8-be55-889dc6f4e53c/full/!480,480/0/default.jpg",
     "remote_full_url": "https://api.nga.gov/iiif/40d7c2c9-36f2-47d8-be55-889dc6f4e53c/full/!1200,1200/0/default.jpg",
-    "commercially_approved": true,
+    "commercially_approved": false,
     "source_provenance_verified": true,
-    "worldwide_distribution_reviewed": true,
+    "worldwide_distribution_reviewed": false,
     "rights_review_reference": "docs/evidence/ARTDRIFT_FT43_NGA_MODERN_20261202.json",
     "image_creator": "National Gallery of Art, Washington",
     "image_attribution": "Childe Hassam — Nude Seated — National Gallery of Art (CC0)",
@@ -31,7 +31,8 @@
     "thumbnail": {
       "width": 437,
       "height": 480
-    }
+    },
+    "rights_hold_reason": "NGA_OFFICIAL_OBJECT_PAGE_MEDIA_UNAVAILABLE_IN_2026_SOURCE_SNAPSHOT"
   },
   {
     "id": 18000157928,

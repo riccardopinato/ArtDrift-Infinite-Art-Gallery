@@ -501,6 +501,8 @@ class Artwork {
   /// Only official modern NGA open-access image records with decoded WebP.
   /// Does not alter the 29 legacy, feature-flagged NGA research candidates.
   bool get ngaModernRightsEvidenceComplete {
+    // Block a dataset/site conflict until current, per-image rights are reconciled.
+    if (museumNativeId == '46631') return false;
     if (museumSource != 'ngamodern' || !publicDomain ||
         artworkType.toLowerCase() != 'painting' ||
         !pixelManifestAdditive || !hasBundledPreview ||

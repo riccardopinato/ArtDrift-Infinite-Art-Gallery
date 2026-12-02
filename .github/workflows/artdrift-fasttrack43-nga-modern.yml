@@ -1,96 +1,48 @@
-name: Art Drift Fast Track 4.3 — NGA modern real CC0 pixels
+name: Art Drift Fast Track 4.3 — NGA modern source integrity QA
 on:
   push:
     branches: [feature/artdrift-fasttrack4-wave1-source-crosswalk-20261201]
     paths:
       - '.github/workflows/artdrift-fasttrack43-nga-modern.yml'
       - 'tools/artdrift_fasttrack43_nga_modern.py'
+      - 'tools/artdrift_fasttrack43_nga_editorial.py'
+      - 'assets/gallery/editorial_nga_modern_6lang.json'
+      - 'assets/museums/catalog_fasttrack_modern_nga_20261202.json'
+      - 'docs/evidence/ARTDRIFT_FT43_NGA_MODERN_20261202.json'
       - 'lib/models/artwork.dart'
+      - 'lib/services/artwork_editorial_catalog.dart'
       - 'test/fasttrack43_nga_modern_catalog_test.dart'
+      - 'test/museum_catalog_test.dart'
+      - 'test/support/fasttrack_counts.dart'
+      - 'pubspec.yaml'
   workflow_dispatch:
 permissions:
-  contents: write
+  contents: read
 concurrency:
-  group: artdrift-nga-modern-pr137
+  group: artdrift-nga-modern-verify-${{ github.ref }}
   cancel-in-progress: false
 jobs:
-  source_and_import:
+  verify_pinned_assets:
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - run: test "$GITHUB_REF_NAME" = "feature/artdrift-fasttrack4-wave1-source-crosswalk-20261201"
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install source pixel decoder and offline QA
+      - name: Pinned NGA source parsing regression (offline)
+        run: python -m unittest discover -s tools -p 'test_artdrift_fasttrack43_nga_modern.py' -v
+      - name: NGA editorial and per-image provenance validation
         run: |
-          pip install Pillow==11.3.0
-          python -m unittest discover -s tools -p 'test_artdrift_fasttrack43_nga_modern.py' -v
-      - name: Real modern paintings from pinned National Gallery of Art Open Access CSV
-        run: |
-          python - <<'PY'
-          import json
-          assert json.load(open("assets/museums/catalog_fasttrack_modern_nga_20261202.json"))==[]
-          PY
-          python -u tools/artdrift_fasttrack43_nga_modern.py --root . --out build/nga-modern --target 150 --lookahead 320 --workers 8
-      - name: Retain verified official image source evidence
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: artdrift-nga-modern-openaccess-proofs
-          path: build/nga-modern/
-          if-no-files-found: warn
-      - name: Atomic source pack integration with measured count
-        run: |
-          python - <<'PY'
-          import json,hashlib,shutil
-          from pathlib import Path
-          root=Path("build/nga-modern")
-          rows=json.loads((root/"catalog_fasttrack_modern_nga_20261202.json").read_text())
-          report=json.loads((root/"ARTDRIFT_FT43_NGA_MODERN_20261202.json").read_text())
-          assert 0<len(rows)<=150 and len(rows)==report["admitted"]
-          assert report["official_dataset_commit"]=="c9bedb4c3d639ac12bd0aeeb8a510e9295ee69fd"
-          assert len({x["museum_native_id"] for x in rows})==len(rows)
-          assert len({x["image_id"] for x in rows})==len(rows)
-          assert all(x["rights_license"]=="CC0" for x in rows)
-          proofs={x["source_identity"]:x for x in report["image_evidence"]}
-          assert len(proofs)==len(rows)
-          for row in rows:
-              p=proofs[row["source_identity"]];data=(root/"thumbs"/Path(row["bootstrap_asset"]).name).read_bytes()
-              assert hashlib.sha256(data).hexdigest()==p["thumbnail_sha256"]
-              assert p["openaccess_flag"]=="1" and p["viewtype"].lower()=="primary"
-              assert all(x["death"]<=1955 for x in p["artist_lifespans"])
-              assert 200<len(data)<=32000
-              dest=Path(row["bootstrap_asset"])
-              assert not dest.exists(),dest
-              shutil.copyfile(root/"thumbs"/dest.name,dest)
-          shutil.copyfile(root/"catalog_fasttrack_modern_nga_20261202.json","assets/museums/catalog_fasttrack_modern_nga_20261202.json")
-          shutil.copyfile(root/"ARTDRIFT_FT43_NGA_MODERN_20261202.json","docs/evidence/ARTDRIFT_FT43_NGA_MODERN_20261202.json")
-          path=Path("test/support/fasttrack_counts.dart")
-          s=path.read_text();old="const int fastTrackNgaModernCount = 0;"
-          assert s.count(old)==1
-          path.write_text(s.replace(old,f"const int fastTrackNgaModernCount = {len(rows)};"))
-          print("NGA_MODERN_ACTUAL_CATALOG_ADMITTED",len(rows),report["bytes"],flush=True)
-          PY
-          python -m unittest discover -s tools -p 'test_artdrift_fasttrack43_nga_modern.py' -v
+          if test -f assets/gallery/editorial_nga_modern_6lang.json; then
+            python tools/artdrift_fasttrack43_nga_editorial.py --check
+          fi
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
           flutter-version: '3.50.1'
           cache: true
-      - name: Full Flutter regression suite and local preview admission
+      - name: Exact-head full Flutter regression
         run: |
           flutter pub get
           flutter test
-      - name: Commit only successfully decoded NGA modern CC0 paintings to draft PR
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add assets/museums/catalog_fasttrack_modern_nga_20261202.json assets/museums/thumbs/ docs/evidence/ARTDRIFT_FT43_NGA_MODERN_20261202.json test/support/fasttrack_counts.dart
-          git commit -m "data(art): import 150 or fewer actual official NGA modern CC0 painting images"
-          git fetch origin "$GITHUB_REF_NAME"
-          test "$(git rev-parse HEAD^)" = "$(git rev-parse origin/$GITHUB_REF_NAME)"
-          git push origin "HEAD:$GITHUB_REF_NAME"
