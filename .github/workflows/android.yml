@@ -72,9 +72,16 @@ jobs:
         run: flutter test
       - name: Build optimized Android ARM64 APK (internal test signing)
         run: flutter build apk --release --target-platform android-arm64
+      - name: Verify the actual APK includes all 149 NGA WebPs and excludes rights HOLD
+        run: |
+          python3 tools/artdrift_nga_package_audit.py --apk build/app/outputs/flutter-apk/app-release.apk --report build/nga-arm64-package-report.json
+          sha256sum build/app/outputs/flutter-apk/app-release.apk > build/nga-arm64-apk-sha256.txt
       - name: Upload optimized ARM64 APK
         uses: actions/upload-artifact@v4
         with:
           name: ArtDrift-Android-ARM64-internal-${{ github.sha }}
-          path: build/app/outputs/flutter-apk/app-release.apk
+          path: |
+            build/app/outputs/flutter-apk/app-release.apk
+            build/nga-arm64-package-report.json
+            build/nga-arm64-apk-sha256.txt
           if-no-files-found: error

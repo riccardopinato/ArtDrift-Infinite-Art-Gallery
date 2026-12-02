@@ -70,6 +70,8 @@ jobs:
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
         run: flutter build apk --release --target-platform android-arm64
+      - name: Verify the signed-candidate contents and source image rights
+        run: python3 tools/artdrift_nga_package_audit.py --apk build/app/outputs/flutter-apk/app-release.apk --report build/nga-signed-package-report.json
       - name: Verify expected signing certificate and record SHA-256
         env:
           ANDROID_CERT_SHA256: ${{ vars.ANDROID_CERT_SHA256 }}
@@ -93,6 +95,7 @@ jobs:
           path: |
             build/app/outputs/flutter-apk/app-release.apk
             build/release-sha256.txt
+            build/nga-signed-package-report.json
           if-no-files-found: error
       - name: Remove local keystore
         if: always()
