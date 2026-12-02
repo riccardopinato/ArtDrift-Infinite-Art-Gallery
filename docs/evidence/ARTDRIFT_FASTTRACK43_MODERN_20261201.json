@@ -1,0 +1,1230 @@
+{
+  "schema": "artdrift.fasttrack43.modern.v1",
+  "created_utc": "2026-12-02T10:58:13.649108+00:00",
+  "counts": {
+    "lenbachhaus": 40
+  },
+  "lanes": {
+    "lenbachhaus": {
+      "leads": 47,
+      "holds": {
+        "RemoteDisconnected:Remote end closed connection without response": 3,
+        "ValueError:NOT_PAINTING": 2,
+        "TimeoutError:The read operation timed out": 2
+      }
+    },
+    "parismusees": {
+      "search_ids": 758,
+      "hydrated": 755,
+      "modern_museum_candidates": 114,
+      "holds": {
+        "MISSING_PROVENANCE": 114
+      }
+    }
+  },
+  "records": [
+    {
+      "source_image_sha256": "0f622f3aed6fda817e87d12a5ba50628499cde875a090503e3a871c18d818081",
+      "thumbnail_sha256": "ccc358d8e2a6185a1c49944979f2fc0c22e88661cae792b4075c454d55b0f6d1",
+      "thumbnail_bytes": 30836,
+      "source_dimensions": [
+        2000,
+        1471
+      ],
+      "webp_dimensions": [
+        480,
+        353
+      ],
+      "score": 57.569,
+      "bright_fraction": 0.6228,
+      "vivid_fraction": 0.5654,
+      "dark_fraction": 0.0007,
+      "hue_bins": 5,
+      "dominant_hue": 1,
+      "official_page_sha256": "7946b038930fb2eb05eea8bf621471528efa80befd801336224f3efb17dfebd3",
+      "official_image_url": "https://www.lenbachhaus.de/fileadmin/user_upload/images/GMS_42_KandinskyW_ONLINE.jpg",
+      "official_object_url": "https://www.lenbachhaus.de/en/digital/collection-online/detail/murnau-gruengasse-30003783",
+      "accession": "GMS 42",
+      "artist_death_year": 1944,
+      "photo_license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_policy": "https://www.lenbachhaus.de/en/sharing-and-adapting",
+      "source_identity": "lenbachhaus:30003783",
+      "title": "Murnau – Grüngasse",
+      "museum": "Lenbachhaus",
+      "asset": "assets/museums/thumbs/lenbachhaus_17030003783.webp"
+    },
+    {
+      "source_image_sha256": "f31b6608abf451a90ee9164ac69d7dca1961d3f233482ef92f740e846d46215a",
+      "thumbnail_sha256": "dee43018f7c9dd4f2062a2a0a2e698ef5cabc42d7d18867cd8b8911ed059c234",
+      "thumbnail_bytes": 31624,
+      "source_dimensions": [
+        2000,
+        1599
+      ],
+      "webp_dimensions": [
+        480,
+        384
+      ],
+      "score": 56.802,
+      "bright_fraction": 0.9993,
+      "vivid_fraction": 0.2065,
+      "dark_fraction": 0.0,
+      "hue_bins": 4,
+      "dominant_hue": 2,
+      "official_page_sha256": "3c8842e3cc673ed3985cb12bbe810501766c3551411b5d18ddc890d2e71afb0e",
+      "official_image_url": "https://www.lenbachhaus.de/fileadmin/user_upload/images/G_12765_MarcF_ONLINE.jpg",
+      "official_object_url": "https://www.lenbachhaus.de/en/digital/collection-online/detail/eichbaeumchen-30011570",
+      "accession": "G 12765",
+      "artist_death_year": 1916,
+      "photo_license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_policy": "https://www.lenbachhaus.de/en/sharing-and-adapting",
+      "source_identity": "lenbachhaus:30011570",
+      "title": "Eichbäumchen",
+      "museum": "Lenbachhaus",
+      "asset": "assets/museums/thumbs/lenbachhaus_17030011570.webp"
+    },
+    {
+      "source_image_sha256": "6ba1dea9d66d592e9b273178eff9204a3cc4219e68cf25dfc6cd9a6d6cc9b040",
+      "thumbnail_sha256": "4a67af81887238696f9b6f70acd4374704cbd7582688da6f198e34aedd427be9",
+      "thumbnail_bytes": 26794,
+      "source_dimensions": [
+        2000,
+        1814
+      ],
+      "webp_dimensions": [
+        480,
+        435
+      ],
+      "score": 56.332,
+      "bright_fraction": 0.8342,
+      "vivid_fraction": 0.3555,
+      "dark_fraction": 0.0039,
+      "hue_bins": 4,
+      "dominant_hue": 1,
+      "official_page_sha256": "76b39d69f78ec444fa2dc0523dc8c58284512f140910986cb14f9c9d8299afe5",
+      "official_image_url": "https://www.lenbachhaus.de/fileadmin/user_upload/images/GMS_58_KandinskyW-scan_ONLINE.jpg",
+      "official_object_url": "https://www.lenbachhaus.de/en/digital/collection-online/detail/die-kuh-30018706",
+      "accession": "GMS 58",
+      "artist_death_year": 1944,
+      "photo_license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_policy": "https://www.lenbachhaus.de/en/sharing-and-adapting",
+      "source_identity": "lenbachhaus:30018706",
+      "title": "Die Kuh",
+      "museum": "Lenbachhaus",
+      "asset": "assets/museums/thumbs/lenbachhaus_17030018706.webp"
+    },
+    {
+      "source_image_sha256": "52cc8d6010bad90eb0e487818ec2c019f6256ed1b3bdc2921c1a421c3bc3b0bb",
+      "thumbnail_sha256": "bb32261035a746bdb72b00f8eae1770868f8eda6068ba10600e5f3e881756585",
+      "thumbnail_bytes": 29548,
+      "source_dimensions": [
+        2000,
+        1416
+      ],
+      "webp_dimensions": [
+        480,
+        340
+      ],
+      "score": 54.974,
+      "bright_fraction": 0.6487,
+      "vivid_fraction": 0.5073,
+      "dark_fraction": 0.0159,
+      "hue_bins": 4,
+      "dominant_hue": 1,
+      "official_page_sha256": "3d38f56b1ce10decf92be14acd1397706521e7a344e3657c978e7ccb9d4c1d21",
+      "official_image_url": "https://www.lenbachhaus.de/fileadmin/user_upload/images/GMS_64_KandinskyW_A3_scan_ok_ONLINE.jpg",
+      "official_object_url": "https://www.lenbachhaus.de/en/digital/collection-online/detail/entwurf-2-zu-komposition-vii-30018582",
+      "accession": "GMS 64",
+      "artist_death_year": 1944,
+      "photo_license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_policy": "https://www.lenbachhaus.de/en/sharing-and-adapting",
+      "source_identity": "lenbachhaus:30018582",
+      "title": "Entwurf 2 zu Komposition VII",
+      "museum": "Lenbachhaus",
+      "asset": "assets/museums/thumbs/lenbachhaus_17030018582.webp"
+    },
+    {
+      "source_image_sha256": "185f9639923ed718c76b7302a361ccd5810867b7440a59f49b6a2e35c0386a59",
+      "thumbnail_sha256": "706d691b51aee7c426001fd07629006115544d54621b0136e12948c552136287",
+      "thumbnail_bytes": 18372,
+      "source_dimensions": [
+        2000,
+        1472
+      ],
+      "webp_dimensions": [
+        480,
+        353
+      ],
+      "score": 54.6,
+      "bright_fraction": 0.7466,
+      "vivid_fraction": 0.4036,
+      "dark_fraction": 0.0098,
+      "hue_bins": 4,
+      "dominant_hue": 1,
+      "official_page_sha256": "a8ecd6ddb5e4aec7d7ebc062ac1c625bb73b79dc9fb962340921ff9a43cdc92c",
+      "official_image_url": "https://www.lenbachhaus.de/fileadmin/user_upload/images/GMS_44_KandinskyW_ONLINE.jpg",
+      "official_object_url": "https://www.lenbachhaus.de/en/digital/collection-online/detail/murnau-landschaft-mit-kahlem-baum-30017617",
+      "accession": "GMS 44",
+      "artist_death_year": 1944,
+      "photo_license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_policy": "https://www.lenbachhaus.de/en/sharing-and-adapting",
+      "source_identity": "lenbachhaus:30017617",
+      "title": "Murnau – Landschaft mit kahlem Baum",
+      "museum": "Lenbachhaus",
+      "asset": "assets/museums/thumbs/lenbachhaus_17030017617.webp"
+    },
+    {
+      "source_image_sha256": "5a67d2833298cfab517df6bdbe7923c6a2401916f97b19892d881c13feaebaa7",
+      "thumbnail_sha256": "04564e592ae00a5a7d410e21a3e49fc9b4abb3c7ffca556029229d63ba59da02",
+      "thumbnail_bytes": 19518,
+      "source_dimensions": [
+        1902,
+        2000
+      ],
+      "webp_dimensions": [
+        456,
+        480
+      ],
+      "score": 52.333,
+      "bright_fraction": 0.7695,
+      "vivid_fraction": 0.3733,
+      "dark_fraction": 0.0798,
+      "hue_bins": 3,
+      "dominant_hue": 0,
+      "official_page_sha256": "8bfba1298c19c2485903f6b22cd437b9662f03441228385da7bb8edeb6c0c196",
+      "official_image_url": "https://www.lenbachhaus.de/fileadmin/user_upload/images/G_13388_JawlenskyA_ONLINE.jpg",
+      "official_object_url": "https://www.lenbachhaus.de/en/digital/collection-online/detail/bildnis-des-taenzers-alexander-sacharoff-30018179",
+      "accession": "G 13388",
+      "artist_death_year": 1941,
+      "photo_license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_policy": "https://www.lenbachhaus.de/en/sharing-and-adapting",
+      "source_identity": "lenbachhaus:30018179",
+      "title": "Bildnis des Tänzers Alexander Sacharoff",
+      "museum": "Lenbachhaus",
+      "asset": "assets/museums/thumbs/lenbachhaus_17030018179.webp"
+    },
+    {
+      "source_image_sha256": "be5b5efc45f37ba719a983d412d725052f8e9b759f195ff9f607ba1fb3308cdc",
+      "thumbnail_sha256": "d7d85a93b5eb3e0df0ef7babdaa55494fe034cd7f666de0eacdd354ef744ebbe",
+      "thumbnail_bytes": 26244,
+      "source_dimensions": [
+        1861,
+        2000
+      ],
+      "webp_dimensions": [
+        447,
+        480
+      ],
+      "score": 51.201,
+      "bright_fraction": 0.4792,
+      "vivid_fraction": 0.6465,
+      "dark_fraction": 0.1416,
+      "hue_bins": 3,
+      "dominant_hue": 1,
+      "official_page_sha256": "61f19a4c1574254d7eb40ebf70b090148c58d9048812dcd45d45422b859d05fe",
+      "official_image_url": "https://www.lenbachhaus.de/fileadmin/user_upload/images/G_13000_JawlenskyAv_ONLINE.jpg",
+      "official_object_url": "https://www.lenbachhaus.de/en/digital/collection-online/detail/reife-30010471",
+      "accession": "G 13000",
+      "artist_death_year": 1941,
+      "photo_license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_policy": "https://www.lenbachhaus.de/en/sharing-and-adapting",
+      "source_identity": "lenbachhaus:30010471",
+      "title": "Reife",
+      "museum": "Lenbachhaus",
+      "asset": "assets/museums/thumbs/lenbachhaus_17030010471.webp"
+    },
+    {
+      "source_image_sha256": "f83f1312c9bdbd51b05512eade967725b79d9541fef2cf261804fd435e72feb2",
+      "thumbnail_sha256": "51b596bc70b12ebd3dae9be4380992c05268bc583a989f439438c48fc89612a1",
+      "thumbnail_bytes": 19166,
+      "source_dimensions": [
+        2000,
+        1620
+      ],
+      "webp_dimensions": [
+        480,
+        389
+      ],
+      "score": 50.625,
+      "bright_fraction": 0.6216,
+      "vivid_fraction": 0.4336,
+      "dark_fraction": 0.0002,
+      "hue_bins": 4,
+      "dominant_hue": 0,
+      "official_page_sha256": "f29ca6db61fa5dafc92dbbcb1e07ee9ed454d3b677f82b19aa99690b4cb3f95a",
+      "official_image_url": "https://www.lenbachhaus.de/fileadmin/user_upload/images/GMS_677_JawlenskyAv_ONLINE.jpg",
+      "official_object_url": "https://www.lenbachhaus.de/en/digital/collection-online/detail/skizze-aus-murnau-30012460",
+      "accession": "GMS 677",
+      "artist_death_year": 1941,
+      "photo_license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_policy": "https://www.lenbachhaus.de/en/sharing-and-adapting",
+      "source_identity": "lenbachhaus:30012460",
+      "title": "Skizze aus Murnau",
+      "museum": "Lenbachhaus",
+      "asset": "assets/museums/thumbs/lenbachhaus_17030012460.webp"
+    },
+    {
+      "source_image_sha256": "8019ef39dfe825bb78baee901daa8f9b8dac2de7349f19c1731f189fcc1205f6",
+      "thumbnail_sha256": "38027c651c4c2a492dee919dab2287ae6f6a35fb9aefb13134454deb7d492d59",
+      "thumbnail_bytes": 29422,
+      "source_dimensions": [
+        1527,
+        2000
+      ],
+      "webp_dimensions": [
+        366,
+        480
+      ],
+      "score": 48.566,
+      "bright_fraction": 0.501,
+      "vivid_fraction": 0.521,
+      "dark_fraction": 0.0518,
+      "hue_bins": 4,
+      "dominant_hue": 1,
+      "official_page_sha256": "c9bbf2904637f77b9506438e7631e7733b52d12f48e1808ed7eb640c6fa4da4e",
+      "official_image_url": "https://www.lenbachhaus.de/fileadmin/user_upload/images/GMS_70_KandinskyW_scan_A2_ONLINE.jpg",
+      "official_object_url": "https://www.lenbachhaus.de/en/digital/collection-online/detail/unbenannte-improvisation-i-30012337",
+      "accession": "GMS 70",
+      "artist_death_year": 1944,
+      "photo_license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_policy": "https://www.lenbachhaus.de/en/sharing-and-adapting",
+      "source_identity": "lenbachhaus:30012337",
+      "title": "Unbenannte Improvisation I",
+      "museum": "Lenbachhaus",
+      "asset": "assets/museums/thumbs/lenbachhaus_17030012337.webp"
+    },
+    {
+      "source_image_sha256": "8bc7714d5cef68a9360210f8a21ecf54ea40e8d8ea67b48121d1750e28105a11",
+      "thumbnail_sha256": "1c6405c191f63832ce0fdabb67d4f12a57d1ba2370e891680838d18d9f90664f",
+      "thumbnail_bytes": 17356,
+      "source_dimensions": [
+        2000,
+        1487
+      ],
+      "webp_dimensions": [
+        480,
+        357
+      ],
+      "score": 44.901,
+      "bright_fraction": 0.481,
+      "vivid_fraction": 0.4688,
+      "dark_fraction": 0.0771,
+      "hue_bins": 4,
+      "dominant_hue": 1,
+      "official_page_sha256": "edff8443c292b04739dbbcfb19f04ec28627055adcada940a897dce324c5f4ca",
+      "official_image_url": "https://www.lenbachhaus.de/fileadmin/user_upload/images/GMS_45_KandinskyW_ONLINE.jpg",
+      "official_object_url": "https://www.lenbachhaus.de/en/digital/collection-online/detail/kochel-gerade-strasse-30017628",
+      "accession": "GMS 45",
+      "artist_death_year": 1944,
+      "photo_license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_policy": "https://www.lenbachhaus.de/en/sharing-and-adapting",
+      "source_identity": "lenbachhaus:30017628",
+      "title": "Kochel – Gerade Straße",
+      "museum": "Lenbachhaus",
+      "asset": "assets/museums/thumbs/lenbachhaus_17030017628.webp"
+    },
+    {
+      "source_image_sha256": "236bf13047babfd38b6cecdb6281bb888b5c311b007cf8d7b26d5a6b27bf5ae5",
+      "thumbnail_sha256": "713f950d675726f3889eb4ba94d5f10498b2ab4c8cfbf0c92bddf9f3fd496f0a",
+      "thumbnail_bytes": 31988,
+      "source_dimensions": [
+        1995,
+        2000
+      ],
+      "webp_dimensions": [
+        479,
+        480
+      ],
+      "score": 44.451,
+      "bright_fraction": 0.6475,
+      "vivid_fraction": 0.2637,
+      "dark_fraction": 0.0222,
+      "hue_bins": 5,
+      "dominant_hue": 1,
+      "official_page_sha256": "61e6ef39c9471d268742d10e328fdbcbd8a2fe3ce5a357a593633a56720ef1b9",
+      "official_image_url": "https://www.lenbachhaus.de/fileadmin/user_upload/images/GMS_74%23%23KandinskyW-A4_scan_ok_ONLINE.jpg",
+      "official_object_url": "https://www.lenbachhaus.de/en/digital/collection-online/detail/improvisation-klamm-30012318",
+      "accession": "GMS 74",
+      "artist_death_year": 1944,
+      "photo_license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_policy": "https://www.lenbachhaus.de/en/sharing-and-adapting",
+      "source_identity": "lenbachhaus:30012318",
+      "title": "Improvisation Klamm",
+      "museum": "Lenbachhaus",
+      "asset": "assets/museums/thumbs/lenbachhaus_17030012318.webp"
+    },
+    {
+      "source_image_sha256": "fc8d1f1d578f8b9a71fa0bc643595346052336e328e7de95dcc4099f79acc3e2",
+      "thumbnail_sha256": "b3730a80f6223a2ab91f7aec72b37e14b8711662e4f83c7ce9efadfce57ea404",
+      "thumbnail_bytes": 5046,
+      "source_dimensions": [
+        2000,
+        2000
+      ],
+      "webp_dimensions": [
+        480,
+        480
+      ],
+      "score": 44.0,
+      "bright_fraction": 1.0,
+      "vivid_fraction": 0.0,
+      "dark_fraction": 0.0,
+      "hue_bins": 0,
+      "dominant_hue": -1,
+      "official_page_sha256": "3930ce0c5f2808d601f647747dba1e243fe4193d679c6d2b6e37359e53cea351",
+      "official_image_url": "https://www.lenbachhaus.de/fileadmin/user_upload/images/LH_SammlungOnline_Platzhalter_de_en.jpg",
+      "official_object_url": "https://www.lenbachhaus.de/en/digital/collection-online/detail/senner-in-der-almhuette-30016957",
+      "accession": "G 11799",
+      "artist_death_year": 1916,
+      "photo_license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_policy": "https://www.lenbachhaus.de/en/sharing-and-adapting",
+      "source_identity": "lenbachhaus:30016957",
+      "title": "Senner in der Almhütte",
+      "museum": "Lenbachhaus",
+      "asset": "assets/museums/thumbs/lenbachhaus_17030016957.webp"
+    },
+    {
+      "source_image_sha256": "73615db71b9ab3fe1faa8392ef0ce06c08bf9c3450802fe0d406e3c440b54fd8",
+      "thumbnail_sha256": "95aeae8a1b9c7234d37fbba8f5c9838791d1fc14d62923833b57529c4c63007e",
+      "thumbnail_bytes": 31072,
+      "source_dimensions": [
+        2000,
+        1520
+      ],
+      "webp_dimensions": [
+        480,
+        365
+      ],
+      "score": 43.348,
+      "bright_fraction": 0.7981,
+      "vivid_fraction": 0.1248,
+      "dark_fraction": 0.0005,
+      "hue_bins": 3,
+      "dominant_hue": 1,
+      "official_page_sha256": "99bd34622a0c5771aa780abe70d32143345cf1c707e643795b999fdea4fdbc8f",
+      "official_image_url": "https://www.lenbachhaus.de/fileadmin/user_upload/images/AK_8%23%23JawlenskyAv_ONLINE.jpg",
+      "official_object_url": "https://www.lenbachhaus.de/en/digital/collection-online/detail/fuessen-30031548",
+      "accession": "AK 8",
+      "artist_death_year": 1941,
+      "photo_license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_policy": "https://www.lenbachhaus.de/en/sharing-and-adapting",
+      "source_identity": "lenbachhaus:30031548",
+      "title": "Füssen",
+      "museum": "Lenbachhaus",
+      "asset": "assets/museums/thumbs/lenbachhaus_17030031548.webp"
+    },
+    {
+      "source_image_sha256": "3090f2b0e5f54a04666db2e0fde3dc54237de35a1a64d8ad383ab087c2c85cd5",
+      "thumbnail_sha256": "1fbaabcefe7bb5e91e5b9953de14be766368607a89efef7154ad99bf23530bbe",
+      "thumbnail_bytes": 31894,
+      "source_dimensions": [
+        2000,
+        1801
+      ],
+      "webp_dimensions": [
+        480,
+        432
+      ],
+      "score": 43.138,
+      "bright_fraction": 0.6912,
+      "vivid_fraction": 0.2224,
+      "dark_fraction": 0.0002,
+      "hue_bins": 3,
+      "dominant_hue": 6,
+      "official_page_sha256": "8f83f63ea632078d3066c445892b439c0f42b3e29264e9ee066e58c502c4491c",
+      "official_image_url": "https://www.lenbachhaus.de/fileadmin/user_upload/images/G_18267_KandinskyW_scan_A2_ok_ONLINE.jpg",
+      "official_object_url": "https://www.lenbachhaus.de/en/digital/collection-online/detail/zubovsky-platz-30031711",
+      "accession": "G 18267",
+      "artist_death_year": 1944,
+      "photo_license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_policy": "https://www.lenbachhaus.de/en/sharing-and-adapting",
+      "source_identity": "lenbachhaus:30031711",
+      "title": "Zubovsky Platz",
+      "museum": "Lenbachhaus",
+      "asset": "assets/museums/thumbs/lenbachhaus_17030031711.webp"
+    },
+    {
+      "source_image_sha256": "f67448e1af5557503c0841d0fea416d5044f023d596053dd82e30b64b809c823",
+      "thumbnail_sha256": "953f8f2f3d472ae4445679f52aa78a2118434ad34e145253d1259ed8dd4dc504",
+      "thumbnail_bytes": 27276,
+      "source_dimensions": [
+        2000,
+        1445
+      ],
+      "webp_dimensions": [
+        480,
+        347
+      ],
+      "score": 42.269,
+      "bright_fraction": 0.6191,
+      "vivid_fraction": 0.2361,
+      "dark_fraction": 0.0,
+      "hue_bins": 5,
+      "dominant_hue": 6,
+      "official_page_sha256": "b4fda121de85c67d5794dfc5a654b20704690d4214cb7a59eae6610335662d48",
+      "official_image_url": "https://www.lenbachhaus.de/fileadmin/user_upload/images/GMS_20_KandinskyW_ONLINE.jpg",
+      "official_object_url": "https://www.lenbachhaus.de/en/digital/collection-online/detail/rapallo-bucht-30012522",
+      "accession": "GMS 20",
+      "artist_death_year": 1944,
+      "photo_license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_policy": "https://www.lenbachhaus.de/en/sharing-and-adapting",
+      "source_identity": "lenbachhaus:30012522",
+      "title": "Rapallo – Bucht",
+      "museum": "Lenbachhaus",
+      "asset": "assets/museums/thumbs/lenbachhaus_17030012522.webp"
+    },
+    {
+      "source_image_sha256": "e5dab09ba4b3726149cac3394a6e05cb7f26e4eeabcd89984e1fef2a1fdb4f15",
+      "thumbnail_sha256": "4e67f64e16665779263ff9a668ab1c7142995659c7e69acdc4c32d13ec920dd2",
+      "thumbnail_bytes": 15760,
+      "source_dimensions": [
+        1513,
+        2000
+      ],
+      "webp_dimensions": [
+        363,
+        480
+      ],
+      "score": 42.088,
+      "bright_fraction": 0.7754,
+      "vivid_fraction": 0.1372,
+      "dark_fraction": 0.0005,
+      "hue_bins": 2,
+      "dominant_hue": 0,
+      "official_page_sha256": "3f5b86d7c921130a500012aa85de57b459659ff3b56681ee9363c26211f2c65c",
+      "official_image_url": "https://www.lenbachhaus.de/fileadmin/user_upload/images/G_13341_JawlenskyA_A2_scan_ONLINE.jpg",
+      "official_object_url": "https://www.lenbachhaus.de/en/digital/collection-online/detail/meditation-das-gebet-30019479",
+      "accession": "G 13341",
+      "artist_death_year": 1941,
+      "photo_license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_policy": "https://www.lenbachhaus.de/en/sharing-and-adapting",
+      "source_identity": "lenbachhaus:30019479",
+      "title": "Meditation 'Das Gebet'",
+      "museum": "Lenbachhaus",
+      "asset": "assets/museums/thumbs/lenbachhaus_17030019479.webp"
+    },
+    {
+      "source_image_sha256": "cf029e2eb0b2fec22c8ca0edd2bde554577dbaf4693f8fd771b23fbaef337bb3",
+      "thumbnail_sha256": "8141e8706fbb6f0bb2dd474f239dbf38a8f7f0f8523277b340168381b9323721",
+      "thumbnail_bytes": 25584,
+      "source_dimensions": [
+        2000,
+        1267
+      ],
+      "webp_dimensions": [
+        480,
+        304
+      ],
+      "score": 41.325,
+      "bright_fraction": 0.4888,
+      "vivid_fraction": 0.3611,
+      "dark_fraction": 0.1194,
+      "hue_bins": 6,
+      "dominant_hue": 0,
+      "official_page_sha256": "2771d0722db0c9ee53b720aa148297279717f0c32b176bfcbe447ba5fa8da529",
+      "official_image_url": "https://www.lenbachhaus.de/fileadmin/user_upload/images/GMS_76%23%23KandinskyW_ONLINE.jpg",
+      "official_object_url": "https://www.lenbachhaus.de/en/digital/collection-online/detail/improvisation-sintflut-30012094",
+      "accession": "GMS 76",
+      "artist_death_year": 1944,
+      "photo_license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_policy": "https://www.lenbachhaus.de/en/sharing-and-adapting",
+      "source_identity": "lenbachhaus:30012094",
+      "title": "Improvisation Sintflut",
+      "museum": "Lenbachhaus",
+      "asset": "assets/museums/thumbs/lenbachhaus_17030012094.webp"
+    },
+    {
+      "source_image_sha256": "9c9d3fe7dc71c9b0d041f8190387ae8f974fc55e80fb7ab242bd71028762ffb4",
+      "thumbnail_sha256": "827917463df4cdad27fda3ce64a048b89f772bb4c3d0c2d314315e69888239c3",
+      "thumbnail_bytes": 26280,
+      "source_dimensions": [
+        2000,
+        1475
+      ],
+      "webp_dimensions": [
+        480,
+        354
+      ],
+      "score": 40.502,
+      "bright_fraction": 0.4956,
+      "vivid_fraction": 0.3164,
+      "dark_fraction": 0.0017,
+      "hue_bins": 5,
+      "dominant_hue": 7,
+      "official_page_sha256": "c4063b202a2a33f4a81270780db0dfc9edf1d15e1e8a892c3bf382a32bb4452b",
+      "official_image_url": "https://www.lenbachhaus.de/fileadmin/user_upload/images/GMS_38_KandinskyW_ONLINE.jpg",
+      "official_object_url": "https://www.lenbachhaus.de/en/digital/collection-online/detail/kochel-verschneite-baeume-30004016",
+      "accession": "GMS 38",
+      "artist_death_year": 1944,
+      "photo_license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_policy": "https://www.lenbachhaus.de/en/sharing-and-adapting",
+      "source_identity": "lenbachhaus:30004016",
+      "title": "Kochel – Verschneite Bäume",
+      "museum": "Lenbachhaus",
+      "asset": "assets/museums/thumbs/lenbachhaus_17030004016.webp"
+    },
+    {
+      "source_image_sha256": "c1e2e576dc7857abd4bfed3317920150e419e40ef92f97818363a430862d2f78",
+      "thumbnail_sha256": "62e892b9e78f228f59b200cea4722754e9b1d6a0e86e469124d709c0187f56d7",
+      "thumbnail_bytes": 27792,
+      "source_dimensions": [
+        2000,
+        1437
+      ],
+      "webp_dimensions": [
+        480,
+        345
+      ],
+      "score": 38.931,
+      "bright_fraction": 0.4697,
+      "vivid_fraction": 0.332,
+      "dark_fraction": 0.0229,
+      "hue_bins": 4,
+      "dominant_hue": 1,
+      "official_page_sha256": "020cd3af5fe7ffc374fa8b116825e7315fb301dd300b5e64427575b9f915bb09",
+      "official_image_url": "https://www.lenbachhaus.de/fileadmin/user_upload/images/GMS_68_KandinskyW-scan_ONLINE.jpg",
+      "official_object_url": "https://www.lenbachhaus.de/en/digital/collection-online/detail/entwurf-3-zu-komposition-vii-30012463",
+      "accession": "GMS 68",
+      "artist_death_year": 1944,
+      "photo_license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_policy": "https://www.lenbachhaus.de/en/sharing-and-adapting",
+      "source_identity": "lenbachhaus:30012463",
+      "title": "Entwurf 3 zu \"Komposition VII\"",
+      "museum": "Lenbachhaus",
+      "asset": "assets/museums/thumbs/lenbachhaus_17030012463.webp"
+    },
+    {
+      "source_image_sha256": "3a94d943b61ef1bab0b7640e18c90da5005717e5cb5c6ab8f6c921ee35d71ba4",
+      "thumbnail_sha256": "57a834204c51728644b48cc3577f5d46ea5abf86902d3e955bce235ea69b85b3",
+      "thumbnail_bytes": 24270,
+      "source_dimensions": [
+        2000,
+        1385
+      ],
+      "webp_dimensions": [
+        480,
+        332
+      ],
+      "score": 38.079,
+      "bright_fraction": 0.4646,
+      "vivid_fraction": 0.3472,
+      "dark_fraction": 0.0,
+      "hue_bins": 2,
+      "dominant_hue": 0,
+      "official_page_sha256": "56a727f41868e1776704eab0819b3d406a842dbbae04f08042b0bfb0edf1f34d",
+      "official_image_url": "https://www.lenbachhaus.de/fileadmin/user_upload/images/G_12763_MarcF_scan_A2_ONLINE.jpg",
+      "official_object_url": "https://www.lenbachhaus.de/en/digital/collection-online/detail/rehe-in-der-daemmerung-30011568",
+      "accession": "G 12763",
+      "artist_death_year": 1916,
+      "photo_license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_policy": "https://www.lenbachhaus.de/en/sharing-and-adapting",
+      "source_identity": "lenbachhaus:30011568",
+      "title": "Rehe in der Dämmerung",
+      "museum": "Lenbachhaus",
+      "asset": "assets/museums/thumbs/lenbachhaus_17030011568.webp"
+    },
+    {
+      "source_image_sha256": "4768c670eeaa60425701ab84b3dcb9c6b77909236c703539eb171e0969cad60e",
+      "thumbnail_sha256": "029aef09dddd29b099e3229b808d5d937a1d8358b0821f1b566c7f449cfbd837",
+      "thumbnail_bytes": 30924,
+      "source_dimensions": [
+        2000,
+        1650
+      ],
+      "webp_dimensions": [
+        480,
+        396
+      ],
+      "score": 36.955,
+      "bright_fraction": 0.3252,
+      "vivid_fraction": 0.3813,
+      "dark_fraction": 0.0486,
+      "hue_bins": 7,
+      "dominant_hue": 0,
+      "official_page_sha256": "ffecfbc1fa262d8cecaacbac0d15a7c354333a21ae8b80a3a7893b445f70c540",
+      "official_image_url": "https://www.lenbachhaus.de/fileadmin/user_upload/images/G_13332_MackeA_A2_ONLINE.jpg",
+      "official_object_url": "https://www.lenbachhaus.de/en/digital/collection-online/detail/spaziergang-auf-der-bruecke-30021121",
+      "accession": "G 13332",
+      "artist_death_year": 1914,
+      "photo_license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_policy": "https://www.lenbachhaus.de/en/sharing-and-adapting",
+      "source_identity": "lenbachhaus:30021121",
+      "title": "Spaziergang auf der Brücke",
+      "museum": "Lenbachhaus",
+      "asset": "assets/museums/thumbs/lenbachhaus_17030021121.webp"
+    },
+    {
+      "source_image_sha256": "c2b89c67af150e90da485a6df0de328cd5e16628ecb6f783063a8563219f5173",
+      "thumbnail_sha256": "2ecdbfca324459d8f8a262a6f54651d69f9d6e5bf309d63dfdd44f6c53282260",
+      "thumbnail_bytes": 18990,
+      "source_dimensions": [
+        2000,
+        1406
+      ],
+      "webp_dimensions": [
+        480,
+        337
+      ],
+      "score": 36.808,
+      "bright_fraction": 0.2039,
+      "vivid_fraction": 0.4902,
+      "dark_fraction": 0.0364,
+      "hue_bins": 7,
+      "dominant_hue": 0,
+      "official_page_sha256": "7573f0cefffd375c68407529b44111fee4e049024695c860cb6c025ada720abd",
+      "official_image_url": "https://www.lenbachhaus.de/fileadmin/user_upload/images/G_14664_MarcF_ONLINE.jpg",
+      "official_object_url": "https://www.lenbachhaus.de/en/digital/collection-online/detail/das-aeffchen-30005065",
+      "accession": "G 14664",
+      "artist_death_year": 1916,
+      "photo_license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_policy": "https://www.lenbachhaus.de/en/sharing-and-adapting",
+      "source_identity": "lenbachhaus:30005065",
+      "title": "Das Äffchen",
+      "museum": "Lenbachhaus",
+      "asset": "assets/museums/thumbs/lenbachhaus_17030005065.webp"
+    },
+    {
+      "source_image_sha256": "bb207a3531b1ec8bebe3d6fbecc5a748b859a3a4b813b0266852da743dc1a497",
+      "thumbnail_sha256": "f40295fbc7a184d7f37d948825dfc913e6d6bfe6d97a1b713ff4f374468174c3",
+      "thumbnail_bytes": 29376,
+      "source_dimensions": [
+        1170,
+        2000
+      ],
+      "webp_dimensions": [
+        281,
+        480
+      ],
+      "score": 35.628,
+      "bright_fraction": 0.6667,
+      "vivid_fraction": 0.103,
+      "dark_fraction": 0.0632,
+      "hue_bins": 3,
+      "dominant_hue": 6,
+      "official_page_sha256": "5cf9d850acf231f78de1ec2f22138cd6f1d9beed1f4f7d04fff046e947847509",
+      "official_image_url": "https://www.lenbachhaus.de/fileadmin/user_upload/images/GMS_69_KandinskyW_scan_schlecht_A2_ONLINE.jpg",
+      "official_object_url": "https://www.lenbachhaus.de/en/digital/collection-online/detail/unbenannte-improvisation-30012564",
+      "accession": "GMS 69",
+      "artist_death_year": 1944,
+      "photo_license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_policy": "https://www.lenbachhaus.de/en/sharing-and-adapting",
+      "source_identity": "lenbachhaus:30012564",
+      "title": "Unbenannte Improvisation",
+      "museum": "Lenbachhaus",
+      "asset": "assets/museums/thumbs/lenbachhaus_17030012564.webp"
+    },
+    {
+      "source_image_sha256": "6af9bca5948ee7131c2a64cec5de5d31334a62691c1e61204106643873050ecf",
+      "thumbnail_sha256": "75e87f7394cb35f507b062f675bd6065710a192ffcff34d560b8c3a1b3611d33",
+      "thumbnail_bytes": 16660,
+      "source_dimensions": [
+        2000,
+        1490
+      ],
+      "webp_dimensions": [
+        480,
+        358
+      ],
+      "score": 34.706,
+      "bright_fraction": 0.1582,
+      "vivid_fraction": 0.4844,
+      "dark_fraction": 0.0247,
+      "hue_bins": 7,
+      "dominant_hue": 7,
+      "official_page_sha256": "0f66fd0b933419b3ec6719f0bba2b590a50da4a2cec2526295423dc9e409744b",
+      "official_image_url": "https://www.lenbachhaus.de/fileadmin/user_upload/images/G_13109_JawlenskyA_pol_ONLINE.jpg",
+      "official_object_url": "https://www.lenbachhaus.de/en/digital/collection-online/detail/sommerabend-in-murnau-30011699",
+      "accession": "G 13109",
+      "artist_death_year": 1941,
+      "photo_license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_policy": "https://www.lenbachhaus.de/en/sharing-and-adapting",
+      "source_identity": "lenbachhaus:30011699",
+      "title": "Sommerabend in Murnau",
+      "museum": "Lenbachhaus",
+      "asset": "assets/museums/thumbs/lenbachhaus_17030011699.webp"
+    },
+    {
+      "source_image_sha256": "0e8c6681b846f0c9c204fbf57054379207d28da6ea2e91f32454f453be622c30",
+      "thumbnail_sha256": "d723919682028ded8c7df4613e1fbdaa8ce821e73ff69b8098b8eabafc5287d0",
+      "thumbnail_bytes": 28112,
+      "source_dimensions": [
+        1875,
+        2000
+      ],
+      "webp_dimensions": [
+        450,
+        480
+      ],
+      "score": 33.997,
+      "bright_fraction": 0.1086,
+      "vivid_fraction": 0.573,
+      "dark_fraction": 0.0872,
+      "hue_bins": 5,
+      "dominant_hue": 6,
+      "official_page_sha256": "2bdc50f75c37fdce0ce7a62c94f509caca3860a38022f2aa5ea9f5f70d493c3d",
+      "official_image_url": "https://www.lenbachhaus.de/fileadmin/user_upload/images/G_13107_JawlenskyA_ONLINE.jpg",
+      "official_object_url": "https://www.lenbachhaus.de/en/digital/collection-online/detail/der-bucklige-30011697",
+      "accession": "G 13107",
+      "artist_death_year": 1941,
+      "photo_license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_policy": "https://www.lenbachhaus.de/en/sharing-and-adapting",
+      "source_identity": "lenbachhaus:30011697",
+      "title": "Der Bucklige",
+      "museum": "Lenbachhaus",
+      "asset": "assets/museums/thumbs/lenbachhaus_17030011697.webp"
+    },
+    {
+      "source_image_sha256": "36a121a65aaec3fb7f5f5348c839b58dbc2852e729fdeae446427f44cdde96cc",
+      "thumbnail_sha256": "58296a6d18046bddaac399cfdf57f75b16b472d04d7bba53e6d66347c6fdcafb",
+      "thumbnail_bytes": 22242,
+      "source_dimensions": [
+        2000,
+        1475
+      ],
+      "webp_dimensions": [
+        480,
+        354
+      ],
+      "score": 32.903,
+      "bright_fraction": 0.2964,
+      "vivid_fraction": 0.3474,
+      "dark_fraction": 0.019,
+      "hue_bins": 5,
+      "dominant_hue": 0,
+      "official_page_sha256": "3d367455c3cf06647648b8ab08a7bdcbfb94d43e2bfd70903a689316a897ff52",
+      "official_image_url": "https://www.lenbachhaus.de/fileadmin/user_upload/images/GMS_40_KandinskyW_ONLINE.jpg",
+      "official_object_url": "https://www.lenbachhaus.de/en/digital/collection-online/detail/murnau-schloss-und-kirche-30003895",
+      "accession": "GMS 40",
+      "artist_death_year": 1944,
+      "photo_license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_policy": "https://www.lenbachhaus.de/en/sharing-and-adapting",
+      "source_identity": "lenbachhaus:30003895",
+      "title": "Murnau – Schloss und Kirche",
+      "museum": "Lenbachhaus",
+      "asset": "assets/museums/thumbs/lenbachhaus_17030003895.webp"
+    },
+    {
+      "source_image_sha256": "0f9496e1a73b9044e395142daeaea4db1695fc1e2540d12bbb9572dfed10aca4",
+      "thumbnail_sha256": "bc2e8258a9fc284caf8c75c2166eccb941359f59d05bb97662ac145d3cfd78fd",
+      "thumbnail_bytes": 19090,
+      "source_dimensions": [
+        2000,
+        1490
+      ],
+      "webp_dimensions": [
+        480,
+        358
+      ],
+      "score": 32.695,
+      "bright_fraction": 0.249,
+      "vivid_fraction": 0.3994,
+      "dark_fraction": 0.1646,
+      "hue_bins": 7,
+      "dominant_hue": 2,
+      "official_page_sha256": "eed0fa1eabaafc749c77a9c1b353cae76cf372a17c95ed3fb0a306247927d4f1",
+      "official_image_url": "https://www.lenbachhaus.de/fileadmin/user_upload/images/G_13323_MarcF_scan_A1_ONLINE.jpg",
+      "official_object_url": "https://www.lenbachhaus.de/en/digital/collection-online/detail/reh-im-klostergarten-30019620",
+      "accession": "G 13323",
+      "artist_death_year": 1916,
+      "photo_license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_policy": "https://www.lenbachhaus.de/en/sharing-and-adapting",
+      "source_identity": "lenbachhaus:30019620",
+      "title": "Reh im Klostergarten",
+      "museum": "Lenbachhaus",
+      "asset": "assets/museums/thumbs/lenbachhaus_17030019620.webp"
+    },
+    {
+      "source_image_sha256": "699bf2be1dd259e7a42445af4e21048561af84488825c40d07cd6f3513426ad3",
+      "thumbnail_sha256": "b88c463bfa81c43a587f95cca23bd2ec0c5f39d450f61660618e0fb0517743eb",
+      "thumbnail_bytes": 23172,
+      "source_dimensions": [
+        2000,
+        1534
+      ],
+      "webp_dimensions": [
+        480,
+        368
+      ],
+      "score": 32.292,
+      "bright_fraction": 0.2727,
+      "vivid_fraction": 0.3574,
+      "dark_fraction": 0.021,
+      "hue_bins": 5,
+      "dominant_hue": 0,
+      "official_page_sha256": "ff4ffe2c4e37509cbd3aa9d4751d304fa00946b5185ef395213ef176115c0f3f",
+      "official_image_url": "https://www.lenbachhaus.de/fileadmin/user_upload/images/G_13322%23%23MarcF_pol_ONLINE.jpg",
+      "official_object_url": "https://www.lenbachhaus.de/en/digital/collection-online/detail/im-regen-30019619",
+      "accession": "G 13322",
+      "artist_death_year": 1916,
+      "photo_license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_policy": "https://www.lenbachhaus.de/en/sharing-and-adapting",
+      "source_identity": "lenbachhaus:30019619",
+      "title": "Im Regen",
+      "museum": "Lenbachhaus",
+      "asset": "assets/museums/thumbs/lenbachhaus_17030019619.webp"
+    },
+    {
+      "source_image_sha256": "ccea395e42798afa927ecd8d33d0f149d7f8550119095ac58ed7658a12631828",
+      "thumbnail_sha256": "2c48269e056ba8ab4c0bd5b071ef14ff912174a3062f1a7921aa0c61d1a1d834",
+      "thumbnail_bytes": 26536,
+      "source_dimensions": [
+        1608,
+        2000
+      ],
+      "webp_dimensions": [
+        386,
+        480
+      ],
+      "score": 30.414,
+      "bright_fraction": 0.301,
+      "vivid_fraction": 0.3687,
+      "dark_fraction": 0.1526,
+      "hue_bins": 3,
+      "dominant_hue": 0,
+      "official_page_sha256": "1fdce5a51854b45e20661833889c50e65f7a5b0efbec5cefccd190fb17a7ace2",
+      "official_image_url": "https://www.lenbachhaus.de/fileadmin/user_upload/images/G_13339%23%23JawlenskyA_ONLINE.jpg",
+      "official_object_url": "https://www.lenbachhaus.de/en/digital/collection-online/detail/meditation-auf-goldgrund-30019476",
+      "accession": "G 13339",
+      "artist_death_year": 1941,
+      "photo_license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_policy": "https://www.lenbachhaus.de/en/sharing-and-adapting",
+      "source_identity": "lenbachhaus:30019476",
+      "title": "Meditation auf Goldgrund",
+      "museum": "Lenbachhaus",
+      "asset": "assets/museums/thumbs/lenbachhaus_17030019476.webp"
+    },
+    {
+      "source_image_sha256": "09cfe68e7668240d88cb18eb2e716c7b1602785a1b0750ab0d1881bb13398b14",
+      "thumbnail_sha256": "d83de8b8767257a95a6632dedaeb8bdf520df2be4fc71151823a20c5cd46dc12",
+      "thumbnail_bytes": 17826,
+      "source_dimensions": [
+        1448,
+        2000
+      ],
+      "webp_dimensions": [
+        348,
+        480
+      ],
+      "score": 29.295,
+      "bright_fraction": 0.2456,
+      "vivid_fraction": 0.3855,
+      "dark_fraction": 0.1719,
+      "hue_bins": 4,
+      "dominant_hue": 0,
+      "official_page_sha256": "85e789ae9feda82871a98e15d11639d0eef842072e7bf277177f893fbad2311e",
+      "official_image_url": "https://www.lenbachhaus.de/fileadmin/user_upload/images/G_13321_Marc_scan_ONLINE.jpg",
+      "official_object_url": "https://www.lenbachhaus.de/en/digital/collection-online/detail/reh-im-walde-ii-30019618",
+      "accession": "G 13321",
+      "artist_death_year": 1916,
+      "photo_license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_policy": "https://www.lenbachhaus.de/en/sharing-and-adapting",
+      "source_identity": "lenbachhaus:30019618",
+      "title": "Reh im Walde II",
+      "museum": "Lenbachhaus",
+      "asset": "assets/museums/thumbs/lenbachhaus_17030019618.webp"
+    },
+    {
+      "source_image_sha256": "c8d224b31b0e2b6447ba462c622ffc9cce7be4ec870db3f621ebe8c23df2fe3f",
+      "thumbnail_sha256": "c4c67eedc47ca733d902258075ca56c8e37e7a2874fe9bdfdfe4cb4109fd1cdf",
+      "thumbnail_bytes": 24758,
+      "source_dimensions": [
+        2000,
+        1606
+      ],
+      "webp_dimensions": [
+        480,
+        385
+      ],
+      "score": 29.066,
+      "bright_fraction": 0.4204,
+      "vivid_fraction": 0.1738,
+      "dark_fraction": 0.0508,
+      "hue_bins": 4,
+      "dominant_hue": 7,
+      "official_page_sha256": "bfea4091d987a7c644245fbc3b0a364c593e899cf65d8094b6aa4c3b047a218b",
+      "official_image_url": "https://www.lenbachhaus.de/fileadmin/user_upload/images/GMS_32_Kandinsky_scan_A1.jpg",
+      "official_object_url": "https://www.lenbachhaus.de/en/digital/collection-online/detail/murnau-haeusergruppe-30004374",
+      "accession": "GMS 32",
+      "artist_death_year": 1944,
+      "photo_license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_policy": "https://www.lenbachhaus.de/en/sharing-and-adapting",
+      "source_identity": "lenbachhaus:30004374",
+      "title": "Murnau – Häusergruppe",
+      "museum": "Lenbachhaus",
+      "asset": "assets/museums/thumbs/lenbachhaus_17030004374.webp"
+    },
+    {
+      "source_image_sha256": "92acc9fd56a9807d4d67b285edeca7f24e7e6311b8b57b3627d440d15e6cc167",
+      "thumbnail_sha256": "9895b6513d7157a9dc62ace62e15e9b1556114d9926ef11df775455fe3eceb74",
+      "thumbnail_bytes": 26632,
+      "source_dimensions": [
+        2000,
+        1605
+      ],
+      "webp_dimensions": [
+        480,
+        385
+      ],
+      "score": 27.81,
+      "bright_fraction": 0.2041,
+      "vivid_fraction": 0.3311,
+      "dark_fraction": 0.0933,
+      "hue_bins": 6,
+      "dominant_hue": 1,
+      "official_page_sha256": "edb28aa43713936465197a7d04f72ea597ca3acc75fce986af759b5ddf2d5636",
+      "official_image_url": "https://www.lenbachhaus.de/fileadmin/user_upload/images/GMS_60_KandinskyW_ONLINE.jpg",
+      "official_object_url": "https://www.lenbachhaus.de/en/digital/collection-online/detail/murnau-garten-30018589",
+      "accession": "GMS 60",
+      "artist_death_year": 1944,
+      "photo_license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_policy": "https://www.lenbachhaus.de/en/sharing-and-adapting",
+      "source_identity": "lenbachhaus:30018589",
+      "title": "Murnau – Garten",
+      "museum": "Lenbachhaus",
+      "asset": "assets/museums/thumbs/lenbachhaus_17030018589.webp"
+    },
+    {
+      "source_image_sha256": "8853ee7435affd3bf12447ca19f62af5552ad4f024daf8c3fa6cdc3b1b8a4213",
+      "thumbnail_sha256": "6e72b9e5c8988835546c968c0a13f66035119de26b5dab60428d3ea5ed878ae9",
+      "thumbnail_bytes": 29358,
+      "source_dimensions": [
+        2000,
+        1478
+      ],
+      "webp_dimensions": [
+        480,
+        355
+      ],
+      "score": 24.988,
+      "bright_fraction": 0.3213,
+      "vivid_fraction": 0.2656,
+      "dark_fraction": 0.1467,
+      "hue_bins": 1,
+      "dominant_hue": 1,
+      "official_page_sha256": "3139f9c0ede48f5eea0bb5d01f113553e802180e1c26bfbf925da82307399584",
+      "official_image_url": "https://www.lenbachhaus.de/fileadmin/user_upload/images/GMS_11%23%23KandinskyW-scan.jpg",
+      "official_object_url": "https://www.lenbachhaus.de/en/digital/collection-online/detail/muenchen-englischer-garten-30013450",
+      "accession": "GMS 11",
+      "artist_death_year": 1944,
+      "photo_license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_policy": "https://www.lenbachhaus.de/en/sharing-and-adapting",
+      "source_identity": "lenbachhaus:30013450",
+      "title": "München – Englischer Garten",
+      "museum": "Lenbachhaus",
+      "asset": "assets/museums/thumbs/lenbachhaus_17030013450.webp"
+    },
+    {
+      "source_image_sha256": "4c3c271cc2f99c706e3ee970656cd4e015252a7aca29943955131c0212ed1e8c",
+      "thumbnail_sha256": "3b1cc7965ffbb2c22e1b4a8d2d59f7a19dbf33fdaed8b32b5122ae7a355786bc",
+      "thumbnail_bytes": 14386,
+      "source_dimensions": [
+        2000,
+        1486
+      ],
+      "webp_dimensions": [
+        480,
+        357
+      ],
+      "score": 21.976,
+      "bright_fraction": 0.0312,
+      "vivid_fraction": 0.4041,
+      "dark_fraction": 0.0879,
+      "hue_bins": 4,
+      "dominant_hue": 0,
+      "official_page_sha256": "c563d409846c5a07eabd55c77c15840a60d5636f3ffdfbbe461b0c5d5b5d47ed",
+      "official_image_url": "https://www.lenbachhaus.de/fileadmin/user_upload/images/G_17439_WerefkinM_A2_ONLINE.jpg",
+      "official_object_url": "https://www.lenbachhaus.de/en/digital/collection-online/detail/prerowstrom-30006219",
+      "accession": "G 17439",
+      "artist_death_year": 1938,
+      "photo_license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_policy": "https://www.lenbachhaus.de/en/sharing-and-adapting",
+      "source_identity": "lenbachhaus:30006219",
+      "title": "Prerowstrom",
+      "museum": "Lenbachhaus",
+      "asset": "assets/museums/thumbs/lenbachhaus_17030006219.webp"
+    },
+    {
+      "source_image_sha256": "cf74d8d26cdc659680167349f25b8dee86fa53ae17112af50f33f8983a57f041",
+      "thumbnail_sha256": "27fed48fa001011c71410432d29855f4c70b7817c1ca78cebbbe62243bba6ab9",
+      "thumbnail_bytes": 16256,
+      "source_dimensions": [
+        2000,
+        1421
+      ],
+      "webp_dimensions": [
+        480,
+        341
+      ],
+      "score": 18.924,
+      "bright_fraction": 0.2695,
+      "vivid_fraction": 0.1333,
+      "dark_fraction": 0.1045,
+      "hue_bins": 3,
+      "dominant_hue": 5,
+      "official_page_sha256": "5ee43b4d222254dbcc6ee8ca907dd12514a6ff5db82861081aed38f6373a51b9",
+      "official_image_url": "https://www.lenbachhaus.de/fileadmin/user_upload/images/GMS_680_JawlenskyAv_pol_ONLINE.jpg",
+      "official_object_url": "https://www.lenbachhaus.de/en/digital/collection-online/detail/stillleben-mit-fruechten-30012464",
+      "accession": "GMS 680",
+      "artist_death_year": 1941,
+      "photo_license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_policy": "https://www.lenbachhaus.de/en/sharing-and-adapting",
+      "source_identity": "lenbachhaus:30012464",
+      "title": "Stillleben mit Früchten",
+      "museum": "Lenbachhaus",
+      "asset": "assets/museums/thumbs/lenbachhaus_17030012464.webp"
+    },
+    {
+      "source_image_sha256": "faea7d800d0942c735c5837c43d41451b7ff426cc6f1666c9f44fb0832d38edc",
+      "thumbnail_sha256": "f310e9e97fe006a598f08f752d9842bf9cf738a9b048e10fe920684113adbabe",
+      "thumbnail_bytes": 12052,
+      "source_dimensions": [
+        1461,
+        2000
+      ],
+      "webp_dimensions": [
+        351,
+        480
+      ],
+      "score": 16.163,
+      "bright_fraction": 0.363,
+      "vivid_fraction": 0.0156,
+      "dark_fraction": 0.0908,
+      "hue_bins": 1,
+      "dominant_hue": 0,
+      "official_page_sha256": "f66c54e3945dbbfa1308a1627365d235be7876595ff8859ead45478971dfa4aa",
+      "official_image_url": "https://www.lenbachhaus.de/fileadmin/user_upload/images/G_13138_MarcF_scan_A3_ONLINE.jpg",
+      "official_object_url": "https://www.lenbachhaus.de/en/digital/collection-online/detail/portraet-einer-malerin-mit-palette-maria-marc-beim-malen-im-schnee-30020402",
+      "accession": "G 13138",
+      "artist_death_year": 1916,
+      "photo_license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_policy": "https://www.lenbachhaus.de/en/sharing-and-adapting",
+      "source_identity": "lenbachhaus:30020402",
+      "title": "Porträt einer Malerin mit Palette (Maria Marc beim Malen im Schnee)",
+      "museum": "Lenbachhaus",
+      "asset": "assets/museums/thumbs/lenbachhaus_17030020402.webp"
+    },
+    {
+      "source_image_sha256": "9b506adcf30002ea61ac23752d90bfac40d3a00bd114d810703d429e859229ae",
+      "thumbnail_sha256": "236b9a37ace5e26b365275ec5a567d4ef37b1a166d9e87fb5151c9a92dadf1c3",
+      "thumbnail_bytes": 30290,
+      "source_dimensions": [
+        2000,
+        1437
+      ],
+      "webp_dimensions": [
+        480,
+        345
+      ],
+      "score": 15.611,
+      "bright_fraction": 0.1262,
+      "vivid_fraction": 0.2219,
+      "dark_fraction": 0.1768,
+      "hue_bins": 3,
+      "dominant_hue": 1,
+      "official_page_sha256": "220490dab81d767f855edff2188c509e10957c37c14a992fbb90db454d310214",
+      "official_image_url": "https://www.lenbachhaus.de/fileadmin/user_upload/images/GMS_23_KandinskyW_scan_ONLINE.jpg",
+      "official_object_url": "https://www.lenbachhaus.de/en/digital/collection-online/detail/im-park-von-st-cloud-herbst-ii-30003127",
+      "accession": "GMS 23",
+      "artist_death_year": 1944,
+      "photo_license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_policy": "https://www.lenbachhaus.de/en/sharing-and-adapting",
+      "source_identity": "lenbachhaus:30003127",
+      "title": "Im Park von St. Cloud – Herbst II",
+      "museum": "Lenbachhaus",
+      "asset": "assets/museums/thumbs/lenbachhaus_17030003127.webp"
+    },
+    {
+      "source_image_sha256": "3afda22daf89da058e10d5723e1a1debcc14cbf4b3652a77152f26cadabdfd06",
+      "thumbnail_sha256": "ed6cbe1c3e8403a9c00ba04214690a87974db25d6d6d7c94214fee1ddd4ef8da",
+      "thumbnail_bytes": 10658,
+      "source_dimensions": [
+        1373,
+        2000
+      ],
+      "webp_dimensions": [
+        330,
+        480
+      ],
+      "score": 14.86,
+      "bright_fraction": 0.022,
+      "vivid_fraction": 0.3259,
+      "dark_fraction": 0.24,
+      "hue_bins": 3,
+      "dominant_hue": 0,
+      "official_page_sha256": "c1a4e6b4125bbce91e7ec19ad70c97e8ea0306636d854890bc8ead8bd63cd62d",
+      "official_image_url": "https://www.lenbachhaus.de/fileadmin/user_upload/images/G_13139_MarcF_ONLINE.jpg",
+      "official_object_url": "https://www.lenbachhaus.de/en/digital/collection-online/detail/aeffchen-und-mensch-30020403",
+      "accession": "G 13139",
+      "artist_death_year": 1916,
+      "photo_license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_policy": "https://www.lenbachhaus.de/en/sharing-and-adapting",
+      "source_identity": "lenbachhaus:30020403",
+      "title": "Äffchen und Mensch",
+      "museum": "Lenbachhaus",
+      "asset": "assets/museums/thumbs/lenbachhaus_17030020403.webp"
+    },
+    {
+      "source_image_sha256": "779a71f9eabdaa96d333fd6cba15b87f29ef1053d7317ac85712496006e0d703",
+      "thumbnail_sha256": "66a09ea6ed42e8d51f3d2a1bb56ace412fca34e43301c84f1de369eeb28cd12d",
+      "thumbnail_bytes": 17900,
+      "source_dimensions": [
+        2000,
+        1447
+      ],
+      "webp_dimensions": [
+        480,
+        347
+      ],
+      "score": 13.373,
+      "bright_fraction": 0.0996,
+      "vivid_fraction": 0.1731,
+      "dark_fraction": 0.0981,
+      "hue_bins": 3,
+      "dominant_hue": 7,
+      "official_page_sha256": "3ed2e3603b7a2b1f893bd327c248b24279a6c5db773d6acc7c7f53ca15794071",
+      "official_image_url": "https://www.lenbachhaus.de/fileadmin/user_upload/images/FVL_41_WerefkinMv_ONLINE.jpg",
+      "official_object_url": "https://www.lenbachhaus.de/en/digital/collection-online/detail/in-die-nacht-hinein-30036494",
+      "accession": "FVL 41",
+      "artist_death_year": 1938,
+      "photo_license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_policy": "https://www.lenbachhaus.de/en/sharing-and-adapting",
+      "source_identity": "lenbachhaus:30036494",
+      "title": "In die Nacht hinein",
+      "museum": "Lenbachhaus",
+      "asset": "assets/museums/thumbs/lenbachhaus_17030036494.webp"
+    },
+    {
+      "source_image_sha256": "b0078238bb20f3a01aef935fcd76145023268b92394968575af7eea612cf07fe",
+      "thumbnail_sha256": "6f5a6508567e46be3784bb2a51d2371b0882627f9e48dce438207d0d301df14a",
+      "thumbnail_bytes": 17472,
+      "source_dimensions": [
+        1148,
+        2000
+      ],
+      "webp_dimensions": [
+        276,
+        480
+      ],
+      "score": -5.451,
+      "bright_fraction": 0.0442,
+      "vivid_fraction": 0.0254,
+      "dark_fraction": 0.6265,
+      "hue_bins": 1,
+      "dominant_hue": 0,
+      "official_page_sha256": "3dc556dcf462dc31adefb695b44869d6002b365e8b82a07a6924819b6e178994",
+      "official_image_url": "https://www.lenbachhaus.de/fileadmin/user_upload/images/G_13582%23%23WerefkinMv_ONLINE.jpg",
+      "official_object_url": "https://www.lenbachhaus.de/en/digital/collection-online/detail/bildnis-alexej-von-jawlensky-30017499",
+      "accession": "G 13582",
+      "artist_death_year": 1938,
+      "photo_license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_policy": "https://www.lenbachhaus.de/en/sharing-and-adapting",
+      "source_identity": "lenbachhaus:30017499",
+      "title": "Bildnis Alexej von Jawlensky",
+      "museum": "Lenbachhaus",
+      "asset": "assets/museums/thumbs/lenbachhaus_17030017499.webp"
+    }
+  ],
+  "webp_bytes": 928532,
+  "walters_cleveland_added": 0,
+  "wave1b_52_hold_unchanged": true
+}

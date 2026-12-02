@@ -508,6 +508,7 @@ class Artwork {
         (uri.hasPort && uri.port != 443)) return false;
     const hosts = <String, Set<String>>{
       'aic': {'www.artic.edu'},
+      'lenbachhaus': {'www.lenbachhaus.de'},
       'met': {'images.metmuseum.org'},
       'cleveland': {'openaccess-cdn.clevelandart.org',
         'clevelandart.org', 'www.clevelandart.org'},
@@ -535,6 +536,7 @@ class Artwork {
          museum == 'fng' || museum == 'detroit' || museum == 'belvedere' ||
          museum == 'europd' || museum == 'museum3') &&
         !uri.path.startsWith('/wikipedia/commons/')) return false;
+    if (museum == 'lenbachhaus' && !uri.path.startsWith('/fileadmin/')) return false;
     if (museum == 'parismusees' &&
         !uri.path.startsWith('/sites/default/files/')) return false;
     return hosts[museum]?.contains(uri.host.toLowerCase()) ?? false;
@@ -570,6 +572,20 @@ class Artwork {
     if (museumSource == 'wellcome') return wellcomeRightsEvidenceComplete;
     if (museumSource == 'europd') return europeanMuseumRightsEvidenceComplete;
     if (museumSource == 'museum3') return fastTrack3RightsEvidenceComplete;
+    if (museumSource == 'lenbachhaus') {
+      final native = int.tryParse(museumNativeId);
+      final uri = Uri.tryParse(remoteMuseumUrl);
+      return native != null && id == 17000000000 + native &&
+          sourceIdentity == 'lenbachhaus:' + museumNativeId &&
+          artworkType == 'Painting' && pixelManifestAdditive && hasBundledPreview &&
+          rightsLicense == 'CC0' &&
+          imageLicenseUrl == 'https://creativecommons.org/publicdomain/zero/1.0/' &&
+          rightsReviewReference == 'docs/evidence/ARTDRIFT_FASTTRACK43_MODERN_20261201.json' &&
+          uri != null && uri.scheme == 'https' && uri.host == 'www.lenbachhaus.de' &&
+          uri.userInfo.isEmpty && (!uri.hasPort || uri.port == 443) &&
+          uri.path.endsWith('-' + museumNativeId) && rightsEvidenceUrl == remoteMuseumUrl &&
+          officialImageUrl(remotePreviewUrl, 'lenbachhaus') && remoteFullUrl == remotePreviewUrl;
+    }
     if (museumSource == 'parismusees') return parisMuseesRightsEvidenceComplete;
     if (!const <String>{'met','cleveland','rijks','nga','getty','smithsonian','smk','mia','walters','yale'}
         .contains(museumSource)) return false;
@@ -614,6 +630,7 @@ class Artwork {
     final uri = Uri.tryParse(remoteMuseumUrl);
     const hosts = <String, Set<String>>{
       'met': {'www.metmuseum.org','metmuseum.org'},
+      'lenbachhaus': {'www.lenbachhaus.de'},
       'cleveland': {'www.clevelandart.org','clevelandart.org'},
       'rijks': {'www.rijksmuseum.nl','rijksmuseum.nl','data.rijksmuseum.nl'},
       'nga': {'www.nga.gov','nga.gov'},
@@ -643,6 +660,7 @@ class Artwork {
     }
     const home = <String,String>{
       'met':'https://www.metmuseum.org/',
+      'lenbachhaus':'https://www.lenbachhaus.de/',
       'cleveland':'https://www.clevelandart.org/',
       'rijks':'https://www.rijksmuseum.nl/en',
       'nga':'https://www.nga.gov/',

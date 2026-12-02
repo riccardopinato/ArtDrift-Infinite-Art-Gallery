@@ -58,3 +58,5 @@ const int fastTrackNationalmuseumWave4PinnedCount = 99;
 const int fastTrackColorWaltersCount = 100;
 const int fastTrackColorClevelandCount = 5;
 const int fastTrackColorCount = fastTrackColorWaltersCount + fastTrackColorClevelandCount;
+
+const int fastTrackLenbachhausCount = 40;
