@@ -53,6 +53,11 @@ void main() {
       if (canonical.containsKey(work.museumNativeId)) {
         expect(work.museumUrl,
             'https://www.nga.gov/artworks/${work.museumNativeId}-${canonical[work.museumNativeId]}');
+      } else {
+        final url = Uri.parse(work.museumUrl);
+        expect(url.host, 'www.nga.gov');
+        expect(url.path, '/artworks');
+        expect(url.queryParameters['searchterm'], work.title);
       }
       expect(work.rightsLicense,'CC0');
       final bytes=await rootBundle.load(work.bootstrapAsset);

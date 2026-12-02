@@ -692,6 +692,14 @@ class Artwork {
 
   String get museumUrl {
     if (museumSource == 'aic') return 'https://www.artic.edu/artworks/$id';
+    // NGA's new site uses /artworks/id-slug; an id-only URL may be 404.
+    // Until the object's canonical slug is confirmed, send visitors to the
+    // official museum search, never pretend a generic URL is a direct page.
+    if (museumSource == 'ngamodern' &&
+        remoteMuseumUrl == 'https://www.nga.gov/artworks/$museumNativeId') {
+      return Uri.https('www.nga.gov', '/artworks',
+          {'searchterm': title}).toString();
+    }
     final uri = Uri.tryParse(remoteMuseumUrl);
     const hosts = <String, Set<String>>{
       'met': {'www.metmuseum.org','metmuseum.org'},
