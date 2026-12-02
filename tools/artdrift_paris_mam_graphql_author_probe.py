@@ -33,5 +33,26 @@ def main():
             ref=fields.get(key)
             if ref and ref not in ("String","Int","ID","Boolean","Float") and ref not in types:
                 describe(token,ref)
+    deeper=describe(token,"FieldAuteurFieldAuteurAuteur")
+    if deeper.get("entity"):
+        describe(token,deeper["entity"])
+    query='''query ArtDriftOfficialMAMAuthorRelation {
+      nodeById(id:"205906") {
+        ... on NodeOeuvre {
+          entityId title fieldAuteurNotice { value }
+          fieldOeuvreAuteurs { entity {
+            ... on Auteur {
+              fieldAuteurAttribution
+              fieldAuteurAuteur { entity { entityLabel } }
+            }
+          } }
+        }
+      }
+    }'''
+    try:
+        data=graphql(query,token).get("nodeById") or {}
+        print("PARIS_OFFICIAL_AUTHOR_SAMPLE",json.dumps(data,ensure_ascii=False)[:1500],flush=True)
+    except (ValueError,RuntimeError) as e:
+        print("PARIS_OFFICIAL_AUTHOR_SAMPLE_HOLD",type(e).__name__,flush=True)
     print("PARIS_AUTHOR_SCHEMA_SOURCE_ONLY_COMPLETE",len(names),flush=True)
 if __name__=="__main__":main()
