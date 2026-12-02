@@ -1,10 +1,5 @@
 name: Art Drift Paris MAM official GraphQL author schema probe
 on:
-  push:
-    branches: [feature/artdrift-fasttrack4-wave1-source-crosswalk-20261201]
-    paths:
-      - '.github/workflows/artdrift-paris-mam-graphql-author-schema.yml'
-      - 'tools/artdrift_paris_mam_graphql_author_probe.py'
   workflow_dispatch:
 permissions:
   contents: read
