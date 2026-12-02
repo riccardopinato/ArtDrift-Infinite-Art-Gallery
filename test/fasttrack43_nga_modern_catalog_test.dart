@@ -30,6 +30,18 @@ void main() {
       expect(work.displayable,isTrue);
       expect(keys.add(work.sourceIdentity),isTrue);
       expect(work.museumUrl,startsWith('https://www.nga.gov/artworks/'));
+      const canonical = <String,String>{
+        '157928':'village-sea-brittany',
+        '164923':'still-life-oranges-and-lemons-blue-gloves',
+        '46573':'woman-sunflower',
+        '130841':'still-life-bottles-and-fruit',
+        '54131':'murnau',
+        '71239':'visit-couple-and-newcomer',
+      };
+      if (canonical.containsKey(work.museumNativeId)) {
+        expect(work.museumUrl,
+            'https://www.nga.gov/artworks/${work.museumNativeId}-${canonical[work.museumNativeId]}');
+      }
       expect(work.rightsLicense,'CC0');
       final bytes=await rootBundle.load(work.bootstrapAsset);
       expect(bytes.lengthInBytes,inInclusiveRange(201,32000));

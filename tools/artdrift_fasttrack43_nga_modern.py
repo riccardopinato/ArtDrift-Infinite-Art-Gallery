@@ -156,6 +156,15 @@ def get_image(url):
     require(250<len(raw)<=12_000_000,"INVALID_IMAGE_DOWNLOAD_SIZE")
     return raw
 NGA_MEDIA_RIGHTS_HOLD_IDS = frozenset({'46631'})
+# Canonical paths independently identified from the NGA's artwork pages.
+NGA_VERIFIED_CANONICAL_SLUGS = {
+    "157928":"village-sea-brittany",
+    "164923":"still-life-oranges-and-lemons-blue-gloves",
+    "46573":"woman-sunflower",
+    "130841":"still-life-bottles-and-fruit",
+    "54131":"murnau",
+    "71239":"visit-couple-and-newcomer",
+}
 
 def acquire(root,out,target=150,lookahead=320,workers=8):
     require(1<=target<=200 and target<=lookahead<=480 and 1<=workers<=8,
@@ -221,7 +230,9 @@ def acquire(root,out,target=150,lookahead=320,workers=8):
              "artwork_type_title":"Painting","is_public_domain":True,
              "pixel_manifest_additive":True,"rights_license":"CC0",
              "image_license_url":CC0,"rights_evidence_url":POLICY,
-             "remote_museum_url":"https://www.nga.gov/artworks/"+native,
+             "remote_museum_url":"https://www.nga.gov/artworks/"+native+
+                 ("-"+NGA_VERIFIED_CANONICAL_SLUGS[native]
+                  if native in NGA_VERIFIED_CANONICAL_SLUGS else ""),
              "remote_preview_url":url,"remote_full_url":url.replace("!480,480","!1200,1200"),
              "commercially_approved":native not in NGA_MEDIA_RIGHTS_HOLD_IDS,
              "source_provenance_verified":True,

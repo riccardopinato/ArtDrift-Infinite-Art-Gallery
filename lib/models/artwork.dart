@@ -526,12 +526,25 @@ class Artwork {
     }
     final native=int.tryParse(museumNativeId);
     final uri=Uri.tryParse(remoteMuseumUrl);
+    // Only canonical slugs seen on individual NGA object pages are admitted.
+    // Other object IDs remain on the pre-existing unverified generic URL.
+    const canonicalSlugs = <String,String>{
+      '157928':'village-sea-brittany',
+      '164923':'still-life-oranges-and-lemons-blue-gloves',
+      '46573':'woman-sunflower',
+      '130841':'still-life-bottles-and-fruit',
+      '54131':'murnau',
+      '71239':'visit-couple-and-newcomer',
+    };
+    final verifiedSlug = canonicalSlugs[museumNativeId];
+    final expectedPath = '/artworks/' + museumNativeId +
+        (verifiedSlug == null ? '' : '-' + verifiedSlug);
     return native!=null && native>0 &&
       id==18000000000+native &&
       sourceIdentity=='ngamodern:' + museumNativeId &&
       uri!=null && uri.scheme=='https' && uri.host=='www.nga.gov' &&
       uri.userInfo.isEmpty && (!uri.hasPort || uri.port==443) &&
-      uri.path=='/artworks/' + museumNativeId &&
+      uri.path==expectedPath &&
       remotePreviewUrl.contains(imageId) && remoteFullUrl.contains(imageId);
   }
 

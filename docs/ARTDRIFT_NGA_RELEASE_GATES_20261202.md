@@ -23,3 +23,5 @@ Branch: `feature/artdrift-fasttrack4-wave1-source-crosswalk-20261201`; PR #137. 
 Known actual native contracts: original 2400-work canvas layout/camera unchanged; new museum content is additive. Pre-existing mobile prefetch maxConcurrent=3/maxQueued=18; real frame latency is not certified merely by that code.
 
 **2026-12-02 packaging correction:** exact held WebP `assets/museums/thumbs/ngamodern_18000046631.webp` deleted from app assets; retained proof hash in source manifest. 149 NGA modern WebPs remain eligible for Flutter packaging. CI/Android build and physical device still require fresh validation.
+
+**Official canonical museum URL verification (partial):** 6/149 exact NGA object pages independently identified for native IDs 157928, 164923, 46573, 130841, 54131, 71239; 143 generic ID-only URLs remain unverified. These six URLs are pinned in the actual catalog and importer, subject to strict path matching. The generic links must not be reported as verified. Rights HOLD native 46631 is not counted.
