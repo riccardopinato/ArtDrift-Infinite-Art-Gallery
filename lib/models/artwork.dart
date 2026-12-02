@@ -499,9 +499,8 @@ class Artwork {
   }
 
 
-  /// NGA Open Access CSV: only official published_images.openaccess=1, with
-  /// separately verified pre-1956 artist death and decoded bundled bitmap.
-  /// This is distinct from the 29 legacy, explicitly disabled NGA candidates.
+  /// Modern NGA official Open Access images: source object and image rights.
+  /// The 29 older, flag-gated NGA pilot records remain independently hidden.
   bool get ngaModernRightsEvidenceComplete {
     if (museumSource != 'ngamodern' || !publicDomain ||
         artworkType.toLowerCase() != 'painting' ||
@@ -517,7 +516,25 @@ class Artwork {
         !worldwideDistributionReviewed ||
         artist.trim().isEmpty || title.trim().isEmpty ||
         imageAttribution.trim().isEmpty || imageCreator.trim().isEmpty ||
-        !RegExp(r'^[0-9a-f]{8}-[0-9a-f-]{27,32}
+        !RegExp(r'^[0-9a-f]{8}-[0-9a-f-]{27,32}$').hasMatch(imageId) ||
+        !officialImageUrl(remotePreviewUrl,'ngamodern') ||
+        !officialImageUrl(remoteFullUrl,'ngamodern') ||
+        !Uri.parse(remotePreviewUrl).path.startsWith('/iiif/') ||
+        !Uri.parse(remoteFullUrl).path.startsWith('/iiif/')) {
+      return false;
+    }
+    final native=int.tryParse(museumNativeId);
+    final uri=Uri.tryParse(remoteMuseumUrl);
+    return native!=null && native>0 &&
+      id==18000000000+native &&
+      sourceIdentity=='ngamodern:' + museumNativeId &&
+      uri!=null && uri.scheme=='https' && uri.host=='www.nga.gov' &&
+      uri.userInfo.isEmpty && (!uri.hasPort || uri.port==443) &&
+      uri.path=='/artworks/' + museumNativeId &&
+      remotePreviewUrl.contains(imageId) && remoteFullUrl.contains(imageId);
+  }
+
+  bool get wallpaperAllowed =>
       museumSource != 'commons' && museumSource != 'staedel' &&
       !isCuratedOfficialNga;
   String get catalogKey => '$museumSource:$id';

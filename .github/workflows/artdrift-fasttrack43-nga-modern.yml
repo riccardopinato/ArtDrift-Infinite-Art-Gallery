@@ -5,6 +5,8 @@ on:
     paths:
       - '.github/workflows/artdrift-fasttrack43-nga-modern.yml'
       - 'tools/artdrift_fasttrack43_nga_modern.py'
+      - 'lib/models/artwork.dart'
+      - 'test/fasttrack43_nga_modern_catalog_test.dart'
   workflow_dispatch:
 permissions:
   contents: write
