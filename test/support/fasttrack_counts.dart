@@ -62,4 +62,4 @@ const int fastTrackColorCount = fastTrackColorWaltersCount + fastTrackColorCleve
 const int fastTrackLenbachhausCount = 40;
 
 /// Real NGA modern oil/painting CC0 images, admitted only after source+pixel QA.
-const int fastTrackNgaModernCount = 0;
+const int fastTrackNgaModernCount = 150;
