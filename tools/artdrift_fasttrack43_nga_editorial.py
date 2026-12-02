@@ -1,7 +1,7 @@
 """Fast Track 4.3 — incremental offline NGA provenance/editorial QA.
 
 Validate exact official source identities, all 150 acquired bitmap hashes,
-one unresolved media-rights HOLD, and 149 source-factual six-locale records.
+two unresolved media-rights HOLDs, and 148 source-factual six-locale records.
 No network call, external AI API or automatic production promotion.
 """
 import argparse
@@ -14,7 +14,7 @@ EVIDENCE = "docs/evidence/ARTDRIFT_FT43_NGA_MODERN_20261202.json"
 EDITORIAL = "assets/gallery/editorial_nga_modern_6lang.json"
 LANGUAGES = {"it", "en", "fr", "es", "de", "pt"}
 PIN = "c9bedb4c3d639ac12bd0aeeb8a510e9295ee69fd"
-HOLD_NATIVE_ID = "46631"
+HOLD_NATIVE_IDS = frozenset({'46631', '46615'})
 
 def verify(root):
     read = lambda rel: json.loads((root / rel).read_text(encoding="utf-8"))
@@ -39,9 +39,9 @@ def verify(root):
         assert all(person["death"] <= 1955 for person in p["artist_lifespans"])
         assert art["rights_license"] == "CC0"
         assert art["rights_evidence_url"] == evidence["rights_policy_url"]
-        if native == HOLD_NATIVE_ID:
+        if native in HOLD_NATIVE_IDS:
             assert art["bootstrap_asset"] == ""
-            assert not (root / "assets/museums/thumbs/ngamodern_18000046631.webp").exists()
+            assert not (root / ("assets/museums/thumbs/ngamodern_180000" + native + ".webp")).exists()
             assert not art["commercially_approved"]
             assert not art["worldwide_distribution_reviewed"]
             assert art["rights_hold_reason"].startswith("NGA_OFFICIAL")
@@ -59,10 +59,10 @@ def verify(root):
         assert all(isinstance(v, str) and v.strip() and
                    "<" not in v and ">" not in v for v in facts.values())
         authorized[key] = (facts, p["object_metadata_sha256"])
-    assert holds == {"ngamodern:" + HOLD_NATIVE_ID}
-    assert len(authorized) == 149
+    assert holds == {"ngamodern:" + native for native in HOLD_NATIVE_IDS}
+    assert len(authorized) == 148
     assert pack["schemaVersion"] == 1 and pack["reviewMode"] == "CURATED_AI"
-    assert len(pack["records"]) == 149
+    assert len(pack["records"]) == 148
     seen = set()
     for record in pack["records"]:
         key = record["sourceKey"]

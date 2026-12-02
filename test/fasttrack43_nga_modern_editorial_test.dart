@@ -7,7 +7,7 @@ import 'support/fasttrack_counts.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  test('149 pinned NGA modern artworks have factual captions in six languages', () async {
+  test('148 pinned NGA modern artworks have factual captions in six languages', () async {
     final raw = jsonDecode(await rootBundle.loadString(
         'assets/gallery/editorial_nga_modern_6lang.json')) as Map<String, dynamic>;
     expect((raw['records'] as List).length, fastTrackNgaModernDisplayCount);
@@ -27,5 +27,6 @@ void main() {
       }
     }
     expect(entries.containsKey('ngamodern:46631'), isFalse);
+    expect(entries.containsKey('ngamodern:46615'), isFalse);
   });
 }

@@ -89,7 +89,7 @@ void main() {
     expect(seascapes.contains(art(54, 'Oceania portrait')), isFalse);
   });
 
-  test('NGA modern collection includes only 149 source-approved paintings', () async {
+  test('NGA modern collection includes only 148 source-approved paintings', () async {
     final catalog = await const MuseumCatalog().bundled();
     final modern = ArtCollections.all.singleWhere(
       (c) => c.id == 'museum-nga-modern');
@@ -100,6 +100,7 @@ void main() {
     expect(modernWorks.every((art) => art.museumSource == 'ngamodern' &&
         art.displayable && art.hasBundledPreview), isTrue);
     expect(modernWorks.any((art) => art.museumNativeId == '46631'), isFalse);
+    expect(modernWorks.any((art) => art.museumNativeId == '46615'), isFalse);
     final grouped = ArtCollections.members(museum, catalog);
     expect(grouped.where((art) => art.museumSource == 'ngamodern').length,
         fastTrackNgaModernDisplayCount);

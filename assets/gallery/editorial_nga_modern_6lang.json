@@ -1411,50 +1411,6 @@
       }
     },
     {
-      "sourceKey": "ngamodern:46615",
-      "sourceFingerprint": "2ad6c311b40501824560dd057c076da45893d9285c16143d632c66089e68fe98",
-      "sourceFacts": {
-        "title": "Judgment of Paris",
-        "artist": "Charles Georges Dufresne",
-        "date": "1925",
-        "medium": "oil on canvas",
-        "museum": "National Gallery of Art, Washington"
-      },
-      "status": "APPROVED",
-      "sourceFactChecked": true,
-      "translationReviewed": true,
-      "editorialReviewApproved": true,
-      "reviewMethod": "AI_SOURCE_BOUND",
-      "reviewedBy": "App Factory AI — source-grounded editorial QA",
-      "reviewEvidence": "docs/ARTDRIFT_FASTTRACK43_NGA_EDITORIAL_20261202.md",
-      "locales": {
-        "it": {
-          "short": "«Judgment of Paris» è un dipinto di Charles Georges Dufresne nella collezione della National Gallery of Art di Washington.",
-          "detail": "Datazione indicata dal museo: «1925». Tecnica e supporto nella formulazione del catalogo NGA: «oil on canvas»."
-        },
-        "en": {
-          "short": "“Judgment of Paris” is a painting by Charles Georges Dufresne in the collection of the National Gallery of Art, Washington.",
-          "detail": "Date recorded by the museum: “1925”. Original NGA catalogue wording for the medium and support: “oil on canvas”."
-        },
-        "fr": {
-          "short": "« Judgment of Paris » est une peinture de Charles Georges Dufresne, conservée à la National Gallery of Art de Washington.",
-          "detail": "Datation indiquée par le musée : « 1925 ». Technique et support tels que décrits dans le catalogue NGA : « oil on canvas »."
-        },
-        "es": {
-          "short": "«Judgment of Paris» es una pintura de Charles Georges Dufresne conservada en la National Gallery of Art de Washington.",
-          "detail": "Datación indicada por el museo: «1925». Técnica y soporte según la formulación original del catálogo NGA: «oil on canvas»."
-        },
-        "de": {
-          "short": "„Judgment of Paris“ ist ein Gemälde von Charles Georges Dufresne in der Sammlung der National Gallery of Art in Washington.",
-          "detail": "Datierung laut Museumskatalog: „1925“. Material und Technik im Wortlaut des NGA-Katalogs: „oil on canvas“."
-        },
-        "pt": {
-          "short": "“Judgment of Paris” é uma pintura de Charles Georges Dufresne na coleção da National Gallery of Art de Washington.",
-          "detail": "Datação indicada pelo museu: “1925”. Técnica e suporte na redação original do catálogo NGA: “oil on canvas”."
-        }
-      }
-    },
-    {
       "sourceKey": "ngamodern:166468",
       "sourceFingerprint": "d5cee9797fe7f7f46f124f6d90d47aa47c6ee610c970bf461d1c60718c505937",
       "sourceFacts": {

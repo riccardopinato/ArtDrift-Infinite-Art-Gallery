@@ -13,9 +13,10 @@ from zipfile import ZipFile
 CATALOG = "assets/museums/catalog_fasttrack_modern_nga_20261202.json"
 EDITORIAL = "assets/gallery/editorial_nga_modern_6lang.json"
 PROOF = "docs/evidence/ARTDRIFT_FT43_NGA_MODERN_20261202.json"
-HOLD_FILENAME = "ngamodern_18000046631.webp"
+HOLD_FILENAMES = frozenset({"ngamodern_18000046631.webp", "ngamodern_18000046615.webp"})
+HOLD_NATIVE_IDS = frozenset({"46631", "46615"})
 EXPECTED_TOTAL = 150
-EXPECTED_RELEASED = 149
+EXPECTED_RELEASED = 148
 
 
 def sha256(data):
@@ -37,7 +38,7 @@ def source_manifest(root):
         native = row["museum_native_id"]
         key = row["source_identity"]
         assert key == "ngamodern:" + native and key in proof
-        if native == "46631":
+        if native in HOLD_NATIVE_IDS:
             assert row["bootstrap_asset"] == ""
             assert row["commercially_approved"] is False
             assert row["worldwide_distribution_reviewed"] is False
@@ -49,7 +50,7 @@ def source_manifest(root):
         assert path.startswith("assets/museums/thumbs/ngamodern_")
         assert path.endswith(".webp") and path not in expected
         expected[path] = proof[key]["thumbnail_sha256"]
-    assert held == ["ngamodern:46631"]
+    assert set(held) == {"ngamodern:" + native for native in HOLD_NATIVE_IDS}
     assert len(expected) == EXPECTED_RELEASED
     assert {rec["sourceKey"] for rec in editorial["records"]} == {
         row["source_identity"] for row in rows if row["commercially_approved"] is True}
@@ -64,8 +65,8 @@ def check_apk(root, apk):
     with ZipFile(apk) as archive:
         names = archive.namelist()
         assert len(names) == len(set(names)), "Duplicate zip member paths"
-        assert not any(name.endswith("/" + HOLD_FILENAME)
-                       or name == HOLD_FILENAME for name in names), "NGA HOLD bundled"
+        assert not any(name.endswith("/" + held) or name == held
+                       for name in names for held in HOLD_FILENAMES), "NGA HOLD bundled"
         prefix = "assets/flutter_assets/"
         actual = {name[len(prefix):] for name in names
                   if name.startswith(prefix + "assets/museums/thumbs/ngamodern_")
@@ -89,7 +90,7 @@ def check_web(root, website):
     expected, catalog_hash, editorial_hash = source_manifest(root)
     target = Path(website) / "assets"
     assert target.is_dir(), f"Web assets folder missing: {target}"
-    assert not any(f.name == HOLD_FILENAME for f in target.rglob("*.webp")), (
+    assert not any(f.name in HOLD_FILENAMES for f in target.rglob("*.webp")), (
         "NGA HOLD bundled into Web")
     actual = {f.relative_to(target).as_posix() for f in
               (target / "assets/museums/thumbs").glob("ngamodern_*.webp")}

@@ -155,7 +155,8 @@ def get_image(url):
         raw=response.read(12_000_001)
     require(250<len(raw)<=12_000_000,"INVALID_IMAGE_DOWNLOAD_SIZE")
     return raw
-NGA_MEDIA_RIGHTS_HOLD_IDS = frozenset({'46631'})
+NGA_MEDIA_RIGHTS_HOLD_IDS = frozenset({'46631', '46615'})
+NGA_MEDIA_RIGHTS_HOLD_SLUGS = {'46631': 'nude-seated', '46615': 'judgment-paris'}
 # Canonical paths independently identified from the NGA's artwork pages.
 NGA_VERIFIED_CANONICAL_SLUGS = {
     "157928":"village-sea-brittany",
@@ -245,7 +246,7 @@ def acquire(root,out,target=150,lookahead=320,workers=8):
              "thumbnail":{"width":ev["source_dimensions"][0],"height":ev["source_dimensions"][1]}}
         if native in NGA_MEDIA_RIGHTS_HOLD_IDS:
             row["rights_hold_reason"]="NGA_OFFICIAL_OBJECT_PAGE_MEDIA_UNAVAILABLE_IN_2026_SOURCE_SNAPSHOT"
-            row["remote_museum_url"]="https://www.nga.gov/artworks/46631-nude-seated"
+            row["remote_museum_url"]="https://www.nga.gov/artworks/"+native+"-"+NGA_MEDIA_RIGHTS_HOLD_SLUGS[native]
             row["bootstrap_asset"]=""  # Evidence-only: not an app-distributed image.
         else:
             (out/"thumbs"/Path(path).name).write_bytes(blob)

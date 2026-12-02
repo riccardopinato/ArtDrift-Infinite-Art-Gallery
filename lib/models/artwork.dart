@@ -502,7 +502,7 @@ class Artwork {
   /// Does not alter the 29 legacy, feature-flagged NGA research candidates.
   bool get ngaModernRightsEvidenceComplete {
     // Block a dataset/site conflict until current, per-image rights are reconciled.
-    if (museumNativeId == '46631') return false;
+    if (const <String>{'46631', '46615'}.contains(museumNativeId)) return false;
     if (museumSource != 'ngamodern' || !publicDomain ||
         artworkType.toLowerCase() != 'painting' ||
         !pixelManifestAdditive || !hasBundledPreview ||

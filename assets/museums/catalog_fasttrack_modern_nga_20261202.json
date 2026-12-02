@@ -1140,21 +1140,22 @@
     "rights_license": "CC0",
     "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
     "rights_evidence_url": "https://www.nga.gov/artworks/free-images-and-open-access",
-    "remote_museum_url": "https://www.nga.gov/artworks/46615",
+    "remote_museum_url": "https://www.nga.gov/artworks/46615-judgment-paris",
     "remote_preview_url": "https://api.nga.gov/iiif/73441ea2-ccac-4947-9728-c7c6624b442f/full/!480,480/0/default.jpg",
     "remote_full_url": "https://api.nga.gov/iiif/73441ea2-ccac-4947-9728-c7c6624b442f/full/!1200,1200/0/default.jpg",
-    "commercially_approved": true,
+    "commercially_approved": false,
     "source_provenance_verified": true,
-    "worldwide_distribution_reviewed": true,
+    "worldwide_distribution_reviewed": false,
     "rights_review_reference": "docs/evidence/ARTDRIFT_FT43_NGA_MODERN_20261202.json",
     "image_creator": "National Gallery of Art, Washington",
     "image_attribution": "Charles Georges Dufresne — Judgment of Paris — National Gallery of Art (CC0)",
     "image_modifications": "Official IIIF JPEG converted to compact WebP",
-    "bootstrap_asset": "assets/museums/thumbs/ngamodern_18000046615.webp",
+    "bootstrap_asset": "",
     "thumbnail": {
       "width": 480,
       "height": 387
-    }
+    },
+    "rights_hold_reason": "NGA_OFFICIAL_OBJECT_PAGE_MEDIA_UNAVAILABLE_IN_2026_SOURCE_SNAPSHOT"
   },
   {
     "id": 18000166468,
