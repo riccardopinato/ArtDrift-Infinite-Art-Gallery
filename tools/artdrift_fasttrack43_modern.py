@@ -93,7 +93,7 @@ def parse_page(html,url):
         if el.name!="a":continue
         href=urljoin(url,el.get("href",""))
         label=text(el.get_text(" ",strip=True))
-        if href.rstrip("/")==CC0.rstrip("/") and "CC0" in label:license_ok=True
+        if href in (CC0,CC0+"deed.de",CC0+"deed.en") and label.startswith("CC0 1.0"):license_ok=True
         if safe(href,True) and ("Bild speichern" in label or "Download" in label or el.has_attr("download") or "Bild speichern" in str(el.get("title",""))):download.append(href)
     require(license_ok,"NO_INDIVIDUAL_CC0")
     require(len(set(download))==1,"NO_UNAMBIGUOUS_LICENSED_DOWNLOAD")
@@ -173,6 +173,7 @@ def integrate(root):
             natives.add(key);ids.add(row["id"]);urls.add(row["remote_preview_url"]);labels.add(label);hashes.add(h)
             dest.write_bytes(blob);selected.setdefault(provider,[]).append(row);counts[provider]+=1
             audit.append(dict(ev,source_identity=row["source_identity"],title=row["title"],museum=row["museum_name"],asset=row["bootstrap_asset"]))
+    print("MODERN_LANE_SOURCE_AUDIT",json.dumps({"counts":dict(counts),"lanes":stats},ensure_ascii=False),flush=True)
     require(sum(counts.values())>0,"NO_MODERN_IMAGES_VERIFIED")
     def write(path,obj):path.write_text(json.dumps(obj,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     if counts["parismusees"]:

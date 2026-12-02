@@ -36,7 +36,16 @@ def par():
         d=v.get("startYear")
         right=bool(official_cc0_media(r))
         rights[f"year_{'ok' if isinstance(d,int) and 1870<=d<=1955 else 'hold'}_media_{right}"]+=1
-    print("PARIS_DIAGNOSTIC",json.dumps({"search_ids":len(ids),"hydrated":len(rows),"museums":museums.most_common(12),"mam_all":len(mam),"mam_rights":rights},ensure_ascii=False),flush=True)
+    relevant=[r for r in mam if paris.relevant(r)]
+    attempts=[]
+    import artdrift_parismusees_verified_import as core
+    for r in relevant[:4]:
+        try:
+            record,blob,proof=core.convert(r)
+            attempts.append({"id":r.get("entityId"),"status":"ADMITTED","bytes":len(blob)})
+        except Exception as e:
+            attempts.append({"id":r.get("entityId"),"status":core.hold_category(e)})
+    print("PARIS_DIAGNOSTIC",json.dumps({"search_ids":len(ids),"hydrated":len(rows),"museums":museums.most_common(12),"mam_all":len(mam),"mam_rights":rights,"relevant_paintings":len(relevant),"convert_samples":attempts},ensure_ascii=False),flush=True)
 if __name__=="__main__":
     for slug in (m.SEEDS[2],m.SEEDS[11],m.SEEDS[18]):page(slug)
     par()
