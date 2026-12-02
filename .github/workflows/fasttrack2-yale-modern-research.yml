@@ -1,0 +1,21 @@
+name: Art Drift Research — Yale modern paintings OAI/IIIF discovery
+on:
+  pull_request:
+    paths:
+      - 'tools/fasttrack2_yale_source_probe.py'
+      - '.github/workflows/fasttrack2-yale-modern-research.yml'
+permissions:
+  contents: read
+jobs:
+  source-discovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Probe actual Yale machine-readable endpoints and record rights
+        run: python3 tools/fasttrack2_yale_source_probe.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ArtDrift-Yale-OAI-OpenAccess-Probe
+          path: data/research/fasttrack2/yale_modern_endpoint_probe_20261129.json
+          if-no-files-found: error
