@@ -1,7 +1,7 @@
 name: ArtDrift Web Preview — source and build
 on:
   push:
-    branches: ['feat/artdrift-web-preview*']
+    branches: ['feat/artdrift-web-preview*', 'feature/artdrift-fasttrack4-wave1-source-crosswalk-20261201']
   pull_request:
     branches: [main]
   workflow_dispatch:
