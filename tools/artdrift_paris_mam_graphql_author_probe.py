@@ -35,7 +35,10 @@ def main():
                 describe(token,ref)
     deeper=describe(token,"FieldAuteurFieldAuteurAuteur")
     if deeper.get("entity"):
-        describe(token,deeper["entity"])
+        try:
+            describe(token,deeper["entity"])
+        except RuntimeError:
+            print("PARIS_NESTED_AUTHOR_DETAIL_HOLD_HTTP",flush=True)
     query='''query ArtDriftOfficialMAMAuthorRelation {
       nodeById(id:"205906") {
         ... on NodeOeuvre {

@@ -1,4 +1,5 @@
 import unittest
+import importlib.util
 from unittest.mock import patch
 import artdrift_fasttrack43_modern as m
 class FakeResponse:
@@ -7,6 +8,7 @@ class FakeResponse:
     def __exit__(self,*args):return False
     def geturl(self):return self._url
     def read(self,n):return self._body
+@unittest.skipUnless(importlib.util.find_spec('bs4') is not None, 'optional bs4 used only in live Paris importer')
 class ParisModernCrosswalkTests(unittest.TestCase):
     url="https://www.parismuseescollections.paris.fr/en/node/205906"
     def mocknode(self):return {"entityId":"205906","title":"Le modèle","absolutePath":self.url,"fieldOeuvreNumInventaire":"AMVP 1664"}

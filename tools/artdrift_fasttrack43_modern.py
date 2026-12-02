@@ -9,7 +9,6 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urljoin,urlsplit
 from urllib.request import Request,urlopen
-from bs4 import BeautifulSoup
 from artdrift_fasttrack43_walters_wave2 import webp_photo
 from artdrift_fasttrack43_color_massive import inventory,pixel_score,semantic
 import artdrift_parismusees_verified_import as paris
@@ -79,6 +78,7 @@ def field(soup,names,following):
         if m and m.group(1) not in following:return m.group(1)
     return ""
 def parse_page(html,url):
+    from bs4 import BeautifulSoup
     soup=BeautifulSoup(html,"html.parser")
     h=soup.find("h1");require(h is not None,"NO_OBJECT_TITLE")
     heading=text(h.get_text(" ",strip=True))
@@ -136,6 +136,7 @@ def lenbach(known):
 
 PARIS_PUBLIC_HOSTS={"parismuseescollections.paris.fr","www.parismuseescollections.paris.fr"}
 def modern_paris_public_artist(node):
+    from bs4 import BeautifulSoup
     """Match exact official object title+inventory to an author and death date.
     Never use a search snippet, unrelated recommendation, general museum
     license, or third-party attribution as per-item evidence.
