@@ -1,0 +1,23 @@
+name: Art Drift Paris MAM official GraphQL author schema probe
+on:
+  push:
+    branches: [feature/artdrift-fasttrack4-wave1-source-crosswalk-20261201]
+    paths:
+      - '.github/workflows/artdrift-paris-mam-graphql-author-schema.yml'
+      - 'tools/artdrift_paris_mam_graphql_author_probe.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  inspect:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Official API author relationships, no images or writes
+        env:
+          PARIS_MUSEES_API_KEY: ${{ secrets.PARIS_MUSEES_API_KEY }}
+        run: python -u tools/artdrift_paris_mam_graphql_author_probe.py
