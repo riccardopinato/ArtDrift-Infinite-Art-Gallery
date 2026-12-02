@@ -133,6 +133,66 @@ def lenbach(known):
     with ThreadPoolExecutor(max_workers=4) as pool:out=list(pool.map(one,SEEDS))
     return [x for x in out if not isinstance(x,str)],{"leads":len(SEEDS),"holds":dict(Counter(x for x in out if isinstance(x,str)))}
 
+
+PARIS_PUBLIC_HOSTS={"parismuseescollections.paris.fr","www.parismuseescollections.paris.fr"}
+def modern_paris_public_artist(node):
+    """Match exact official object title+inventory to an author and death date.
+    Never use a search snippet, unrelated recommendation, general museum
+    license, or third-party attribution as per-item evidence.
+    """
+    import html as htmllib
+    url=str(node.get("absolutePath") or "")
+    p=urlsplit(url)
+    nid=str(node.get("entityId") or "")
+    require(p.scheme=="https" and p.hostname in PARIS_PUBLIC_HOSTS and
+            not p.username and not p.password and p.port in (None,443) and
+            not p.fragment and ("/musee-d-art-moderne/oeuvres/" in p.path or
+            p.path.endswith("/node/"+nid)),"PARIS_OBJECT_URL_UNTRUSTED")
+    req=Request(url,headers={"User-Agent":"ArtDrift-Official-Crosswalk/1.0","Accept":"text/html"})
+    with urlopen(req,timeout=21) as res:
+        final=urlsplit(res.geturl())
+        require(res.status==200 and final.scheme=="https" and
+                final.hostname in PARIS_PUBLIC_HOSTS and
+                ("/musee-d-art-moderne/oeuvres/" in final.path or
+                 final.path.endswith("/node/"+nid)), "PARIS_OBJECT_REDIRECT")
+        raw=res.read(2_000_001)
+        require(400<len(raw)<=2_000_000,"PARIS_OBJECT_PAGE_SIZE")
+    soup=BeautifulSoup(raw,"html.parser")
+    h1=soup.find("h1")
+    require(h1 is not None and
+        paris.norm(h1.get_text(" ",strip=True))==paris.norm(str(node.get("title",""))),
+        "PARIS_OFFICIAL_TITLE_MISMATCH")
+    lines=[x.strip() for x in soup.get_text("\n",strip=True).splitlines() if x.strip()]
+    def next_label(labels):
+        for i,line in enumerate(lines):
+            if line.casefold() in labels:return i
+        return -1
+    i=next_label({"numéro d’inventaire:","numéro d'inventaire:","inventory number:"})
+    original_inventory=str(node.get("fieldOeuvreNumInventaire") or "").strip()
+    require(i>=0 and original_inventory and original_inventory in lines[i+1:i+5],
+            "PARIS_OFFICIAL_INVENTORY_MISMATCH")
+    i=next_label({"auteur(s):","author(s):"})
+    require(i>=0,"PARIS_PUBLIC_AUTHOR_ABSENT")
+    ahead=lines[i+1:i+5]
+    require(bool(ahead),"PARIS_PUBLIC_AUTHOR_ABSENT")
+    author=htmllib.unescape(ahead[0]).strip()
+    require(bool(re.fullmatch(r"[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ .,'’\-]{3,110}",author))
+            and "," in author,"PARIS_AUTHOR_FORMAT_UNVERIFIED")
+    context=" ".join(ahead[:3])
+    lifespan=re.search(r"\(([^()]*)\)",context)
+    require(lifespan is not None and re.search(r"[-–—]",lifespan.group(1)),
+            "PARIS_AUTHOR_DEATH_UNVERIFIED")
+    years=[int(y) for y in re.findall(r"(?<!\d)(?:18|19|20)\d{2}(?!\d)",lifespan.group(1))]
+    require(len(years)==2 and 1800<=years[0]<=years[1]<=1955,
+            "PARIS_AUTHOR_RIGHTS_NOT_CLEARED")
+    # HTML is additional author evidence; official API remains authoritative for
+    # native object ID, dates, inventory, museum name, type and photo CC0.
+    return author,{"public_author_page_url":res.geturl(),
+                   "public_author_page_sha256":sha(raw),
+                   "artist_death_year":years[1],
+                   "public_page_author":author,
+                   "public_page_inventory":original_inventory}
+
 def paris_modern(root,known):
     token=os.environ.get("PARIS_MUSEES_API_KEY","").strip()
     if not token:return [],{"blocked":"PARIS_MUSEES_API_KEY_UNAVAILABLE"}
@@ -149,8 +209,13 @@ def paris_modern(root,known):
         selected.append(x)
     def one(node):
         try:
+            additional={}
+            if not str(node.get("fieldCartelAuteur") or "").strip():
+                author,additional=modern_paris_public_artist(node)
+                node=dict(node,fieldCartelAuteur=author)
             row,blob,ev=paris.convert(node)
-            return row,blob,dict(ev,thumbnail_sha256=sha(blob),thumbnail_bytes=len(blob),**pixel_score(blob))
+            return row,blob,dict(ev,**additional,thumbnail_sha256=sha(blob),thumbnail_bytes=len(blob),**pixel_score(blob))
+        except ValueError as e:return str(e)[:90] if str(e).startswith("PARIS_") else paris.hold_category(e)
         except Exception as e:return paris.hold_category(e)
     with ThreadPoolExecutor(max_workers=4) as pool:out=list(pool.map(one,selected[:200]))
     return [x for x in out if not isinstance(x,str)],{"search_ids":len(ids),"hydrated":len(candidates),"modern_museum_candidates":len(selected),"holds":dict(Counter(x for x in out if isinstance(x,str)))}
@@ -189,5 +254,52 @@ def integrate(root):
     print("MODERN_REAL_IMPORT",dict(counts),"bytes",sum(x["thumbnail_bytes"] for x in audit),flush=True)
     return counts
 
+
+def integrate_paris_only(root):
+    root=Path(root)
+    old=json.loads((root/paris.PACK).read_text(encoding="utf-8"))
+    require(old and len(old)<200,"PARIS_PRIOR_PACK_CAP")
+    known=inventory(root)
+    candidates,stats=paris_modern(root,known)
+    limit=min(100,200-len(old))
+    accepted=[];proofs=[];holds=Counter()
+    native,ids,urls,labels,hashes=known
+    for row,blob,ev in sorted(candidates,key=lambda x:(-x[2]["score"],x[0]["id"])):
+        key=(row["museum_source"],str(row["museum_native_id"]))
+        h=sha(blob);dest=root/row["bootstrap_asset"];label=semantic(row)
+        if key in native or row["id"] in ids or row["remote_preview_url"] in urls or label in labels or h in hashes or dest.exists():
+            holds["DUPLICATE_EXISTING"]+=1;continue
+        if len(accepted)>=limit:break
+        require(row["museum_source"]=="parismusees" and row["rights_license"]=="CC0"
+                and row["image_license_url"]==CC0 and h==ev["thumbnail_sha256"],
+                "PARIS_SOURCE_RIGHTS_OR_IMAGE_HASH_INVALID")
+        dest.write_bytes(blob)
+        require(sha(dest.read_bytes())==h,"PARIS_WRITTEN_BYTES_CHANGED")
+        native.add(key);ids.add(row["id"]);urls.add(row["remote_preview_url"])
+        labels.add(label);hashes.add(h)
+        accepted.append(row)
+        proofs.append(ev)
+    report={"schema":"artdrift.fasttrack43.paris_mam.modern.v1",
+            "checked_utc":datetime.now(timezone.utc).isoformat(),
+            "official_gallery":"Musée d’Art moderne de Paris",
+            "old_paris_rows":len(old),"new_paris_rows":len(accepted),
+            "source_selection":stats,"extra_holds":dict(holds),
+            "evidence":proofs,"walters_or_cleveland_added":0,
+            "source_only_candidates_not_imported":stats.get("modern_museum_candidates",0)-len(accepted)}
+    out=root/"docs/evidence/ARTDRIFT_FASTTRACK43_PARIS_MAM_20261202.json"
+    out.write_text(json.dumps(report,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
+    print("PARIS_MAM_CROSSWALK_AUDIT",json.dumps({"new":len(accepted),"stats":stats,"duplicate_holds":dict(holds)},ensure_ascii=False),flush=True)
+    require(accepted,"PARIS_MAM_NO_ITEM_VERIFIED_FOR_APP")
+    old_ev=json.loads((root/paris.AUDIT).read_text(encoding="utf-8"))
+    old_ev["records"].extend(proofs)
+    old_ev["verified_official_cc0_images"]=len(old)+len(accepted)
+    allrows=sorted(old+accepted,key=lambda x:x["id"])
+    old_ev["verified_distinct_museums"]=len({r["museum_name"] for r in allrows})
+    for path,obj in ((root/paris.PACK,allrows),(root/paris.AUDIT,old_ev)):
+        path.write_text(json.dumps(obj,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
+    print("PARIS_MAM_IMPORTED_REAL_WEBPS",len(accepted),"TOTAL_PARIS",len(allrows),
+          "BYTES",sum(x["thumbnail_bytes"] for x in proofs),flush=True)
+    return len(accepted)
+
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("--root",type=Path,default=Path("."));a=p.parse_args();integrate(a.root)
+    p=argparse.ArgumentParser();p.add_argument("--root",type=Path,default=Path("."));p.add_argument("--paris-mam",action="store_true");a=p.parse_args();integrate_paris_only(a.root) if a.paris_mam else integrate(a.root)

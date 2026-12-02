@@ -1,10 +1,5 @@
 name: Art Drift Fast Track 4.3 — modern museum CC0 import
 on:
-  push:
-    branches: [feature/artdrift-fasttrack4-wave1-source-crosswalk-20261201]
-    paths:
-      - '.github/workflows/artdrift-fasttrack43-modern.yml'
-      - 'tools/artdrift_fasttrack43_modern.py'
   workflow_dispatch:
 permissions:
   contents: write
