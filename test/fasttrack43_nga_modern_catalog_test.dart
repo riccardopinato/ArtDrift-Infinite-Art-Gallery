@@ -1,0 +1,37 @@
+import 'dart:convert';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:artdrift/models/artwork.dart';
+import 'package:artdrift/museums/museum_catalog.dart';
+import 'support/fasttrack_counts.dart';
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  test('NGA modern: only fully sourced official CC0 open access WebP', () async {
+    final raw=jsonDecode(await rootBundle.loadString(
+        'assets/museums/catalog_fasttrack_modern_nga_20261202.json')) as List;
+    expect(raw.length,fastTrackNgaModernCount);
+    final keys=<String>{};
+    for(final item in raw) {
+      final work=Artwork.fromJson((item as Map).cast<String,dynamic>());
+      expect(work.ngaModernRightsEvidenceComplete,isTrue,reason:work.catalogKey);
+      expect(work.displayable,isTrue);
+      expect(work.hasBundledPreview,isTrue);
+      expect(keys.add(work.sourceIdentity),isTrue);
+      expect(work.museumUrl,startsWith('https://www.nga.gov/artworks/'));
+      expect(work.rightsLicense,'CC0');
+      final bytes=await rootBundle.load(work.bootstrapAsset);
+      expect(bytes.lengthInBytes,inInclusiveRange(201,32000));
+      final blob=bytes.buffer.asUint8List();
+      expect(blob.sublist(0,4),[82,73,70,70]);
+      expect(blob.sublist(8,12),[87,69,66,80]);
+      expect(Artwork.fromJson({...work.toJson(),'rights_license':'CC BY-NC'}).displayable,isFalse);
+      expect(Artwork.fromJson({...work.toJson(),
+          'remote_preview_url':'https://attacker.example/a.jpg'}).displayable,isFalse);
+      expect(Artwork.fromJson({...work.toJson(),
+          'source_identity':'ngamodern:wrong'}).displayable,isFalse);
+    }
+    final catalog=await const MuseumCatalog().bundled();
+    expect(catalog.where((a)=>a.museumSource=='ngamodern').length,raw.length);
+  });
+}

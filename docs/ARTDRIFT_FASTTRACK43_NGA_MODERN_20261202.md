@@ -1,0 +1,9 @@
+# NGA Modern — Fast Track IA 4.3 official Open Access pixels (2 Dec 2026)
+
+Only the National Gallery of Art Washington, not Walters/Cleveland/Paris. Source `NationalGalleryOfArt/opendata` commit `c9bedb4c3d639ac12bd0aeeb8a510e9295ee69fd`, pinned data: `objects.csv`, `published_images.csv`, `objects_constituents.csv`, `constituents.csv`.
+
+Per-item admission requires: accessioned real Painting; explicit work year 1870–1955; an actual artist relation for **every** contributor with verified NGA birth/death and death <=1955; official image UUID/IIIF host; **published_images.openaccess=1, primary**; source JPEG downloaded and decoded; compact WebP <=32KB decoded and SHA256; unique museum-native ID, title-artist and exact pixel SHA relative to existing packs. Color ranking uses actual HSV and balances authors; it does not recolor the artwork. No new titles or translations invented; the app retains its original visual 2,400-work playlist.
+
+The NGA policy expressly allows commercial and noncommercial use of the **Open Access subset**, not every `published_images` record. `openaccess=0` is never admitted, even if a published image URL is available. The official CSV hashes, photograph IDs, per-artist historical death years, source/object IDs, bitmap hashes and admission decisions are written in `docs/evidence/ARTDRIFT_FT43_NGA_MODERN_20261202.json` only after real source acquisition.
+
+The earlier separate 29-NGA curated records remain unchanged and behind their existing feature flag; this new rights-gated source `ngamodern` is explicitly separate. Only a **real** output image and full Flutter tests permit the branch-only automatic data commit. No main merge or Play release; no modifications to Gallery Drift or shared Drift Core. Factory baseline: `44bdca48b0c27ee4692780ff666102dac2221b2b`.
