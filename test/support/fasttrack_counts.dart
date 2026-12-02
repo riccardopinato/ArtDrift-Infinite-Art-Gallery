@@ -5,6 +5,10 @@ const int fastTrackClevelandCount = 300;
 /// Genuine image-backed CC0 paintings acquired from official Walters static CSV.
 const int fastTrackWaltersCount = 100;
 
+/// Additional verified Walters CC0 real WebPs in additive wave 2; 0 until CI
+/// has decoded the images, linked native IDs and committed the catalog.
+const int fastTrackWaltersWave2Count = 20;
+
 // Count admitted only after exact public-domain, image, dedup and catalogue gates.
 // This is *additive*: preserves Cleveland 300 and Walters 100 immutable packs.
 const int fastTrackYaleCount = 177;
@@ -49,3 +53,15 @@ const int fastTrackMuseum3PinnedCount = 10;
 /// Source IDs are always distinct from the original three waves (228 works).
 const int fastTrackNationalmuseumWave4NetNewCount = 99;
 const int fastTrackNationalmuseumWave4PinnedCount = 99;
+
+/// Additional pixel-ranked, source-verified local CC0 images.
+const int fastTrackColorWaltersCount = 100;
+const int fastTrackColorClevelandCount = 5;
+const int fastTrackColorCount = fastTrackColorWaltersCount + fastTrackColorClevelandCount;
+
+const int fastTrackLenbachhausCount = 40;
+
+/// Real NGA modern oil/painting CC0 images, admitted only after source+pixel QA.
+const int fastTrackNgaModernCount = 150;
+/// Seven acquired NGA images remain on official-page media-availability HOLD.
+const int fastTrackNgaModernDisplayCount = 143;

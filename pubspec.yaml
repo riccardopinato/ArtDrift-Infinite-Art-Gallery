@@ -29,6 +29,7 @@ flutter:
     - assets/gallery/editorial_approved.json
     - assets/gallery/editorial_walters_6lang.json
     - assets/gallery/editorial_yale_6lang.json
+    - assets/gallery/editorial_nga_modern_6lang.json
     - assets/doppleganger.json
     - assets/gallery/thumbs/
     - assets/museums/catalog.json
@@ -51,6 +52,10 @@ flutter:
     - assets/museums/catalog_fasttrack_cleveland_20261129_002.json
     - assets/museums/catalog_fasttrack_cleveland_20261129_003.json
     - assets/museums/catalog_fasttrack_walters_20261130_001.json
+    - assets/museums/catalog_fasttrack_walters_20261201_002.json
+    - assets/museums/catalog_fasttrack_color_20261201_001.json
+    - assets/museums/catalog_fasttrack_modern_lenbachhaus_20261201.json
+    - assets/museums/catalog_fasttrack_modern_nga_20261202.json
     - assets/museums/catalog_fasttrack_yale_20261130_001.json
     - assets/museums/catalog_curated_commons.json
     - assets/museums/catalog_nga_openaccess_20261127.json

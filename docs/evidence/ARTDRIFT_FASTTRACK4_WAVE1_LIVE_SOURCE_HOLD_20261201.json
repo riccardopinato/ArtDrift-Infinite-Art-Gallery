@@ -1,0 +1,3155 @@
+{
+  "artworks_added": 0,
+  "file_triage_counts": {
+    "HOLD_NON_RASTER_OR_UNSUPPORTED_MEDIA": 11,
+    "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS": 89
+  },
+  "live_lookup_counts": {
+    "SOURCE_FILE_INFO_OBSERVED": 100
+  },
+  "museums_added": 0,
+  "note": "All candidates still require official object/accession checks, legal image reuse, real WebP image and app dedup. Commons SDC hints do not authorize import.",
+  "records": [
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Theo_van_Doesburg_028.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Theo van Doesburg 028.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "57a4ef01460f66359962ce84099460657e9a1e02",
+      "live_height": 700,
+      "live_mime": "image/jpeg",
+      "live_width": 700,
+      "mediainfo_hints": {
+        "P180": [],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Yale University Art Gallery",
+          "museum_key": "yalemuseum_newhaven",
+          "museum_name_claim": "Yale University Art Gallery, New Haven",
+          "region": "yale_university_art_gallery"
+        }
+      ],
+      "source_id": "commons:8899786"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Antonio_Campi,_Saint_J%C3%A9r%C3%B4me_(vers_1566),_huile_sur_bois,_183_x_122_-_Madrid,_Museo_Nacional_del_Prado_(37029407482).jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Antonio Campi, Saint Jérôme (vers 1566), huile sur bois, 183 x 122 - Madrid, Museo Nacional del Prado (37029407482).jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "36c1537513684f0e3025a89b586611555a9a7a0e",
+      "live_height": 2952,
+      "live_mime": "image/jpeg",
+      "live_width": 1923,
+      "mediainfo_hints": {
+        "P180": [
+          "Q27698540"
+        ],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Museo del Prado",
+          "museum_key": "prado_madrid",
+          "museum_name_claim": "Museo del Prado, Madrid",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:74599297"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Velazquez-ValdesL.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Velazquez-ValdesL.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "cdd478715325bbb7e22c8521ed741ae127401033",
+      "live_height": 400,
+      "live_mime": "image/jpeg",
+      "live_width": 347,
+      "mediainfo_hints": {
+        "P180": [
+          "Q26707938"
+        ],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the National Gallery, London",
+          "museum_key": "national_gallery_london",
+          "museum_name_claim": "National Gallery, London",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:6685867"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Theodore_van_Heil-Vue_de_Bruxelles.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Theodore van Heil-Vue de Bruxelles.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "4fbe18e4738a40891f5a28548d799e0dcace8ff3",
+      "live_height": 542,
+      "live_mime": "image/jpeg",
+      "live_width": 700,
+      "mediainfo_hints": {
+        "P180": [
+          "Q124396072"
+        ],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Royal Museums of Fine Arts of Belgium",
+          "museum_key": "fine_arts_brussels",
+          "museum_name_claim": "Royal Museums of Fine Arts of Belgium, Brussels",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:20742807"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:James_Kingsley_Thacher.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:James Kingsley Thacher.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "f906c2254f00e13d6285598a32b105b6bee30ca1",
+      "live_height": 480,
+      "live_mime": "image/jpeg",
+      "live_width": 410,
+      "mediainfo_hints": {
+        "P180": [],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Yale University Art Gallery",
+          "museum_key": "yalemuseum_newhaven",
+          "museum_name_claim": "Yale University Art Gallery, New Haven",
+          "region": "yale_university_art_gallery"
+        }
+      ],
+      "source_id": "commons:47227677"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Cat%C3%A1logo_de_los_cuadros_que_existen_colocados_en_el_Real_Museo_del_Prado_(IA_catalogodeloscua00muse_2).pdf",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Catálogo de los cuadros que existen colocados en el Real Museo del Prado (IA catalogodeloscua00muse 2).pdf",
+      "file_triage": "HOLD_NON_RASTER_OR_UNSUPPORTED_MEDIA",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "bc56b983947f8f4735fdb61dd5004cdde5abf239",
+      "live_height": 947,
+      "live_mime": "application/pdf",
+      "live_width": 583,
+      "mediainfo_hints": {
+        "P180": [],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Museo del Prado",
+          "museum_key": "prado_madrid",
+          "museum_name_claim": "Museo del Prado, Madrid",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:94878541"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:A_Young_Astronomer.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:A Young Astronomer.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "1b9235b6160bbcfc2ceae359bbf0190090ae3664",
+      "live_height": 2500,
+      "live_mime": "image/jpeg",
+      "live_width": 2254,
+      "mediainfo_hints": {
+        "P180": [
+          "Q18654839"
+        ],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the National Gallery, London",
+          "museum_key": "national_gallery_london",
+          "museum_name_claim": "National Gallery, London",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:34796629"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Joana,_Princesa_de_Portugal_-_Crist%C3%B3v%C3%A3o_de_Morais_-_1551.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Joana, Princesa de Portugal - Cristóvão de Morais - 1551.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "871f9e606ac6a92a22d5f6c42cb06924cb41e763",
+      "live_height": 400,
+      "live_mime": "image/jpeg",
+      "live_width": 324,
+      "mediainfo_hints": {
+        "P180": [
+          "Q131164491"
+        ],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Royal Museums of Fine Arts of Belgium",
+          "museum_key": "fine_arts_brussels",
+          "museum_name_claim": "Royal Museums of Fine Arts of Belgium, Brussels",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:21034940"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:James_Kingsley_Thacher_(cropped).jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:James Kingsley Thacher (cropped).jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "465d434381e8e48cf66067ab52a90a92bb951aa8",
+      "live_height": 268,
+      "live_mime": "image/jpeg",
+      "live_width": 235,
+      "mediainfo_hints": {
+        "P180": [],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Yale University Art Gallery",
+          "museum_key": "yalemuseum_newhaven",
+          "museum_name_claim": "Yale University Art Gallery, New Haven",
+          "region": "yale_university_art_gallery"
+        }
+      ],
+      "source_id": "commons:47227686"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:The_Louvre,_Paris_(IA_louvreparis00unse_0).pdf",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:The Louvre, Paris (IA louvreparis00unse 0).pdf",
+      "file_triage": "HOLD_NON_RASTER_OR_UNSUPPORTED_MEDIA",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "1d2fed0e32e6a4096dd9e9cac43ce05ea4b148a9",
+      "live_height": 783,
+      "live_mime": "application/pdf",
+      "live_width": 614,
+      "mediainfo_hints": {
+        "P180": [],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Louvre",
+          "museum_key": "louvre_paris",
+          "museum_name_claim": "Musée du Louvre, Paris",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:95401129"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Giovanni_Giacometti_Il_pane.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Giovanni Giacometti Il pane.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "d93513cb97f7f32d99dfbc7b642a8f6b48facc15",
+      "live_height": 420,
+      "live_mime": "image/jpeg",
+      "live_width": 392,
+      "mediainfo_hints": {
+        "P180": [],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Kunstmuseum Basel",
+          "museum_key": "kunst_museum_basel",
+          "museum_name_claim": "Kunstmuseum Basel",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:646434"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:James_Peele,_%27Mount_Eliza,_winter_1898%27._Oil_on_canvas._National_Gallery_of_Australia.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:James Peele, 'Mount Eliza, winter 1898'. Oil on canvas. National Gallery of Australia.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "6f03168ab537762dd5d2ffaa37458fc3d4c39e0f",
+      "live_height": 531,
+      "live_mime": "image/jpeg",
+      "live_width": 956,
+      "mediainfo_hints": {
+        "P180": [],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the National Gallery of Australia",
+          "museum_key": "national_gallery_australia",
+          "museum_name_claim": "National Gallery of Australia, Canberra",
+          "region": "australia"
+        }
+      ],
+      "source_id": "commons:15806375"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Franz_Brudermann_-_Kopals_letzte_Nacht_mit_Oberst_Schlechta_in_einer_italienischen_Bauernh%C3%BCtte_-_2769_-_Kunsthistorisches_Museum.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Franz Brudermann - Kopals letzte Nacht mit Oberst Schlechta in einer italienischen Bauernhütte - 2769 - Kunsthistorisches Museum.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "170c0d25d9f4f138d457ded63923266b7d14fef5",
+      "live_height": 3078,
+      "live_mime": "image/jpeg",
+      "live_width": 3508,
+      "mediainfo_hints": {
+        "P180": [
+          "Q28008726"
+        ],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Kunsthistorisches Museum",
+          "museum_key": "kunsthistorisches_vienna",
+          "museum_name_claim": "Kunsthistorisches Museum, Vienna",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:74352643"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:JozsefRippl-Ronai%2BAParkAtNight%2Bc1892-1895%2BMuseeD%27Orsay-Paris.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:JozsefRippl-Ronai+AParkAtNight+c1892-1895+MuseeD'Orsay-Paris.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "17cfe03ee648d2755aa22c5e840173b7e5193ee0",
+      "live_height": 622,
+      "live_mime": "image/jpeg",
+      "live_width": 758,
+      "mediainfo_hints": {
+        "P180": [
+          "Q61890655"
+        ],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Musée d'Orsay",
+          "museum_key": "orsay_paris",
+          "museum_name_claim": "Musée d'Orsay, Paris",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:17687178"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Gauguin_paysage_1901.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Gauguin paysage 1901.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "11ac74626a397ca97e4cdd45c9728b4447f2dabb",
+      "live_height": 1782,
+      "live_mime": "image/jpeg",
+      "live_width": 1497,
+      "mediainfo_hints": {
+        "P180": [
+          "Q124973441"
+        ],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Musée de l'Orangerie",
+          "museum_key": "musee_orangerie",
+          "museum_name_claim": "Musée de l'Orangerie, Paris",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:8786499"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Eug%C3%A8ne_Jansson_-_Ring_gymnast_I_-_Google_Art_Project.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Eugène Jansson - Ring gymnast I - Google Art Project.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "39a1e46f1d316ac1c98f8e878345b66bd43e5932",
+      "live_height": 5861,
+      "live_mime": "image/jpeg",
+      "live_width": 4825,
+      "mediainfo_hints": {
+        "P180": [
+          "Q20404129"
+        ],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the National Gallery of Victoria",
+          "museum_key": "national_gallery_victoria",
+          "museum_name_claim": "National Gallery of Victoria, Melbourne",
+          "region": "australia"
+        }
+      ],
+      "source_id": "commons:21988403"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Emanuel_de_Witte_20171219_023.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Emanuel de Witte 20171219 023.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "3ec664000ba4784f2f35fe873cb0bc672e6c5a3d",
+      "live_height": 1632,
+      "live_mime": "image/jpeg",
+      "live_width": 918,
+      "mediainfo_hints": {
+        "P180": [
+          "Q17275965"
+        ],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Mauritshuis",
+          "museum_key": "mauritshuis_hague",
+          "museum_name_claim": "Mauritshuis, The Hague",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:64951576"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Salvator_rosa,_paesaggio_con_soldati_in_riva_a_un_fiume,_1645-48_ca.,_uffizi.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Salvator rosa, paesaggio con soldati in riva a un fiume, 1645-48 ca., uffizi.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "e06a71cfb34d4e527a685dcaf3937da6e3cea720",
+      "live_height": 1162,
+      "live_mime": "image/jpeg",
+      "live_width": 2242,
+      "mediainfo_hints": {
+        "P180": [],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "HOLD_SDC_NOT_PRESENT",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Uffizi Gallery",
+          "museum_key": "uffizi_florence",
+          "museum_name_claim": "Uffizi Gallery, Florence",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:161583488"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Josef_Danhauser,_Komische_Szene_in_einem_Maleratelier,_um_1830.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Josef Danhauser, Komische Szene in einem Maleratelier, um 1830.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "dc4008111c142fc3a6dec53f3fd70a027aeb49ee",
+      "live_height": 1890,
+      "live_mime": "image/jpeg",
+      "live_width": 2467,
+      "mediainfo_hints": {
+        "P180": [],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Österreichische Galerie Belvedere",
+          "museum_key": "belvedere_vienna",
+          "museum_name_claim": "Österreichische Galerie Belvedere, Vienna",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:43294617"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Frederick_McCubbin_-_A_ti-tree_glade,_1897.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Frederick McCubbin - A ti-tree glade, 1897.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "59e36f9fc4a39831a2531bee9f9232f99c9e2b7d",
+      "live_height": 400,
+      "live_mime": "image/jpeg",
+      "live_width": 325,
+      "mediainfo_hints": {
+        "P180": [
+          "Q28794232"
+        ],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Art Gallery of South Australia",
+          "museum_key": "gallery_south_australia",
+          "museum_name_claim": "Art Gallery of South Australia, Adelaide",
+          "region": "australia"
+        }
+      ],
+      "source_id": "commons:14630749"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:The_Prado;_a_description_of_the_principal_pictures_in_the_Madrid_gallery_(IA_cu31924031227568).pdf",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:The Prado; a description of the principal pictures in the Madrid gallery (IA cu31924031227568).pdf",
+      "file_triage": "HOLD_NON_RASTER_OR_UNSUPPORTED_MEDIA",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "7196b5b68a5a330d8102f843e0cb7ebcaa30e73a",
+      "live_height": 1050,
+      "live_mime": "application/pdf",
+      "live_width": 647,
+      "mediainfo_hints": {
+        "P180": [],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Museo del Prado",
+          "museum_key": "prado_madrid",
+          "museum_name_claim": "Museo del Prado, Madrid",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:98053498"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Hess_Basel_Kuenstlergesellschaft_1818_color.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Hess Basel Kuenstlergesellschaft 1818 color.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "807f89b5b35bd787006429c7e5e1d08c19663605",
+      "live_height": 1366,
+      "live_mime": "image/jpeg",
+      "live_width": 2583,
+      "mediainfo_hints": {
+        "P180": [],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Kunstmuseum Basel",
+          "museum_key": "kunst_museum_basel",
+          "museum_name_claim": "Kunstmuseum Basel",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:5778899"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:John_Russell_-_In_the_morning,_Alpes_Maritimes_from_Antibes_-_Google_Art_Project.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:John Russell - In the morning, Alpes Maritimes from Antibes - Google Art Project.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "ce2450af0aac7bce12a1a7aae719824f9a97373a",
+      "live_height": 3829,
+      "live_mime": "image/jpeg",
+      "live_width": 4675,
+      "mediainfo_hints": {
+        "P180": [
+          "Q28796793"
+        ],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the National Gallery of Australia",
+          "museum_key": "national_gallery_australia",
+          "museum_name_claim": "National Gallery of Australia, Canberra",
+          "region": "australia"
+        }
+      ],
+      "source_id": "commons:21998338"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Enrico_Scuri_-_K%C3%B6nig_Starno_zeigt_Fingal_seine_tote_Tochter_-_3749_-_Kunsthistorisches_Museum.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Enrico Scuri - König Starno zeigt Fingal seine tote Tochter - 3749 - Kunsthistorisches Museum.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "2792c4e4d5c1b49d6e77ef4c20b49b9ec7df0eac",
+      "live_height": 2604,
+      "live_mime": "image/jpeg",
+      "live_width": 3508,
+      "mediainfo_hints": {
+        "P180": [
+          "Q28001926"
+        ],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Kunsthistorisches Museum",
+          "museum_key": "kunsthistorisches_vienna",
+          "museum_name_claim": "Kunsthistorisches Museum, Vienna",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:74379241"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Jacques_Ignace_Hittorff_-_Temple_T_at_Selinunte_(Sicily),_reconstructed_elevation_of_the_main_facade_-_Google_Art_Project.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Jacques Ignace Hittorff - Temple T at Selinunte (Sicily), reconstructed elevation of the main facade - Google Art Project.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "b3f9fedcb160096ad14458cf319546217813d266",
+      "live_height": 3865,
+      "live_mime": "image/jpeg",
+      "live_width": 6313,
+      "mediainfo_hints": {
+        "P180": [],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Musée d'Orsay",
+          "museum_key": "orsay_paris",
+          "museum_name_claim": "Musée d'Orsay, Paris",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:24217364"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:A_Horse_with_Child_Holding_Reins_.PNG",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:A Horse with Child Holding Reins .PNG",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "adde4847511d04d143681bc4f5f847c56794c64e",
+      "live_height": 330,
+      "live_mime": "image/png",
+      "live_width": 520,
+      "mediainfo_hints": {
+        "P180": [
+          "Q77954853"
+        ],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the National Gallery of Ireland",
+          "museum_key": "national_gallery_ireland",
+          "museum_name_claim": "National Gallery of Ireland, Dublin",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:100607678"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:17th-century_unknown_painters_-_Portrait_of_a_Couple_-_WGA23678.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:17th-century unknown painters - Portrait of a Couple - WGA23678.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "3ca60c74d6b1896533f1a8a97768732e5859f870",
+      "live_height": 770,
+      "live_mime": "image/jpeg",
+      "live_width": 1029,
+      "mediainfo_hints": {
+        "P180": [
+          "Q2199353",
+          "Q29837073"
+        ],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Louvre",
+          "museum_key": "louvre_paris",
+          "museum_name_claim": "Musée du Louvre, Paris",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:15418150"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Asmodea_(boceto)_por_Goya.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Asmodea (boceto) por Goya.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "cfb91bbcc6f750261951dd9ad3baa3c939bf7ec5",
+      "live_height": 828,
+      "live_mime": "image/jpeg",
+      "live_width": 2048,
+      "mediainfo_hints": {
+        "P180": [
+          "Q130557566"
+        ],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Kunstmuseum Basel",
+          "museum_key": "kunst_museum_basel",
+          "museum_name_claim": "Kunstmuseum Basel",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:152108"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Clarice_Beckett_-_Beaumaris_seascape_c.1925.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Clarice Beckett - Beaumaris seascape c.1925.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "16e6dcf143b51064af67ea92ada9fadb50711657",
+      "live_height": 709,
+      "live_mime": "image/jpeg",
+      "live_width": 696,
+      "mediainfo_hints": {
+        "P180": [],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the National Gallery of Australia",
+          "museum_key": "national_gallery_australia",
+          "museum_name_claim": "National Gallery of Australia, Canberra",
+          "region": "australia"
+        }
+      ],
+      "source_id": "commons:5649908"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:A_Mare_and_Foal.PNG",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:A Mare and Foal.PNG",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "6c6a565303616088d9105c41ae61fc16fb0e10f5",
+      "live_height": 332,
+      "live_mime": "image/png",
+      "live_width": 451,
+      "mediainfo_hints": {
+        "P180": [
+          "Q77957981"
+        ],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the National Gallery of Ireland",
+          "museum_key": "national_gallery_ireland",
+          "museum_name_claim": "National Gallery of Ireland, Dublin",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:101684569"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Notice_des_tableaux_expos%C3%A9s_dans_la_galerie_du_Mus%C3%A9e_Royal_(IA_gri_33125012279309).pdf",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Notice des tableaux exposés dans la galerie du Musée Royal (IA gri 33125012279309).pdf",
+      "file_triage": "HOLD_NON_RASTER_OR_UNSUPPORTED_MEDIA",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "45d189cc2b147aab363216820e8714466b58ebd5",
+      "live_height": 1047,
+      "live_mime": "application/pdf",
+      "live_width": 666,
+      "mediainfo_hints": {
+        "P180": [],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Louvre",
+          "museum_key": "louvre_paris",
+          "museum_name_claim": "Musée du Louvre, Paris",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:95177481"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Jan_van_Scorel_003.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Jan van Scorel 003.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "9a5a4f5f09ce9ec8bb96693184278e4051f12855",
+      "live_height": 2587,
+      "live_mime": "image/jpeg",
+      "live_width": 2024,
+      "mediainfo_hints": {
+        "P180": [
+          "Q12142541"
+        ],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Kunstmuseum Basel",
+          "museum_key": "kunst_museum_basel",
+          "museum_name_claim": "Kunstmuseum Basel",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:158851"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:George_Lambert_-_Weighing_the_Fleece,_1921.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:George Lambert - Weighing the Fleece, 1921.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "010703be3c955f05a16ef1e610caf54d30fa5430",
+      "live_height": 1535,
+      "live_mime": "image/jpeg",
+      "live_width": 1982,
+      "mediainfo_hints": {
+        "P180": [
+          "Q50691698"
+        ],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the National Gallery of Australia",
+          "museum_key": "national_gallery_australia",
+          "museum_name_claim": "National Gallery of Australia, Canberra",
+          "region": "australia"
+        }
+      ],
+      "source_id": "commons:15091226"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Carl_Johann_Nepomuk_Hemerlein_-_Ein_Astrologe_weissagt_Rudolf_von_Habsburg_-_3063_-_Kunsthistorisches_Museum.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Carl Johann Nepomuk Hemerlein - Ein Astrologe weissagt Rudolf von Habsburg - 3063 - Kunsthistorisches Museum.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "8347c6f4d7232dd33d479ad3b321ae8288173f95",
+      "live_height": 2500,
+      "live_mime": "image/jpeg",
+      "live_width": 3508,
+      "mediainfo_hints": {
+        "P180": [
+          "Q28001258"
+        ],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Kunsthistorisches Museum",
+          "museum_key": "kunsthistorisches_vienna",
+          "museum_name_claim": "Kunsthistorisches Museum, Vienna",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:74313826"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Makart,_Hans_-_Abundantia._Die_Gaben_der_Erde_-_1870.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Makart, Hans - Abundantia. Die Gaben der Erde - 1870.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "2c829bb9bb23f77b0363954aea2072caeb3cd083",
+      "live_height": 429,
+      "live_mime": "image/jpeg",
+      "live_width": 1200,
+      "mediainfo_hints": {
+        "P180": [],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Musée d'Orsay",
+          "museum_key": "orsay_paris",
+          "museum_name_claim": "Musée d'Orsay, Paris",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:10644892"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Alfred_Sisley_IMG_2099.JPG",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Alfred Sisley IMG 2099.JPG",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "7cc54115aa1b0d9043cc8079bb556827f96fda1d",
+      "live_height": 2736,
+      "live_mime": "image/jpeg",
+      "live_width": 3648,
+      "mediainfo_hints": {
+        "P180": [],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Musée de l'Orangerie",
+          "museum_key": "musee_orangerie",
+          "museum_name_claim": "Musée de l'Orangerie, Paris",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:6064252"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Tudor_St_George_Tucker_Portrait_1896.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Tudor St George Tucker Portrait 1896.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "d7986c9365c3b9f9c9e621d171ad64daeb75902c",
+      "live_height": 1775,
+      "live_mime": "image/jpeg",
+      "live_width": 1439,
+      "mediainfo_hints": {
+        "P180": [],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the National Gallery of Victoria",
+          "museum_key": "national_gallery_victoria",
+          "museum_name_claim": "National Gallery of Victoria, Melbourne",
+          "region": "australia"
+        }
+      ],
+      "source_id": "commons:15126370"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Stag_Hunt_by_Paul_de_Vos_and_Jan_Wildens_Mauritshuis_259.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Stag Hunt by Paul de Vos and Jan Wildens Mauritshuis 259.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "aeddec54ded0ec5d386a4c5323321a4f0346ae7b",
+      "live_height": 1810,
+      "live_mime": "image/jpeg",
+      "live_width": 3000,
+      "mediainfo_hints": {
+        "P180": [
+          "Q28113766"
+        ],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Mauritshuis",
+          "museum_key": "mauritshuis_hague",
+          "museum_name_claim": "Mauritshuis, The Hague",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:46923597"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Salvator_rosa,_paesaggio_con_tre_figure_(spavento),_1645-48_ca.,_uffizi.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Salvator rosa, paesaggio con tre figure (spavento), 1645-48 ca., uffizi.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "931c28ec8f196a823bdc4b29bd42c70d40c4c486",
+      "live_height": 2477,
+      "live_mime": "image/jpeg",
+      "live_width": 1958,
+      "mediainfo_hints": {
+        "P180": [],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Uffizi Gallery",
+          "museum_key": "uffizi_florence",
+          "museum_name_claim": "Uffizi Gallery, Florence",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:161583340"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Charles_Wilda_-_Washerwomen_on_the_Nile.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Charles Wilda - Washerwomen on the Nile.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "8f775eb1cbe9b187c0c65d9e5028961455393be5",
+      "live_height": 1600,
+      "live_mime": "image/jpeg",
+      "live_width": 1051,
+      "mediainfo_hints": {
+        "P180": [
+          "Q28005530"
+        ],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Österreichische Galerie Belvedere",
+          "museum_key": "belvedere_vienna",
+          "museum_name_claim": "Österreichische Galerie Belvedere, Vienna",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:28535635"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Antonio_Canal,_%27The_portico_with_a_lantern%27.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Antonio Canal, 'The portico with a lantern'.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "c4fa80817cf90c1125d26d7c6257edd1604b6ca7",
+      "live_height": 640,
+      "live_mime": "image/jpeg",
+      "live_width": 956,
+      "mediainfo_hints": {
+        "P180": [],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Art Gallery of South Australia",
+          "museum_key": "gallery_south_australia",
+          "museum_name_claim": "Art Gallery of South Australia, Adelaide",
+          "region": "australia"
+        }
+      ],
+      "source_id": "commons:11155651"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:The_art_of_the_Prado;_a_survey_of_the_contents_of_the_gallery,_together_with_detailed_criticisms_of_its_masterpieces_and_biographical_sketches_of_the_famous_painters_who_produced_them_(IA_cu31924020702902).pdf",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:The art of the Prado; a survey of the contents of the gallery, together with detailed criticisms of its masterpieces and biographical sketches of the famous painters who produced them (IA cu31924020702902).pdf",
+      "file_triage": "HOLD_NON_RASTER_OR_UNSUPPORTED_MEDIA",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "cf368defdacc603b6fb77e4792b581b9bd5c377e",
+      "live_height": 1050,
+      "live_mime": "application/pdf",
+      "live_width": 714,
+      "mediainfo_hints": {
+        "P180": [],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Museo del Prado",
+          "museum_key": "prado_madrid",
+          "museum_name_claim": "Museo del Prado, Madrid",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:97730256"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Melchior_d%27_Hondecoeter_-_Bosstilleven_met_paddestoelen,_vogels,_vlinders_en_een_pad_-_NG1222_-_National_Gallery.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Melchior d' Hondecoeter - Bosstilleven met paddestoelen, vogels, vlinders en een pad - NG1222 - National Gallery.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "7a481e2718733db6f9a6e1f12d093d35aea34ed3",
+      "live_height": 1000,
+      "live_mime": "image/jpeg",
+      "live_width": 825,
+      "mediainfo_hints": {
+        "P180": [
+          "Q26706428"
+        ],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the National Gallery, London",
+          "museum_key": "national_gallery_london",
+          "museum_name_claim": "National Gallery, London",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:80052214"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Madame_Lechat-Wittouck.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Madame Lechat-Wittouck.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "b63e99ab5720a903149c7232e1b32e4d0561bd79",
+      "live_height": 483,
+      "live_mime": "image/jpeg",
+      "live_width": 351,
+      "mediainfo_hints": {
+        "P180": [],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Royal Museums of Fine Arts of Belgium",
+          "museum_key": "fine_arts_brussels",
+          "museum_name_claim": "Royal Museums of Fine Arts of Belgium, Brussels",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:89382157"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:George_Henry_Durrie_-_Winter_Landscape_-_1932.281_-_Yale_University_Art_Gallery.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:George Henry Durrie - Winter Landscape - 1932.281 - Yale University Art Gallery.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "35432a2ee5b3c8fc25f0505d6655b6c8e5cf69bd",
+      "live_height": 1434,
+      "live_mime": "image/jpeg",
+      "live_width": 1920,
+      "mediainfo_hints": {
+        "P180": [
+          "Q49182319"
+        ],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Yale University Art Gallery",
+          "museum_key": "yalemuseum_newhaven",
+          "museum_name_claim": "Yale University Art Gallery, New Haven",
+          "region": "yale_university_art_gallery"
+        }
+      ],
+      "source_id": "commons:66591746"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Notice_des_tableaux_expos%C3%A9s_dans_la_Galerie_du_Mus%C3%A9e_royal_(IA_noticedestableau00muse_7).pdf",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Notice des tableaux exposés dans la Galerie du Musée royal (IA noticedestableau00muse 7).pdf",
+      "file_triage": "HOLD_NON_RASTER_OR_UNSUPPORTED_MEDIA",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "36b86f23ff7eebe5340d0cda3cb6358183f7981e",
+      "live_height": 918,
+      "live_mime": "application/pdf",
+      "live_width": 585,
+      "mediainfo_hints": {
+        "P180": [],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Louvre",
+          "museum_key": "louvre_paris",
+          "museum_name_claim": "Musée du Louvre, Paris",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:95466932"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Le_Chemin_de_Montbuisson_%C3%A0_Louveciennes_(Sisley).jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Le Chemin de Montbuisson à Louveciennes (Sisley).jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "20d6f8e9231b6421f80ce4e4e3c393f7fcf54a59",
+      "live_height": 3456,
+      "live_mime": "image/jpeg",
+      "live_width": 4608,
+      "mediainfo_hints": {
+        "P180": [],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Musée de l'Orangerie",
+          "museum_key": "musee_orangerie",
+          "museum_name_claim": "Musée de l'Orangerie, Paris",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:79725675"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Tom_Roberts_-_Slumbering_sea,_Mentone_-_Google_Art_Project.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Tom Roberts - Slumbering sea, Mentone - Google Art Project.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "aa33dafc4def025811ed4cd588902fa33b6adc58",
+      "live_height": 3965,
+      "live_mime": "image/jpeg",
+      "live_width": 5965,
+      "mediainfo_hints": {
+        "P180": [
+          "Q20442350"
+        ],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the National Gallery of Victoria",
+          "museum_key": "national_gallery_victoria",
+          "museum_name_claim": "National Gallery of Victoria, Melbourne",
+          "region": "australia"
+        }
+      ],
+      "source_id": "commons:21997240"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:The_Baptism_of_Queen_Candace%27s_Eunuch_attributed_to_Hendrick_van_Balen_and_Jan_Brueghel_(II)_Mauritshuis_282.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:The Baptism of Queen Candace's Eunuch attributed to Hendrick van Balen and Jan Brueghel (II) Mauritshuis 282.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "7301764f0109791f7a213cf449bf119debd6f410",
+      "live_height": 2499,
+      "live_mime": "image/jpeg",
+      "live_width": 3000,
+      "mediainfo_hints": {
+        "P180": [
+          "Q28113750"
+        ],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Mauritshuis",
+          "museum_key": "mauritshuis_hague",
+          "museum_name_claim": "Mauritshuis, The Hague",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:71407075"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Omgeving_van_David_Teniers_(II)_-_Musicerende_boeren_in_een_herberg_-_NG154_-_National_Gallery.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Omgeving van David Teniers (II) - Musicerende boeren in een herberg - NG154 - National Gallery.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "312768d99454e5ac3eb8d560725338fcb51f83eb",
+      "live_height": 814,
+      "live_mime": "image/jpeg",
+      "live_width": 1000,
+      "mediainfo_hints": {
+        "P180": [
+          "Q26692556"
+        ],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the National Gallery, London",
+          "museum_key": "national_gallery_london",
+          "museum_name_claim": "National Gallery, London",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:80058302"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Frans_van_Mieris_(I)_-_The_Cloth_Shop_-_WGA15628.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Frans van Mieris (I) - The Cloth Shop - WGA15628.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "8c9d64bac5c09b12a0588179a0b5063dceef51e2",
+      "live_height": 1400,
+      "live_mime": "image/jpeg",
+      "live_width": 1159,
+      "mediainfo_hints": {
+        "P180": [
+          "Q27982747"
+        ],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Kunsthistorisches Museum",
+          "museum_key": "kunsthistorisches_vienna",
+          "museum_name_claim": "Kunsthistorisches Museum, Vienna",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:15416911"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:James_Wilson_Morrice_1.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:James Wilson Morrice 1.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "8b2d1ee032622b38d30a9d24bf328be7dd616539",
+      "live_height": 518,
+      "live_mime": "image/jpeg",
+      "live_width": 664,
+      "mediainfo_hints": {
+        "P180": [
+          "Q17495441"
+        ],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Musée d'Orsay",
+          "museum_key": "orsay_paris",
+          "museum_name_claim": "Musée d'Orsay, Paris",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:5616900"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Paul_Gauguin_-_Paysage_(Mus%C3%A9e_Orangerie).jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Paul Gauguin - Paysage (Musée Orangerie).jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "40ae53284e1baaeb2dc30732a2ed2b6d0a46dd7e",
+      "live_height": 600,
+      "live_mime": "image/jpeg",
+      "live_width": 510,
+      "mediainfo_hints": {
+        "P180": [
+          "Q124973441"
+        ],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Musée de l'Orangerie",
+          "museum_key": "musee_orangerie",
+          "museum_name_claim": "Musée de l'Orangerie, Paris",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:2471902"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:William_Orpen_Night_No_2.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:William Orpen Night No 2.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "4b95d03e5e354664c2f9ce57a6187f5e4c24732d",
+      "live_height": 600,
+      "live_mime": "image/jpeg",
+      "live_width": 502,
+      "mediainfo_hints": {
+        "P180": [
+          "Q19968975"
+        ],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the National Gallery of Victoria",
+          "museum_key": "national_gallery_victoria",
+          "museum_name_claim": "National Gallery of Victoria, Melbourne",
+          "region": "australia"
+        }
+      ],
+      "source_id": "commons:1210145"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Ercole_uccide_Caco_-_Langetti.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Ercole uccide Caco - Langetti.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "f1f43dd7bedd1e0d1a3c70c07dd4d08c280aa267",
+      "live_height": 1091,
+      "live_mime": "image/jpeg",
+      "live_width": 1685,
+      "mediainfo_hints": {
+        "P180": [],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Kunsthistorisches Museum",
+          "museum_key": "kunsthistorisches_vienna",
+          "museum_name_claim": "Kunsthistorisches Museum, Vienna",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:56249285"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Makart,_Hans_-_Abundantia,_Die_Gaben_der_Erde_-_1870.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Makart, Hans - Abundantia, Die Gaben der Erde - 1870.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "98f1bab193c367bb9fc7f5528c127f5c27593269",
+      "live_height": 735,
+      "live_mime": "image/jpeg",
+      "live_width": 2044,
+      "mediainfo_hints": {
+        "P180": [
+          "Q17490651"
+        ],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Musée d'Orsay",
+          "museum_key": "orsay_paris",
+          "museum_name_claim": "Musée d'Orsay, Paris",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:6732797"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Alfred_Sisley_-_Le_Chemin_de_Montbuisson_%C3%A0_Louveciennes.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Alfred Sisley - Le Chemin de Montbuisson à Louveciennes.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "0933e07b98f46d78e53f4320736a8149f3e95a3c",
+      "live_height": 1362,
+      "live_mime": "image/jpeg",
+      "live_width": 1803,
+      "mediainfo_hints": {
+        "P180": [
+          "Q19820384"
+        ],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Musée de l'Orangerie",
+          "museum_key": "musee_orangerie",
+          "museum_name_claim": "Musée de l'Orangerie, Paris",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:2471919"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Princes_Bridge_Frederick_McCubbin.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Princes Bridge Frederick McCubbin.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "b680eb0a170d6489662832c29c59f4c9a54940ad",
+      "live_height": 852,
+      "live_mime": "image/jpeg",
+      "live_width": 1280,
+      "mediainfo_hints": {
+        "P180": [],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the National Gallery of Victoria",
+          "museum_key": "national_gallery_victoria",
+          "museum_name_claim": "National Gallery of Victoria, Melbourne",
+          "region": "australia"
+        }
+      ],
+      "source_id": "commons:12071006"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:The_Raven_Robbed_of_the_Feathers_He_Wore_to_Adorn_Himself_by_Melchior_d%27Hondecoeter_Mauritshuis_59.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:The Raven Robbed of the Feathers He Wore to Adorn Himself by Melchior d'Hondecoeter Mauritshuis 59.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "0afffd8ad275845fdb13f6365ef8204a8151f846",
+      "live_height": 2763,
+      "live_mime": "image/jpeg",
+      "live_width": 3000,
+      "mediainfo_hints": {
+        "P180": [
+          "Q28091974"
+        ],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Mauritshuis",
+          "museum_key": "mauritshuis_hague",
+          "museum_name_claim": "Mauritshuis, The Hague",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:45610631"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Salvator_rosa,_battaglia_con_rovine,_1642-45_ca.,_uffizi.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Salvator rosa, battaglia con rovine, 1642-45 ca., uffizi.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "3bc91f642ff3ca0a28f1958aa1defaf5a95912d2",
+      "live_height": 1437,
+      "live_mime": "image/jpeg",
+      "live_width": 2252,
+      "mediainfo_hints": {
+        "P180": [],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Uffizi Gallery",
+          "museum_key": "uffizi_florence",
+          "museum_name_claim": "Uffizi Gallery, Florence",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:161583182"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Josef_Danhauser,_The_Novel_Reading_I,_1841.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Josef Danhauser, The Novel Reading I, 1841.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "a950493991f2ad67f236e11f17bb6149259e0c33",
+      "live_height": 640,
+      "live_mime": "image/jpeg",
+      "live_width": 956,
+      "mediainfo_hints": {
+        "P180": [],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Österreichische Galerie Belvedere",
+          "museum_key": "belvedere_vienna",
+          "museum_name_claim": "Österreichische Galerie Belvedere, Vienna",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:16116154"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Herbert_James_Draper,_The_Foam_Sprite.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Herbert James Draper, The Foam Sprite.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "f8cc8f1c2a15679f5a4825dc8b2fca387d5e976a",
+      "live_height": 1006,
+      "live_mime": "image/jpeg",
+      "live_width": 749,
+      "mediainfo_hints": {
+        "P180": [
+          "Q104247621"
+        ],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Art Gallery of South Australia",
+          "museum_key": "gallery_south_australia",
+          "museum_name_claim": "Art Gallery of South Australia, Adelaide",
+          "region": "australia"
+        }
+      ],
+      "source_id": "commons:10636498"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:The_Prado;_a_description_of_the_principal_pictures_in_the_Madrid_gallery_(IA_pradodescription00calviala).pdf",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:The Prado; a description of the principal pictures in the Madrid gallery (IA pradodescription00calviala).pdf",
+      "file_triage": "HOLD_NON_RASTER_OR_UNSUPPORTED_MEDIA",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "97ba7a49b9899f9ebe3b540369a5129e897b1830",
+      "live_height": 1145,
+      "live_mime": "application/pdf",
+      "live_width": 727,
+      "mediainfo_hints": {
+        "P180": [],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Museo del Prado",
+          "museum_key": "prado_madrid",
+          "museum_name_claim": "Museo del Prado, Madrid",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:96148671"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Cristo_(Christ)._Diego_Vel%C3%A1squez.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Cristo (Christ). Diego Velásquez.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "7d006580d132474d2d7c7a4ae22ca8aed673197d",
+      "live_height": 1030,
+      "live_mime": "image/jpeg",
+      "live_width": 1280,
+      "mediainfo_hints": {
+        "P180": [],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the National Gallery, London",
+          "museum_key": "national_gallery_london",
+          "museum_name_claim": "National Gallery, London",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:42136450"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Willem_Panneels_-_Saint_S%C3%A9bastien,_Inv._4112.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Willem Panneels - Saint Sébastien, Inv. 4112.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "28af2097fd08a7345846f0f1e0119c3c87913b0e",
+      "live_height": 398,
+      "live_mime": "image/jpeg",
+      "live_width": 295,
+      "mediainfo_hints": {
+        "P180": [
+          "Q90404576"
+        ],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Royal Museums of Fine Arts of Belgium",
+          "museum_key": "fine_arts_brussels",
+          "museum_name_claim": "Royal Museums of Fine Arts of Belgium, Brussels",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:83919414"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Thomas_Couture_-_A_Zouave_-_1988.39.1_-_Yale_University_Art_Gallery.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Thomas Couture - A Zouave - 1988.39.1 - Yale University Art Gallery.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "bc1a5a75853809d6dee32ae8b1fae8fe5d74179a",
+      "live_height": 1920,
+      "live_mime": "image/jpeg",
+      "live_width": 1053,
+      "mediainfo_hints": {
+        "P180": [
+          "Q49174616"
+        ],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Yale University Art Gallery",
+          "museum_key": "yalemuseum_newhaven",
+          "museum_name_claim": "Yale University Art Gallery, New Haven",
+          "region": "yale_university_art_gallery"
+        }
+      ],
+      "source_id": "commons:66591530"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Notice_des_tableaux_exposes_dans_la_galerie_du_Musee_royal_(IA_noticedestableau00muse_3).pdf",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Notice des tableaux exposes dans la galerie du Musee royal (IA noticedestableau00muse 3).pdf",
+      "file_triage": "HOLD_NON_RASTER_OR_UNSUPPORTED_MEDIA",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "ddb21c3372b113efd044d0cd6003f48cbc34e4b0",
+      "live_height": 1031,
+      "live_mime": "application/pdf",
+      "live_width": 622,
+      "mediainfo_hints": {
+        "P180": [],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Louvre",
+          "museum_key": "louvre_paris",
+          "museum_name_claim": "Musée du Louvre, Paris",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:95466887"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Im_Hohlweg%E2%80%93by_Rudolf_Koller.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Im Hohlweg–by Rudolf Koller.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "ec14f4ba55daf0e527fb4da6ebb1a27b97c0c6bb",
+      "live_height": 696,
+      "live_mime": "image/jpeg",
+      "live_width": 1020,
+      "mediainfo_hints": {
+        "P180": [
+          "Q114761145"
+        ],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Kunstmuseum Basel",
+          "museum_key": "kunst_museum_basel",
+          "museum_name_claim": "Kunstmuseum Basel",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:5537464"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Thomas_Clark_-_The_Wannon_Falls_-_Google_Art_Project.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Thomas Clark - The Wannon Falls - Google Art Project.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "cd5733bae73e0e8da06ff6861335dc7c46708562",
+      "live_height": 3284,
+      "live_mime": "image/jpeg",
+      "live_width": 4204,
+      "mediainfo_hints": {
+        "P180": [],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the National Gallery of Australia",
+          "museum_key": "national_gallery_australia",
+          "museum_name_claim": "National Gallery of Australia, Canberra",
+          "region": "australia"
+        }
+      ],
+      "source_id": "commons:21998327"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Ferdinand_Mallitsch_-_Der_Findling_-_2186_-_Kunsthistorisches_Museum.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Ferdinand Mallitsch - Der Findling - 2186 - Kunsthistorisches Museum.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "1c2fe8d59b3f632123ae19beb2018afd52e592ce",
+      "live_height": 2789,
+      "live_mime": "image/jpeg",
+      "live_width": 3508,
+      "mediainfo_hints": {
+        "P180": [
+          "Q28008201"
+        ],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Kunsthistorisches Museum",
+          "museum_key": "kunsthistorisches_vienna",
+          "museum_name_claim": "Kunsthistorisches Museum, Vienna",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:74352746"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Joaqu%C3%ADn_Sorolla_y_Bastida_-_La_vuelta_de_la_pesca.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Joaquín Sorolla y Bastida - La vuelta de la pesca.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "d6010149ef5f3dee3450e589936269c3096a09b1",
+      "live_height": 3800,
+      "live_mime": "image/jpeg",
+      "live_width": 5867,
+      "mediainfo_hints": {
+        "P180": [
+          "Q17495469"
+        ],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Musée d'Orsay",
+          "museum_key": "orsay_paris",
+          "museum_name_claim": "Musée d'Orsay, Paris",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:22472504"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Eva_Gonzal%C3%A8s_-_Les_oseraies_(Ferme_en_brie).jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Eva Gonzalès - Les oseraies (Ferme en brie).jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "20e91a8a8b84d0fc9706ac11117030226000a67a",
+      "live_height": 967,
+      "live_mime": "image/jpeg",
+      "live_width": 1140,
+      "mediainfo_hints": {
+        "P180": [],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Österreichische Galerie Belvedere",
+          "museum_key": "belvedere_vienna",
+          "museum_name_claim": "Österreichische Galerie Belvedere, Vienna",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:47799176"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Frederick_McCubbin_-_Kitchen_at_the_old_King_Street_Bakery,_1884.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Frederick McCubbin - Kitchen at the old King Street Bakery, 1884.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "1dc40f2792568f5fd58e75b928259c6e48edf9f1",
+      "live_height": 400,
+      "live_mime": "image/jpeg",
+      "live_width": 490,
+      "mediainfo_hints": {
+        "P180": [],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Art Gallery of South Australia",
+          "museum_key": "gallery_south_australia",
+          "museum_name_claim": "Art Gallery of South Australia, Adelaide",
+          "region": "australia"
+        }
+      ],
+      "source_id": "commons:14630785"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Copia_de_Vel%C3%A1zquez,_Diego_Rodr%C3%ADguez_de_Silva_y_(Sevilla,_1599_-_Madrid,_1660)_-_El_rey_Felipe_IV_de_medio_cuerpo_-_P004164_-_Museo_del_Prado.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Copia de Velázquez, Diego Rodríguez de Silva y (Sevilla, 1599 - Madrid, 1660) - El rey Felipe IV de medio cuerpo - P004164 - Museo del Prado.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "13a24a298d76187c4f17d0971f4e8318b9df9586",
+      "live_height": 605,
+      "live_mime": "image/jpeg",
+      "live_width": 465,
+      "mediainfo_hints": {
+        "P180": [
+          "Q135903874"
+        ],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Museo del Prado",
+          "museum_key": "prado_madrid",
+          "museum_name_claim": "Museo del Prado, Madrid",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:173395418"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Robert_Delaunay,_Hommage_%C3%A0_Bl%C3%A9riot,_1914.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Robert Delaunay, Hommage à Blériot, 1914.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "d8aec1e5a58281313c4e78203c58303880770978",
+      "live_height": 5057,
+      "live_mime": "image/jpeg",
+      "live_width": 5103,
+      "mediainfo_hints": {
+        "P180": [
+          "Q19861802"
+        ],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Kunstmuseum Basel",
+          "museum_key": "kunst_museum_basel",
+          "museum_name_claim": "Kunstmuseum Basel",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:23339931"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:SB_6330-Het_Damrak-Het_Damrak_naar_het_noorden_gezien.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:SB 6330-Het Damrak-Het Damrak naar het noorden gezien.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "e6e07d165ab071688c372a8c0f6f2d930e7b850d",
+      "live_height": 1024,
+      "live_mime": "image/jpeg",
+      "live_width": 935,
+      "mediainfo_hints": {
+        "P180": [
+          "Q17737613"
+        ],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Mauritshuis",
+          "museum_key": "mauritshuis_hague",
+          "museum_name_claim": "Mauritshuis, The Hague",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:34609832"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Oration_(The_prayer)_(1866),_by_Giuseppe_Abbati.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Oration (The prayer) (1866), by Giuseppe Abbati.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "fbdd3a7c79b3494bc71528a959e07de1105591f2",
+      "live_height": 2500,
+      "live_mime": "image/jpeg",
+      "live_width": 1856,
+      "mediainfo_hints": {
+        "P180": [
+          "Q104966980"
+        ],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Uffizi Gallery",
+          "museum_key": "uffizi_florence",
+          "museum_name_claim": "Uffizi Gallery, Florence",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:115845325"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Edgar_Germain_Hilaire_Degas_035.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Edgar Germain Hilaire Degas 035.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "65734e07288909d4c8b08157f691b7977d57dcfc",
+      "live_height": 2580,
+      "live_mime": "image/jpeg",
+      "live_width": 2536,
+      "mediainfo_hints": {
+        "P180": [],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Österreichische Galerie Belvedere",
+          "museum_key": "belvedere_vienna",
+          "museum_name_claim": "Österreichische Galerie Belvedere, Vienna",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:150075"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Adelaide_North_Tce_1839.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Adelaide North Tce 1839.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "ff17b0024640726338e0363c9417dda955d052d7",
+      "live_height": 1156,
+      "live_mime": "image/jpeg",
+      "live_width": 1460,
+      "mediainfo_hints": {
+        "P180": [],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Art Gallery of South Australia",
+          "museum_key": "gallery_south_australia",
+          "museum_name_claim": "Art Gallery of South Australia, Adelaide",
+          "region": "australia"
+        }
+      ],
+      "source_id": "commons:515791"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Shepherdess_and_Shepherd_with_Sheep_and_Goats_by_Simon_van_der_Does_Mauritshuis_31.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Shepherdess and Shepherd with Sheep and Goats by Simon van der Does Mauritshuis 31.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "84448a16a68f1c158cc5da75cefe4984f74ce099",
+      "live_height": 2535,
+      "live_mime": "image/jpeg",
+      "live_width": 3000,
+      "mediainfo_hints": {
+        "P180": [
+          "Q17275740"
+        ],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Mauritshuis",
+          "museum_key": "mauritshuis_hague",
+          "museum_name_claim": "Mauritshuis, The Hague",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:45489575"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Salvator_Rosa_-_Landscape_with_figures_-_(MeisterDrucke-658756).jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Salvator Rosa - Landscape with figures - (MeisterDrucke-658756).jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "4fbb1849e33df6f5e34ef2eb7e30d18c50f10919",
+      "live_height": 1260,
+      "live_mime": "image/jpeg",
+      "live_width": 990,
+      "mediainfo_hints": {
+        "P180": [],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Uffizi Gallery",
+          "museum_key": "uffizi_florence",
+          "museum_name_claim": "Uffizi Gallery, Florence",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:161571576"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Johann_Peter_Krafft_-Manfred%27s_Death.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Johann Peter Krafft -Manfred's Death.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "64ec5a13f77e25955760ae793b7ae588047eb505",
+      "live_height": 400,
+      "live_mime": "image/jpeg",
+      "live_width": 325,
+      "mediainfo_hints": {
+        "P180": [
+          "Q28005918"
+        ],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Österreichische Galerie Belvedere",
+          "museum_key": "belvedere_vienna",
+          "museum_name_claim": "Österreichische Galerie Belvedere, Vienna",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:3916685"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:After_the_Bath.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:After the Bath.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "fb149ff70baa8538c87dc1c936db83707499fe5e",
+      "live_height": 600,
+      "live_mime": "image/jpeg",
+      "live_width": 421,
+      "mediainfo_hints": {
+        "P180": [
+          "Q104194033"
+        ],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Art Gallery of South Australia",
+          "museum_key": "gallery_south_australia",
+          "museum_name_claim": "Art Gallery of South Australia, Adelaide",
+          "region": "australia"
+        }
+      ],
+      "source_id": "commons:8628067"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:A_catalogue_of_the_paintings_in_the_Museo_del_Prado_at_Madrid_(IA_catalogueofpaint00muse_0).pdf",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:A catalogue of the paintings in the Museo del Prado at Madrid (IA catalogueofpaint00muse 0).pdf",
+      "file_triage": "HOLD_NON_RASTER_OR_UNSUPPORTED_MEDIA",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "0c27fbeee294c7f21000e9a559a854f3438fb554",
+      "live_height": 2029,
+      "live_mime": "application/pdf",
+      "live_width": 1408,
+      "mediainfo_hints": {
+        "P180": [],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Museo del Prado",
+          "museum_key": "prado_madrid",
+          "museum_name_claim": "Museo del Prado, Madrid",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:94896745"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Velazquez-arzobispo_valdes.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Velazquez-arzobispo valdes.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "408d4db2e9ce1e4847ada8287691c0fe68f72e46",
+      "live_height": 4226,
+      "live_mime": "image/jpeg",
+      "live_width": 3691,
+      "mediainfo_hints": {
+        "P180": [],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the National Gallery, London",
+          "museum_key": "national_gallery_london",
+          "museum_name_claim": "National Gallery, London",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:41256670"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:P%C3%A9ricl%C3%A8s_Pantazis-La_plage_%C3%A0_Blankenbergh.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Périclès Pantazis-La plage à Blankenbergh.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "fda62d31ccdbe0067c812d3bd06285154dceffb3",
+      "live_height": 2552,
+      "live_mime": "image/jpeg",
+      "live_width": 3488,
+      "mediainfo_hints": {
+        "P180": [
+          "Q40080"
+        ],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Royal Museums of Fine Arts of Belgium",
+          "museum_key": "fine_arts_brussels",
+          "museum_name_claim": "Royal Museums of Fine Arts of Belgium, Brussels",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:34563652"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Girl_In_The_Sunshine.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Girl In The Sunshine.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "800eea5c71b3a082ce21f18a10a9cd8ef36c96fc",
+      "live_height": 400,
+      "live_mime": "image/jpeg",
+      "live_width": 242,
+      "mediainfo_hints": {
+        "P180": [
+          "Q49210731"
+        ],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Yale University Art Gallery",
+          "museum_key": "yalemuseum_newhaven",
+          "museum_name_claim": "Yale University Art Gallery, New Haven",
+          "region": "yale_university_art_gallery"
+        }
+      ],
+      "source_id": "commons:57021135"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Notice_des_tableaux_expos%C3%A9s_dans_le_Mus%C3%A9e_royal_(IA_noticedestableau00muse_10).pdf",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Notice des tableaux exposés dans le Musée royal (IA noticedestableau00muse 10).pdf",
+      "file_triage": "HOLD_NON_RASTER_OR_UNSUPPORTED_MEDIA",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "5012c1a8203b7bfa6126ef06d0e5e16ba995c837",
+      "live_height": 981,
+      "live_mime": "application/pdf",
+      "live_width": 552,
+      "mediainfo_hints": {
+        "P180": [],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Louvre",
+          "museum_key": "louvre_paris",
+          "museum_name_claim": "Musée du Louvre, Paris",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:95466855"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Z%C3%BCnd_die_Ernte_1860.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Zünd die Ernte 1860.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "167ba0e53a1bc7b542fa7881ae7208cd02adac1d",
+      "live_height": 2079,
+      "live_mime": "image/jpeg",
+      "live_width": 2796,
+      "mediainfo_hints": {
+        "P180": [
+          "Q126680712"
+        ],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Kunstmuseum Basel",
+          "museum_key": "kunst_museum_basel",
+          "museum_name_claim": "Kunstmuseum Basel",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:5531888"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:John_Wilson_Carmichael_-_The_rescue_of_William_D%27Oyly_-_Google_Art_Project.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:John Wilson Carmichael - The rescue of William D'Oyly - Google Art Project.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "78ba7fef423c34ab28ba3fd291eb993749e4d328",
+      "live_height": 3155,
+      "live_mime": "image/jpeg",
+      "live_width": 4437,
+      "mediainfo_hints": {
+        "P180": [
+          "Q67204597"
+        ],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the National Gallery of Australia",
+          "museum_key": "national_gallery_australia",
+          "museum_name_claim": "National Gallery of Australia, Canberra",
+          "region": "australia"
+        }
+      ],
+      "source_id": "commons:21998314"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Carl_Schweninger_d._%C3%84._-_Der_Ackersmann_-_2546_-_Kunsthistorisches_Museum.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Carl Schweninger d. Ä. - Der Ackersmann - 2546 - Kunsthistorisches Museum.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "f8aca0bc9e48841a2dd4392f3bdc7769b3ec437e",
+      "live_height": 2410,
+      "live_mime": "image/jpeg",
+      "live_width": 3508,
+      "mediainfo_hints": {
+        "P180": [
+          "Q28008482"
+        ],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Kunsthistorisches Museum",
+          "museum_key": "kunsthistorisches_vienna",
+          "museum_name_claim": "Kunsthistorisches Museum, Vienna",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:74352692"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Rippl_Female_with_Flower_1891.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Rippl Female with Flower 1891.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "9016ac86085dd828967923c463cc16f39f2f0021",
+      "live_height": 600,
+      "live_mime": "image/jpeg",
+      "live_width": 493,
+      "mediainfo_hints": {
+        "P180": [],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Musée d'Orsay",
+          "museum_key": "orsay_paris",
+          "museum_name_claim": "Musée d'Orsay, Paris",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:18105400"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Paul_gauguin,_paesaggio,_1901,_03.JPG",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Paul gauguin, paesaggio, 1901, 03.JPG",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "de67e5668b7a155b114dd2f5159c8ac7b7478d81",
+      "live_height": 2176,
+      "live_mime": "image/jpeg",
+      "live_width": 3428,
+      "mediainfo_hints": {
+        "P180": [
+          "Q124973441"
+        ],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Musée de l'Orangerie",
+          "museum_key": "musee_orangerie",
+          "museum_name_claim": "Musée de l'Orangerie, Paris",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:47312106"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Jules_Lefebvre_-_The_grasshopper_-_Google_Art_Project.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Jules Lefebvre - The grasshopper - Google Art Project.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "e502d75512d640387ae41e26d0c95851720c60e9",
+      "live_height": 5992,
+      "live_mime": "image/jpeg",
+      "live_width": 3041,
+      "mediainfo_hints": {
+        "P180": [
+          "Q17566770",
+          "Q140305315"
+        ],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the National Gallery of Victoria",
+          "museum_key": "national_gallery_victoria",
+          "museum_name_claim": "National Gallery of Victoria, Melbourne",
+          "region": "australia"
+        }
+      ],
+      "source_id": "commons:21988455"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Bartholomeus_van_Bassen_-_De_Ridderzaal_op_het_Binnenhof_tijdens_de_Grote_Vergadering_van_1651_-_26_-_Mauritshuis.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Bartholomeus van Bassen - De Ridderzaal op het Binnenhof tijdens de Grote Vergadering van 1651 - 26 - Mauritshuis.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "b0968830c8db0301d62e75660e2b29256ab10b03",
+      "live_height": 1950,
+      "live_mime": "image/jpeg",
+      "live_width": 2500,
+      "mediainfo_hints": {
+        "P180": [
+          "Q17275735"
+        ],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Mauritshuis",
+          "museum_key": "mauritshuis_hague",
+          "museum_name_claim": "Mauritshuis, The Hague",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:67857586"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Toegeschreven_aan_David_Teniers_(II)_-_Triktrakkende_mannen_in_een_herberg_-_NG242_-_National_Gallery.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Toegeschreven aan David Teniers (II) - Triktrakkende mannen in een herberg - NG242 - National Gallery.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "b1273c785eac5e2bd4814e6b9281da86dc46697c",
+      "live_height": 665,
+      "live_mime": "image/jpeg",
+      "live_width": 1000,
+      "mediainfo_hints": {
+        "P180": [
+          "Q26706023"
+        ],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the National Gallery, London",
+          "museum_key": "national_gallery_london",
+          "museum_name_claim": "National Gallery, London",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:80057860"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Portrait_pr%C3%A9sum%C3%A9_de_Marie-Louise_de_Crombrugge.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Portrait présumé de Marie-Louise de Crombrugge.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "66db709afd3e77c83fd033c38832095eb615de8d",
+      "live_height": 500,
+      "live_mime": "image/jpeg",
+      "live_width": 277,
+      "mediainfo_hints": {
+        "P180": [],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Royal Museums of Fine Arts of Belgium",
+          "museum_key": "fine_arts_brussels",
+          "museum_name_claim": "Royal Museums of Fine Arts of Belgium, Brussels",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:89383826"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Eastman_Johnson_-_Cranberry_Picker_-_1970.56.1_-_Yale_University_Art_Gallery.jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Eastman Johnson - Cranberry Picker - 1970.56.1 - Yale University Art Gallery.jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "3444685a5a039f3be827dd1040c5c363b6d0e640",
+      "live_height": 1485,
+      "live_mime": "image/jpeg",
+      "live_width": 3000,
+      "mediainfo_hints": {
+        "P180": [
+          "Q49202837"
+        ],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Yale University Art Gallery",
+          "museum_key": "yalemuseum_newhaven",
+          "museum_name_claim": "Yale University Art Gallery, New Haven",
+          "region": "yale_university_art_gallery"
+        }
+      ],
+      "source_id": "commons:66592215"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Les_salles_de_peinture_du_Mus%C3%A9e_du_Louvre_-_plan-guide_illustr%C3%A9_(IA_sallesdepeinture00muse).pdf",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Les salles de peinture du Musée du Louvre - plan-guide illustré (IA sallesdepeinture00muse).pdf",
+      "file_triage": "HOLD_NON_RASTER_OR_UNSUPPORTED_MEDIA",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "2a48cd7f2e10818ef38b59a68a9aebb2fc412f5c",
+      "live_height": 1050,
+      "live_mime": "application/pdf",
+      "live_width": 739,
+      "mediainfo_hints": {
+        "P180": [],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Louvre",
+          "museum_key": "louvre_paris",
+          "museum_name_claim": "Musée du Louvre, Paris",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:95582201"
+    },
+    {
+      "admission_status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS",
+      "app_artwork_admitted": false,
+      "commercial_reuse_approved": false,
+      "commons_page": "https://commons.wikimedia.org/wiki/File:Maurice_Utrillo_-_Butte_Pinson_(1905-1908).jpg",
+      "file_live_lookup": "SOURCE_FILE_INFO_OBSERVED",
+      "file_title": "File:Maurice Utrillo - Butte Pinson (1905-1908).jpg",
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "live_copyrighted_claim": "False",
+      "live_file_license_claim": "Public domain",
+      "live_file_sha1": "0052b16f8791c0c52bbc2f9a80cd0f2f4bf24667",
+      "live_height": 850,
+      "live_mime": "image/jpeg",
+      "live_width": 652,
+      "mediainfo_hints": {
+        "P180": [],
+        "P195": [],
+        "P217": []
+      },
+      "mediainfo_lookup": "SOURCE_MEDIAINFO_HINTS_OBSERVED",
+      "museum_category_claims": [
+        {
+          "category": "Category:Paintings in the Musée de l'Orangerie",
+          "museum_key": "musee_orangerie",
+          "museum_name_claim": "Musée de l'Orangerie, Paris",
+          "region": "europe"
+        }
+      ],
+      "source_id": "commons:181102442"
+    }
+  ],
+  "records_audited": 100,
+  "schema": "artdrift.fasttrack4.wave1.live_source_report.v1",
+  "source_only": true,
+  "source_response_digests": [
+    {
+      "commons_file_query_sha256": "9cd4db6ad2281fec336f98f7886b7811ac7cb6b946f2c916205471228aef4685",
+      "commons_mediainfo_query_sha256": "127f07764d85cf0a8bb4b8c7d55bc10099505de7c951e6ead8a0e28741dc6c20",
+      "shard": 0
+    },
+    {
+      "commons_file_query_sha256": "68be2592ec6a0a2f4fdefd77e9dd02d7f30b166f9ac2151040c0b7fd3b9a0c0a",
+      "commons_mediainfo_query_sha256": "4b92b82c0c311b4773961293e68d9dab156e8aee665ba4ec42e46d6485d9b3bb",
+      "shard": 1
+    },
+    {
+      "commons_file_query_sha256": "d49fae5d96e3cd746a474f1b0b984e4fb579883e78a7041229c0eff6be4200b4",
+      "commons_mediainfo_query_sha256": "4e525bc3d7bf1727e3f425b7c291377a80af97eca579b9ebfe8917ac05b42d30",
+      "shard": 2
+    },
+    {
+      "commons_file_query_sha256": "54cee2d5c3665ab2103e0b55e9604f341e744cf700d3facdbb296ae5ced54d47",
+      "commons_mediainfo_query_sha256": "8c52eb2f73ccbd3e0a594b1cdb35ba9086500a2a5d6baad1be308d642dba1d32",
+      "shard": 3
+    }
+  ]
+}

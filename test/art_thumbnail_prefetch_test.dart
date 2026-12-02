@@ -7,6 +7,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:artdrift/models/artwork.dart';
 import 'package:artdrift/services/art_thumbnail_prefetch.dart';
+import 'package:artdrift/ui/art_remote_image.dart';
 
 Artwork remoteArt(int id) => Artwork(
   id: id, title: 'Artwork $id', artist: '', date: '',
@@ -135,4 +136,20 @@ void main() {
       reason: 'high zoom still renders the cached same-origin Web thumbnail');
   });
 
+  test('HD visible artwork and prefetch use matching source on zoom', () {
+    final work = Artwork(
+      id: 503, title: 'Source-verified image', artist: '', date: '',
+      imageId: '', publicDomain: true, artworkType: 'Painting',
+      museumSource: 'rijks',
+      remotePreviewUrl: 'https://iiif.micr.io/example/480.jpg',
+      remoteFullUrl: 'https://iiif.micr.io/example/1200.jpg',
+    );
+    expect(ArtThumbnailPrefetch.sourceWidthFor(work, 1.0), 400);
+    final zoomed = ArtThumbnailPrefetch.sourceWidthFor(work, 2.0);
+    expect(zoomed, 800);
+    expect(ArtRemoteImage.candidateUrls(work, width: zoomed), [
+      'https://iiif.micr.io/example/1200.jpg',
+      'https://iiif.micr.io/example/480.jpg',
+    ]);
+  });
 }

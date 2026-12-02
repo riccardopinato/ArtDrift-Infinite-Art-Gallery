@@ -304,7 +304,11 @@ class _Caption extends StatelessWidget {
             icon: const Icon(Icons.open_in_new, size: 17),
             label: Text(artwork.isCuratedCommons
                 ? 'Scheda originale su Wikimedia Commons'
-                : 'Scheda originale del museo'),
+                : artwork.museumSource == 'ngamodern' &&
+                    artwork.remoteMuseumUrl ==
+                        'https://www.nga.gov/artworks/${artwork.museumNativeId}'
+                  ? 'Cerca l’opera nel catalogo NGA'
+                  : 'Scheda originale del museo'),
             style: TextButton.styleFrom(foregroundColor: Colors.white70)),
           if (onRights != null)
             TextButton.icon(

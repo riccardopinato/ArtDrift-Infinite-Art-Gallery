@@ -1,0 +1,59 @@
+name: Art Drift Fast Track 4.3 — Paris modern source+author crosswalk
+on:
+  push:
+    branches: [feature/artdrift-fasttrack4-wave1-source-crosswalk-20261201]
+    paths:
+      - '.github/workflows/artdrift-fasttrack43-paris-mam.yml'
+      - 'tools/artdrift_fasttrack43_paris_mam_wire.py'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: artdrift-paris-mam-pr137
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: test "$GITHUB_REF_NAME" = "feature/artdrift-fasttrack4-wave1-source-crosswalk-20261201"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Modern Paris object/source evidence and image bytes, independently
+        env:
+          PARIS_MUSEES_API_KEY: ${{ secrets.PARIS_MUSEES_API_KEY }}
+        run: |
+          pip install Pillow==11.3.0 beautifulsoup4==4.13.4
+          test ! -f docs/evidence/ARTDRIFT_FASTTRACK43_PARIS_MAM_20261202.json
+          python -m unittest discover -s tools -p 'test_artdrift_fasttrack43_paris_author.py' -v
+          python -u tools/artdrift_fasttrack43_modern.py --root . --paris-mam
+          python tools/artdrift_fasttrack43_paris_mam_wire.py
+      - name: Preserve official rights/crosswalk evidence after attempt
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: paris-mam-f43-sources
+          path: docs/evidence/ARTDRIFT_FASTTRACK43_PARIS_MAM_20261202.json
+          if-no-files-found: warn
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.50.1'
+          cache: true
+      - name: Full Flutter catalog regression
+        run: |
+          flutter pub get
+          flutter test
+      - name: Commit only passing museum bitmaps and per-source rights evidence to PR
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/museums/catalog_fasttrack_parismusees_20261130_001.json assets/museums/thumbs/ docs/evidence/ARTDRIFT_PARISMUSEES_SOURCE_IMAGE_RIGHTS_20261130.json docs/evidence/ARTDRIFT_FASTTRACK43_PARIS_MAM_20261202.json test/support/fasttrack_counts.dart
+          git commit -m "data(art): admit modern Paris MAM official CC0 paintings with author crosswalk"
+          git fetch origin "$GITHUB_REF_NAME"
+          test "$(git rev-parse HEAD^)" = "$(git rev-parse origin/$GITHUB_REF_NAME)"
+          git push origin "HEAD:$GITHUB_REF_NAME"

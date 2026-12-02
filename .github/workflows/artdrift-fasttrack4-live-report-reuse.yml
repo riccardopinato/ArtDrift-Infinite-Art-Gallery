@@ -1,0 +1,81 @@
+name: Art Drift Fast Track IA 4.0 — archive verified live 100-source evidence
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/artdrift-fasttrack4-live-report-reuse.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: artdrift-fasttrack4-live-report-reuse-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  archive-source-report:
+    if: github.event_name == 'pull_request' && github.head_ref == 'feature/artdrift-fasttrack4-wave1-source-crosswalk-20261201'
+    name: Reuse completed Commons audit artifact; no API re-research
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Download exact prior live audit report, not rerun source requests
+        uses: actions/download-artifact@v4
+        with:
+          run-id: 46656918163
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          name: artdrift-fasttrack4-wave1-all-100-live-fileinfo-hold
+          path: build/fasttrack4/audit-reuse
+      - name: Strictly confirm input source IDs, 11 non-raster media, all rights HOLD
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import json, shutil
+          raw=Path('build/fasttrack4/audit-reuse/report.json')
+          d=json.loads(raw.read_text(encoding='utf-8'))
+          m=json.loads(Path('docs/evidence/ARTDRIFT_FASTTRACK4_WAVE1_HOLD_20261201.json').read_text(encoding='utf-8'))
+          assert d['schema']=='artdrift.fasttrack4.wave1.live_source_report.v1'
+          assert d['source_only'] is True
+          assert d['records_audited']==100 and len(d['records'])==100
+          assert d['artworks_added']==0 and d['museums_added']==0
+          assert d['file_triage_counts'].get('HOLD_NON_RASTER_OR_UNSUPPORTED_MEDIA')==11
+          assert d['file_triage_counts'].get('HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS')==89
+          original={x['source_id'] for s in m['shards'] for x in s['records']}
+          observed={x['source_id'] for x in d['records']}
+          assert len(original)==len(observed)==100 and original==observed
+          assert d['live_lookup_counts'].get('SOURCE_FILE_INFO_OBSERVED')==100
+          assert all(x['admission_status']=='HOLD_OFFICIAL_MUSEUM_ACCESSION_ARTIST_RIGHTS_AND_IMAGE_PIXELS'
+                     and x['app_artwork_admitted'] is False
+                     and x['commercial_reuse_approved'] is False for x in d['records'])
+          assert all(s.get('commons_file_query_sha256') for s in d['source_response_digests'])
+          dest=Path('docs/evidence/ARTDRIFT_FASTTRACK4_WAVE1_LIVE_SOURCE_HOLD_20261201.json')
+          dest.parent.mkdir(parents=True,exist_ok=True)
+          shutil.copyfile(raw,dest)
+          print('FASTTRACK4_LIVE_EVIDENCE_ARCHIVED', len(observed), 'PD_RASTER_CLAIMS',89,'NOT_RASTER',11,'APP_ADMITTED',0)
+          PY
+      - name: Commit only evidence snapshot in cumulative PR 137
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/evidence/ARTDRIFT_FASTTRACK4_WAVE1_LIVE_SOURCE_HOLD_20261201.json
+          if git diff --cached --quiet; then
+            echo FASTTRACK4_SAME_EVIDENCE_NO_OP
+            exit 0
+          fi
+          git commit -m "docs(art): persist 100 live Commons file/SDC source-only proofs (89 raster, 11 PDF)"
+          git fetch origin "${GITHUB_HEAD_REF}"
+          git rebase "origin/${GITHUB_HEAD_REF}"
+          git push origin "HEAD:${GITHUB_HEAD_REF}"

@@ -39,6 +39,11 @@ class MuseumCatalog {
       'assets/museums/catalog_fasttrack_cleveland_20261129_003.json',
       // 100 actual museum-licensed Walters images imported and decoded as WebP.
       'assets/museums/catalog_fasttrack_walters_20261130_001.json',
+      // A second additive pack: empty until the source-image admission run.
+      'assets/museums/catalog_fasttrack_walters_20261201_002.json',
+      'assets/museums/catalog_fasttrack_color_20261201_001.json',
+      'assets/museums/catalog_fasttrack_modern_lenbachhaus_20261201.json',
+      'assets/museums/catalog_fasttrack_modern_nga_20261202.json',
       // Real Yale paintings with per-canvas CC0 image rights and decoded WebPs.
       'assets/museums/catalog_fasttrack_yale_20261130_001.json',
       // Intentionally empty until per-image provenance and rights approval.
@@ -48,6 +53,9 @@ class MuseumCatalog {
     ]) {
       final isPreviewPack = file.endsWith('/catalog.json') ||
           file.contains('/catalog_fasttrack_walters_') ||
+          file.contains('/catalog_fasttrack_color_') ||
+          file.contains('/catalog_fasttrack_modern_lenbachhaus_') ||
+          file.contains('/catalog_fasttrack_modern_nga_') ||
           file.contains('/catalog_fasttrack_yale_') ||
           file.contains('/catalog_fasttrack_smithsonian_paintings_') ||
           file.contains('/catalog_fasttrack_nationalmuseum_') ||

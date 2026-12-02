@@ -1,0 +1,167 @@
+{
+  "schema_version": 1,
+  "observed_date": "2026-12-02",
+  "review_mode": "PAGE_RETRIEVAL_CACHED_NOT_LIVE_HTTP_CERTIFICATION",
+  "source_policy": "https://www.nga.gov/artworks/free-images-and-open-access",
+  "notes": "Official NGA object pages were retrieved via cached/indexed web search, NOT live NGA HTTP and NOT legal certification. The 18 prior positive page corroborations remain; five source-specific media-not-downloadable observations receive precautionary HOLD, without promotion of other records. Original pinned 150-source acquisition ledger remains unchanged.",
+  "reviewed_page_count": 25,
+  "webpage_public_domain_media": 18,
+  "webpage_media_download_hold": 7,
+  "source_records": [
+    {
+      "source_identity": "ngamodern:3238",
+      "canonical_url": "https://www.nga.gov/artworks/3238-sketch-woman",
+      "status": "OFFICIAL_PAGE_SAYS_PUBLIC_DOMAIN_DOWNLOADABLE",
+      "observed_from": "NGA webpage via search-index retrieval 2026-12-02"
+    },
+    {
+      "source_identity": "ngamodern:46542",
+      "canonical_url": "https://www.nga.gov/artworks/46542-corner-moulin-de-la-galette",
+      "status": "OFFICIAL_PAGE_SAYS_PUBLIC_DOMAIN_DOWNLOADABLE",
+      "observed_from": "NGA webpage via search-index retrieval 2026-12-02"
+    },
+    {
+      "source_identity": "ngamodern:46573",
+      "canonical_url": "https://www.nga.gov/artworks/46573-woman-sunflower",
+      "status": "OFFICIAL_PAGE_SAYS_PUBLIC_DOMAIN_DOWNLOADABLE",
+      "observed_from": "NGA webpage via search-index retrieval 2026-12-02"
+    },
+    {
+      "source_identity": "ngamodern:46622",
+      "canonical_url": "https://www.nga.gov/artworks/46622-basket-flowers",
+      "status": "OFFICIAL_PAGE_SAYS_PUBLIC_DOMAIN_DOWNLOADABLE",
+      "observed_from": "NGA webpage via search-index retrieval 2026-12-02"
+    },
+    {
+      "source_identity": "ngamodern:46627",
+      "canonical_url": "https://www.nga.gov/artworks/46627-olive-orchard",
+      "status": "OFFICIAL_PAGE_SAYS_PUBLIC_DOMAIN_DOWNLOADABLE",
+      "observed_from": "NGA webpage via search-index retrieval 2026-12-02"
+    },
+    {
+      "source_identity": "ngamodern:52397",
+      "canonical_url": "https://www.nga.gov/artworks/52397-political-drama",
+      "status": "OFFICIAL_PAGE_SAYS_PUBLIC_DOMAIN_DOWNLOADABLE",
+      "observed_from": "NGA webpage via search-index retrieval 2026-12-02"
+    },
+    {
+      "source_identity": "ngamodern:54131",
+      "canonical_url": "https://www.nga.gov/artworks/54131-murnau",
+      "status": "OFFICIAL_PAGE_SAYS_PUBLIC_DOMAIN_DOWNLOADABLE",
+      "observed_from": "NGA webpage via search-index retrieval 2026-12-02"
+    },
+    {
+      "source_identity": "ngamodern:56662",
+      "canonical_url": "https://www.nga.gov/artworks/56662-baby-cradle",
+      "status": "OFFICIAL_PAGE_SAYS_PUBLIC_DOMAIN_DOWNLOADABLE",
+      "observed_from": "NGA webpage via search-index retrieval 2026-12-02"
+    },
+    {
+      "source_identity": "ngamodern:61370",
+      "canonical_url": "https://www.nga.gov/artworks/61370-landscape-le-pouldu",
+      "status": "OFFICIAL_PAGE_SAYS_PUBLIC_DOMAIN_DOWNLOADABLE",
+      "observed_from": "NGA webpage via search-index retrieval 2026-12-02"
+    },
+    {
+      "source_identity": "ngamodern:71239",
+      "canonical_url": "https://www.nga.gov/artworks/71239-visit-couple-and-newcomer",
+      "status": "OFFICIAL_PAGE_SAYS_PUBLIC_DOMAIN_DOWNLOADABLE",
+      "observed_from": "NGA webpage via search-index retrieval 2026-12-02"
+    },
+    {
+      "source_identity": "ngamodern:71556",
+      "canonical_url": "https://www.nga.gov/artworks/71556-large-vase-flowers",
+      "status": "OFFICIAL_PAGE_SAYS_PUBLIC_DOMAIN_DOWNLOADABLE",
+      "observed_from": "NGA webpage via search-index retrieval 2026-12-02"
+    },
+    {
+      "source_identity": "ngamodern:72165",
+      "canonical_url": "https://www.nga.gov/artworks/72165-chaperone",
+      "status": "OFFICIAL_PAGE_SAYS_PUBLIC_DOMAIN_DOWNLOADABLE",
+      "observed_from": "NGA webpage via search-index retrieval 2026-12-02"
+    },
+    {
+      "source_identity": "ngamodern:92988",
+      "canonical_url": "https://www.nga.gov/artworks/92988-nude",
+      "status": "OFFICIAL_PAGE_SAYS_PUBLIC_DOMAIN_DOWNLOADABLE",
+      "observed_from": "NGA webpage via search-index retrieval 2026-12-02"
+    },
+    {
+      "source_identity": "ngamodern:108617",
+      "canonical_url": "https://www.nga.gov/artworks/108617-bathers",
+      "status": "OFFICIAL_PAGE_SAYS_PUBLIC_DOMAIN_DOWNLOADABLE",
+      "observed_from": "NGA webpage via search-index retrieval 2026-12-02"
+    },
+    {
+      "source_identity": "ngamodern:130841",
+      "canonical_url": "https://www.nga.gov/artworks/130841-still-life-bottles-and-fruit",
+      "status": "OFFICIAL_PAGE_SAYS_PUBLIC_DOMAIN_DOWNLOADABLE",
+      "observed_from": "NGA webpage via search-index retrieval 2026-12-02"
+    },
+    {
+      "source_identity": "ngamodern:157928",
+      "canonical_url": "https://www.nga.gov/artworks/157928-village-sea-brittany",
+      "status": "OFFICIAL_PAGE_SAYS_PUBLIC_DOMAIN_DOWNLOADABLE",
+      "observed_from": "NGA webpage via search-index retrieval 2026-12-02"
+    },
+    {
+      "source_identity": "ngamodern:164923",
+      "canonical_url": "https://www.nga.gov/artworks/164923-still-life-oranges-and-lemons-blue-gloves",
+      "status": "OFFICIAL_PAGE_SAYS_PUBLIC_DOMAIN_DOWNLOADABLE",
+      "observed_from": "NGA webpage via search-index retrieval 2026-12-02"
+    },
+    {
+      "source_identity": "ngamodern:195704",
+      "canonical_url": "https://www.nga.gov/artworks/195704-safe-money",
+      "status": "OFFICIAL_PAGE_SAYS_PUBLIC_DOMAIN_DOWNLOADABLE",
+      "observed_from": "NGA webpage via search-index retrieval 2026-12-02"
+    },
+    {
+      "source_identity": "ngamodern:46631",
+      "canonical_url": "https://www.nga.gov/artworks/46631-nude-seated",
+      "status": "OFFICIAL_PAGE_SAYS_MEDIA_NOT_AVAILABLE_FOR_DOWNLOAD",
+      "observed_from": "NGA webpage via search-index retrieval 2026-12-02"
+    },
+    {
+      "source_identity": "ngamodern:46615",
+      "canonical_url": "https://www.nga.gov/artworks/46615-judgment-paris",
+      "status": "OFFICIAL_PAGE_SAYS_MEDIA_NOT_AVAILABLE_FOR_DOWNLOAD",
+      "observed_from": "NGA webpage via search-index retrieval 2026-12-02"
+    },
+    {
+      "source_identity": "ngamodern:46616",
+      "canonical_url": "https://www.nga.gov/artworks/46616-still-life",
+      "status": "OFFICIAL_PAGE_SAYS_MEDIA_NOT_AVAILABLE_FOR_DOWNLOAD",
+      "observed_from": "NGA official page indexed retrieval 2026-12-02; cached page crawl approx 6 months earlier. NOT live HTTP",
+      "release_decision": "RIGHTS_HOLD_PENDING_CURRENT_RECONCILIATION"
+    },
+    {
+      "source_identity": "ngamodern:76206",
+      "canonical_url": "https://www.nga.gov/artworks/76206-two-girls-under-umbrella",
+      "status": "OFFICIAL_PAGE_SAYS_MEDIA_NOT_AVAILABLE_FOR_DOWNLOAD",
+      "observed_from": "NGA official page indexed retrieval 2026-12-02; cached page crawl approx 4 months earlier. NOT live HTTP",
+      "release_decision": "RIGHTS_HOLD_PENDING_CURRENT_RECONCILIATION"
+    },
+    {
+      "source_identity": "ngamodern:52350",
+      "canonical_url": "https://www.nga.gov/artworks/52350-ailsa-mellon-bruce",
+      "status": "OFFICIAL_PAGE_SAYS_MEDIA_NOT_AVAILABLE_FOR_DOWNLOAD",
+      "observed_from": "NGA official page indexed retrieval 2026-12-02; cached page crawl approx 3 months earlier. NOT live HTTP",
+      "release_decision": "RIGHTS_HOLD_PENDING_CURRENT_RECONCILIATION"
+    },
+    {
+      "source_identity": "ngamodern:195681",
+      "canonical_url": "https://www.nga.gov/artworks/195681-life-east-side",
+      "status": "OFFICIAL_PAGE_SAYS_MEDIA_NOT_AVAILABLE_FOR_DOWNLOAD",
+      "observed_from": "NGA official page indexed retrieval 2026-12-02; cached page crawl approx 4 months earlier. NOT live HTTP",
+      "release_decision": "RIGHTS_HOLD_PENDING_CURRENT_RECONCILIATION"
+    },
+    {
+      "source_identity": "ngamodern:57652",
+      "canonical_url": "https://www.nga.gov/artworks/57652-requisition",
+      "status": "OFFICIAL_PAGE_SAYS_MEDIA_NOT_AVAILABLE_FOR_DOWNLOAD",
+      "observed_from": "NGA official page indexed retrieval 2026-12-02; cached page crawl approx 1.2 years earlier. NOT live HTTP",
+      "release_decision": "RIGHTS_HOLD_PENDING_CURRENT_RECONCILIATION"
+    }
+  ]
+}

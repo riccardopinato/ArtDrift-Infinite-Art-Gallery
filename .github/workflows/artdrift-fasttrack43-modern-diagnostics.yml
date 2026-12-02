@@ -1,0 +1,24 @@
+name: Art Drift modern source diagnostics (read-only)
+on:
+  push:
+    branches: [feature/artdrift-fasttrack4-wave1-source-crosswalk-20261201]
+    paths:
+      - '.github/workflows/artdrift-fasttrack43-modern-diagnostics.yml'
+      - 'tools/artdrift_fasttrack43_modern_diagnose.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  source_diagnostics:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install Pillow==11.3.0 beautifulsoup4==4.13.4
+      - name: Live official source and license diagnostics, no repository writes
+        env:
+          PARIS_MUSEES_API_KEY: ${{ secrets.PARIS_MUSEES_API_KEY }}
+        run: python -u tools/artdrift_fasttrack43_modern_diagnose.py

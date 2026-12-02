@@ -1,7 +1,7 @@
 name: ArtDrift Web Preview — source and build
 on:
   push:
-    branches: ['feat/artdrift-web-preview*']
+    branches: ['feat/artdrift-web-preview*', 'feature/artdrift-fasttrack4-wave1-source-crosswalk-20261201']
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -48,9 +48,13 @@ jobs:
           PY
       - name: Build web preview
         run: flutter build web --release --base-href /
+      - name: Verify source hashes and NGA rights HOLD on compiled Web
+        run: python3 tools/artdrift_nga_package_audit.py --web build/web --report build/nga-web-package-report.json
       - name: Upload immutable web build
         uses: actions/upload-artifact@v4
         with:
           name: ArtDrift-Web-preview-${{ github.sha }}
-          path: build/web/
+          path: |
+            build/web/
+            build/nga-web-package-report.json
           if-no-files-found: error

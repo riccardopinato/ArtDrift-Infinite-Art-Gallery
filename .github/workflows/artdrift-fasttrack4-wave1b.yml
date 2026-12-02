@@ -1,0 +1,123 @@
+name: Art Drift Fast Track IA 4.0 — Wave 1-B official rights source gate
+
+on:
+  pull_request:
+    paths:
+      - 'tools/artdrift_fasttrack4_wave1b.py'
+      - 'tools/test_artdrift_fasttrack4_wave1b.py'
+      - 'tools/artdrift_fasttrack4_wave1b_policy.py'
+      - 'tools/test_artdrift_fasttrack4_wave1b_policy.py'
+      - 'tools/artdrift_fasttrack4_wave1b_belvedere.py'
+      - 'tools/test_artdrift_fasttrack4_wave1b_belvedere.py'
+      - 'docs/ARTDRIFT_FASTTRACK4_WAVE1B_POLICY_20261201.md'
+      - 'docs/evidence/ARTDRIFT_FASTTRACK4_WAVE1B_PROVIDER_MEDIA_POLICY_20261201.json'
+      - 'tools/artdrift_fasttrack4_wave1b_live_probe.py'
+      - 'tools/artdrift_fasttrack4_wave1b_media_probe.py'
+      - 'tools/artdrift_fasttrack4_wave1b_yale_media_stage.py'
+      - 'docs/evidence/ARTDRIFT_FASTTRACK4_WAVE1B_OFFICIAL_RESEARCH_20261201.json'
+      - 'docs/ARTDRIFT_FASTTRACK4_WAVE1B_CHECKPOINT_20261201.md'
+      - '.github/workflows/artdrift-fasttrack4-wave1b.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rights-review:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate source-only Wave 1-B evidence and refusal paths
+        run: |
+          python3 -m py_compile tools/artdrift_fasttrack4_wave1b.py
+          python3 -m unittest discover -s tools -p 'test_artdrift_fasttrack4_wave1b.py' -v
+      - name: Build inspectable 52-work HOLD review report
+        run: |
+          python3 tools/artdrift_fasttrack4_wave1b.py \
+            --queue docs/evidence/ARTDRIFT_FASTTRACK4_WAVE1_OFFICIAL_REVIEW_QUEUE_20261201.json \
+            --evidence docs/evidence/ARTDRIFT_FASTTRACK4_WAVE1B_OFFICIAL_RESEARCH_20261201.json \
+            --out build/fasttrack4/wave1b_review.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path("build/fasttrack4/wave1b_review.json").read_text())
+          assert r["wave1_candidates"]==52 and r["priority_records_reviewed"]==5
+          assert r["first_party_object_records_confirmed"]==3
+          assert r["research_webps_staged_rights_hold"]==1
+          assert r["individual_photo_rights_confirmed"]==0
+          assert r["new_app_artworks"]==r["new_app_museums"]==0
+          assert r["unreviewed_candidates"]==47 and not r["publication_authorized"]
+          print("FASTTRACK4_WAVE1B_SOURCE_HOLD_PASS")
+          PY
+      - name: Audit 52 source-file policies without approving photographs
+        run: |
+          python3 -m unittest discover -s tools -p 'test_artdrift_fasttrack4_wave1b_policy.py' -v
+          python3 tools/artdrift_fasttrack4_wave1b_policy.py \
+            --queue docs/evidence/ARTDRIFT_FASTTRACK4_WAVE1_OFFICIAL_REVIEW_QUEUE_20261201.json \
+            --policy docs/evidence/ARTDRIFT_FASTTRACK4_WAVE1B_PROVIDER_MEDIA_POLICY_20261201.json \
+            --out build/fasttrack4/wave1b_provider_policy.json
+      - name: Probe two Belvedere inventory hints against official museum source
+        run: |
+          python3 -m py_compile tools/artdrift_fasttrack4_wave1b_belvedere.py
+          python3 -m unittest discover -s tools -p 'test_artdrift_fasttrack4_wave1b_belvedere.py' -v
+          python3 tools/artdrift_fasttrack4_wave1b_belvedere.py \
+            --queue docs/evidence/ARTDRIFT_FASTTRACK4_WAVE1_OFFICIAL_REVIEW_QUEUE_20261201.json \
+            --out build/fasttrack4/wave1b_belvedere_probe.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path("build/fasttrack4/wave1b_belvedere_probe.json").read_text())
+          assert r["official_hypotheses_probed"]==2
+          assert r["licensed_photographs"]==r["app_artworks_added"]==0
+          assert all(not x["individual_CC0_image_rights_verified"] for x in r["results"])
+          PY
+      - name: Read-only official museum URLs and Yale IIIF availability
+        run: |
+          python3 tools/artdrift_fasttrack4_wave1b_live_probe.py \
+            --evidence docs/evidence/ARTDRIFT_FASTTRACK4_WAVE1B_OFFICIAL_RESEARCH_20261201.json \
+            --out build/fasttrack4/wave1b_live_probe.json
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path("build/fasttrack4/wave1b_live_probe.json").read_text())
+          assert r["official_object_or_manifest_urls_checked"]==4
+          assert r["app_artworks_added"]==r["image_downloads"]==0
+          assert r["image_rights_automatically_certified"]==0
+          PY
+      - name: Extract rights and source-image clues from museum-native records
+        run: |
+          python3 tools/artdrift_fasttrack4_wave1b_media_probe.py
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          r=json.loads(Path("build/fasttrack4/wave1b_media_evidence.json").read_text())
+          assert len(r["records"])==3 and r["app_imports"]==0 and r["source_only"]
+          PY
+      - name: Stage genuine Yale image pixels, maintain rights HOLD
+        run: |
+          python3 -m pip install 'Pillow>=11,<13'
+          python3 tools/artdrift_fasttrack4_wave1b_yale_media_stage.py
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          o=json.loads(Path("build/fasttrack4/yale_yuag_stage/yale_yuag_1932_281_evidence.json").read_text())
+          assert o["individual_photo_license_verified"] is False
+          assert o["publication_approved"] is False and o["app_artworks_added"]==0
+          PY
+      - name: Save review artifact; no catalog or repository writes
+        uses: actions/upload-artifact@v4
+        with:
+          name: artdrift-fasttrack4-wave1b-official-rights-evidence
+          path: |
+            build/fasttrack4/wave1b_review.json
+            build/fasttrack4/wave1b_provider_policy.json
+            build/fasttrack4/wave1b_belvedere_probe.json
+            build/fasttrack4/wave1b_live_probe.json
+            build/fasttrack4/wave1b_media_evidence.json
+            build/fasttrack4/yale_yuag_stage/*
+          if-no-files-found: error
+          retention-days: 30

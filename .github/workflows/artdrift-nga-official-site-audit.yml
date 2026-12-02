@@ -1,0 +1,35 @@
+name: Art Drift NGA modern — live institutional media and link audit
+on:
+  push:
+    branches: [feature/artdrift-fasttrack4-wave1-source-crosswalk-20261201]
+    paths:
+      - '.github/workflows/artdrift-nga-official-site-audit.yml'
+      - 'tools/artdrift_nga_official_site_audit.py'
+      - 'tools/test_artdrift_nga_official_site_audit.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: artdrift-nga-official-research-pr137
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Test fail-closed page identity and rights recognition
+        run: python -m unittest discover -s tools -p 'test_artdrift_nga_official_site_audit.py' -v
+      - name: Inspect official NGA website without updating app rights
+        run: python -u tools/artdrift_nga_official_site_audit.py --workers 3 --timeout 8 --limit 150 --output build/nga-live-official-audit.json
+      - name: Archive source research and rights contradictions
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: artdrift-nga-150-official-source-research
+          path: build/nga-live-official-audit.json
+          if-no-files-found: warn
+          retention-days: 30

@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:artdrift/models/artwork.dart';
 import 'package:artdrift/museums/museum_catalog.dart';
 import 'package:artdrift/services/art_museum_diversity.dart';
+import 'support/fasttrack_counts.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -65,11 +66,12 @@ void main() {
       () async {
     final works = await const MuseumCatalog().bundled();
     final own = works.where((x) => x.museumSource == 'walters').toList();
-    expect(own.length, 100);
-    expect(own.map((e) => e.catalogKey).toSet().length, 100);
+    expect(own.length, 100 + fastTrackWaltersWave2Count + fastTrackColorWaltersCount);
+    expect(own.map((e) => e.catalogKey).toSet().length,
+        100 + fastTrackWaltersWave2Count + fastTrackColorWaltersCount);
     final all = ArtMuseumDiversity.select(works, maxPerMuseum: 160);
     final walters = all.where((e) => e.museumSource == 'walters').toList();
-    expect(walters.length, 100);
+    expect(walters.length, (100 + fastTrackWaltersWave2Count + fastTrackColorWaltersCount).clamp(0, 160));
     expect(all.map((e) => e.catalogKey).toSet().length, all.length);
   });
 }

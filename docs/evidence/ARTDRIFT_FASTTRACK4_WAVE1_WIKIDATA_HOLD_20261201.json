@@ -1,0 +1,2388 @@
+{
+  "app_artworks_added": 0,
+  "museum_additions": 0,
+  "note": "Wikidata P31/P195/P217 claims are independently reviewable hints, NOT authoritative museum accession/copyright/photo-licence evidence. Every candidate remains HOLD.",
+  "potential_repeated_depicted_items": [
+    {
+      "source_ids": [
+        "commons:2471902",
+        "commons:47312106",
+        "commons:8786499"
+      ],
+      "status": "HOLD_SAME_DEPICTED_ITEM_NOT_CONFIRMED_DUPLICATE",
+      "wikidata_item": "Q124973441"
+    }
+  ],
+  "records": [
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:8899786",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:47227677",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:47227686",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [
+        {
+          "has_collection_hint": true,
+          "has_inventory_hint": true,
+          "has_painting_instance_claim": true,
+          "lookup_status": "WIKIDATA_NON_OFFICIAL_CLAIMS_OBSERVED",
+          "wikidata_artist_claims": [
+            "Q39446447"
+          ],
+          "wikidata_collection_claims": [
+            "Q303139",
+            "Q95569"
+          ],
+          "wikidata_instance_of": [
+            "Q3305213"
+          ],
+          "wikidata_inventory_number_claims": [
+            "2769"
+          ],
+          "wikidata_item": "Q28008726",
+          "wikidata_title_hint": ""
+        }
+      ],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:74352643",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [
+        {
+          "has_collection_hint": true,
+          "has_inventory_hint": true,
+          "has_painting_instance_claim": true,
+          "lookup_status": "WIKIDATA_NON_OFFICIAL_CLAIMS_OBSERVED",
+          "wikidata_artist_claims": [
+            "Q711203"
+          ],
+          "wikidata_collection_claims": [
+            "Q221092"
+          ],
+          "wikidata_instance_of": [
+            "Q3305213"
+          ],
+          "wikidata_inventory_number_claims": [
+            "473"
+          ],
+          "wikidata_item": "Q17275965",
+          "wikidata_title_hint": "Interior of an Imaginary Catholic Church"
+        }
+      ],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:64951576",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [],
+      "file_triage": "HOLD_NON_RASTER_OR_UNSUPPORTED_MEDIA",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:98053498",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:24217364",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:5649908",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [
+        {
+          "has_collection_hint": true,
+          "has_inventory_hint": true,
+          "has_painting_instance_claim": true,
+          "lookup_status": "WIKIDATA_NON_OFFICIAL_CLAIMS_OBSERVED",
+          "wikidata_artist_claims": [
+            "Q2545507"
+          ],
+          "wikidata_collection_claims": [
+            "Q795228"
+          ],
+          "wikidata_instance_of": [
+            "Q3305213"
+          ],
+          "wikidata_inventory_number_claims": [
+            "NGA 66.20"
+          ],
+          "wikidata_item": "Q50691698",
+          "wikidata_title_hint": "Weighing the fleece"
+        }
+      ],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:15091226",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:15126370",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:11155651",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [
+        {
+          "has_collection_hint": true,
+          "has_inventory_hint": true,
+          "has_painting_instance_claim": true,
+          "lookup_status": "WIKIDATA_NON_OFFICIAL_CLAIMS_OBSERVED",
+          "wikidata_artist_claims": [
+            "Q5540446"
+          ],
+          "wikidata_collection_claims": [
+            "Q1568434"
+          ],
+          "wikidata_instance_of": [
+            "Q3305213"
+          ],
+          "wikidata_inventory_number_claims": [
+            "1932.281"
+          ],
+          "wikidata_item": "Q49182319",
+          "wikidata_title_hint": "Winter Landscape"
+        }
+      ],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:66591746",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [
+        {
+          "has_collection_hint": true,
+          "has_inventory_hint": true,
+          "has_painting_instance_claim": true,
+          "lookup_status": "WIKIDATA_NON_OFFICIAL_CLAIMS_OBSERVED",
+          "wikidata_artist_claims": [
+            "Q642071",
+            "Q285933"
+          ],
+          "wikidata_collection_claims": [
+            "Q221092"
+          ],
+          "wikidata_instance_of": [
+            "Q3305213"
+          ],
+          "wikidata_inventory_number_claims": [
+            "282"
+          ],
+          "wikidata_item": "Q28113750",
+          "wikidata_title_hint": "The Baptism of the Chamberlain of Queen Candace of Ethiopia"
+        }
+      ],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:71407075",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [
+        {
+          "has_collection_hint": true,
+          "has_inventory_hint": true,
+          "has_painting_instance_claim": true,
+          "lookup_status": "WIKIDATA_NON_OFFICIAL_CLAIMS_OBSERVED",
+          "wikidata_artist_claims": [
+            "Q37693"
+          ],
+          "wikidata_collection_claims": [
+            "Q60363894"
+          ],
+          "wikidata_instance_of": [
+            "Q3305213"
+          ],
+          "wikidata_inventory_number_claims": [
+            "RF 1963 107"
+          ],
+          "wikidata_item": "Q124973441",
+          "wikidata_title_hint": "Landscape"
+        }
+      ],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:2471902",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [
+        {
+          "has_collection_hint": true,
+          "has_inventory_hint": true,
+          "has_painting_instance_claim": true,
+          "lookup_status": "WIKIDATA_NON_OFFICIAL_CLAIMS_OBSERVED",
+          "wikidata_artist_claims": [
+            "Q175130"
+          ],
+          "wikidata_collection_claims": [
+            "Q60363894",
+            "Q726781"
+          ],
+          "wikidata_instance_of": [
+            "Q3305213"
+          ],
+          "wikidata_inventory_number_claims": [
+            "RF 1960-47"
+          ],
+          "wikidata_item": "Q19820384",
+          "wikidata_title_hint": "The Road from Montbuisson to Louveciennes"
+        }
+      ],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:2471919",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:16116154",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [
+        {
+          "has_collection_hint": true,
+          "has_inventory_hint": true,
+          "has_painting_instance_claim": true,
+          "lookup_status": "WIKIDATA_NON_OFFICIAL_CLAIMS_OBSERVED",
+          "wikidata_artist_claims": [
+            "Q2486261"
+          ],
+          "wikidata_collection_claims": [
+            "Q377500"
+          ],
+          "wikidata_instance_of": [
+            "Q3305213"
+          ],
+          "wikidata_inventory_number_claims": [
+            "4112"
+          ],
+          "wikidata_item": "Q90404576",
+          "wikidata_title_hint": "Saint Sebastian"
+        }
+      ],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:83919414",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:21998327",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:14630785",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [
+        {
+          "has_collection_hint": true,
+          "has_inventory_hint": true,
+          "has_painting_instance_claim": true,
+          "lookup_status": "WIKIDATA_NON_OFFICIAL_CLAIMS_OBSERVED",
+          "wikidata_artist_claims": [
+            "Q1346145"
+          ],
+          "wikidata_collection_claims": [
+            "Q3094628"
+          ],
+          "wikidata_instance_of": [
+            "Q3305213"
+          ],
+          "wikidata_inventory_number_claims": [
+            "Giornale GAM 187",
+            "Acc. 414"
+          ],
+          "wikidata_item": "Q104966980",
+          "wikidata_title_hint": "Oration (The prayer)"
+        }
+      ],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:115845325",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:161571576",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:41256670",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [
+        {
+          "has_collection_hint": true,
+          "has_inventory_hint": true,
+          "has_painting_instance_claim": true,
+          "lookup_status": "WIKIDATA_NON_OFFICIAL_CLAIMS_OBSERVED",
+          "wikidata_artist_claims": [
+            "Q563312"
+          ],
+          "wikidata_collection_claims": [
+            "Q194626"
+          ],
+          "wikidata_instance_of": [
+            "Q3305213"
+          ],
+          "wikidata_inventory_number_claims": [
+            "660"
+          ],
+          "wikidata_item": "Q126680712",
+          "wikidata_title_hint": "The harvest."
+        }
+      ],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:5531888",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [
+        {
+          "has_collection_hint": true,
+          "has_inventory_hint": true,
+          "has_painting_instance_claim": true,
+          "lookup_status": "WIKIDATA_NON_OFFICIAL_CLAIMS_OBSERVED",
+          "wikidata_artist_claims": [
+            "Q37693"
+          ],
+          "wikidata_collection_claims": [
+            "Q60363894"
+          ],
+          "wikidata_instance_of": [
+            "Q3305213"
+          ],
+          "wikidata_inventory_number_claims": [
+            "RF 1963 107"
+          ],
+          "wikidata_item": "Q124973441",
+          "wikidata_title_hint": "Landscape"
+        }
+      ],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:47312106",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:89383826",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [
+        {
+          "has_collection_hint": true,
+          "has_inventory_hint": true,
+          "has_painting_instance_claim": true,
+          "lookup_status": "WIKIDATA_NON_OFFICIAL_CLAIMS_OBSERVED",
+          "wikidata_artist_claims": [
+            "Q601175"
+          ],
+          "wikidata_collection_claims": [
+            "Q160112"
+          ],
+          "wikidata_instance_of": [
+            "Q3305213"
+          ],
+          "wikidata_inventory_number_claims": [
+            "P000059"
+          ],
+          "wikidata_item": "Q27698540",
+          "wikidata_title_hint": "Saint Jerome"
+        }
+      ],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:74599297",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [],
+      "file_triage": "HOLD_NON_RASTER_OR_UNSUPPORTED_MEDIA",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:94878541",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [],
+      "file_triage": "HOLD_NON_RASTER_OR_UNSUPPORTED_MEDIA",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:95401129",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [
+        {
+          "has_collection_hint": true,
+          "has_inventory_hint": true,
+          "has_painting_instance_claim": false,
+          "lookup_status": "WIKIDATA_NON_OFFICIAL_CLAIMS_OBSERVED",
+          "wikidata_artist_claims": [
+            "Q569369"
+          ],
+          "wikidata_collection_claims": [
+            "Q23402"
+          ],
+          "wikidata_instance_of": [
+            "Q12043905"
+          ],
+          "wikidata_inventory_number_claims": [
+            "RF 43398"
+          ],
+          "wikidata_item": "Q61890655",
+          "wikidata_title_hint": ""
+        }
+      ],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:17687178",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:161583488",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:5778899",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [
+        {
+          "has_collection_hint": true,
+          "has_inventory_hint": true,
+          "has_painting_instance_claim": true,
+          "lookup_status": "WIKIDATA_NON_OFFICIAL_CLAIMS_OBSERVED",
+          "wikidata_artist_claims": [
+            "Q458288"
+          ],
+          "wikidata_collection_claims": [
+            "Q2018379"
+          ],
+          "wikidata_instance_of": [
+            "Q3305213"
+          ],
+          "wikidata_inventory_number_claims": [
+            "NGI.4223"
+          ],
+          "wikidata_item": "Q77954853",
+          "wikidata_title_hint": "A Horse with Child Holding Reins"
+        }
+      ],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:100607678",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [
+        {
+          "has_collection_hint": true,
+          "has_inventory_hint": true,
+          "has_painting_instance_claim": true,
+          "lookup_status": "WIKIDATA_NON_OFFICIAL_CLAIMS_OBSERVED",
+          "wikidata_artist_claims": [
+            "Q41274350"
+          ],
+          "wikidata_collection_claims": [
+            "Q2018379"
+          ],
+          "wikidata_instance_of": [
+            "Q3305213"
+          ],
+          "wikidata_inventory_number_claims": [
+            "NGI.4325"
+          ],
+          "wikidata_item": "Q77957981",
+          "wikidata_title_hint": "A Mare and Foal"
+        }
+      ],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:101684569",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [
+        {
+          "has_collection_hint": true,
+          "has_inventory_hint": true,
+          "has_painting_instance_claim": true,
+          "lookup_status": "WIKIDATA_NON_OFFICIAL_CLAIMS_OBSERVED",
+          "wikidata_artist_claims": [
+            "Q19277127"
+          ],
+          "wikidata_collection_claims": [
+            "Q303139",
+            "Q95569"
+          ],
+          "wikidata_instance_of": [
+            "Q3305213"
+          ],
+          "wikidata_inventory_number_claims": [
+            "3063"
+          ],
+          "wikidata_item": "Q28001258",
+          "wikidata_title_hint": ""
+        }
+      ],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:74313826",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [
+        {
+          "has_collection_hint": true,
+          "has_inventory_hint": true,
+          "has_painting_instance_claim": true,
+          "lookup_status": "WIKIDATA_NON_OFFICIAL_CLAIMS_OBSERVED",
+          "wikidata_artist_claims": [
+            "Q2610964",
+            "Q1375268"
+          ],
+          "wikidata_collection_claims": [
+            "Q221092",
+            "Q107452829",
+            "Q19675"
+          ],
+          "wikidata_instance_of": [
+            "Q3305213"
+          ],
+          "wikidata_inventory_number_claims": [
+            "259"
+          ],
+          "wikidata_item": "Q28113766",
+          "wikidata_title_hint": "Stag Hunt"
+        }
+      ],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:46923597",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [],
+      "file_triage": "HOLD_NON_RASTER_OR_UNSUPPORTED_MEDIA",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:97730256",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [],
+      "file_triage": "HOLD_NON_RASTER_OR_UNSUPPORTED_MEDIA",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:95466932",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [
+        {
+          "has_collection_hint": true,
+          "has_inventory_hint": true,
+          "has_painting_instance_claim": true,
+          "lookup_status": "WIKIDATA_NON_OFFICIAL_CLAIMS_OBSERVED",
+          "wikidata_artist_claims": [],
+          "wikidata_collection_claims": [
+            "Q180788"
+          ],
+          "wikidata_instance_of": [
+            "Q3305213"
+          ],
+          "wikidata_inventory_number_claims": [
+            "NG154"
+          ],
+          "wikidata_item": "Q26692556",
+          "wikidata_title_hint": "Peasants making Music in an Inn"
+        }
+      ],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:80058302",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [
+        {
+          "has_collection_hint": true,
+          "has_inventory_hint": true,
+          "has_painting_instance_claim": true,
+          "lookup_status": "WIKIDATA_NON_OFFICIAL_CLAIMS_OBSERVED",
+          "wikidata_artist_claims": [
+            "Q922483"
+          ],
+          "wikidata_collection_claims": [
+            "Q1464509"
+          ],
+          "wikidata_instance_of": [
+            "Q3305213"
+          ],
+          "wikidata_inventory_number_claims": [
+            "4237-3"
+          ],
+          "wikidata_item": "Q19968975",
+          "wikidata_title_hint": "Night"
+        }
+      ],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:1210145",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:12071006",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [
+        {
+          "has_collection_hint": true,
+          "has_inventory_hint": true,
+          "has_painting_instance_claim": true,
+          "lookup_status": "WIKIDATA_NON_OFFICIAL_CLAIMS_OBSERVED",
+          "wikidata_artist_claims": [
+            "Q918605"
+          ],
+          "wikidata_collection_claims": [
+            "Q705557"
+          ],
+          "wikidata_instance_of": [
+            "Q3305213"
+          ],
+          "wikidata_inventory_number_claims": [
+            "0.354"
+          ],
+          "wikidata_item": "Q104247621",
+          "wikidata_title_hint": "The foam sprite"
+        }
+      ],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:10636498",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [
+        {
+          "has_collection_hint": true,
+          "has_inventory_hint": true,
+          "has_painting_instance_claim": true,
+          "lookup_status": "WIKIDATA_NON_OFFICIAL_CLAIMS_OBSERVED",
+          "wikidata_artist_claims": [
+            "Q326434"
+          ],
+          "wikidata_collection_claims": [
+            "Q1568434"
+          ],
+          "wikidata_instance_of": [
+            "Q3305213"
+          ],
+          "wikidata_inventory_number_claims": [
+            "1988.39.1"
+          ],
+          "wikidata_item": "Q49174616",
+          "wikidata_title_hint": "A Zouave"
+        }
+      ],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:66591530",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [
+        {
+          "has_collection_hint": true,
+          "has_inventory_hint": true,
+          "has_painting_instance_claim": true,
+          "lookup_status": "WIKIDATA_NON_OFFICIAL_CLAIMS_OBSERVED",
+          "wikidata_artist_claims": [
+            "Q39160065"
+          ],
+          "wikidata_collection_claims": [
+            "Q303139",
+            "Q95569"
+          ],
+          "wikidata_instance_of": [
+            "Q3305213"
+          ],
+          "wikidata_inventory_number_claims": [
+            "2186"
+          ],
+          "wikidata_item": "Q28008201",
+          "wikidata_title_hint": "The Foundling"
+        }
+      ],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:74352746",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [
+        {
+          "has_collection_hint": true,
+          "has_inventory_hint": true,
+          "has_painting_instance_claim": true,
+          "lookup_status": "WIKIDATA_NON_OFFICIAL_CLAIMS_OBSERVED",
+          "wikidata_artist_claims": [],
+          "wikidata_collection_claims": [
+            "Q160112"
+          ],
+          "wikidata_instance_of": [
+            "Q3305213"
+          ],
+          "wikidata_inventory_number_claims": [
+            "P004164"
+          ],
+          "wikidata_item": "Q135903874",
+          "wikidata_title_hint": "King Philip IV at half-length"
+        }
+      ],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:173395418",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:150075",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [
+        {
+          "has_collection_hint": true,
+          "has_inventory_hint": true,
+          "has_painting_instance_claim": true,
+          "lookup_status": "WIKIDATA_NON_OFFICIAL_CLAIMS_OBSERVED",
+          "wikidata_artist_claims": [
+            "Q324683"
+          ],
+          "wikidata_collection_claims": [
+            "Q303139"
+          ],
+          "wikidata_instance_of": [
+            "Q3305213"
+          ],
+          "wikidata_inventory_number_claims": [
+            "6642"
+          ],
+          "wikidata_item": "Q28005918",
+          "wikidata_title_hint": ""
+        }
+      ],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:3916685",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [
+        {
+          "has_collection_hint": false,
+          "has_inventory_hint": false,
+          "has_painting_instance_claim": false,
+          "lookup_status": "WIKIDATA_NON_OFFICIAL_CLAIMS_OBSERVED",
+          "wikidata_artist_claims": [],
+          "wikidata_collection_claims": [],
+          "wikidata_instance_of": [
+            "Q125824188",
+            "Q12046615"
+          ],
+          "wikidata_inventory_number_claims": [],
+          "wikidata_item": "Q40080",
+          "wikidata_title_hint": "beach"
+        }
+      ],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:34563652",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [
+        {
+          "has_collection_hint": true,
+          "has_inventory_hint": true,
+          "has_painting_instance_claim": true,
+          "lookup_status": "WIKIDATA_NON_OFFICIAL_CLAIMS_OBSERVED",
+          "wikidata_artist_claims": [
+            "Q4215366"
+          ],
+          "wikidata_collection_claims": [
+            "Q795228"
+          ],
+          "wikidata_instance_of": [
+            "Q3305213"
+          ],
+          "wikidata_inventory_number_claims": [
+            "198663"
+          ],
+          "wikidata_item": "Q67204597",
+          "wikidata_title_hint": "The rescue of William D'Oyly"
+        }
+      ],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:21998314",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [
+        {
+          "has_collection_hint": true,
+          "has_inventory_hint": true,
+          "has_painting_instance_claim": true,
+          "lookup_status": "WIKIDATA_NON_OFFICIAL_CLAIMS_OBSERVED",
+          "wikidata_artist_claims": [
+            "Q433973"
+          ],
+          "wikidata_collection_claims": [
+            "Q1464509"
+          ],
+          "wikidata_instance_of": [
+            "Q3305213"
+          ],
+          "wikidata_inventory_number_claims": [
+            "2005.237"
+          ],
+          "wikidata_item": "Q17566770",
+          "wikidata_title_hint": "The Cicada"
+        },
+        {
+          "has_collection_hint": false,
+          "has_inventory_hint": false,
+          "has_painting_instance_claim": false,
+          "lookup_status": "WIKIDATA_NON_OFFICIAL_CLAIMS_OBSERVED",
+          "wikidata_artist_claims": [],
+          "wikidata_collection_claims": [],
+          "wikidata_instance_of": [
+            "Q139550381"
+          ],
+          "wikidata_inventory_number_claims": [],
+          "wikidata_item": "Q140305315",
+          "wikidata_title_hint": "shaved female human genitalia"
+        }
+      ],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:21988455",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [
+        {
+          "has_collection_hint": true,
+          "has_inventory_hint": true,
+          "has_painting_instance_claim": true,
+          "lookup_status": "WIKIDATA_NON_OFFICIAL_CLAIMS_OBSERVED",
+          "wikidata_artist_claims": [
+            "Q1278282"
+          ],
+          "wikidata_collection_claims": [
+            "Q1568434"
+          ],
+          "wikidata_instance_of": [
+            "Q3305213"
+          ],
+          "wikidata_inventory_number_claims": [
+            "1970.56.1"
+          ],
+          "wikidata_item": "Q49202837",
+          "wikidata_title_hint": "Cranberry Picker"
+        }
+      ],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:66592215",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [
+        {
+          "has_collection_hint": true,
+          "has_inventory_hint": true,
+          "has_painting_instance_claim": true,
+          "lookup_status": "WIKIDATA_NON_OFFICIAL_CLAIMS_OBSERVED",
+          "wikidata_artist_claims": [
+            "Q297"
+          ],
+          "wikidata_collection_claims": [
+            "Q180788"
+          ],
+          "wikidata_instance_of": [
+            "Q3305213"
+          ],
+          "wikidata_inventory_number_claims": [
+            "NG6380"
+          ],
+          "wikidata_item": "Q26707938",
+          "wikidata_title_hint": "Portrait of Archbishop Fernando de Valdés"
+        }
+      ],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:6685867",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [
+        {
+          "has_collection_hint": true,
+          "has_inventory_hint": true,
+          "has_painting_instance_claim": true,
+          "lookup_status": "WIKIDATA_NON_OFFICIAL_CLAIMS_OBSERVED",
+          "wikidata_artist_claims": [
+            "Q18643242"
+          ],
+          "wikidata_collection_claims": [
+            "Q180788"
+          ],
+          "wikidata_instance_of": [
+            "Q3305213"
+          ],
+          "wikidata_inventory_number_claims": [
+            "NG2589"
+          ],
+          "wikidata_item": "Q18654839",
+          "wikidata_title_hint": "A Young Astronomer"
+        }
+      ],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:34796629",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:646434",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [
+        {
+          "has_collection_hint": true,
+          "has_inventory_hint": true,
+          "has_painting_instance_claim": true,
+          "lookup_status": "WIKIDATA_NON_OFFICIAL_CLAIMS_OBSERVED",
+          "wikidata_artist_claims": [
+            "Q37693"
+          ],
+          "wikidata_collection_claims": [
+            "Q60363894"
+          ],
+          "wikidata_instance_of": [
+            "Q3305213"
+          ],
+          "wikidata_inventory_number_claims": [
+            "RF 1963 107"
+          ],
+          "wikidata_item": "Q124973441",
+          "wikidata_title_hint": "Landscape"
+        }
+      ],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:8786499",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:43294617",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [
+        {
+          "has_collection_hint": true,
+          "has_inventory_hint": true,
+          "has_painting_instance_claim": true,
+          "lookup_status": "WIKIDATA_NON_OFFICIAL_CLAIMS_OBSERVED",
+          "wikidata_artist_claims": [
+            "Q1365633"
+          ],
+          "wikidata_collection_claims": [
+            "Q795228"
+          ],
+          "wikidata_instance_of": [
+            "Q3305213"
+          ],
+          "wikidata_inventory_number_claims": [
+            "NGA 65.25"
+          ],
+          "wikidata_item": "Q28796793",
+          "wikidata_title_hint": "In the morning, Alpes Maritimes from Antibes"
+        }
+      ],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:21998338",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [
+        {
+          "has_collection_hint": false,
+          "has_inventory_hint": false,
+          "has_painting_instance_claim": false,
+          "lookup_status": "WIKIDATA_NON_OFFICIAL_CLAIMS_OBSERVED",
+          "wikidata_artist_claims": [],
+          "wikidata_collection_claims": [],
+          "wikidata_instance_of": [],
+          "wikidata_inventory_number_claims": [],
+          "wikidata_item": "Q2199353",
+          "wikidata_title_hint": "supportasse"
+        },
+        {
+          "has_collection_hint": true,
+          "has_inventory_hint": true,
+          "has_painting_instance_claim": true,
+          "lookup_status": "WIKIDATA_NON_OFFICIAL_CLAIMS_OBSERVED",
+          "wikidata_artist_claims": [],
+          "wikidata_collection_claims": [
+            "Q3044768"
+          ],
+          "wikidata_instance_of": [
+            "Q3305213"
+          ],
+          "wikidata_inventory_number_claims": [
+            "RF 1967-9",
+            "RF 1967 9"
+          ],
+          "wikidata_item": "Q29837073",
+          "wikidata_title_hint": "Portrait of a Couple"
+        }
+      ],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:15418150",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [],
+      "file_triage": "HOLD_NON_RASTER_OR_UNSUPPORTED_MEDIA",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:95177481",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:10644892",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:161583340",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [
+        {
+          "has_collection_hint": true,
+          "has_inventory_hint": true,
+          "has_painting_instance_claim": true,
+          "lookup_status": "WIKIDATA_NON_OFFICIAL_CLAIMS_OBSERVED",
+          "wikidata_artist_claims": [
+            "Q304411"
+          ],
+          "wikidata_collection_claims": [
+            "Q180788"
+          ],
+          "wikidata_instance_of": [
+            "Q3305213"
+          ],
+          "wikidata_inventory_number_claims": [
+            "NG1222"
+          ],
+          "wikidata_item": "Q26706428",
+          "wikidata_title_hint": "Birds, Butterflies and a Frog among Plants and Fungi"
+        }
+      ],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:80052214",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:79725675",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [
+        {
+          "has_collection_hint": true,
+          "has_inventory_hint": true,
+          "has_painting_instance_claim": true,
+          "lookup_status": "WIKIDATA_NON_OFFICIAL_CLAIMS_OBSERVED",
+          "wikidata_artist_claims": [
+            "Q959236"
+          ],
+          "wikidata_collection_claims": [
+            "Q95569"
+          ],
+          "wikidata_instance_of": [
+            "Q3305213"
+          ],
+          "wikidata_inventory_number_claims": [
+            "GG_586"
+          ],
+          "wikidata_item": "Q27982747",
+          "wikidata_title_hint": "Officer in a Cloth Shop"
+        }
+      ],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:15416911",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:56249285",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [
+        {
+          "has_collection_hint": true,
+          "has_inventory_hint": true,
+          "has_painting_instance_claim": true,
+          "lookup_status": "WIKIDATA_NON_OFFICIAL_CLAIMS_OBSERVED",
+          "wikidata_artist_claims": [
+            "Q304411"
+          ],
+          "wikidata_collection_claims": [
+            "Q18600731",
+            "Q221092",
+            "Q190804",
+            "Q99349995",
+            "Q107452829",
+            "Q692381"
+          ],
+          "wikidata_instance_of": [
+            "Q3305213"
+          ],
+          "wikidata_inventory_number_claims": [
+            "B743",
+            "59",
+            "SK-C-1792"
+          ],
+          "wikidata_item": "Q28091974",
+          "wikidata_title_hint": "The Raven Robbed of the Feathers He Wore to Adorn Himself"
+        }
+      ],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:45610631",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [],
+      "file_triage": "HOLD_NON_RASTER_OR_UNSUPPORTED_MEDIA",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:96148671",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [],
+      "file_triage": "HOLD_NON_RASTER_OR_UNSUPPORTED_MEDIA",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:95466887",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [
+        {
+          "has_collection_hint": true,
+          "has_inventory_hint": true,
+          "has_painting_instance_claim": true,
+          "lookup_status": "WIKIDATA_NON_OFFICIAL_CLAIMS_OBSERVED",
+          "wikidata_artist_claims": [
+            "Q351746"
+          ],
+          "wikidata_collection_claims": [
+            "Q23402"
+          ],
+          "wikidata_instance_of": [
+            "Q3305213"
+          ],
+          "wikidata_inventory_number_claims": [
+            "RF 948"
+          ],
+          "wikidata_item": "Q17495469",
+          "wikidata_title_hint": "The Return from Fishing"
+        }
+      ],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:22472504",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [
+        {
+          "has_collection_hint": true,
+          "has_inventory_hint": true,
+          "has_painting_instance_claim": true,
+          "lookup_status": "WIKIDATA_NON_OFFICIAL_CLAIMS_OBSERVED",
+          "wikidata_artist_claims": [
+            "Q33978"
+          ],
+          "wikidata_collection_claims": [
+            "Q194626"
+          ],
+          "wikidata_instance_of": [
+            "Q3305213"
+          ],
+          "wikidata_inventory_number_claims": [
+            "G 1962.6"
+          ],
+          "wikidata_item": "Q19861802",
+          "wikidata_title_hint": "Hommage to Blériot"
+        }
+      ],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:23339931",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:515791",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [
+        {
+          "has_collection_hint": true,
+          "has_inventory_hint": true,
+          "has_painting_instance_claim": true,
+          "lookup_status": "WIKIDATA_NON_OFFICIAL_CLAIMS_OBSERVED",
+          "wikidata_artist_claims": [
+            "Q2379882"
+          ],
+          "wikidata_collection_claims": [
+            "Q705557"
+          ],
+          "wikidata_instance_of": [
+            "Q3305213"
+          ],
+          "wikidata_inventory_number_claims": [
+            "801P2"
+          ],
+          "wikidata_item": "Q104194033",
+          "wikidata_title_hint": "After the bath"
+        }
+      ],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:8628067",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [
+        {
+          "has_collection_hint": true,
+          "has_inventory_hint": true,
+          "has_painting_instance_claim": true,
+          "lookup_status": "WIKIDATA_NON_OFFICIAL_CLAIMS_OBSERVED",
+          "wikidata_artist_claims": [
+            "Q22002878"
+          ],
+          "wikidata_collection_claims": [
+            "Q1568434"
+          ],
+          "wikidata_instance_of": [
+            "Q3305213"
+          ],
+          "wikidata_inventory_number_claims": [
+            "1900.38"
+          ],
+          "wikidata_item": "Q49210731",
+          "wikidata_title_hint": "Girl in the Sunshine"
+        }
+      ],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:57021135",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [
+        {
+          "has_collection_hint": true,
+          "has_inventory_hint": true,
+          "has_painting_instance_claim": true,
+          "lookup_status": "WIKIDATA_NON_OFFICIAL_CLAIMS_OBSERVED",
+          "wikidata_artist_claims": [
+            "Q19277148"
+          ],
+          "wikidata_collection_claims": [
+            "Q303139",
+            "Q95569"
+          ],
+          "wikidata_instance_of": [
+            "Q3305213"
+          ],
+          "wikidata_inventory_number_claims": [
+            "2546"
+          ],
+          "wikidata_item": "Q28008482",
+          "wikidata_title_hint": "The Ploughman"
+        }
+      ],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:74352692",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [
+        {
+          "has_collection_hint": true,
+          "has_inventory_hint": true,
+          "has_painting_instance_claim": true,
+          "lookup_status": "WIKIDATA_NON_OFFICIAL_CLAIMS_OBSERVED",
+          "wikidata_artist_claims": [
+            "Q613336",
+            "Q245947"
+          ],
+          "wikidata_collection_claims": [
+            "Q221092",
+            "Q190804"
+          ],
+          "wikidata_instance_of": [
+            "Q3305213"
+          ],
+          "wikidata_inventory_number_claims": [
+            "26",
+            "SK-C-1350"
+          ],
+          "wikidata_item": "Q17275735",
+          "wikidata_title_hint": "The Great Assembly of 1651"
+        }
+      ],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:67857586",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [],
+      "file_triage": "HOLD_NON_RASTER_OR_UNSUPPORTED_MEDIA",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:95582201",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [
+        {
+          "has_collection_hint": true,
+          "has_inventory_hint": true,
+          "has_painting_instance_claim": true,
+          "lookup_status": "WIKIDATA_NON_OFFICIAL_CLAIMS_OBSERVED",
+          "wikidata_artist_claims": [
+            "Q392237"
+          ],
+          "wikidata_collection_claims": [
+            "Q377500"
+          ],
+          "wikidata_instance_of": [
+            "Q3305213"
+          ],
+          "wikidata_inventory_number_claims": [
+            "4433"
+          ],
+          "wikidata_item": "Q124396072",
+          "wikidata_title_hint": "View on Brussels"
+        }
+      ],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:20742807",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [
+        {
+          "has_collection_hint": true,
+          "has_inventory_hint": true,
+          "has_painting_instance_claim": true,
+          "lookup_status": "WIKIDATA_NON_OFFICIAL_CLAIMS_OBSERVED",
+          "wikidata_artist_claims": [
+            "Q5186544"
+          ],
+          "wikidata_collection_claims": [
+            "Q377500"
+          ],
+          "wikidata_instance_of": [
+            "Q3305213"
+          ],
+          "wikidata_inventory_number_claims": [
+            "1296"
+          ],
+          "wikidata_item": "Q131164491",
+          "wikidata_title_hint": "Portrait of Joanna of Austria 1535-1573, daughter of emperor Charles V"
+        }
+      ],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:21034940",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:15806375",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [
+        {
+          "has_collection_hint": true,
+          "has_inventory_hint": true,
+          "has_painting_instance_claim": true,
+          "lookup_status": "WIKIDATA_NON_OFFICIAL_CLAIMS_OBSERVED",
+          "wikidata_artist_claims": [
+            "Q647473"
+          ],
+          "wikidata_collection_claims": [
+            "Q1464509"
+          ],
+          "wikidata_instance_of": [
+            "Q3305213"
+          ],
+          "wikidata_inventory_number_claims": [
+            "IC1-1987"
+          ],
+          "wikidata_item": "Q20404129",
+          "wikidata_title_hint": "Ring gymnast I"
+        }
+      ],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:21988403",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [
+        {
+          "has_collection_hint": true,
+          "has_inventory_hint": true,
+          "has_painting_instance_claim": true,
+          "lookup_status": "WIKIDATA_NON_OFFICIAL_CLAIMS_OBSERVED",
+          "wikidata_artist_claims": [
+            "Q965809"
+          ],
+          "wikidata_collection_claims": [
+            "Q705557"
+          ],
+          "wikidata_instance_of": [
+            "Q3305213"
+          ],
+          "wikidata_inventory_number_claims": [
+            "0.184"
+          ],
+          "wikidata_item": "Q28794232",
+          "wikidata_title_hint": "A ti-tree glade"
+        }
+      ],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:14630749",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [
+        {
+          "has_collection_hint": true,
+          "has_inventory_hint": true,
+          "has_painting_instance_claim": true,
+          "lookup_status": "WIKIDATA_NON_OFFICIAL_CLAIMS_OBSERVED",
+          "wikidata_artist_claims": [
+            "Q3726060"
+          ],
+          "wikidata_collection_claims": [
+            "Q303139",
+            "Q95569"
+          ],
+          "wikidata_instance_of": [
+            "Q3305213"
+          ],
+          "wikidata_inventory_number_claims": [
+            "3749"
+          ],
+          "wikidata_item": "Q28001926",
+          "wikidata_title_hint": ""
+        }
+      ],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:74379241",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [
+        {
+          "has_collection_hint": true,
+          "has_inventory_hint": true,
+          "has_painting_instance_claim": true,
+          "lookup_status": "WIKIDATA_NON_OFFICIAL_CLAIMS_OBSERVED",
+          "wikidata_artist_claims": [
+            "Q332725"
+          ],
+          "wikidata_collection_claims": [
+            "Q194626"
+          ],
+          "wikidata_instance_of": [
+            "Q3305213"
+          ],
+          "wikidata_inventory_number_claims": [
+            "G 1958.75"
+          ],
+          "wikidata_item": "Q130557566",
+          "wikidata_title_hint": "Vision"
+        }
+      ],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:152108",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [
+        {
+          "has_collection_hint": true,
+          "has_inventory_hint": true,
+          "has_painting_instance_claim": true,
+          "lookup_status": "WIKIDATA_NON_OFFICIAL_CLAIMS_OBSERVED",
+          "wikidata_artist_claims": [
+            "Q282708"
+          ],
+          "wikidata_collection_claims": [
+            "Q194626"
+          ],
+          "wikidata_instance_of": [
+            "Q3305213"
+          ],
+          "wikidata_inventory_number_claims": [
+            "561"
+          ],
+          "wikidata_item": "Q12142541",
+          "wikidata_title_hint": "Portrait of David Joris"
+        }
+      ],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:158851",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:6064252",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [
+        {
+          "has_collection_hint": true,
+          "has_inventory_hint": true,
+          "has_painting_instance_claim": true,
+          "lookup_status": "WIKIDATA_NON_OFFICIAL_CLAIMS_OBSERVED",
+          "wikidata_artist_claims": [
+            "Q1066423"
+          ],
+          "wikidata_collection_claims": [
+            "Q303139"
+          ],
+          "wikidata_instance_of": [
+            "Q3305213"
+          ],
+          "wikidata_inventory_number_claims": [
+            "6051"
+          ],
+          "wikidata_item": "Q28005530",
+          "wikidata_title_hint": "Washerwomen on the Nile"
+        }
+      ],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:28535635",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:89382157",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [
+        {
+          "has_collection_hint": true,
+          "has_inventory_hint": true,
+          "has_painting_instance_claim": true,
+          "lookup_status": "WIKIDATA_NON_OFFICIAL_CLAIMS_OBSERVED",
+          "wikidata_artist_claims": [
+            "Q1291901"
+          ],
+          "wikidata_collection_claims": [
+            "Q1464509"
+          ],
+          "wikidata_instance_of": [
+            "Q3305213"
+          ],
+          "wikidata_inventory_number_claims": [
+            "A12-1980"
+          ],
+          "wikidata_item": "Q20442350",
+          "wikidata_title_hint": "Slumbering sea, Mentone"
+        }
+      ],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:21997240",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [
+        {
+          "has_collection_hint": true,
+          "has_inventory_hint": true,
+          "has_painting_instance_claim": true,
+          "lookup_status": "WIKIDATA_NON_OFFICIAL_CLAIMS_OBSERVED",
+          "wikidata_artist_claims": [
+            "Q2775516"
+          ],
+          "wikidata_collection_claims": [
+            "Q23402"
+          ],
+          "wikidata_instance_of": [
+            "Q3305213"
+          ],
+          "wikidata_inventory_number_claims": [
+            "RF 1980 146"
+          ],
+          "wikidata_item": "Q17495441",
+          "wikidata_title_hint": ""
+        }
+      ],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:5616900",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [
+        {
+          "has_collection_hint": true,
+          "has_inventory_hint": true,
+          "has_painting_instance_claim": false,
+          "lookup_status": "WIKIDATA_NON_OFFICIAL_CLAIMS_OBSERVED",
+          "wikidata_artist_claims": [
+            "Q511444"
+          ],
+          "wikidata_collection_claims": [
+            "Q23402"
+          ],
+          "wikidata_instance_of": [
+            "Q219423"
+          ],
+          "wikidata_inventory_number_claims": [
+            "RF 1973 50"
+          ],
+          "wikidata_item": "Q17490651",
+          "wikidata_title_hint": "Abundantia. Les dons de la terre"
+        }
+      ],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:6732797",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:161583182",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:42136450",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [
+        {
+          "has_collection_hint": true,
+          "has_inventory_hint": true,
+          "has_painting_instance_claim": true,
+          "lookup_status": "WIKIDATA_NON_OFFICIAL_CLAIMS_OBSERVED",
+          "wikidata_artist_claims": [
+            "Q123734"
+          ],
+          "wikidata_collection_claims": [
+            "Q194626"
+          ],
+          "wikidata_instance_of": [
+            "Q3305213"
+          ],
+          "wikidata_inventory_number_claims": [
+            "398"
+          ],
+          "wikidata_item": "Q114761145",
+          "wikidata_title_hint": "Carrier-wagon on a hollow road"
+        }
+      ],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:5537464",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:47799176",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [
+        {
+          "has_collection_hint": true,
+          "has_inventory_hint": true,
+          "has_painting_instance_claim": true,
+          "lookup_status": "WIKIDATA_NON_OFFICIAL_CLAIMS_OBSERVED",
+          "wikidata_artist_claims": [
+            "Q213612"
+          ],
+          "wikidata_collection_claims": [
+            "Q1820897",
+            "Q221092"
+          ],
+          "wikidata_instance_of": [
+            "Q3305213"
+          ],
+          "wikidata_inventory_number_claims": [
+            "SB 6330",
+            "803"
+          ],
+          "wikidata_item": "Q17737613",
+          "wikidata_title_hint": "View of the Damrak in Amsterdam"
+        }
+      ],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:34609832",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [
+        {
+          "has_collection_hint": true,
+          "has_inventory_hint": true,
+          "has_painting_instance_claim": true,
+          "lookup_status": "WIKIDATA_NON_OFFICIAL_CLAIMS_OBSERVED",
+          "wikidata_artist_claims": [
+            "Q866194"
+          ],
+          "wikidata_collection_claims": [
+            "Q221092",
+            "Q190804"
+          ],
+          "wikidata_instance_of": [
+            "Q3305213"
+          ],
+          "wikidata_inventory_number_claims": [
+            "31"
+          ],
+          "wikidata_item": "Q17275740",
+          "wikidata_title_hint": "Shepherdess and Shepherd with Sheep and Goats"
+        }
+      ],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:45489575",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [],
+      "file_triage": "HOLD_NON_RASTER_OR_UNSUPPORTED_MEDIA",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:94896745",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [],
+      "file_triage": "HOLD_NON_RASTER_OR_UNSUPPORTED_MEDIA",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:95466855",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:18105400",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [
+        {
+          "has_collection_hint": true,
+          "has_inventory_hint": true,
+          "has_painting_instance_claim": true,
+          "lookup_status": "WIKIDATA_NON_OFFICIAL_CLAIMS_OBSERVED",
+          "wikidata_artist_claims": [],
+          "wikidata_collection_claims": [
+            "Q180788"
+          ],
+          "wikidata_instance_of": [
+            "Q3305213"
+          ],
+          "wikidata_inventory_number_claims": [
+            "NG242"
+          ],
+          "wikidata_item": "Q26706023",
+          "wikidata_title_hint": "Backgammon Players"
+        }
+      ],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:80057860",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    },
+    {
+      "app_artwork_admitted": false,
+      "commercial_image_rights_verified": false,
+      "depicts_wikidata_hypotheses": [],
+      "file_triage": "HOLD_RASTER_PD_CLAIM_NEEDS_OFFICIAL_OBJECT_AND_IMAGE_RIGHTS",
+      "official_museum_accession_verified": false,
+      "source_id": "commons:181102442",
+      "source_only": true,
+      "status": "HOLD_OFFICIAL_MUSEUM_ACCESSION_ART_RIGHTS_AND_IMAGE_PIXELS",
+      "underlying_artwork_rights_verified": false
+    }
+  ],
+  "schema": "artdrift.fasttrack4.wave1.wikidata_crosswalk_hold.v1",
+  "source_file_count": 100,
+  "source_only": true,
+  "source_query_digests": [
+    {
+      "lookup_failed": false,
+      "queried_wikidata_ids": 10,
+      "response_sha256": "da88f771a5ac185229f9dad264fff7c6425ea3a7d9ac6bbf1ce0fca7dd863e3e",
+      "shard": 0
+    },
+    {
+      "lookup_failed": false,
+      "queried_wikidata_ids": 18,
+      "response_sha256": "1b141e6745b01a9620fa545517beffd93278c920b8fbb34a5350a315c5514835",
+      "shard": 1
+    },
+    {
+      "lookup_failed": false,
+      "queried_wikidata_ids": 15,
+      "response_sha256": "52172b22ef8af54f4edca8dcf6c636597627b2e001b1f5684e20447a06e88ab9",
+      "shard": 2
+    },
+    {
+      "lookup_failed": false,
+      "queried_wikidata_ids": 15,
+      "response_sha256": "83258418196b637972cf76f963f2cc223b42573da76c4f29d411ac3bc02d50fa",
+      "shard": 3
+    }
+  ],
+  "wikidata_crosswalk_lead_counts": {
+    "collection_hint_count": 56,
+    "inventory_hint_count": 56,
+    "painting_type_claims": 54,
+    "wikidata_entity_claims_observed": 59
+  }
+}

@@ -82,6 +82,7 @@ class Artwork {
       museumSource == 'cleveland' ? 'Cleveland Museum of Art' :
       museumSource == 'rijks' ? 'Rijksmuseum' :
       museumSource == 'nga' ? 'National Gallery of Art, Washington' :
+      museumSource == 'ngamodern' ? 'National Gallery of Art, Washington' :
       museumSource == 'getty' ? 'J. Paul Getty Museum' :
       museumSource == 'smithsonian' ? 'Smithsonian American Art Museum' :
       museumSource == 'smk' ? 'SMK – National Gallery of Denmark' :
@@ -497,6 +498,68 @@ class Artwork {
     return true;
   }
 
+  /// Only official modern NGA open-access image records with decoded WebP.
+  /// Does not alter the 29 legacy, feature-flagged NGA research candidates.
+  bool get ngaModernRightsEvidenceComplete {
+    // Block a dataset/site conflict until current, per-image rights are reconciled.
+    if (const <String>{'46631', '46615', '46616', '76206', '52350', '195681', '57652'}.contains(museumNativeId)) return false;
+    if (museumSource != 'ngamodern' || !publicDomain ||
+        artworkType.toLowerCase() != 'painting' ||
+        !pixelManifestAdditive || !hasBundledPreview ||
+        museumName != 'National Gallery of Art, Washington' ||
+        rightsLicense != 'CC0' ||
+        imageLicenseUrl != 'https://creativecommons.org/publicdomain/zero/1.0/' ||
+        rightsReviewReference !=
+            'docs/evidence/ARTDRIFT_FT43_NGA_MODERN_20261202.json' ||
+        rightsEvidenceUrl !=
+            'https://www.nga.gov/artworks/free-images-and-open-access' ||
+        !commerciallyApproved || !provenanceVerified ||
+        !worldwideDistributionReviewed ||
+        artist.trim().isEmpty || title.trim().isEmpty ||
+        imageAttribution.trim().isEmpty || imageCreator.trim().isEmpty ||
+        !RegExp(r'^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$').hasMatch(imageId) ||
+        !officialImageUrl(remotePreviewUrl,'ngamodern') ||
+        !officialImageUrl(remoteFullUrl,'ngamodern') ||
+        !Uri.parse(remotePreviewUrl).path.startsWith('/iiif/') ||
+        !Uri.parse(remoteFullUrl).path.startsWith('/iiif/')) {
+      return false;
+    }
+    final native=int.tryParse(museumNativeId);
+    final uri=Uri.tryParse(remoteMuseumUrl);
+    // Only canonical slugs seen on individual NGA object pages are admitted.
+    // Other object IDs remain on the pre-existing unverified generic URL.
+    const canonicalSlugs = <String,String>{
+      '157928':'village-sea-brittany',
+      '164923':'still-life-oranges-and-lemons-blue-gloves',
+      '46573':'woman-sunflower',
+      '130841':'still-life-bottles-and-fruit',
+      '54131':'murnau',
+      '71239':'visit-couple-and-newcomer',
+      '3238':'sketch-woman',
+      '46542':'corner-moulin-de-la-galette',
+      '46622':'basket-flowers',
+      '46627':'olive-orchard',
+      '52397':'political-drama',
+      '56662':'baby-cradle',
+      '61370':'landscape-le-pouldu',
+      '71556':'large-vase-flowers',
+      '72165':'chaperone',
+      '92988':'nude',
+      '108617':'bathers',
+      '195704':'safe-money',
+    };
+    final verifiedSlug = canonicalSlugs[museumNativeId];
+    final expectedPath = '/artworks/' + museumNativeId +
+        (verifiedSlug == null ? '' : '-' + verifiedSlug);
+    return native!=null && native>0 &&
+      id==18000000000+native &&
+      sourceIdentity=='ngamodern:' + museumNativeId &&
+      uri!=null && uri.scheme=='https' && uri.host=='www.nga.gov' &&
+      uri.userInfo.isEmpty && (!uri.hasPort || uri.port==443) &&
+      uri.path==expectedPath &&
+      remotePreviewUrl.contains(imageId) && remoteFullUrl.contains(imageId);
+  }
+
   bool get wallpaperAllowed =>
       museumSource != 'commons' && museumSource != 'staedel' &&
       !isCuratedOfficialNga;
@@ -508,11 +571,13 @@ class Artwork {
         (uri.hasPort && uri.port != 443)) return false;
     const hosts = <String, Set<String>>{
       'aic': {'www.artic.edu'},
+      'lenbachhaus': {'www.lenbachhaus.de'},
       'met': {'images.metmuseum.org'},
       'cleveland': {'openaccess-cdn.clevelandart.org',
         'clevelandart.org', 'www.clevelandart.org'},
       'rijks': {'iiif.micr.io'},
       'nga': {'api.nga.gov', 'media.nga.gov'},
+      'ngamodern': {'api.nga.gov', 'media.nga.gov'},
       'getty': {'media.getty.edu'},
       'smithsonian': {'ids.si.edu', 'www.si.edu', 'si.edu'},
       'smk': {'iip.smk.dk', 'iip-thumb.smk.dk'},
@@ -535,6 +600,7 @@ class Artwork {
          museum == 'fng' || museum == 'detroit' || museum == 'belvedere' ||
          museum == 'europd' || museum == 'museum3') &&
         !uri.path.startsWith('/wikipedia/commons/')) return false;
+    if (museum == 'lenbachhaus' && !uri.path.startsWith('/fileadmin/')) return false;
     if (museum == 'parismusees' &&
         !uri.path.startsWith('/sites/default/files/')) return false;
     return hosts[museum]?.contains(uri.host.toLowerCase()) ?? false;
@@ -548,6 +614,7 @@ class Artwork {
     if (id <= 0 || !publicDomain) return false;
     if (isCuratedCommons) return curatedCommonsReleaseReady;
     if (isCuratedOfficialNga) return curatedNgaReleaseReady;
+    if (museumSource == 'ngamodern') return ngaModernRightsEvidenceComplete;
     // Museum reproduction licence mismatch still unresolved.
     if (museumSource == 'staedel') return false;
     if (museumSource == 'aic') {
@@ -570,6 +637,20 @@ class Artwork {
     if (museumSource == 'wellcome') return wellcomeRightsEvidenceComplete;
     if (museumSource == 'europd') return europeanMuseumRightsEvidenceComplete;
     if (museumSource == 'museum3') return fastTrack3RightsEvidenceComplete;
+    if (museumSource == 'lenbachhaus') {
+      final native = int.tryParse(museumNativeId);
+      final uri = Uri.tryParse(remoteMuseumUrl);
+      return native != null && id == 17000000000 + native &&
+          sourceIdentity == 'lenbachhaus:' + museumNativeId &&
+          artworkType == 'Painting' && pixelManifestAdditive && hasBundledPreview &&
+          rightsLicense == 'CC0' &&
+          imageLicenseUrl == 'https://creativecommons.org/publicdomain/zero/1.0/' &&
+          rightsReviewReference == 'docs/evidence/ARTDRIFT_FASTTRACK43_MODERN_20261201.json' &&
+          uri != null && uri.scheme == 'https' && uri.host == 'www.lenbachhaus.de' &&
+          uri.userInfo.isEmpty && (!uri.hasPort || uri.port == 443) &&
+          uri.path.endsWith('-' + museumNativeId) && rightsEvidenceUrl == remoteMuseumUrl &&
+          officialImageUrl(remotePreviewUrl, 'lenbachhaus') && remoteFullUrl == remotePreviewUrl;
+    }
     if (museumSource == 'parismusees') return parisMuseesRightsEvidenceComplete;
     if (!const <String>{'met','cleveland','rijks','nga','getty','smithsonian','smk','mia','walters','yale'}
         .contains(museumSource)) return false;
@@ -590,7 +671,7 @@ class Artwork {
     if (museumSource != 'aic') {
       if (width >= 600 && remoteFullUrl.isNotEmpty &&
           const <String>{
-            'cleveland', 'commons', 'rijks', 'nga', 'getty', 'smk',
+            'cleveland', 'commons', 'rijks', 'nga', 'ngamodern', 'getty', 'smk',
             'smithsonian',
           }.contains(museumSource) &&
           officialImageUrl(remoteFullUrl, museumSource)) {
@@ -611,12 +692,22 @@ class Artwork {
 
   String get museumUrl {
     if (museumSource == 'aic') return 'https://www.artic.edu/artworks/$id';
+    // NGA's new site uses /artworks/id-slug; an id-only URL may be 404.
+    // Until the object's canonical slug is confirmed, send visitors to the
+    // official museum search, never pretend a generic URL is a direct page.
+    if (museumSource == 'ngamodern' &&
+        remoteMuseumUrl == 'https://www.nga.gov/artworks/$museumNativeId') {
+      return Uri.https('www.nga.gov', '/artworks',
+          {'searchterm': title}).toString();
+    }
     final uri = Uri.tryParse(remoteMuseumUrl);
     const hosts = <String, Set<String>>{
       'met': {'www.metmuseum.org','metmuseum.org'},
+      'lenbachhaus': {'www.lenbachhaus.de'},
       'cleveland': {'www.clevelandart.org','clevelandart.org'},
       'rijks': {'www.rijksmuseum.nl','rijksmuseum.nl','data.rijksmuseum.nl'},
       'nga': {'www.nga.gov','nga.gov'},
+      'ngamodern': {'www.nga.gov','nga.gov'},
       'getty': {'www.getty.edu','getty.edu','data.getty.edu'},
       'smithsonian': {'americanart.si.edu','www.si.edu','si.edu',
         'npg.si.edu','asia.si.edu'},
@@ -643,9 +734,11 @@ class Artwork {
     }
     const home = <String,String>{
       'met':'https://www.metmuseum.org/',
+      'lenbachhaus':'https://www.lenbachhaus.de/',
       'cleveland':'https://www.clevelandart.org/',
       'rijks':'https://www.rijksmuseum.nl/en',
       'nga':'https://www.nga.gov/',
+      'ngamodern':'https://www.nga.gov/',
       'getty':'https://www.getty.edu/art/collection/',
       'smithsonian':'https://www.si.edu/',
       'smk':'https://open.smk.dk/',

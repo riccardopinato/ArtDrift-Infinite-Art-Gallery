@@ -1,0 +1,124 @@
+{
+  "schema": "artdrift.fasttrack4.wave1b.provider_media_policy.v1",
+  "source_only": true,
+  "review_date": "2026-12-01",
+  "commercial_app_intended": true,
+  "per_image_clearance_automatic": false,
+  "source_only_policy_count": 16,
+  "source_queue": "docs/evidence/ARTDRIFT_FASTTRACK4_WAVE1_OFFICIAL_REVIEW_QUEUE_20261201.json",
+  "policy_records": [
+    {
+      "museum": "mauritshuis_hague",
+      "state": "MUSEUM_MEDIA_NONCOMMERCIAL_ONLY",
+      "source_url": "https://www.mauritshuis.nl/en/contact/requesting-visual-material",
+      "scope": "Museum-owned reproduction",
+      "reason": "The museum's digital images are expressly for noncommercial use; a third-party image is not automatically prohibited and needs independent rights evidence."
+    },
+    {
+      "museum": "national_gallery_london",
+      "state": "MUSEUM_MEDIA_NONCOMMERCIAL_ONLY",
+      "source_url": "https://www.nationalgallery.org.uk/documentation/ngacuk/licences",
+      "scope": "National Gallery collection images",
+      "reason": "Official images are CC BY-NC-ND, insufficient for a commercial app."
+    },
+    {
+      "museum": "musee_orangerie",
+      "state": "MUSEUM_MEDIA_NONCOMMERCIAL_ONLY",
+      "source_url": "https://group.musee-orsay.fr/legal-notice.html",
+      "scope": "Orangerie website reproductions",
+      "reason": "Official online images are restricted to strictly noncommercial use."
+    },
+    {
+      "museum": "orsay_paris",
+      "state": "MUSEUM_MEDIA_NONCOMMERCIAL_ONLY",
+      "source_url": "https://group.musee-orsay.fr/legal-notice.html",
+      "scope": "Orsay website reproductions",
+      "reason": "Official online images are restricted to strictly noncommercial use."
+    },
+    {
+      "museum": "national_gallery_victoria",
+      "state": "MUSEUM_MEDIA_NONCOMMERCIAL_ONLY",
+      "source_url": "https://www.ngv.vic.gov.au/explore/collection/copyrightreproductions/",
+      "scope": "NGV Open Access downloads",
+      "reason": "Open Access photo downloads are described for publications and noncommercial use; individual commercial rights not verified."
+    },
+    {
+      "museum": "kunsthistorisches_vienna",
+      "state": "MUSEUM_MEDIA_PERMISSION_REVIEW",
+      "source_url": "https://www.khm.at/en/artworks/freiermord-des-odysseus-sued-innen-west-a4-51468",
+      "scope": "KHM gallery-image reproduction pathway",
+      "reason": "Official sample object page requires reproduction request for commercial/academic purposes; not a free image licence for these candidates."
+    },
+    {
+      "museum": "national_gallery_australia",
+      "state": "MUSEUM_MEDIA_PERMISSION_REVIEW",
+      "source_url": "https://nga.gov.au/art-artists/research-archives/copyright/",
+      "scope": "National Gallery of Australia image supply",
+      "reason": "Institutional reproduction conditions include permissions and potential fees; inspect each image."
+    },
+    {
+      "museum": "belvedere_vienna",
+      "state": "INDIVIDUAL_OPEN_CONTENT_CHECK",
+      "source_url": "https://sammlung.belvedere.at/opencontent/images",
+      "scope": "Public-domain works individually in Open Content",
+      "reason": "Belvedere explicitly permits commercial reuse of qualifying CC0 Open Content images; artwork-specific page and exact download remain mandatory."
+    },
+    {
+      "museum": "national_gallery_ireland",
+      "state": "INDIVIDUAL_OPEN_CONTENT_CHECK",
+      "source_url": "https://www.nationalgallery.ie/explore-and-learn/creative-commons-download-artwork",
+      "scope": "Images individually marked CC BY 4.0",
+      "reason": "Commercial reuse is allowed only for a particular museum image with the orange Creative Commons mark; Commons uploader assertion alone is insufficient."
+    },
+    {
+      "museum": "yalemuseum_newhaven",
+      "state": "CONDITIONAL_PUBLIC_DOMAIN_REUSE_CHECK",
+      "source_url": "https://ogc.yale.edu/ogc-rcg/art-images",
+      "scope": "Yale University Art Gallery artwork and image rights",
+      "reason": "A public-domain artwork and collection manifest-level CC0 data cannot replace an individual photo-rights determination."
+    },
+    {
+      "museum": "kunst_museum_basel",
+      "state": "MUSEUM_MEDIA_PERMISSION_REVIEW",
+      "source_url": "https://kunstmuseumbasel.ch/en/site-notice",
+      "scope": "Museum images and publications",
+      "reason": "The museum's terms require prior written approval for commercial publication; alternative independently licensed photographs need separate analysis."
+    },
+    {
+      "museum": "fine_arts_brussels",
+      "state": "MUSEUM_MEDIA_PERMISSION_REVIEW",
+      "source_url": "https://fine-arts-museum.be/fr/disclaimer-copyrights",
+      "scope": "Royal Museums of Fine Arts of Belgium website imagery",
+      "reason": "The museum asserts rights over site images unless otherwise indicated; no standing licence for commercial app reuse is provided."
+    },
+    {
+      "museum": "prado_madrid",
+      "state": "MUSEUM_MEDIA_PERMISSION_REVIEW",
+      "source_url": "https://www.imagebankmuseodelprado.com/solicitudes.html",
+      "scope": "Museo del Prado official image bank",
+      "reason": "Commercial image use is governed by a dedicated rights request and approval process; free museum image reuse is not established."
+    },
+    {
+      "museum": "gallery_south_australia",
+      "state": "MUSEUM_MEDIA_PERMISSION_REVIEW",
+      "source_url": "https://www.agsa.sa.gov.au/collection-publications/copyright-reproductions/",
+      "scope": "Art Gallery of South Australia supplied image reproduction",
+      "reason": "The institution provides an image licensing and reproduction service with fees/conditions; no blanket commercial licence is evidenced."
+    },
+    {
+      "museum": "uffizi_florence",
+      "state": "MUSEUM_MEDIA_PERMISSION_REVIEW",
+      "source_url": "https://www.uffizi.it/servizi-professionali/uso-di-immagini-di-opere",
+      "scope": "Uffizi images including Italian cultural heritage reproduction",
+      "reason": "Official Uffizi procedure requires concessions and authorization for promotional/commercial reproduction; no default commercial permission."
+    },
+    {
+      "museum": "louvre_paris",
+      "state": "MUSEUM_MEDIA_PERMISSION_REVIEW",
+      "source_url": "https://collections.louvre.fr/en/page/cgu",
+      "scope": "Louvre official collection images",
+      "reason": "Commercial use outside permitted scholarly contexts requires a reproduction request according to the Louvre's official collection terms."
+    }
+  ],
+  "note": "All 16 institutions classified for museum-origin media reuse. Neither legal permission nor image-download rights are certified for an individual work; all 52 remain HOLD. Independently licensed third-party photographs require separate review."
+}

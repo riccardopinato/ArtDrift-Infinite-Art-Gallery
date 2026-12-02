@@ -1,0 +1,56 @@
+name: Art Drift Fast Track 4.3 — modern museum CC0 import
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: artdrift-modern-pr137
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: test "$GITHUB_REF_NAME" = "feature/artdrift-fasttrack4-wave1-source-crosswalk-20261201"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Acquire modern art from two independent official museum sources
+        env:
+          PARIS_MUSEES_API_KEY: ${{ secrets.PARIS_MUSEES_API_KEY }}
+        run: |
+          pip install Pillow==11.3.0 beautifulsoup4==4.13.4
+          test ! -f docs/evidence/ARTDRIFT_FASTTRACK43_MODERN_20261201.json
+          python -u tools/artdrift_fasttrack43_modern.py --root .
+          python tools/artdrift_fasttrack43_modern_wire.py
+      - name: Preserve acquisition evidence even if Flutter fails
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: modern-art-cc0-proof
+          path: |
+            docs/evidence/ARTDRIFT_FASTTRACK43_MODERN_20261201.json
+            assets/museums/catalog_fasttrack_modern_lenbachhaus_20261201.json
+            assets/museums/catalog_fasttrack_parismusees_20261130_001.json
+          if-no-files-found: warn
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.50.1'
+          cache: true
+      - name: Full Flutter regression and catalog admission
+        run: |
+          flutter pub get
+          flutter test
+      - name: Commit only validated modern art into existing draft PR
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/museums/ docs/evidence/ lib/models/artwork.dart lib/museums/museum_catalog.dart pubspec.yaml test/
+          git commit -m "data(art): admit modern art from Lenbachhaus and Paris MAM with individual CC0 image evidence"
+          git fetch origin "$GITHUB_REF_NAME"
+          test "$(git rev-parse HEAD^)" = "$(git rev-parse origin/$GITHUB_REF_NAME)"
+          git push origin "HEAD:$GITHUB_REF_NAME"

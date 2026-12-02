@@ -6,6 +6,7 @@ import 'package:artdrift/models/artwork.dart';
 import 'package:artdrift/museums/museum_catalog.dart';
 import 'package:artdrift/services/art_museum_diversity.dart';
 import 'package:artdrift/services/artwork_editorial_catalog.dart';
+import 'support/fasttrack_counts.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -63,7 +64,7 @@ void main() {
       () async {
     final pack = await ArtEditorialCatalog.load();
     final raw = jsonDecode(await rootBundle.loadString(catalog)) as List;
-    expect(pack.length, 200 + raw.length);
+    expect(pack.length, 200 + raw.length + fastTrackNgaModernDisplayCount);
     for (final item in raw) {
       final artwork = Artwork.fromJson((item as Map).cast<String, dynamic>());
       final entry = pack[artwork.sourceIdentity];
