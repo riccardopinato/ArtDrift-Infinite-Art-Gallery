@@ -165,6 +165,18 @@ NGA_VERIFIED_CANONICAL_SLUGS = {
     "130841":"still-life-bottles-and-fruit",
     "54131":"murnau",
     "71239":"visit-couple-and-newcomer",
+    "3238":"sketch-woman",
+    "46542":"corner-moulin-de-la-galette",
+    "46622":"basket-flowers",
+    "46627":"olive-orchard",
+    "52397":"political-drama",
+    "56662":"baby-cradle",
+    "61370":"landscape-le-pouldu",
+    "71556":"large-vase-flowers",
+    "72165":"chaperone",
+    "92988":"nude",
+    "108617":"bathers",
+    "195704":"safe-money",
 }
 
 def acquire(root,out,target=150,lookahead=320,workers=8):

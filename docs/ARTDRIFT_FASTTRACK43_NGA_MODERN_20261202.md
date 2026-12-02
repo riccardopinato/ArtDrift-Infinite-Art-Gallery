@@ -24,3 +24,7 @@ The earlier separate 29-NGA curated records remain unchanged and behind their ex
 - Physical-device QA, canonical art-object link sweeps, exact-head CI and public Play release are still distinct unverified steps.
 
 **Packaging gate completed:** held item 46631 has no `bootstrap_asset`; its WebP is removed from the Flutter asset directory on this PR head. The acquisition digest and source record remain in the pinned evidence manifest. This is a package-level exclusion, not a retroactive loss of the original 150 acquisitions.
+
+## Rights correction and physical removal — 2 December 2026
+
+The NGA page for `46615` (*Judgment of Paris*) explicitly says its media are not available for download. This conflicts with the pinned CSV `openaccess=1`, just as for object `46631`. **Both are now blocked** in metadata, Dart and importer, removed from local WebP assets and excluded from localized editorial captions. New current totals: **150 source acquisitions, 148 displayable paintings, 888 locale pairs, two rights HOLDs**. Historical figures in the earlier paragraphs above are superseded by this correction. The 150 per-image acquisition hashes remain in the evidence ledger.

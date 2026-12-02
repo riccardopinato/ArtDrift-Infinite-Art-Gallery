@@ -16,7 +16,7 @@ Device storage/free RAM: `[record before test]`
 | ID | Scenario | Evidence | Expected | Result |
 | --- | --- | --- | --- | --- |
 | A1 | Fresh install from exact internal APK | Screen recording + device logs | Launch and first artwork displayed | NOT VERIFIED |
-| A2 | NGA Modern collection | Screenshot with result count | 149 real eligible paintings, no `ngamodern:46631` | NOT VERIFIED |
+| A2 | NGA Modern collection | Screenshot with result count | 148 real eligible paintings, neither `ngamodern:46631` nor `ngamodern:46615` | NOT VERIFIED |
 | A3 | Offline reopen (Airplane mode) | Cold restart video | Bundled NGA miniatures render without network; no wrong substitutes | NOT VERIFIED |
 | A4 | Pan rapidly in four directions | Recording + diagnostics | No freeze or crashes; frame distributions recorded | NOT VERIFIED |
 | A5 | Zoom from 1.0 to >1.65 | Video + network/image diagnostics | Local previews first, clearer real full image when available | NOT VERIFIED |

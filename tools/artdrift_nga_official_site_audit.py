@@ -123,9 +123,32 @@ def main():
     assert 1 <= args.workers <= 3 and 1 <= args.limit <= 150
     rows = json.loads((args.root / SOURCE).read_text(encoding="utf-8"))
     assert len(rows) == 150
-    with ThreadPoolExecutor(max_workers=args.workers) as pool:
-        results = list(pool.map(lambda row: check(row, args.timeout),
-                                rows[:args.limit]))
+    results = []
+    selected = rows[:args.limit]
+    # A sequence of 403 responses indicates that the official host is denying
+    # automated requests; avoid hundreds of additional retries to the museum.
+    for offset in range(0, len(selected), 6):
+        group = selected[offset:offset + 6]
+        with ThreadPoolExecutor(max_workers=args.workers) as pool:
+            outcomes = list(pool.map(lambda row: check(row, args.timeout), group))
+        results.extend(outcomes)
+        fully_blocked = sum(bool(outcome["attempts"]) and
+                            all(a.get("http_status") == 403
+                                for a in outcome["attempts"]) for outcome in outcomes)
+        if len(outcomes) >= 4 and fully_blocked >= 4 and not any(
+                x["status"] in {"VERIFIED_PD_MEDIA",
+                                "RIGHTS_HOLD_MEDIA_NOT_DOWNLOADABLE"}
+                for x in outcomes):
+            for row in selected[offset + len(group):]:
+                results.append({
+                    "source_identity": row["source_identity"],
+                    "title": row["title"],
+                    "status": "NOT_CHECKED_SITE_BLOCKED_403",
+                    "canonical_url": None,
+                    "attempts": []})
+            print("NGA_SITE_403_CIRCUIT_BREAKER", fully_blocked,
+                  "blocked of", len(outcomes), "checked in last wave")
+            break
     counts = {}
     for result in results:
         counts[result["status"]] = counts.get(result["status"], 0) + 1
