@@ -31,7 +31,6 @@ class ArtThumbnailPrefetch {
   /// Use the same actual source width in the visible tile and prefetch.
   /// A Web same-origin cached preview remains a 400px source; requesting
   /// hundreds of remote HD images there would defeat the offline cache.
-  @visibleForTesting
   static int sourceWidthFor(Artwork art, double zoom) {
     final webThumbnail = ArtOfflineThumbnailIndex.instance.urlFor(art);
     return zoom > 1.65 && !(kIsWeb && webThumbnail != null) ? 800 : 400;
