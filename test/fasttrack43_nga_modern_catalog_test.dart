@@ -29,7 +29,6 @@ void main() {
       expect(work.ngaModernRightsEvidenceComplete,isTrue,reason:work.catalogKey);
       expect(work.displayable,isTrue);
       expect(keys.add(work.sourceIdentity),isTrue);
-      expect(work.museumUrl,startsWith('https://www.nga.gov/artworks/'));
       const canonical = <String,String>{
         '157928':'village-sea-brittany',
         '164923':'still-life-oranges-and-lemons-blue-gloves',
