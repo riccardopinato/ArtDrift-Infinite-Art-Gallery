@@ -28,6 +28,15 @@ class ArtThumbnailPrefetch {
   static const maxQueued = 18;
   static const maxRecentKeys = 256;
 
+  /// Use the same actual source width in the visible tile and prefetch.
+  /// A Web same-origin cached preview remains a 400px source; requesting
+  /// hundreds of remote HD images there would defeat the offline cache.
+  @visibleForTesting
+  static int sourceWidthFor(Artwork art, double zoom) {
+    final webThumbnail = ArtOfflineThumbnailIndex.instance.urlFor(art);
+    return zoom > 1.65 && !(kIsWeb && webThumbnail != null) ? 800 : 400;
+  }
+
   final ArtWarmLoader _warmer;
   final _waiting = Queue<_WarmArt>();
   final _inFlight = <String>{};
@@ -50,7 +59,8 @@ class ArtThumbnailPrefetch {
     // above zoom 1.65; only native tiles request remote detail at that zoom.
     // Never prefetch a remote image that the visible Web tile won't display.
     final webThumbnail = ArtOfflineThumbnailIndex.instance.urlFor(art);
-    final highDetail = zoom > 1.65 && !(kIsWeb && webThumbnail != null);
+    final sourceWidth = sourceWidthFor(art, zoom);
+    final highDetail = sourceWidth > 400;
     final bundledPreview = localAsset != null && !highDetail;
     // Align the cache identity with the actual image source being warmed.
     // On Web a small zoom can use the offline thumbnail URL; high zoom
@@ -58,7 +68,7 @@ class ArtThumbnailPrefetch {
     final localUrl = highDetail ? null : webThumbnail;
     final key = bundledPreview
         ? 'asset:$localAsset'
-        : 'url:${localUrl ?? art.imageUrl(width: 400)}';
+        : 'url:${localUrl ?? art.imageUrl(width: sourceWidth)}';
     final now = DateTime.now();
     final until = _cooldownUntil[key];
     if (_inFlight.contains(key) ||
@@ -124,7 +134,8 @@ class ArtThumbnailPrefetch {
           return false;
         }
       }
-      return image_warm.warmMuseumImage(context, art.imageUrl(width: 400));
+      return image_warm.warmMuseumImage(context,
+          art.imageUrl(width: highDetail ? 800 : 400));
     }
     var failed = false;
     try {

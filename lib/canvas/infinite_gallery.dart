@@ -159,7 +159,9 @@ class _InfiniteGalleryState extends State<InfiniteGallery> {
     }
     return ArtRemoteImage(
       artwork: art,
-      width: 400,
+      // HD is requested only after zoom; prefetch uses the identical
+      // source width to avoid warming a thumbnail the tile never displays.
+      width: ArtThumbnailPrefetch.sourceWidthFor(art, zoom),
       fit: widget.preserveOriginalAspect ? BoxFit.contain : BoxFit.cover,
       fallback: _preview(art),
       loading: _preview(art),
