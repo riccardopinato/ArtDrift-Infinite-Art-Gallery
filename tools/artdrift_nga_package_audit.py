@@ -13,10 +13,10 @@ from zipfile import ZipFile
 CATALOG = "assets/museums/catalog_fasttrack_modern_nga_20261202.json"
 EDITORIAL = "assets/gallery/editorial_nga_modern_6lang.json"
 PROOF = "docs/evidence/ARTDRIFT_FT43_NGA_MODERN_20261202.json"
-HOLD_FILENAMES = frozenset({"ngamodern_18000046631.webp", "ngamodern_18000046615.webp"})
-HOLD_NATIVE_IDS = frozenset({"46631", "46615"})
+HOLD_NATIVE_IDS = frozenset({"46631", "46615", "46616", "76206", "52350", "195681", "57652"})
+HOLD_FILENAMES = frozenset("ngamodern_" + str(18_000_000_000 + int(native)) + ".webp" for native in HOLD_NATIVE_IDS)
 EXPECTED_TOTAL = 150
-EXPECTED_RELEASED = 148
+EXPECTED_RELEASED = 143
 
 
 def sha256(data):

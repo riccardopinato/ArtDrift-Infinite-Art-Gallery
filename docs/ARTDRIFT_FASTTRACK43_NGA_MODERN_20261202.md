@@ -28,3 +28,7 @@ The earlier separate 29-NGA curated records remain unchanged and behind their ex
 ## Rights correction and physical removal — 2 December 2026
 
 The NGA page for `46615` (*Judgment of Paris*) explicitly says its media are not available for download. This conflicts with the pinned CSV `openaccess=1`, just as for object `46631`. **Both are now blocked** in metadata, Dart and importer, removed from local WebP assets and excluded from localized editorial captions. New current totals: **150 source acquisitions, 148 displayable paintings, 888 locale pairs, two rights HOLDs**. Historical figures in the earlier paragraphs above are superseded by this correction. The 150 per-image acquisition hashes remain in the evidence ledger.
+
+## Additional NGA object-page availability HOLD — 2 December 2026
+
+Five source-specific NGA object pages retrieved through indexed/cached webpages report media not available for download: `46616`, `76206`, `52350`, `195681`, `57652`. Combined with original HOLDs `46631` and `46615`, **7 source records are retained only as metadata + hashed acquisition evidence**, while **143 eligible WebPs and 858 six-locale editorial records** remain. The first 150 image-source records are immutable and no GalleryDrift/shared Core modification occurred. Source: `docs/evidence/ARTDRIFT_NGA_OFFICIAL_MEDIA_WEBSITE_20261202.json`. This is conservative packaging, not copyright adjudication or live HTTP certification. Previous historical counts in this document are superseded. Fresh source and package CI required.

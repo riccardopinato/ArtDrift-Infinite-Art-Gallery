@@ -63,5 +63,5 @@ const int fastTrackLenbachhausCount = 40;
 
 /// Real NGA modern oil/painting CC0 images, admitted only after source+pixel QA.
 const int fastTrackNgaModernCount = 150;
-/// Two acquired NGA images remain on official-page media-rights HOLD.
-const int fastTrackNgaModernDisplayCount = 148;
+/// Seven acquired NGA images remain on official-page media-availability HOLD.
+const int fastTrackNgaModernDisplayCount = 143;

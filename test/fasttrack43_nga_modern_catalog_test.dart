@@ -14,7 +14,7 @@ void main() {
     final keys=<String>{};
     for(final item in raw) {
       final work=Artwork.fromJson((item as Map).cast<String,dynamic>());
-      if (const <String>{'46631', '46615'}.contains(work.museumNativeId)) {
+      if (const <String>{'46631', '46615', '46616', '76206', '52350', '195681', '57652'}.contains(work.museumNativeId)) {
         expect(work.hasBundledPreview, isFalse);
         expect(work.bootstrapAsset, isEmpty);
         expect(item['commercially_approved'], isFalse);

@@ -155,8 +155,8 @@ def get_image(url):
         raw=response.read(12_000_001)
     require(250<len(raw)<=12_000_000,"INVALID_IMAGE_DOWNLOAD_SIZE")
     return raw
-NGA_MEDIA_RIGHTS_HOLD_IDS = frozenset({'46631', '46615'})
-NGA_MEDIA_RIGHTS_HOLD_SLUGS = {'46631': 'nude-seated', '46615': 'judgment-paris'}
+NGA_MEDIA_RIGHTS_HOLD_IDS = frozenset({'46631', '46615', '46616', '76206', '52350', '195681', '57652'})
+NGA_MEDIA_RIGHTS_HOLD_SLUGS = {'46631': 'nude-seated', '46615': 'judgment-paris', '46616': 'still-life', '76206': 'two-girls-under-umbrella', '52350': 'ailsa-mellon-bruce', '195681': 'life-east-side', '57652': 'requisition'}
 # Canonical paths independently identified from the NGA's artwork pages.
 NGA_VERIFIED_CANONICAL_SLUGS = {
     "157928":"village-sea-brittany",

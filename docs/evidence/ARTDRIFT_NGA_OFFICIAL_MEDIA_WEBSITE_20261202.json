@@ -3,10 +3,10 @@
   "observed_date": "2026-12-02",
   "review_mode": "PAGE_RETRIEVAL_CACHED_NOT_LIVE_HTTP_CERTIFICATION",
   "source_policy": "https://www.nga.gov/artworks/free-images-and-open-access",
-  "notes": "Official NGA webpages accessed via web search/index; GitHub runner direct GET calls returned 403. Public-domain text on page is independent corroboration, not universal artwork/photo rights certification. Future updates require review.",
-  "reviewed_page_count": 20,
+  "notes": "Official NGA object pages were retrieved via cached/indexed web search, NOT live NGA HTTP and NOT legal certification. The 18 prior positive page corroborations remain; five source-specific media-not-downloadable observations receive precautionary HOLD, without promotion of other records. Original pinned 150-source acquisition ledger remains unchanged.",
+  "reviewed_page_count": 25,
   "webpage_public_domain_media": 18,
-  "webpage_media_download_hold": 2,
+  "webpage_media_download_hold": 7,
   "source_records": [
     {
       "source_identity": "ngamodern:3238",
@@ -127,6 +127,41 @@
       "canonical_url": "https://www.nga.gov/artworks/46615-judgment-paris",
       "status": "OFFICIAL_PAGE_SAYS_MEDIA_NOT_AVAILABLE_FOR_DOWNLOAD",
       "observed_from": "NGA webpage via search-index retrieval 2026-12-02"
+    },
+    {
+      "source_identity": "ngamodern:46616",
+      "canonical_url": "https://www.nga.gov/artworks/46616-still-life",
+      "status": "OFFICIAL_PAGE_SAYS_MEDIA_NOT_AVAILABLE_FOR_DOWNLOAD",
+      "observed_from": "NGA official page indexed retrieval 2026-12-02; cached page crawl approx 6 months earlier. NOT live HTTP",
+      "release_decision": "RIGHTS_HOLD_PENDING_CURRENT_RECONCILIATION"
+    },
+    {
+      "source_identity": "ngamodern:76206",
+      "canonical_url": "https://www.nga.gov/artworks/76206-two-girls-under-umbrella",
+      "status": "OFFICIAL_PAGE_SAYS_MEDIA_NOT_AVAILABLE_FOR_DOWNLOAD",
+      "observed_from": "NGA official page indexed retrieval 2026-12-02; cached page crawl approx 4 months earlier. NOT live HTTP",
+      "release_decision": "RIGHTS_HOLD_PENDING_CURRENT_RECONCILIATION"
+    },
+    {
+      "source_identity": "ngamodern:52350",
+      "canonical_url": "https://www.nga.gov/artworks/52350-ailsa-mellon-bruce",
+      "status": "OFFICIAL_PAGE_SAYS_MEDIA_NOT_AVAILABLE_FOR_DOWNLOAD",
+      "observed_from": "NGA official page indexed retrieval 2026-12-02; cached page crawl approx 3 months earlier. NOT live HTTP",
+      "release_decision": "RIGHTS_HOLD_PENDING_CURRENT_RECONCILIATION"
+    },
+    {
+      "source_identity": "ngamodern:195681",
+      "canonical_url": "https://www.nga.gov/artworks/195681-life-east-side",
+      "status": "OFFICIAL_PAGE_SAYS_MEDIA_NOT_AVAILABLE_FOR_DOWNLOAD",
+      "observed_from": "NGA official page indexed retrieval 2026-12-02; cached page crawl approx 4 months earlier. NOT live HTTP",
+      "release_decision": "RIGHTS_HOLD_PENDING_CURRENT_RECONCILIATION"
+    },
+    {
+      "source_identity": "ngamodern:57652",
+      "canonical_url": "https://www.nga.gov/artworks/57652-requisition",
+      "status": "OFFICIAL_PAGE_SAYS_MEDIA_NOT_AVAILABLE_FOR_DOWNLOAD",
+      "observed_from": "NGA official page indexed retrieval 2026-12-02; cached page crawl approx 1.2 years earlier. NOT live HTTP",
+      "release_decision": "RIGHTS_HOLD_PENDING_CURRENT_RECONCILIATION"
     }
   ]
 }

@@ -426,21 +426,22 @@
     "rights_license": "CC0",
     "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
     "rights_evidence_url": "https://www.nga.gov/artworks/free-images-and-open-access",
-    "remote_museum_url": "https://www.nga.gov/artworks/46616",
+    "remote_museum_url": "https://www.nga.gov/artworks/46616-still-life",
     "remote_preview_url": "https://api.nga.gov/iiif/825c06c0-af47-4b2c-b66d-5b3f4668f524/full/!480,480/0/default.jpg",
     "remote_full_url": "https://api.nga.gov/iiif/825c06c0-af47-4b2c-b66d-5b3f4668f524/full/!1200,1200/0/default.jpg",
-    "commercially_approved": true,
+    "commercially_approved": false,
     "source_provenance_verified": true,
-    "worldwide_distribution_reviewed": true,
+    "worldwide_distribution_reviewed": false,
     "rights_review_reference": "docs/evidence/ARTDRIFT_FT43_NGA_MODERN_20261202.json",
     "image_creator": "National Gallery of Art, Washington",
     "image_attribution": "Charles Georges Dufresne — Still Life — National Gallery of Art (CC0)",
     "image_modifications": "Official IIIF JPEG converted to compact WebP",
-    "bootstrap_asset": "assets/museums/thumbs/ngamodern_18000046616.webp",
+    "bootstrap_asset": "",
     "thumbnail": {
       "width": 480,
       "height": 388
-    }
+    },
+    "rights_hold_reason": "NGA_OFFICIAL_OBJECT_PAGE_MEDIA_UNAVAILABLE_IN_INDEXED_SNAPSHOT"
   },
   {
     "id": 18000046704,
@@ -596,21 +597,22 @@
     "rights_license": "CC0",
     "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
     "rights_evidence_url": "https://www.nga.gov/artworks/free-images-and-open-access",
-    "remote_museum_url": "https://www.nga.gov/artworks/76206",
+    "remote_museum_url": "https://www.nga.gov/artworks/76206-two-girls-under-umbrella",
     "remote_preview_url": "https://api.nga.gov/iiif/b52760ee-3f2a-4519-be6f-4bb83f89b4e2/full/!480,480/0/default.jpg",
     "remote_full_url": "https://api.nga.gov/iiif/b52760ee-3f2a-4519-be6f-4bb83f89b4e2/full/!1200,1200/0/default.jpg",
-    "commercially_approved": true,
+    "commercially_approved": false,
     "source_provenance_verified": true,
-    "worldwide_distribution_reviewed": true,
+    "worldwide_distribution_reviewed": false,
     "rights_review_reference": "docs/evidence/ARTDRIFT_FT43_NGA_MODERN_20261202.json",
     "image_creator": "National Gallery of Art, Washington",
     "image_attribution": "Ernst Ludwig Kirchner — Two Girls under an Umbrella — National Gallery of Art (CC0)",
     "image_modifications": "Official IIIF JPEG converted to compact WebP",
-    "bootstrap_asset": "assets/museums/thumbs/ngamodern_18000076206.webp",
+    "bootstrap_asset": "",
     "thumbnail": {
       "width": 394,
       "height": 480
-    }
+    },
+    "rights_hold_reason": "NGA_OFFICIAL_OBJECT_PAGE_MEDIA_UNAVAILABLE_IN_INDEXED_SNAPSHOT"
   },
   {
     "id": 18000052205,
@@ -3215,21 +3217,22 @@
     "rights_license": "CC0",
     "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
     "rights_evidence_url": "https://www.nga.gov/artworks/free-images-and-open-access",
-    "remote_museum_url": "https://www.nga.gov/artworks/195681",
+    "remote_museum_url": "https://www.nga.gov/artworks/195681-life-east-side",
     "remote_preview_url": "https://api.nga.gov/iiif/80fffb38-6661-4c39-9825-a87703fe86cd/full/!480,480/0/default.jpg",
     "remote_full_url": "https://api.nga.gov/iiif/80fffb38-6661-4c39-9825-a87703fe86cd/full/!1200,1200/0/default.jpg",
-    "commercially_approved": true,
+    "commercially_approved": false,
     "source_provenance_verified": true,
-    "worldwide_distribution_reviewed": true,
+    "worldwide_distribution_reviewed": false,
     "rights_review_reference": "docs/evidence/ARTDRIFT_FT43_NGA_MODERN_20261202.json",
     "image_creator": "National Gallery of Art, Washington",
     "image_attribution": "Jerome Myers — Life on the East Side — National Gallery of Art (CC0)",
     "image_modifications": "Official IIIF JPEG converted to compact WebP",
-    "bootstrap_asset": "assets/museums/thumbs/ngamodern_18000195681.webp",
+    "bootstrap_asset": "",
     "thumbnail": {
       "width": 480,
       "height": 360
-    }
+    },
+    "rights_hold_reason": "NGA_OFFICIAL_OBJECT_PAGE_MEDIA_UNAVAILABLE_IN_INDEXED_SNAPSHOT"
   },
   {
     "id": 18000046545,
@@ -3623,21 +3626,22 @@
     "rights_license": "CC0",
     "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
     "rights_evidence_url": "https://www.nga.gov/artworks/free-images-and-open-access",
-    "remote_museum_url": "https://www.nga.gov/artworks/52350",
+    "remote_museum_url": "https://www.nga.gov/artworks/52350-ailsa-mellon-bruce",
     "remote_preview_url": "https://api.nga.gov/iiif/3b0a1f8f-b585-4475-a1a9-5960c066f23b/full/!480,480/0/default.jpg",
     "remote_full_url": "https://api.nga.gov/iiif/3b0a1f8f-b585-4475-a1a9-5960c066f23b/full/!1200,1200/0/default.jpg",
-    "commercially_approved": true,
+    "commercially_approved": false,
     "source_provenance_verified": true,
-    "worldwide_distribution_reviewed": true,
+    "worldwide_distribution_reviewed": false,
     "rights_review_reference": "docs/evidence/ARTDRIFT_FT43_NGA_MODERN_20261202.json",
     "image_creator": "National Gallery of Art, Washington",
     "image_attribution": "Philip  Alexius de László — Ailsa Mellon Bruce — National Gallery of Art (CC0)",
     "image_modifications": "Official IIIF JPEG converted to compact WebP",
-    "bootstrap_asset": "assets/museums/thumbs/ngamodern_18000052350.webp",
+    "bootstrap_asset": "",
     "thumbnail": {
       "width": 379,
       "height": 480
-    }
+    },
+    "rights_hold_reason": "NGA_OFFICIAL_OBJECT_PAGE_MEDIA_UNAVAILABLE_IN_INDEXED_SNAPSHOT"
   },
   {
     "id": 18000174950,
@@ -4915,21 +4919,22 @@
     "rights_license": "CC0",
     "image_license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
     "rights_evidence_url": "https://www.nga.gov/artworks/free-images-and-open-access",
-    "remote_museum_url": "https://www.nga.gov/artworks/57652",
+    "remote_museum_url": "https://www.nga.gov/artworks/57652-requisition",
     "remote_preview_url": "https://api.nga.gov/iiif/2871434a-1f57-4a85-86d7-657dbed79953/full/!480,480/0/default.jpg",
     "remote_full_url": "https://api.nga.gov/iiif/2871434a-1f57-4a85-86d7-657dbed79953/full/!1200,1200/0/default.jpg",
-    "commercially_approved": true,
+    "commercially_approved": false,
     "source_provenance_verified": true,
-    "worldwide_distribution_reviewed": true,
+    "worldwide_distribution_reviewed": false,
     "rights_review_reference": "docs/evidence/ARTDRIFT_FT43_NGA_MODERN_20261202.json",
     "image_creator": "National Gallery of Art, Washington",
     "image_attribution": "Jean-Louis Forain — The Requisition — National Gallery of Art (CC0)",
     "image_modifications": "Official IIIF JPEG converted to compact WebP",
-    "bootstrap_asset": "assets/museums/thumbs/ngamodern_18000057652.webp",
+    "bootstrap_asset": "",
     "thumbnail": {
       "width": 480,
       "height": 391
-    }
+    },
+    "rights_hold_reason": "NGA_OFFICIAL_OBJECT_PAGE_MEDIA_UNAVAILABLE_IN_INDEXED_SNAPSHOT"
   },
   {
     "id": 18000052165,

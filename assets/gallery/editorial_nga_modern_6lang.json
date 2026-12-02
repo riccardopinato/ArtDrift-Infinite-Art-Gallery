@@ -487,50 +487,6 @@
       }
     },
     {
-      "sourceKey": "ngamodern:46616",
-      "sourceFingerprint": "c0d5bddd62ca06115c2808f686b553720248256735b30915b30cafdd0c8c3d0f",
-      "sourceFacts": {
-        "title": "Still Life",
-        "artist": "Charles Georges Dufresne",
-        "date": "1927/1928",
-        "medium": "oil on canvas",
-        "museum": "National Gallery of Art, Washington"
-      },
-      "status": "APPROVED",
-      "sourceFactChecked": true,
-      "translationReviewed": true,
-      "editorialReviewApproved": true,
-      "reviewMethod": "AI_SOURCE_BOUND",
-      "reviewedBy": "App Factory AI — source-grounded editorial QA",
-      "reviewEvidence": "docs/ARTDRIFT_FASTTRACK43_NGA_EDITORIAL_20261202.md",
-      "locales": {
-        "it": {
-          "short": "«Still Life» è un dipinto di Charles Georges Dufresne nella collezione della National Gallery of Art di Washington.",
-          "detail": "Datazione indicata dal museo: «1927/1928». Tecnica e supporto nella formulazione del catalogo NGA: «oil on canvas»."
-        },
-        "en": {
-          "short": "“Still Life” is a painting by Charles Georges Dufresne in the collection of the National Gallery of Art, Washington.",
-          "detail": "Date recorded by the museum: “1927/1928”. Original NGA catalogue wording for the medium and support: “oil on canvas”."
-        },
-        "fr": {
-          "short": "« Still Life » est une peinture de Charles Georges Dufresne, conservée à la National Gallery of Art de Washington.",
-          "detail": "Datation indiquée par le musée : « 1927/1928 ». Technique et support tels que décrits dans le catalogue NGA : « oil on canvas »."
-        },
-        "es": {
-          "short": "«Still Life» es una pintura de Charles Georges Dufresne conservada en la National Gallery of Art de Washington.",
-          "detail": "Datación indicada por el museo: «1927/1928». Técnica y soporte según la formulación original del catálogo NGA: «oil on canvas»."
-        },
-        "de": {
-          "short": "„Still Life“ ist ein Gemälde von Charles Georges Dufresne in der Sammlung der National Gallery of Art in Washington.",
-          "detail": "Datierung laut Museumskatalog: „1927/1928“. Material und Technik im Wortlaut des NGA-Katalogs: „oil on canvas“."
-        },
-        "pt": {
-          "short": "“Still Life” é uma pintura de Charles Georges Dufresne na coleção da National Gallery of Art de Washington.",
-          "detail": "Datação indicada pelo museu: “1927/1928”. Técnica e suporte na redação original do catálogo NGA: “oil on canvas”."
-        }
-      }
-    },
-    {
       "sourceKey": "ngamodern:46704",
       "sourceFingerprint": "8734fcf59abf41577f407d3dcf3a9b1ede5c72b976667c75765c7feff4e420e5",
       "sourceFacts": {
@@ -703,50 +659,6 @@
         "pt": {
           "short": "“Bathers” é uma pintura de Otto Mueller na coleção da National Gallery of Art de Washington.",
           "detail": "Datação indicada pelo museu: “1916/1917”. Técnica e suporte na redação original do catálogo NGA: “distemper on burlap”."
-        }
-      }
-    },
-    {
-      "sourceKey": "ngamodern:76206",
-      "sourceFingerprint": "557930c3c86d20ddc53f7e6e8913e33f0fab3704d9b122c8bad6650ca013d0c7",
-      "sourceFacts": {
-        "title": "Two Girls under an Umbrella",
-        "artist": "Ernst Ludwig Kirchner",
-        "date": "1910",
-        "medium": "oil on canvas",
-        "museum": "National Gallery of Art, Washington"
-      },
-      "status": "APPROVED",
-      "sourceFactChecked": true,
-      "translationReviewed": true,
-      "editorialReviewApproved": true,
-      "reviewMethod": "AI_SOURCE_BOUND",
-      "reviewedBy": "App Factory AI — source-grounded editorial QA",
-      "reviewEvidence": "docs/ARTDRIFT_FASTTRACK43_NGA_EDITORIAL_20261202.md",
-      "locales": {
-        "it": {
-          "short": "«Two Girls under an Umbrella» è un dipinto di Ernst Ludwig Kirchner nella collezione della National Gallery of Art di Washington.",
-          "detail": "Datazione indicata dal museo: «1910». Tecnica e supporto nella formulazione del catalogo NGA: «oil on canvas»."
-        },
-        "en": {
-          "short": "“Two Girls under an Umbrella” is a painting by Ernst Ludwig Kirchner in the collection of the National Gallery of Art, Washington.",
-          "detail": "Date recorded by the museum: “1910”. Original NGA catalogue wording for the medium and support: “oil on canvas”."
-        },
-        "fr": {
-          "short": "« Two Girls under an Umbrella » est une peinture de Ernst Ludwig Kirchner, conservée à la National Gallery of Art de Washington.",
-          "detail": "Datation indiquée par le musée : « 1910 ». Technique et support tels que décrits dans le catalogue NGA : « oil on canvas »."
-        },
-        "es": {
-          "short": "«Two Girls under an Umbrella» es una pintura de Ernst Ludwig Kirchner conservada en la National Gallery of Art de Washington.",
-          "detail": "Datación indicada por el museo: «1910». Técnica y soporte según la formulación original del catálogo NGA: «oil on canvas»."
-        },
-        "de": {
-          "short": "„Two Girls under an Umbrella“ ist ein Gemälde von Ernst Ludwig Kirchner in der Sammlung der National Gallery of Art in Washington.",
-          "detail": "Datierung laut Museumskatalog: „1910“. Material und Technik im Wortlaut des NGA-Katalogs: „oil on canvas“."
-        },
-        "pt": {
-          "short": "“Two Girls under an Umbrella” é uma pintura de Ernst Ludwig Kirchner na coleção da National Gallery of Art de Washington.",
-          "detail": "Datação indicada pelo museu: “1910”. Técnica e suporte na redação original do catálogo NGA: “oil on canvas”."
         }
       }
     },
@@ -4051,50 +3963,6 @@
       }
     },
     {
-      "sourceKey": "ngamodern:195681",
-      "sourceFingerprint": "7800d3bbf3392bb7325d9bc5252f80d972e6b64714226f9f14ffd0fcf70ecc97",
-      "sourceFacts": {
-        "title": "Life on the East Side",
-        "artist": "Jerome Myers",
-        "date": "1931",
-        "medium": "oil on canvas",
-        "museum": "National Gallery of Art, Washington"
-      },
-      "status": "APPROVED",
-      "sourceFactChecked": true,
-      "translationReviewed": true,
-      "editorialReviewApproved": true,
-      "reviewMethod": "AI_SOURCE_BOUND",
-      "reviewedBy": "App Factory AI — source-grounded editorial QA",
-      "reviewEvidence": "docs/ARTDRIFT_FASTTRACK43_NGA_EDITORIAL_20261202.md",
-      "locales": {
-        "it": {
-          "short": "«Life on the East Side» è un dipinto di Jerome Myers nella collezione della National Gallery of Art di Washington.",
-          "detail": "Datazione indicata dal museo: «1931». Tecnica e supporto nella formulazione del catalogo NGA: «oil on canvas»."
-        },
-        "en": {
-          "short": "“Life on the East Side” is a painting by Jerome Myers in the collection of the National Gallery of Art, Washington.",
-          "detail": "Date recorded by the museum: “1931”. Original NGA catalogue wording for the medium and support: “oil on canvas”."
-        },
-        "fr": {
-          "short": "« Life on the East Side » est une peinture de Jerome Myers, conservée à la National Gallery of Art de Washington.",
-          "detail": "Datation indiquée par le musée : « 1931 ». Technique et support tels que décrits dans le catalogue NGA : « oil on canvas »."
-        },
-        "es": {
-          "short": "«Life on the East Side» es una pintura de Jerome Myers conservada en la National Gallery of Art de Washington.",
-          "detail": "Datación indicada por el museo: «1931». Técnica y soporte según la formulación original del catálogo NGA: «oil on canvas»."
-        },
-        "de": {
-          "short": "„Life on the East Side“ ist ein Gemälde von Jerome Myers in der Sammlung der National Gallery of Art in Washington.",
-          "detail": "Datierung laut Museumskatalog: „1931“. Material und Technik im Wortlaut des NGA-Katalogs: „oil on canvas“."
-        },
-        "pt": {
-          "short": "“Life on the East Side” é uma pintura de Jerome Myers na coleção da National Gallery of Art de Washington.",
-          "detail": "Datação indicada pelo museu: “1931”. Técnica e suporte na redação original do catálogo NGA: “oil on canvas”."
-        }
-      }
-    },
-    {
       "sourceKey": "ngamodern:46545",
       "sourceFingerprint": "2c5f28b8d12d9ee8ce0a7a304987b51a4f0214b79766ce8885910995a8bdbdb5",
       "sourceFacts": {
@@ -4575,50 +4443,6 @@
         "pt": {
           "short": "“The Musician” é uma pintura de Louis Casimir Ladislas Marcoussis na coleção da National Gallery of Art de Washington.",
           "detail": "Datação indicada pelo museu: “1914”. Técnica e suporte na redação original do catálogo NGA: “oil on canvas”."
-        }
-      }
-    },
-    {
-      "sourceKey": "ngamodern:52350",
-      "sourceFingerprint": "bbdba4e59c0bd2346834386b69a67067681d0a101cdeb2cc967eb4ec69fa5fb1",
-      "sourceFacts": {
-        "title": "Ailsa Mellon Bruce",
-        "artist": "Philip  Alexius de László",
-        "date": "1926",
-        "medium": "oil on canvas",
-        "museum": "National Gallery of Art, Washington"
-      },
-      "status": "APPROVED",
-      "sourceFactChecked": true,
-      "translationReviewed": true,
-      "editorialReviewApproved": true,
-      "reviewMethod": "AI_SOURCE_BOUND",
-      "reviewedBy": "App Factory AI — source-grounded editorial QA",
-      "reviewEvidence": "docs/ARTDRIFT_FASTTRACK43_NGA_EDITORIAL_20261202.md",
-      "locales": {
-        "it": {
-          "short": "«Ailsa Mellon Bruce» è un dipinto di Philip  Alexius de László nella collezione della National Gallery of Art di Washington.",
-          "detail": "Datazione indicata dal museo: «1926». Tecnica e supporto nella formulazione del catalogo NGA: «oil on canvas»."
-        },
-        "en": {
-          "short": "“Ailsa Mellon Bruce” is a painting by Philip  Alexius de László in the collection of the National Gallery of Art, Washington.",
-          "detail": "Date recorded by the museum: “1926”. Original NGA catalogue wording for the medium and support: “oil on canvas”."
-        },
-        "fr": {
-          "short": "« Ailsa Mellon Bruce » est une peinture de Philip  Alexius de László, conservée à la National Gallery of Art de Washington.",
-          "detail": "Datation indiquée par le musée : « 1926 ». Technique et support tels que décrits dans le catalogue NGA : « oil on canvas »."
-        },
-        "es": {
-          "short": "«Ailsa Mellon Bruce» es una pintura de Philip  Alexius de László conservada en la National Gallery of Art de Washington.",
-          "detail": "Datación indicada por el museo: «1926». Técnica y soporte según la formulación original del catálogo NGA: «oil on canvas»."
-        },
-        "de": {
-          "short": "„Ailsa Mellon Bruce“ ist ein Gemälde von Philip  Alexius de László in der Sammlung der National Gallery of Art in Washington.",
-          "detail": "Datierung laut Museumskatalog: „1926“. Material und Technik im Wortlaut des NGA-Katalogs: „oil on canvas“."
-        },
-        "pt": {
-          "short": "“Ailsa Mellon Bruce” é uma pintura de Philip  Alexius de László na coleção da National Gallery of Art de Washington.",
-          "detail": "Datação indicada pelo museu: “1926”. Técnica e suporte na redação original do catálogo NGA: “oil on canvas”."
         }
       }
     },
@@ -6247,50 +6071,6 @@
         "pt": {
           "short": "“The New York Window” é uma pintura de Childe Hassam na coleção da National Gallery of Art de Washington.",
           "detail": "Datação indicada pelo museu: “1912”. Técnica e suporte na redação original do catálogo NGA: “oil on canvas”."
-        }
-      }
-    },
-    {
-      "sourceKey": "ngamodern:57652",
-      "sourceFingerprint": "2a0fcc43a38dece636829be1dbefa71a93cd74ec0f1e58e55734ff1ee6e785dc",
-      "sourceFacts": {
-        "title": "The Requisition",
-        "artist": "Jean-Louis Forain",
-        "date": "c. 1919",
-        "medium": "oil on canvas",
-        "museum": "National Gallery of Art, Washington"
-      },
-      "status": "APPROVED",
-      "sourceFactChecked": true,
-      "translationReviewed": true,
-      "editorialReviewApproved": true,
-      "reviewMethod": "AI_SOURCE_BOUND",
-      "reviewedBy": "App Factory AI — source-grounded editorial QA",
-      "reviewEvidence": "docs/ARTDRIFT_FASTTRACK43_NGA_EDITORIAL_20261202.md",
-      "locales": {
-        "it": {
-          "short": "«The Requisition» è un dipinto di Jean-Louis Forain nella collezione della National Gallery of Art di Washington.",
-          "detail": "Datazione indicata dal museo: «c. 1919». Tecnica e supporto nella formulazione del catalogo NGA: «oil on canvas»."
-        },
-        "en": {
-          "short": "“The Requisition” is a painting by Jean-Louis Forain in the collection of the National Gallery of Art, Washington.",
-          "detail": "Date recorded by the museum: “c. 1919”. Original NGA catalogue wording for the medium and support: “oil on canvas”."
-        },
-        "fr": {
-          "short": "« The Requisition » est une peinture de Jean-Louis Forain, conservée à la National Gallery of Art de Washington.",
-          "detail": "Datation indiquée par le musée : « c. 1919 ». Technique et support tels que décrits dans le catalogue NGA : « oil on canvas »."
-        },
-        "es": {
-          "short": "«The Requisition» es una pintura de Jean-Louis Forain conservada en la National Gallery of Art de Washington.",
-          "detail": "Datación indicada por el museo: «c. 1919». Técnica y soporte según la formulación original del catálogo NGA: «oil on canvas»."
-        },
-        "de": {
-          "short": "„The Requisition“ ist ein Gemälde von Jean-Louis Forain in der Sammlung der National Gallery of Art in Washington.",
-          "detail": "Datierung laut Museumskatalog: „c. 1919“. Material und Technik im Wortlaut des NGA-Katalogs: „oil on canvas“."
-        },
-        "pt": {
-          "short": "“The Requisition” é uma pintura de Jean-Louis Forain na coleção da National Gallery of Art de Washington.",
-          "detail": "Datação indicada pelo museu: “c. 1919”. Técnica e suporte na redação original do catálogo NGA: “oil on canvas”."
         }
       }
     },
