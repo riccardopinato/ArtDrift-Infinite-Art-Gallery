@@ -1,0 +1,23 @@
+# Art Drift — NGA Modern: 10-step evidence/release gate
+
+Project baseline: App Factory Core `44bdca48b0c27ee4692780ff666102dac2221b2b`; Master v27; Golden Index v31.
+Branch: `feature/artdrift-fasttrack4-wave1-source-crosswalk-20261201`; PR #137. All evidence is source/branch-scoped; not a claim about main.
+
+| Step | Evidence / result | State |
+| --- | --- | --- |
+| 1. Consolidate PR | Cumulative PR body reconciled to actual source imports and HOLD lanes | IN PROGRESS |
+| 2. Source rights | 150 NGA images acquired; 149 displayable; object 46631 on individual HOLD despite dataset `openaccess=1` | BLOCKING COMMERCIAL RELEASE |
+| 3. Museum links | Pinned institutional metadata and native IDs; canonical link sweep of every NGA page is outstanding | PARTIAL |
+| 4. Source/bitmap integrity | Hash and catalog tests; 150 WebP asset files; independent recorded source hashes | CI PENDING |
+| 5. Infinite canvas | Existing bounded prefetch and progressive images preserved; no new FPS claim until physical measurements | PHYSICAL QA PENDING |
+| 6. Search and World Tour | MuseumCatalog provides NGA records, existing search/world-museum tour consume approved records | CI PENDING |
+| 7. Six locale editorial | 149 records x 6 locale = 894 source-factual short/detail pairs; excludes HOLD | CI PENDING |
+| 8. QA on Android | Need exact APK SHA, device model/OS, offline/on-line pan/zoom, revisit, favorites, crash/log and frame measurements | NOT VERIFIED |
+| 9. Merge & signed RC | Exact-head CI + rights/image exclusion + physical QA + stable signing required; no main merge yet | BLOCKED |
+| 10. Play Store | Internal/closed tests, store listing, privacy/data declarations and exact-artifact distribution checks | BLOCKED |
+
+**Mandatory safety:** an image that is hidden from the runtime but physically bundled into APK/AAB is not omitted from distribution. The 46631 WebP must be physically removed from any commercially distributed artifact until official NGA evidence resolves the rights conflict.
+
+**No external provider change:** no new paid AI API, no new billing/cloud, no Gallery Drift/shared Core edits. Walters/Cleveland not re-imported; Paris rights-HOLD candidates remain excluded.
+
+Known actual native contracts: original 2400-work canvas layout/camera unchanged; new museum content is additive. Pre-existing mobile prefetch maxConcurrent=3/maxQueued=18; real frame latency is not certified merely by that code.
