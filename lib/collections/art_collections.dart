@@ -78,6 +78,13 @@ class ArtCollections {
       {'it':'Washington, D.C.', 'en':'Washington, D.C.',
        'fr':'Washington, D.C.', 'es':'Washington, D.C.',
        'de':'Washington, D.C.', 'pt':'Washington, D.C.'}),
+    ArtCollection('museum-nga-modern',
+      {'it':'NGA · Arte moderna', 'en':'NGA · Modern art',
+       'fr':'NGA · Art moderne', 'es':'NGA · Arte moderno',
+       'de':'NGA · Moderne Kunst', 'pt':'NGA · Arte moderna'},
+      {'it':'Dipinti dal 1870 al 1955', 'en':'Paintings from 1870 to 1955',
+       'fr':'Peintures de 1870 à 1955', 'es':'Pinturas de 1870 a 1955',
+       'de':'Gemälde von 1870 bis 1955', 'pt':'Pinturas de 1870 a 1955'}),
     ArtCollection('museum-rijks',
       {'it':'Rijksmuseum', 'en':'Rijksmuseum', 'fr':'Rijksmuseum',
        'es':'Rijksmuseum', 'de':'Rijksmuseum', 'pt':'Rijksmuseum'},
@@ -140,7 +147,9 @@ class ArtCollections {
         return _year20.hasMatch(art.date) || _twentieth.hasMatch(art.date);
       case 'museum-met': return art.museumSource == 'met';
       case 'museum-cleveland': return art.museumSource == 'cleveland';
-      case 'museum-nga': return art.museumSource == 'nga';
+      case 'museum-nga': return art.museumSource == 'nga' ||
+          art.museumSource == 'ngamodern';
+      case 'museum-nga-modern': return art.museumSource == 'ngamodern';
       case 'museum-rijks': return art.museumSource == 'rijks';
       case 'museum-smithsonian': return art.museumSource == 'smithsonian';
       default: return false;

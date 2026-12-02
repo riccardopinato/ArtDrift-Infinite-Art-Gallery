@@ -2,6 +2,8 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:artdrift/collections/art_collections.dart';
 import 'package:artdrift/models/artwork.dart';
+import 'package:artdrift/museums/museum_catalog.dart';
+import 'support/fasttrack_counts.dart';
 
 Artwork art(int id, String title, {String date = '', String source = 'met',
     List<String> subjects = const [], bool publicDomain = true}) => Artwork(
@@ -20,6 +22,7 @@ Artwork art(int id, String title, {String date = '', String source = 'met',
 );
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
   test('six localizations and stable collection IDs are present', () {
     final ids = <String>{};
     for (final collection in ArtCollections.all) {
@@ -86,4 +89,21 @@ void main() {
     expect(seascapes.contains(art(54, 'Oceania portrait')), isFalse);
   });
 
+  test('NGA modern collection includes only 149 source-approved paintings', () async {
+    final catalog = await const MuseumCatalog().bundled();
+    final modern = ArtCollections.all.singleWhere(
+      (c) => c.id == 'museum-nga-modern');
+    final museum = ArtCollections.all.singleWhere(
+      (c) => c.id == 'museum-nga');
+    final modernWorks = ArtCollections.members(modern, catalog);
+    expect(modernWorks.length, fastTrackNgaModernDisplayCount);
+    expect(modernWorks.every((art) => art.museumSource == 'ngamodern' &&
+        art.displayable && art.hasBundledPreview), isTrue);
+    expect(modernWorks.any((art) => art.museumNativeId == '46631'), isFalse);
+    final grouped = ArtCollections.members(museum, catalog);
+    expect(grouped.where((art) => art.museumSource == 'ngamodern').length,
+        fastTrackNgaModernDisplayCount);
+    expect(ArtCollections.available(catalog).map((c) => c.id),
+        contains('museum-nga-modern'));
+  });
 }

@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:artdrift/models/artwork.dart';
 import 'package:artdrift/museums/museum_catalog.dart';
 import 'package:artdrift/services/artwork_editorial_catalog.dart';
+import 'support/fasttrack_counts.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -14,7 +15,7 @@ void main() {
     final approved = await ArtEditorialCatalog.load();
     final yaleRows = jsonDecode(await rootBundle.loadString(
         'assets/museums/catalog_fasttrack_yale_20261130_001.json')) as List;
-    expect(approved.length, 200 + yaleRows.length);
+    expect(approved.length, 200 + yaleRows.length + fastTrackNgaModernDisplayCount);
     final raw = jsonDecode(await rootBundle.loadString(
         'assets/museums/catalog_fasttrack_walters_20261130_001.json')) as List;
     expect(raw.length, 100);
