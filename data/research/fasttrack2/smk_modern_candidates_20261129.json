@@ -1,0 +1,269 @@
+{
+  "schema_version": 1,
+  "museum": "SMK National Gallery of Denmark",
+  "policy": "https://www.smk.dk/article/smk-api/",
+  "status": "RESEARCH_ONLY",
+  "source_lanes": [
+    {
+      "offset": 0,
+      "fetched": 200,
+      "eligible": 3
+    },
+    {
+      "offset": 200,
+      "fetched": 200,
+      "eligible": 0
+    },
+    {
+      "offset": 400,
+      "fetched": 200,
+      "eligible": 0
+    },
+    {
+      "offset": 600,
+      "fetched": 200,
+      "eligible": 0
+    },
+    {
+      "offset": 800,
+      "fetched": 200,
+      "eligible": 0
+    },
+    {
+      "offset": 1000,
+      "fetched": 200,
+      "eligible": 0
+    },
+    {
+      "offset": 1200,
+      "fetched": 200,
+      "eligible": 0
+    },
+    {
+      "offset": 1400,
+      "fetched": 200,
+      "eligible": 0
+    },
+    {
+      "offset": 1600,
+      "fetched": 200,
+      "eligible": 2
+    },
+    {
+      "offset": 1800,
+      "fetched": 200,
+      "eligible": 0
+    },
+    {
+      "offset": 2000,
+      "fetched": 200,
+      "eligible": 0
+    },
+    {
+      "offset": 2200,
+      "fetched": 200,
+      "eligible": 1
+    },
+    {
+      "offset": 2400,
+      "fetched": 200,
+      "eligible": 0
+    },
+    {
+      "offset": 2600,
+      "fetched": 200,
+      "eligible": 0
+    },
+    {
+      "offset": 2800,
+      "fetched": 200,
+      "eligible": 3
+    },
+    {
+      "offset": 3000,
+      "fetched": 200,
+      "eligible": 2
+    },
+    {
+      "offset": 3200,
+      "fetched": 200,
+      "eligible": 0
+    },
+    {
+      "offset": 3400,
+      "fetched": 200,
+      "eligible": 1
+    }
+  ],
+  "candidate_count": 12,
+  "records": [
+    {
+      "source_identity": "smk:KKS13358d",
+      "title": "",
+      "source_rights_uri": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "public_domain": true,
+      "image_source_url": "https://api.smk.dk/api/v1/download/W3siaW1nX3VybCI6Imh0dHBzOi8vaWlwLnNtay5kay9paWlmL2pwMi90NDM1Z2ozOHJfa2tzMTMzNThkLnRpZi5qcDIvZnVsbC9mdWxsLzAvbmF0aXZlLmpwZyIsInB1YmxpY19kb21haW4iOnRydWUsIm9iamVjdF9udW1iZXIiOiJLS1MxMzM1OGQiLCJudW0iOiIifV0=/KKS13358d.jpg",
+      "date_estimate": 1859,
+      "publication_status": "RESEARCH_ONLY"
+    },
+    {
+      "source_identity": "smk:KKS13358e",
+      "title": "",
+      "source_rights_uri": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "public_domain": true,
+      "image_source_url": "https://api.smk.dk/api/v1/download/W3siaW1nX3VybCI6Imh0dHBzOi8vaWlwLnNtay5kay9paWlmL2pwMi93ZDM3NjE5MGRfa2tzMTMzNThlLnRpZi5qcDIvZnVsbC9mdWxsLzAvbmF0aXZlLmpwZyIsInB1YmxpY19kb21haW4iOnRydWUsIm9iamVjdF9udW1iZXIiOiJLS1MxMzM1OGUiLCJudW0iOiIifV0=/KKS13358e.jpg",
+      "date_estimate": 1859,
+      "publication_status": "RESEARCH_ONLY"
+    },
+    {
+      "source_identity": "smk:KKS13358h",
+      "title": "",
+      "source_rights_uri": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "public_domain": true,
+      "image_source_url": "https://api.smk.dk/api/v1/download/W3siaW1nX3VybCI6Imh0dHBzOi8vaWlwLnNtay5kay9paWlmL2pwMi9xODExa3EyNW5fa2tzMTMzNThoLnRpZi5qcDIvZnVsbC9mdWxsLzAvbmF0aXZlLmpwZyIsInB1YmxpY19kb21haW4iOnRydWUsIm9iamVjdF9udW1iZXIiOiJLS1MxMzM1OGgiLCJudW0iOiIifV0=/KKS13358h.jpg",
+      "date_estimate": 1857,
+      "publication_status": "RESEARCH_ONLY"
+    },
+    {
+      "source_identity": "smk:KKS1971-373/9",
+      "title": "",
+      "source_rights_uri": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "public_domain": true,
+      "image_source_url": "https://api.smk.dk/api/v1/download/W3siaW1nX3VybCI6Imh0dHBzOi8vaWlwLnNtay5kay9paWlmL2pwMi85ejkwMzM1NjVfa2tzMTk3MV8zNzNfOS50aWYuanAyL2Z1bGwvZnVsbC8wL25hdGl2ZS5qcGciLCJwdWJsaWNfZG9tYWluIjp0cnVlLCJvYmplY3RfbnVtYmVyIjoiS0tTMTk3MS0zNzMvOSIsIm51bSI6IiJ9XQ==/KKS1971-373/9.jpg",
+      "date_estimate": 1882,
+      "publication_status": "RESEARCH_ONLY"
+    },
+    {
+      "source_identity": "smk:KKS1971-373/2",
+      "title": "",
+      "source_rights_uri": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "public_domain": true,
+      "image_source_url": "https://api.smk.dk/api/v1/download/W3siaW1nX3VybCI6Imh0dHBzOi8vaWlwLnNtay5kay9paWlmL2pwMi9obTUwdHc0OTdfa2tzMTk3MV8zNzNfMi50aWYuanAyL2Z1bGwvZnVsbC8wL25hdGl2ZS5qcGciLCJwdWJsaWNfZG9tYWluIjp0cnVlLCJvYmplY3RfbnVtYmVyIjoiS0tTMTk3MS0zNzMvMiIsIm51bSI6IiJ9XQ==/KKS1971-373/2.jpg",
+      "date_estimate": 1882,
+      "publication_status": "RESEARCH_ONLY"
+    },
+    {
+      "source_identity": "smk:KMS8914",
+      "title": "",
+      "source_rights_uri": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "public_domain": true,
+      "image_source_url": "https://api.smk.dk/api/v1/download/W3siaW1nX3VybCI6Imh0dHBzOi8vaWlwLnNtay5kay9paWlmL2pwMi9nZjA2ZzcxNXBfa21zODkxNC50aWYuanAyL2Z1bGwvZnVsbC8wL25hdGl2ZS5qcGciLCJwdWJsaWNfZG9tYWluIjp0cnVlLCJvYmplY3RfbnVtYmVyIjoiS01TODkxNCIsIm51bSI6IiJ9XQ==/KMS8914.jpg",
+      "date_estimate": 1891,
+      "publication_status": "RESEARCH_ONLY"
+    },
+    {
+      "source_identity": "smk:KKSgb17313",
+      "title": "",
+      "source_rights_uri": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "public_domain": true,
+      "image_source_url": "https://api.smk.dk/api/v1/download/W3siaW1nX3VybCI6Imh0dHBzOi8vaWlwLnNtay5kay9paWlmL2pwMi9kdjEzeng5NzVfa2tzZ2IxNzMxMy50aWYuanAyL2Z1bGwvZnVsbC8wL25hdGl2ZS5qcGciLCJwdWJsaWNfZG9tYWluIjp0cnVlLCJvYmplY3RfbnVtYmVyIjoiS0tTZ2IxNzMxMyIsIm51bSI6IiJ9XQ==/KKSgb17313.jpg",
+      "date_estimate": 1852,
+      "publication_status": "RESEARCH_ONLY"
+    },
+    {
+      "source_identity": "smk:KKS14345",
+      "title": "",
+      "source_rights_uri": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "public_domain": true,
+      "image_source_url": "https://api.smk.dk/api/v1/download/W3siaW1nX3VybCI6Imh0dHBzOi8vaWlwLnNtay5kay9paWlmL2pwMi80eDUxaHAyNmhfa2tzMTQzNDUudGlmLmpwMi9mdWxsL2Z1bGwvMC9uYXRpdmUuanBnIiwicHVibGljX2RvbWFpbiI6dHJ1ZSwib2JqZWN0X251bWJlciI6IktLUzE0MzQ1IiwibnVtIjoiIn1d/KKS14345.jpg",
+      "date_estimate": 1897,
+      "publication_status": "RESEARCH_ONLY"
+    },
+    {
+      "source_identity": "smk:KKS6417",
+      "title": "",
+      "source_rights_uri": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "public_domain": true,
+      "image_source_url": "https://api.smk.dk/api/v1/download/W3siaW1nX3VybCI6Imh0dHBzOi8vaWlwLnNtay5kay9paWlmL2pwMi9jMjQ3ZHozMzlfa2tzNjQxNy50aWYuanAyL2Z1bGwvZnVsbC8wL25hdGl2ZS5qcGciLCJwdWJsaWNfZG9tYWluIjp0cnVlLCJvYmplY3RfbnVtYmVyIjoiS0tTNjQxNyIsIm51bSI6IiJ9XQ==/KKS6417.jpg",
+      "date_estimate": 1898,
+      "publication_status": "RESEARCH_ONLY"
+    },
+    {
+      "source_identity": "smk:KKS6809",
+      "title": "",
+      "source_rights_uri": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "public_domain": true,
+      "image_source_url": "https://api.smk.dk/api/v1/download/W3siaW1nX3VybCI6Imh0dHBzOi8vaWlwLnNtay5kay9paWlmL2pwMi9kNzkxc2s5N2pfa2tzNjgwOS50aWYuanAyL2Z1bGwvZnVsbC8wL25hdGl2ZS5qcGciLCJwdWJsaWNfZG9tYWluIjp0cnVlLCJvYmplY3RfbnVtYmVyIjoiS0tTNjgwOSIsIm51bSI6IiJ9XQ==/KKS6809.jpg",
+      "date_estimate": 1896,
+      "publication_status": "RESEARCH_ONLY"
+    },
+    {
+      "source_identity": "smk:KKSgb17233",
+      "title": "",
+      "source_rights_uri": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "public_domain": true,
+      "image_source_url": "https://api.smk.dk/api/v1/download/W3siaW1nX3VybCI6Imh0dHBzOi8vaWlwLnNtay5kay9paWlmL2pwMi8yMjI3bXQ2OWNfa2tzZ2IxNzIzMy50aWYuanAyL2Z1bGwvZnVsbC8wL25hdGl2ZS5qcGciLCJwdWJsaWNfZG9tYWluIjp0cnVlLCJvYmplY3RfbnVtYmVyIjoiS0tTZ2IxNzIzMyIsIm51bSI6IiJ9XQ==/KKSgb17233.jpg",
+      "date_estimate": 1850,
+      "publication_status": "RESEARCH_ONLY"
+    },
+    {
+      "source_identity": "smk:KKSbog11178a",
+      "title": "",
+      "source_rights_uri": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "public_domain": true,
+      "image_source_url": "https://api.smk.dk/api/v1/download/W3siaW1nX3VybCI6Imh0dHBzOi8vaWlwLnNtay5kay9paWlmL2pwMi8xdjUzazMwMnNfa2tzYm9nMTExNzhhLnRpZi5qcDIvZnVsbC9mdWxsLzAvbmF0aXZlLmpwZyIsInB1YmxpY19kb21haW4iOnRydWUsIm9iamVjdF9udW1iZXIiOiJLS1Nib2cxMTE3OGEiLCJudW0iOiIifV0=/KKSbog11178a.jpg",
+      "date_estimate": 1916,
+      "publication_status": "RESEARCH_ONLY"
+    }
+  ],
+  "sample_schema": {
+    "keys": [
+      "acquisition_date",
+      "acquisition_date_precision",
+      "artist",
+      "brightness",
+      "colors",
+      "colortemp",
+      "contrast",
+      "created",
+      "dimensions",
+      "documentation",
+      "enrichment_url",
+      "entropy",
+      "frontend_url",
+      "has_3d_file",
+      "has_image",
+      "id",
+      "iiif_manifest",
+      "image_cropped",
+      "image_height",
+      "image_hq",
+      "image_iiif_id",
+      "image_iiif_info",
+      "image_mime_type",
+      "image_native",
+      "image_orientation",
+      "image_size",
+      "image_thumbnail",
+      "image_width",
+      "modified",
+      "object_names",
+      "object_number",
+      "object_url",
+      "on_display",
+      "production",
+      "production_date",
+      "production_dates_notes",
+      "public_domain",
+      "responsible_department",
+      "rights",
+      "saturation",
+      "similar_images_url",
+      "suggested_bg_color",
+      "techniques",
+      "titles"
+    ],
+    "date_fields": {
+      "production_date": [
+        {
+          "start": "1500-01-01T00:00:00.000Z",
+          "end": "1550-01-01T00:00:00.000Z",
+          "period": "1500-1550"
+        }
+      ],
+      "production_year": null,
+      "date": null,
+      "dating": null
+    }
+  }
+}
