@@ -108,6 +108,19 @@ class ApprovedCompactIndexTest(unittest.TestCase):
         self.assertEqual(result["neighbors"], {"aic:1": [["aic:2", 4100]]})
         self.assertEqual(result["model_sha256"], MODEL_SHA256)
 
+    def test_real_216_pair_screen_is_entirely_blocked(self):
+        path = (Path(__file__).resolve().parents[2] /
+                "research/tai036/TAI036_216_PAIR_METADATA_SCREEN_20261207.csv")
+        rows = load_csv(path)
+        self.assertEqual(len(rows), 216)
+        self.assertEqual(len({r["source_key"] for r in rows}), 72)
+        self.assertTrue(all(r["decision"] == "HOLD"
+                            and r["visual_review"] == "NOT_VISUALLY_REVIEWED"
+                            and r["model_redistribution"] == "HOLD"
+                            for r in rows))
+        with self.assertRaisesRegex(ValueError, "review decision"):
+            build_index(rows, rows, self.model, self.rights)
+
     def test_csv_schema_and_group_count_fail_closed(self):
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory) / "screen.csv"
