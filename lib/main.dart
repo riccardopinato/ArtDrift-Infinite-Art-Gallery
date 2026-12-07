@@ -16,6 +16,8 @@ import 'ui/localization.dart';
 import 'ui/museum_portal.dart';
 import 'models/artwork.dart';
 import 'screens/artwork_detail.dart';
+import 'screens/art_similar_research_sheet.dart';
+import 'services/art_similar_research.dart';
 import 'ui/tile_origin_flight.dart';
 import 'services/catalog_service.dart';
 import 'services/favorites.dart';
@@ -189,6 +191,14 @@ class _GalleryHomeState extends State<GalleryHome> {
 
   void _open(Artwork artwork) => _openArtworkInGroup(artwork, _artworks);
 
+  Future<void> _openSimilarResearch(Artwork source) async {
+    if (!ArtSimilarResearch.enabled || !mounted) return;
+    final selected = await ArtSimilarResearchSheet.show(context,
+      source: source, catalog: _artworks);
+    if (!mounted || selected == null) return;
+    _openArtworkInGroup(selected, _artworks);
+  }
+
   void _openCollection(ArtCollection collection) {
     final available = _artworks.where((art) =>
       art.hasBundledPreview || ArtOfflineThumbnailIndex.instance.has(art));
@@ -221,6 +231,8 @@ class _GalleryHomeState extends State<GalleryHome> {
         initialIndex: start,
         isFavorite: _favorites.contains,
         onToggleFavorite: _toggleFavorite,
+        onShowSimilar: ArtSimilarResearch.enabled
+            ? _openSimilarResearch : null,
         onArtworkChanged: (next) => identity.value = next.catalogKey,
       ),
       transitionsBuilder: (context, animation, secondaryAnimation, child) =>
