@@ -89,3 +89,26 @@ App Factory baseline read at Core main
 `814302aedbe1c2de8b7890b7a901ecb7211ef47e` (CURRENT master v27,
 Golden Index v31). Art Drift main base
 `1c5d178992db99df59715461cae994cdd30b15df`.
+
+## Real paintings lab benchmark — 7 December 2026
+
+A real E3-level, research-only Linux CPU workflow ran against 24 existing
+AIC painting thumbnails sourced from the Art Drift repository (24 distinct
+source IDs, 48 transformed-image queries):
+
+- [Exact model/fixture CI PASS](https://github.com/riccardopinato/ArtDrift-Infinite-Art-Gallery/actions/runs/47721826844).
+- Official checkpoint SHA-256 verified; MediaPipe Tasks 0.10.21.
+- Brightness +7%: Recall@1 = 1.0; Recall@5 = 1.0; 24/24 transformed
+  queries ranked the matching source above the most similar *other* source.
+- 84% center crop re-expanded: Recall@1 = 1.0; Recall@5 = 1.0;
+  same-source ranked above hardest other source on 24/24 queries.
+- CPU inference time on hosted Linux runner, **not Android**: median 1.2 ms,
+  maximum 2.132 ms, excluding decoding/preprocessing and indexing overhead.
+- Research result: **SOURCE-FIXTURE PASS / E3 scope only**. It does NOT prove
+  different artworks are meaningfully similar, retrieval quality at catalog
+  scale, availability of redistribution rights, actual UI usage or phone E4.
+
+The workflow publishes only its JSON metrics; the model and derived images
+are never uploaded. Later versions of the script also emit *unverified*
+cross-painting nearest-neighbor candidates for separate manual visual review.
+Those candidate pairs are not labeled ground truth or promotion evidence.
