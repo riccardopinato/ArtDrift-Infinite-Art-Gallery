@@ -51,8 +51,11 @@ jobs:
           assert len(report["sample_ids"]) == 72
           for cohort in report["results"].values():
               assert cohort["sample_count"] == 72
-              assert 0.0 <= cohort["recall_at_1"] <= 1.0
-              assert 0.0 <= cohort["recall_at_5"] <= 1.0
+              # This is an E3 regression threshold for SAME-painting
+              # transforms; it is NOT approval of visual recommendation quality.
+              assert cohort["recall_at_1"] >= 0.95
+              assert cohort["recall_at_5"] >= 0.95
+              assert cohort["positive_beats_hardest_negative"] >= 69
           proxy = report["artist_proxy_not_ground_truth"]
           assert proxy["eligible_repeated_artist_queries"] >= 20
           assert proxy["distinct_eligible_artists"] >= 5
