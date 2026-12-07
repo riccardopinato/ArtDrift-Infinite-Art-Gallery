@@ -60,13 +60,13 @@ jobs:
             --output build/tai036-art-e3/review_board.html
       - name: Generate AIC 843px image comparison board for curator review
         run: |
-          python3 scripts/tai036_highres_review_board.py \
+          python3 -m scripts.tai036_highres_review_board \
             --root . \
             --shortlist research/tai036/TAI036_SHORTLIST_29_RESEARCH_ONLY.json \
             --output build/tai036-art-e3/aic_29_highres_review_board.html
       - name: Verify all 29 official AIC artwork public-domain records
         run: |
-          python3 scripts/tai036_aic_rights_ledger.py \
+          python3 -m scripts.tai036_aic_rights_ledger \
             --root . \
             --shortlist research/tai036/TAI036_SHORTLIST_29_RESEARCH_ONLY.json \
             --output build/tai036-art-e3/aic_29_public_domain_records.json
@@ -74,7 +74,7 @@ jobs:
         id: iiif_gate
         continue-on-error: true
         run: |
-          python3 scripts/tai036_aic_highres_verify.py \
+          python3 -m scripts.tai036_aic_highres_verify \
             --root . \
             --shortlist research/tai036/TAI036_SHORTLIST_29_RESEARCH_ONLY.json \
             --output build/tai036-art-e3/aic_29_highres_source_audit.json
