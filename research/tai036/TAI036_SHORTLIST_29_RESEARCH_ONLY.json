@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "type": "research_shortlist_only_NOT_AUTHORIZED",
+  "description": "29 directional candidate suggestions, 20 unique unordered artwork pairs, based on assistant screening of small source thumbnails. No distribution or model/image rights clearance. No visual curator approval. Not an app asset.",
+  "release_enabled": false,
+  "model_redistribution": "HOLD",
+  "image_derived_rights": "HOLD",
+  "independent_visual_review": "NOT_DONE",
+  "selected_directional_count": 29,
+  "unique_undirected_count": 20,
+  "neighbors": {
+    "aic:100191": [
+      "aic:81545"
+    ],
+    "aic:103139": [
+      "aic:20701"
+    ],
+    "aic:111623": [
+      "aic:94127"
+    ],
+    "aic:111632": [
+      "aic:20535"
+    ],
+    "aic:127643": [
+      "aic:7634"
+    ],
+    "aic:156596": [
+      "aic:16549"
+    ],
+    "aic:16544": [
+      "aic:20701",
+      "aic:103139"
+    ],
+    "aic:20534": [
+      "aic:265263",
+      "aic:94240"
+    ],
+    "aic:20535": [
+      "aic:111632",
+      "aic:20545",
+      "aic:100476"
+    ],
+    "aic:20545": [
+      "aic:20535"
+    ],
+    "aic:20701": [
+      "aic:103139",
+      "aic:16544"
+    ],
+    "aic:44065": [
+      "aic:72183"
+    ],
+    "aic:4758": [
+      "aic:65845"
+    ],
+    "aic:65845": [
+      "aic:4758",
+      "aic:111623"
+    ],
+    "aic:7634": [
+      "aic:127643"
+    ],
+    "aic:81545": [
+      "aic:100191"
+    ],
+    "aic:81576": [
+      "aic:4749",
+      "aic:80499"
+    ],
+    "aic:87045": [
+      "aic:265263"
+    ],
+    "aic:87088": [
+      "aic:105462"
+    ],
+    "aic:94127": [
+      "aic:111623"
+    ],
+    "aic:94240": [
+      "aic:198905",
+      "aic:20534"
+    ]
+  }
+}
