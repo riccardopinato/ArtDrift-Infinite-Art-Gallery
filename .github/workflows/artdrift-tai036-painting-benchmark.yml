@@ -1,0 +1,171 @@
+name: Art Drift TAI-036 — painting retrieval research (E3 only)
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/tai036_art_image_benchmark.py'
+      - 'scripts/tests/test_tai036_art_image_benchmark.py'
+      - 'scripts/tests/test_tai036_approved_neighbors.py'
+      - 'tools/tai036_build_approved_neighbors.py'
+      - 'research/tai036/**'
+      - 'scripts/tai036_pixel_pair_audit.py'
+      - 'scripts/tai036_review_board.py'
+      - 'scripts/tests/test_tai036_review_board.py'
+      - 'scripts/tests/test_tai036_thumbnail_triage.py'
+      - 'scripts/tai036_aic_highres_verify.py'
+      - 'scripts/tests/test_tai036_aic_highres_verify.py'
+      - 'scripts/tai036_highres_review_board.py'
+      - 'scripts/tai036_aic_rights_ledger.py'
+      - 'tools/tai036_build_approved_shortlist29.py'
+      - 'scripts/tests/test_tai036_approved_shortlist29.py'
+      - 'research/tai036/TAI036_SHORTLIST_29_RESEARCH_ONLY.json'
+      - '.github/workflows/artdrift-tai036-painting-benchmark.yml'
+      - 'assets/gallery/catalog.json'
+      - 'assets/gallery/thumbs/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  painting-e3:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout own source and existing thumbnail pack
+        uses: actions/checkout@v4
+      - name: Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Unit check sample identities and metric calculations
+        run: python3 -m unittest scripts.tests.test_tai036_art_image_benchmark scripts.tests.test_tai036_approved_neighbors scripts.tests.test_tai036_review_board scripts.tests.test_tai036_thumbnail_triage scripts.tests.test_tai036_aic_highres_verify scripts.tests.test_tai036_approved_shortlist29
+      - name: Install inference-only dependencies
+        run: python3 -m pip install --disable-pip-version-check "mediapipe==0.10.21" "Pillow==11.3.0"
+      - name: Real Linux CPU inference on all 72 bundled AIC painting thumbnails
+        run: |
+          python3 scripts/tai036_art_image_benchmark.py \
+            --root . \
+            --output build/tai036-art-e3/report.json \
+            --review-output build/tai036-art-e3/review_candidates.csv
+      - name: Pixel-check all 216 actual painting candidate pairs
+        run: |
+          python3 -m scripts.tai036_pixel_pair_audit \
+            --root . \
+            --screen research/tai036/TAI036_216_PAIR_METADATA_SCREEN_20261207.csv \
+            --output build/tai036-art-e3/pixel_pair_audit.json
+      - name: Generate 216-pair image comparison review board
+        run: |
+          python3 -m scripts.tai036_review_board \
+            --screen research/tai036/TAI036_216_PAIR_METADATA_SCREEN_20261207.csv \
+            --output build/tai036-art-e3/review_board.html
+      - name: Generate AIC 843px image comparison board for curator review
+        run: |
+          python3 -m scripts.tai036_highres_review_board \
+            --root . \
+            --shortlist research/tai036/TAI036_SHORTLIST_29_RESEARCH_ONLY.json \
+            --output build/tai036-art-e3/aic_29_highres_review_board.html
+      - name: Verify all 29 official AIC artwork public-domain records
+        run: |
+          python3 -m scripts.tai036_aic_rights_ledger \
+            --root . \
+            --shortlist research/tai036/TAI036_SHORTLIST_29_RESEARCH_ONLY.json \
+            --output build/tai036-art-e3/aic_29_public_domain_records.json
+      - name: Attempt high-resolution IIIF validation (external 403 remains HOLD)
+        id: iiif_gate
+        continue-on-error: true
+        run: |
+          python3 -m scripts.tai036_aic_highres_verify \
+            --root . \
+            --shortlist research/tai036/TAI036_SHORTLIST_29_RESEARCH_ONLY.json \
+            --output build/tai036-art-e3/aic_29_highres_source_audit.json
+      - name: Record actual high-resolution gate outcome
+        if: always()
+        run: |
+          if [ "${{ steps.iiif_gate.outcome }}" = "success" ]; then
+            echo "TAI036_HIGHRES_GATE_PASS" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "TAI036_HIGHRES_GATE_BLOCKED — official IIIF source unavailable on GitHub runner" >> "$GITHUB_STEP_SUMMARY"
+            echo "::warning::High-res source access blocked; no rights/index promotion."
+          fi
+      - name: Validate report identity and non-release status
+        run: |
+          python3 - <<'PY'
+          import csv
+          import json
+          from pathlib import Path
+          report = json.loads(Path("build/tai036-art-e3/report.json").read_text())
+          assert report["model_id"] == "TAI-036"
+          assert report["model_bytes"] == 4_117_670
+          assert report["research_only"] is True
+          assert report["commercial_redistribution_cleared"] is False
+          assert report["android_e4_certified"] is False
+          assert report["semantic_art_similarity_certified"] is False
+          assert len(report["sample_ids"]) == 72
+          for cohort in report["results"].values():
+              assert cohort["sample_count"] == 72
+              # This is an E3 regression threshold for SAME-painting
+              # transforms; it is NOT approval of visual recommendation quality.
+              assert cohort["recall_at_1"] >= 0.95
+              assert cohort["recall_at_5"] >= 0.95
+              assert cohort["positive_beats_hardest_negative"] >= 69
+          proxy = report["artist_proxy_not_ground_truth"]
+          assert proxy["eligible_repeated_artist_queries"] >= 20
+          assert proxy["distinct_eligible_artists"] >= 5
+          assert len(report["visual_neighbors_unverified"]) == 72
+          with Path("build/tai036-art-e3/review_candidates.csv").open(
+                  encoding="utf-8", newline="") as stream:
+              rows = list(csv.DictReader(stream))
+          pixel = json.loads(Path("build/tai036-art-e3/pixel_pair_audit.json").read_text())
+          assert pixel["pair_count"] == 216
+          assert pixel["source_artwork_count"] == 72
+          assert pixel["all_pairs_release"] == "HOLD"
+          assert len(pixel["pairs"]) == 216
+          assert all(pair["visual_judgment"] == "NOT_VISUALLY_REVIEWED"
+                     and pair["pair_release"] == "HOLD"
+                     and 0 <= pair["color_hist_cosine"] <= 1.00001
+                     and 0 <= pair["dhash_structure_agreement"] <= 1
+                     for pair in pixel["pairs"])
+          high_board = Path("build/tai036-art-e3/aic_29_highres_review_board.html").read_text()
+          assert high_board.count("<article>") == 29
+          assert high_board.count('<img loading="lazy"') == 58
+          assert "RIGHTS_HOLD.json" in high_board
+          rights = json.loads(Path("build/tai036-art-e3/aic_29_public_domain_records.json").read_text())
+          assert rights["official_records_verified"] == 29
+          assert rights["directed_pairs_in_shortlist"] == 29
+          assert rights["commercial_derived_index_legal_clearance"] is False
+          assert rights["production_authorized"] is False
+          highres_report = Path("build/tai036-art-e3/aic_29_highres_source_audit.json")
+          if highres_report.exists():
+              hi = json.loads(highres_report.read_text())
+              assert hi["images_verified"] == 29
+              assert hi["relationships_verified"] == 29
+              assert hi["release_ready"] is False
+              assert hi["model_and_derived_rights_approved"] is False
+              assert all(p["is_public_domain"] and p["official_metadata_match"]
+                         for p in hi["source_proofs"].values())
+          else:
+              print("TAI036_HIGHRES_SOURCE_GATE_BLOCKED_NOT_A_RELEASE_PASS")
+          board = Path("build/tai036-art-e3/review_board.html").read_text()
+          assert board.count('<article class="pair"') == 216
+          assert board.count('<img loading="lazy"') == 432
+          assert len(rows) == 72 * 3
+          assert all(row["status"] == "UNREVIEWED" and not row["reviewer"]
+                     and not row["visual_similarity_review"] for row in rows)
+          print("TAI036_PAINTING_RESEARCH_REPORT_VALID")
+          PY
+      - name: Upload metrics only — no photos or model weights
+        uses: actions/upload-artifact@v4
+        with:
+          name: tai036-artdrift-painting-research-${{ github.sha }}
+          path: |
+            build/tai036-art-e3/report.json
+            build/tai036-art-e3/review_candidates.csv
+            build/tai036-art-e3/pixel_pair_audit.json
+            build/tai036-art-e3/review_board.html
+            build/tai036-art-e3/aic_29_public_domain_records.json
+            build/tai036-art-e3/aic_29_highres_source_audit.json
+            build/tai036-art-e3/aic_29_highres_review_board.html
+          if-no-files-found: error
+          retention-days: 7
