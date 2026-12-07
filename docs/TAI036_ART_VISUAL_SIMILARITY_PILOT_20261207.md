@@ -360,3 +360,37 @@ per-artwork open-access/derived-index rights evidence, an authorized
 compact index and physical Android acceptance. All remain separate
 from E3 source and CI truth. Until these gates, the 29-link research
 shortlist stays non-releasable and the Dart consumer disabled.
+
+## Outcome after current official-source verification
+
+The evidence shows a split result:
+- **Official source/rights metadata**: 29/29 AIC records matched by ID,
+  title, original image UUID, `is_public_domain=true`, and painting type,
+  in exact source [GitHub Actions run 47728995355](https://github.com/riccardopinato/ArtDrift-Infinite-Art-Gallery/actions/runs/47728995355).
+- **843px source bytes**: HTTP 403 from the official image host when
+  GitHub Actions requested the first image. No successful full-resolution
+  review or model re-embedding can be claimed. The separate CI stage marks
+  this as a `BLOCKED` gate even when code/metadata tests pass.
+- **Model license**: the independent LiteRT Community card reports embedded
+  Apache-2.0 metadata. A verified publisher-issued license and notice ledger
+  for the byte-pinned original model, and the legal treatment of derived
+  indexes in the target commercial distribution, remain unresolved.
+- **Image rights**: the museum marks all 29 source artworks public domain,
+  recommends the `is_public_domain` filter, and permits hotlinking in API
+  documentation, but defers legal responsibility to the museum's Image
+  Licensing and Terms pages. A per-image source ledger is not itself a
+  signed commercial license review.
+
+A new **29-only** admission path avoids incorrectly demanding
+independent human adjudication of all 216 original suggestions:
+`tools/tai036_build_approved_shortlist29.py`. It requires all 29
+source-grounded high-resolution human review rows, the verified official
+843px source audit, the AIC 29-record provenance ledger, original model
+license/notice approval and individual image/derived-index commercial
+rights ledgers. **All 187 non-shortlisted candidates remain excluded
+by construction.** The Dart consumer accepts the 29-row type only
+with seven SHA-256 evidence fingerprints and stays disabled by default.
+
+No authorized index exists while any gate remains HOLD/BLOCKED.
+Do not infer that a successful synthetic test indicates real-world
+publication authorization.
