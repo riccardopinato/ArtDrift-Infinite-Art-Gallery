@@ -112,3 +112,74 @@ The workflow publishes only its JSON metrics; the model and derived images
 are never uploaded. Later versions of the script also emit *unverified*
 cross-painting nearest-neighbor candidates for separate manual visual review.
 Those candidate pairs are not labeled ground truth or promotion evidence.
+
+## Broader painting cohort — real Linux E3 evidence
+
+- The pinned original model was exercised on **all 72** bundled AIC
+  public-domain-flagged paintings (not all galleries or museums).
+- [72-artwork Linux CPU execution PASS](https://github.com/riccardopinato/ArtDrift-Infinite-Art-Gallery/actions/runs/47723565240).
+- 72/72 on brightness +7% and 72/72 on center-crop 84% were correct at
+  Recall@1. These are transformations of the *same* original paintings.
+- 25 eligible paintings across five repeatedly represented artists: first
+  different-painting neighbor had matching artist in **40%** of queries,
+  same artist present within top five in **68%**; uniform random first-place
+  artist baseline for this exact cohort was **9.46%**. The baseline uses
+  real artist frequencies; this metric is only a weak metadata proxy.
+- Median model-only inference on hosted Linux was **1.567 ms**, excluding
+  model initialization, JPEG/WebP decode, network, indexing and UI costs.
+- The CI now requires transformed-painting Recall@1/@5 >= 0.95 and
+  ≥69/72 positives above the hardest same-cohort negative. These are
+  **fixture regression thresholds**, not promotion/release criteria.
+- For human visual evaluation, CI generates a **metadata-only**
+  `review_candidates.csv` with 216 rows (72 paintings × nearest three
+  other paintings), retaining an explicit `UNREVIEWED` status and empty
+  visual rating/reviewer/evidence fields. Human ratings are not inferred.
+- No derived index is shipped and the app still has no «Opere simili» UI.
+
+## Android architecture and licensing reconnaissance
+
+Google AI Edge documents its Android MediaPipe Image Embedder API
+(`com.google.mediapipe:tasks-vision`), Java `ImageEmbedder`, normalized
+embeddings and on-device inference:
+https://developers.google.com/edge/mediapipe/solutions/vision/image_embedder
+
+For this app there are TWO distinct architectural choices, neither yet
+released:
+
+A. **Precomputed on-device lookup**: run the verified model in an
+   offline research environment against individually approved museum
+   images; ship only a reviewed, rights-cleared compact neighbor index.
+   This avoids model/runtime installation in the APK and is suitable
+   for a static/art-historical library, but cannot embed new images
+   dynamically. Estimate: 1,024 float32 coordinates ≈ 4,096 bytes per
+   artwork, or ≈18.4 MB raw at 4,500 artworks, before metadata and
+   compression. Prefer human-reviewed Top-K identity pairs if rankings
+   alone are needed, rather than bundling all vectors.
+
+B. **On-device inference**: bundle/load the exact pinned 4,117,670-byte
+   model and MediaPipe Tasks native runtime via Android integration.
+   This supports arbitrary images only when the app has a legitimate
+   feature requiring it. Requires ARM64 physical evidence, model/runtime
+   sizing, threading and memory profiling, Android security, 16 KB
+   compatibility and consent/privacy review before enablement.
+
+**License investigation, not clearance:** an independent LiteRT
+Community Hugging Face model card identifies the byte-identical model
+and reports an Apache-2.0 SPDX license from embedded TFLite metadata:
+https://huggingface.co/litert-community/MediaPipe-ImageEmbedder-MobileNet-V3-Small
+This is useful evidence but does NOT independently approve original
+Google artifact redistribution, NOTICE requirements, derivative-index
+rights or distinct museum image rights. The registry status remains
+`commercial redistribution HOLD` until exact model metadata and
+all distribution obligations are reviewed and recorded. No legal
+certification is implied.
+
+### Explicit next gates
+
+1. Human review of candidate pairs on image content, composition,
+   color/style and misleading matches; use `review_candidates.csv`.
+2. Multimuseum, multi-style benchmark with source/derivative rights and
+   representative positive/negative labels, not just 72 AIC originals.
+3. Pick one consumer architecture and measure its true packaged cost.
+4. Only after legal/product/device gates, enable localized UI and
+   seek E4/E5 promotion. Keep PR Draft until then.
