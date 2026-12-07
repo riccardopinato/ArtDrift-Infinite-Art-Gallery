@@ -33,10 +33,12 @@ jobs:
         run: |
           python3 scripts/tai036_art_image_benchmark.py \
             --root . \
-            --output build/tai036-art-e3/report.json
+            --output build/tai036-art-e3/report.json \
+            --review-output build/tai036-art-e3/review_candidates.csv
       - name: Validate report identity and non-release status
         run: |
           python3 - <<'PY'
+          import csv
           import json
           from pathlib import Path
           report = json.loads(Path("build/tai036-art-e3/report.json").read_text())
@@ -55,12 +57,20 @@ jobs:
           assert proxy["eligible_repeated_artist_queries"] >= 20
           assert proxy["distinct_eligible_artists"] >= 5
           assert len(report["visual_neighbors_unverified"]) == 72
+          with Path("build/tai036-art-e3/review_candidates.csv").open(
+                  encoding="utf-8", newline="") as stream:
+              rows = list(csv.DictReader(stream))
+          assert len(rows) == 72 * 3
+          assert all(row["status"] == "UNREVIEWED" and not row["reviewer"]
+                     and not row["visual_similarity_review"] for row in rows)
           print("TAI036_PAINTING_RESEARCH_REPORT_VALID")
           PY
       - name: Upload metrics only — no photos or model weights
         uses: actions/upload-artifact@v4
         with:
           name: tai036-artdrift-painting-research-${{ github.sha }}
-          path: build/tai036-art-e3/report.json
+          path: |
+            build/tai036-art-e3/report.json
+            build/tai036-art-e3/review_candidates.csv
           if-no-files-found: error
           retention-days: 7
