@@ -1,0 +1,62 @@
+name: Art Drift TAI-036 — painting retrieval research (E3 only)
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/tai036_art_image_benchmark.py'
+      - 'scripts/tests/test_tai036_art_image_benchmark.py'
+      - '.github/workflows/artdrift-tai036-painting-benchmark.yml'
+      - 'assets/gallery/catalog.json'
+      - 'assets/gallery/thumbs/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  painting-e3:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout own source and existing thumbnail pack
+        uses: actions/checkout@v4
+      - name: Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Unit check sample identities and metric calculations
+        run: python3 -m unittest scripts.tests.test_tai036_art_image_benchmark
+      - name: Install inference-only dependencies
+        run: python3 -m pip install --disable-pip-version-check "mediapipe==0.10.21" "Pillow==11.3.0"
+      - name: Real Linux CPU inference on 24 existing AIC painting thumbnails
+        run: |
+          python3 scripts/tai036_art_image_benchmark.py \
+            --root . \
+            --output build/tai036-art-e3/report.json
+      - name: Validate report identity and non-release status
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("build/tai036-art-e3/report.json").read_text())
+          assert report["model_id"] == "TAI-036"
+          assert report["model_bytes"] == 4_117_670
+          assert report["research_only"] is True
+          assert report["commercial_redistribution_cleared"] is False
+          assert report["android_e4_certified"] is False
+          assert report["semantic_art_similarity_certified"] is False
+          assert len(report["sample_ids"]) == 24
+          for cohort in report["results"].values():
+              assert cohort["sample_count"] == 24
+              assert 0.0 <= cohort["recall_at_1"] <= 1.0
+              assert 0.0 <= cohort["recall_at_5"] <= 1.0
+          print("TAI036_PAINTING_RESEARCH_REPORT_VALID")
+          PY
+      - name: Upload metrics only — no photos or model weights
+        uses: actions/upload-artifact@v4
+        with:
+          name: tai036-artdrift-painting-research-${{ github.sha }}
+          path: build/tai036-art-e3/report.json
+          if-no-files-found: error
+          retention-days: 7
