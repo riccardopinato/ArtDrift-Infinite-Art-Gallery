@@ -394,3 +394,52 @@ with seven SHA-256 evidence fingerprints and stays disabled by default.
 No authorized index exists while any gate remains HOLD/BLOCKED.
 Do not infer that a successful synthetic test indicates real-world
 publication authorization.
+
+## Experimental ART_ONLY UI integration (7 December 2026)
+
+**SOURCE_IMPLEMENTED / RELEASE_DISABLED.** The app's existing artwork
+detail now has an optional, explicitly labeled `Opere simili ·
+sperimentale` action. It opens a scrollable, source-bound suggestion
+sheet with existing bundled AIC artwork thumbnails, artwork title and
+artist. Selecting a suggestion uses the established `ArtworkDetail`
+navigation; no canvas math, camera coordinates, museum search, favorites,
+or common Drift Core behavior is changed.
+
+The research mapping lives in
+`lib/services/art_similar_research.dart` and is a source-exact,
+static Dart representation of
+`research/tai036/TAI036_SHORTLIST_29_RESEARCH_ONLY.json`.
+It has 29 directed relationships across 21 origins, 20 distinct
+unordered pairs, and no vectors, weights, images or new permissions.
+Preview and public-domain checks reject unavailable/other-museum items.
+
+The action and sheet are disabled in ordinary Android/Web builds by
+the compile-time flag, **default false**:
+
+```dart
+const bool.fromEnvironment(
+  'ARTDRIFT_ENABLE_TAI036_RESEARCH', defaultValue: false)
+```
+
+Optional private proof command (development only):
+```sh
+flutter test --dart-define=ARTDRIFT_ENABLE_TAI036_RESEARCH=true test/art_similar_research_opt_in_test.dart
+# To manually preview in a non-public development build ONLY:
+flutter run --dart-define=ARTDRIFT_ENABLE_TAI036_RESEARCH=true
+```
+
+The standard Android CI `flutter test`, analyze, and ARM64
+`flutter build apk --release` NEVER set the opt-in flag; a second
+isolated test step uses it only for opt-in logic. UI strings explicitly
+identify experimental/uncertified recommendations in all six app
+languages. No public APK enables the feature through this PR.
+
+**Not authorized for Play or public distribution.** The private
+development flag is not an art rights/model-license authorization and
+must not be enabled on distributed packages. Official 29/29 AIC API
+public-domain records passed; IIIF 843px source download got HTTP 403
+on the runner. Therefore high-resolution visual reviews, model
+license/NOTICE proof, derived-image rights, authorized compact index
+and exact-artifact physical mobile acceptance remain separate HOLD
+gates. Approved-index parser remains distinct from this experimental
+research sheet. Keep PR Draft until those gates are independently met.
