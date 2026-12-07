@@ -15,6 +15,7 @@ on:
       - 'scripts/tests/test_tai036_thumbnail_triage.py'
       - 'scripts/tai036_aic_highres_verify.py'
       - 'scripts/tests/test_tai036_aic_highres_verify.py'
+      - 'scripts/tai036_highres_review_board.py'
       - 'research/tai036/TAI036_SHORTLIST_29_RESEARCH_ONLY.json'
       - '.github/workflows/artdrift-tai036-painting-benchmark.yml'
       - 'assets/gallery/catalog.json'
@@ -56,6 +57,12 @@ jobs:
           python3 -m scripts.tai036_review_board \
             --screen research/tai036/TAI036_216_PAIR_METADATA_SCREEN_20261207.csv \
             --output build/tai036-art-e3/review_board.html
+      - name: Generate AIC 843px image comparison board for curator review
+        run: |
+          python3 scripts/tai036_highres_review_board.py \
+            --root . \
+            --shortlist research/tai036/TAI036_SHORTLIST_29_RESEARCH_ONLY.json \
+            --output build/tai036-art-e3/aic_29_highres_review_board.html
       - name: Official AIC 843px image and rights-metadata verification — 29 sources
         run: |
           python3 scripts/tai036_aic_highres_verify.py \
@@ -100,6 +107,10 @@ jobs:
                      and 0 <= pair["color_hist_cosine"] <= 1.00001
                      and 0 <= pair["dhash_structure_agreement"] <= 1
                      for pair in pixel["pairs"])
+          high_board = Path("build/tai036-art-e3/aic_29_highres_review_board.html").read_text()
+          assert high_board.count("<article>") == 29
+          assert high_board.count('<img loading="lazy"') == 58
+          assert "RIGHTS_HOLD.json" in high_board
           hi = json.loads(Path("build/tai036-art-e3/aic_29_highres_source_audit.json").read_text())
           assert hi["images_verified"] == 29
           assert hi["relationships_verified"] == 29
@@ -125,5 +136,6 @@ jobs:
             build/tai036-art-e3/pixel_pair_audit.json
             build/tai036-art-e3/review_board.html
             build/tai036-art-e3/aic_29_highres_source_audit.json
+            build/tai036-art-e3/aic_29_highres_review_board.html
           if-no-files-found: error
           retention-days: 7
