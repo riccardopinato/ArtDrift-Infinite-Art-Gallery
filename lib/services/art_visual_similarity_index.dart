@@ -91,7 +91,7 @@ class ArtVisualSimilarityIndex {
         score += probe[i] * vector[i];
       }
       if (!score.isFinite) continue;
-      matches.add(ArtVisualSimilarityMatch(art, score.clamp(-1.0, 1.0)));
+      matches.add(ArtVisualSimilarityMatch(art, score.clamp(-1.0, 1.0).toDouble()));
     }
     matches.sort((a, b) {
       final compare = b.similarity.compareTo(a.similarity);
