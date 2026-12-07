@@ -12,6 +12,7 @@ on:
       - 'scripts/tai036_pixel_pair_audit.py'
       - 'scripts/tai036_review_board.py'
       - 'scripts/tests/test_tai036_review_board.py'
+      - 'scripts/tests/test_tai036_thumbnail_triage.py'
       - '.github/workflows/artdrift-tai036-painting-benchmark.yml'
       - 'assets/gallery/catalog.json'
       - 'assets/gallery/thumbs/**'
@@ -32,7 +33,7 @@ jobs:
         with:
           python-version: '3.11'
       - name: Unit check sample identities and metric calculations
-        run: python3 -m unittest scripts.tests.test_tai036_art_image_benchmark scripts.tests.test_tai036_approved_neighbors scripts.tests.test_tai036_review_board
+        run: python3 -m unittest scripts.tests.test_tai036_art_image_benchmark scripts.tests.test_tai036_approved_neighbors scripts.tests.test_tai036_review_board scripts.tests.test_tai036_thumbnail_triage
       - name: Install inference-only dependencies
         run: python3 -m pip install --disable-pip-version-check "mediapipe==0.10.21" "Pillow==11.3.0"
       - name: Real Linux CPU inference on all 72 bundled AIC painting thumbnails
