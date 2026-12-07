@@ -1,0 +1,197 @@
+#!/usr/bin/env python3
+"""TAI-036 painting retrieval smoke benchmark: E3-only, never an app asset.
+
+Uses already-bundled, public-domain-flagged AIC painting thumbnails.
+Fetches the original pinned MediaPipe model temporarily from the publisher,
+checks its SHA256 and never uploads/commits model or image derivatives.
+The benchmark is NOT a redistribution/license decision or a semantic-art
+retrieval certification.
+"""
+import argparse
+import hashlib
+import io
+import json
+import math
+import statistics
+import time
+import urllib.request
+from pathlib import Path
+
+MODEL_URL = ("https://storage.googleapis.com/mediapipe-models/"
+             "image_embedder/mobilenet_v3_small/float32/1/"
+             "mobilenet_v3_small.tflite")
+MODEL_SHA256 = "bbbb4c51a55a53905af1daec995ca1aae355046f8839bb8c9f5ce9271394bc40"
+MODEL_BYTES = 4_117_670
+SAMPLE_IDS = (874, 2169, 4749, 4758, 4887, 7634, 14647, 14655,
+              15708, 16544, 19333, 20199, 20534, 20701, 27992, 31816,
+              44065, 59908, 62042, 65845, 81545, 87045, 93554, 100191)
+
+
+def load_paintings(root: Path):
+    records = json.loads((root / "assets/gallery/catalog.json").read_text(
+        encoding="utf-8"))
+    by_id = {int(row["id"]): row for row in records}
+    items = []
+    for ident in SAMPLE_IDS:
+        record = by_id.get(ident)
+        if not record or record.get("is_public_domain") is not True:
+            raise ValueError(f"AIC item {ident} is absent or not public domain")
+        if record.get("artwork_type_title", "").lower() != "painting":
+            raise ValueError(f"AIC item {ident} is not a painting")
+        expected = f"assets/gallery/thumbs/{ident}.webp"
+        if record.get("bootstrap_asset") != expected:
+            raise ValueError(f"AIC bootstrap file identity mismatch: {ident}")
+        path = (root / expected).resolve()
+        if not path.is_relative_to(root.resolve()) or not path.is_file():
+            raise ValueError(f"AIC artwork thumbnail unavailable: {ident}")
+        items.append((f"aic:{ident}", path))
+    return items
+
+
+def fetch_model():
+    req = urllib.request.Request(
+        MODEL_URL, headers={"User-Agent": "AppFactory-ArtDrift-TAI036-QA/1.0"})
+    with urllib.request.urlopen(req, timeout=60) as response:
+        if response.geturl() != MODEL_URL:
+            raise ValueError("Unexpected model redirect")
+        payload = response.read(MODEL_BYTES + 1)
+    if (len(payload) != MODEL_BYTES or
+            hashlib.sha256(payload).hexdigest() != MODEL_SHA256):
+        raise ValueError("TAI-036 pinned model size/hash mismatch")
+    return payload
+
+
+def cosine(left, right):
+    return float(sum(a * b for a, b in zip(left, right)))
+
+
+def evaluate(originals, variants):
+    """Fixed-identity transformations, NOT a ground truth for art similarity."""
+    if len(originals) < 3 or set(originals) != set(variants):
+        raise ValueError("Need at least three disjoint source identities")
+    scores = []
+    pairs = []
+    for key in sorted(variants):
+        query = variants[key]
+        ranking = sorted(
+            ((candidate, cosine(query, vector))
+             for candidate, vector in originals.items()),
+            key=lambda row: (-row[1], row[0]),
+        )
+        rank = next(index + 1 for index, row in enumerate(ranking)
+                    if row[0] == key)
+        positive = next(score for candidate, score in ranking if candidate == key)
+        hardest_negative = max(score for candidate, score in ranking if candidate != key)
+        scores.append((rank, positive, hardest_negative))
+        pairs.append({"catalog_key": key, "rank": rank,
+                      "positive_cosine": round(positive, 6),
+                      "hardest_negative_cosine": round(hardest_negative, 6)})
+    n = len(scores)
+    return {
+        "sample_count": n,
+        "recall_at_1": round(sum(rank == 1 for rank, _, _ in scores) / n, 4),
+        "recall_at_5": round(sum(rank <= 5 for rank, _, _ in scores) / n, 4),
+        "median_positive_cosine": round(statistics.median(x[1] for x in scores), 6),
+        "median_hard_negative_cosine": round(statistics.median(x[2] for x in scores), 6),
+        "positive_beats_hardest_negative": sum(x[1] > x[2] for x in scores),
+        "per_image": pairs,
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument("--output", type=Path, required=True)
+    args = parser.parse_args()
+    root = args.root.resolve(strict=True)
+    items = load_paintings(root)
+    from PIL import Image, ImageEnhance
+    import numpy as np
+    import mediapipe as mp
+    import tempfile
+
+    model = fetch_model()
+    options = None
+    with tempfile.TemporaryDirectory(prefix="tai036-art-e3-") as directory:
+        model_path = Path(directory) / "model.tflite"
+        model_path.write_bytes(model)
+        options = mp.tasks.vision.ImageEmbedderOptions(
+            base_options=mp.tasks.BaseOptions(model_asset_path=str(model_path)),
+            running_mode=mp.tasks.vision.RunningMode.IMAGE,
+            l2_normalize=True,
+            quantize=False,
+        )
+        with mp.tasks.vision.ImageEmbedder.create_from_options(options) as embedder:
+            latencies_ms = []
+
+            def embed(pil_image):
+                rgb = np.ascontiguousarray(np.array(pil_image.convert("RGB"),
+                                                    dtype=np.uint8))
+                image = mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb)
+                start = time.perf_counter()
+                result = embedder.embed(image)
+                latencies_ms.append((time.perf_counter() - start) * 1000)
+                if len(result.embeddings) != 1:
+                    raise ValueError("TAI-036 unexpected embedding head count")
+                vector = [float(v) for v in result.embeddings[0].embedding]
+                norm = math.sqrt(sum(x * x for x in vector))
+                if (len(vector) != 1024 or
+                        not all(math.isfinite(x) for x in vector) or norm < 1e-8):
+                    raise ValueError("TAI-036 invalid 1024-d output")
+                return [v / norm for v in vector]
+
+            originals = {}
+            transformed = {"brightness_107": {}, "center_crop_84": {}}
+            for key, path in items:
+                with Image.open(path) as raw:
+                    base = raw.convert("RGB")
+                if min(base.size) < 24:
+                    raise ValueError(f"Thumbnail too small for pilot: {key}")
+                originals[key] = embed(base)
+                transformed["brightness_107"][key] = embed(
+                    ImageEnhance.Brightness(base).enhance(1.07))
+                w, h = base.size
+                box = (int(w * 0.08), int(h * 0.08),
+                       max(int(w * 0.92), int(w * 0.08) + 1),
+                       max(int(h * 0.92), int(h * 0.08) + 1))
+                transformed["center_crop_84"][key] = embed(
+                    base.crop(box).resize(base.size, Image.Resampling.BILINEAR))
+
+    report = {
+        "schema_version": 1,
+        "model_id": "TAI-036",
+        "model_sha256": MODEL_SHA256,
+        "model_bytes": MODEL_BYTES,
+        "runtime": f"Linux CPU MediaPipe {mp.__version__}",
+        "source": "Existing Art Drift bundled AIC public-domain metadata thumbnails",
+        "research_only": True,
+        "commercial_redistribution_cleared": False,
+        "android_e4_certified": False,
+        "semantic_art_similarity_certified": False,
+        "sample_ids": [key for key, _ in items],
+        "queries_per_transformation": len(items),
+        "results": {name: evaluate(originals, transformed[name])
+                    for name in sorted(transformed)},
+        "latency_linux_ms_median": round(statistics.median(latencies_ms), 3),
+        "latency_linux_ms_max": round(max(latencies_ms), 3),
+        "limitations": [
+            "Existing small bundled thumbnails, not full-res paintings",
+            "Source identity transformed-image recall, not subjective art similarity",
+            "No Android physical inference, no app index shipped, no user-photo access",
+            "No model or derived-index distribution rights approval",
+        ],
+    }
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n",
+                           encoding="utf-8")
+    print(json.dumps({key: value for key, value in report.items()
+                      if key not in ("results", "sample_ids")}, sort_keys=True))
+    for label, metrics in report["results"].items():
+        print(f"{label}: Recall@1={metrics['recall_at_1']} "
+              f"Recall@5={metrics['recall_at_5']} "
+              f"positive beats hard negative="
+              f"{metrics['positive_beats_hardest_negative']}/{metrics['sample_count']}")
+
+
+if __name__ == "__main__":
+    main()
