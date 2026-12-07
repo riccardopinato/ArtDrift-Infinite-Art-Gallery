@@ -63,7 +63,12 @@ class ApprovedShortlist29Test(unittest.TestCase):
         self.aic = {
             "official_records_verified": 29,
             "commercial_derived_index_legal_clearance": False,
-            "records": {key: {} for key in keys},
+            "records": {
+                key: {
+                    "official_api_record_confirmed": True,
+                    "official_is_public_domain": True,
+                } for key in keys
+            },
         }
 
     def build(self):
