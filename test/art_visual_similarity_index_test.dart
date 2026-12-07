@@ -38,7 +38,7 @@ void main() {
     });
     final index = ArtVisualSimilarityIndex.fromJson(raw);
     final originalOrder = catalog.map((a) => a.id).toList();
-    final results = index.findSimilar(catalog.first, catalog);
+    final results = index.findSimilar(catalog.first, catalog, imageAvailable: (_) => true);
     expect(results.map((m) => m.artwork.id).toList(), [2, 3, 4]);
     expect(results.first.similarity, greaterThan(results[1].similarity));
     expect(catalog.map((a) => a.id).toList(), originalOrder);
@@ -54,8 +54,8 @@ void main() {
     }));
     expect(index.findSimilar(catalog.first, catalog, limit: 1,
         imageAvailable: (a) => a.id != 2).single.artwork.id, 3);
-    expect(index.findSimilar(art(99), catalog), isEmpty);
-    expect(() => index.findSimilar(catalog.first, catalog, limit: 101),
+    expect(index.findSimilar(art(99), catalog, imageAvailable: (_) => true), isEmpty);
+    expect(() => index.findSimilar(catalog.first, catalog, limit: 101, imageAvailable: (_) => true),
         throwsRangeError);
   });
 
@@ -83,7 +83,7 @@ void main() {
       'aic:2': vector(1, 0),
       'aic:3': vector(1, 0),
     }));
-    expect(index.findSimilar(art(1), catalog)
+    expect(index.findSimilar(art(1), catalog, imageAvailable: (_) => true)
         .map((e) => e.artwork.catalogKey).toList(), ['aic:2', 'aic:3']);
   });
 }
