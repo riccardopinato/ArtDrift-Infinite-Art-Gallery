@@ -24,7 +24,10 @@ class ArtApprovedVisualNeighborIndex {
         raw['model_id'] != ArtVisualSimilarityIndex.modelId ||
         raw['model_sha256'] != ArtVisualSimilarityIndex.modelSha256 ||
         raw['scale'] != 10000 ||
-        raw['reviewed_pair_count'] != 216 ||
+        (raw['reviewed_pair_count'] != 216 &&
+            raw['reviewed_pair_count'] != 29) ||
+        (raw['reviewed_pair_count'] == 29 &&
+            raw['screened_pair_count'] != 216) ||
         raw['approved_pair_count'] is! int ||
         raw['neighbors'] is! Map ||
         raw['evidence_sha256'] is! Map) {
@@ -32,7 +35,10 @@ class ArtApprovedVisualNeighborIndex {
     }
     final sha = RegExp(r'^[a-f0-9]{64}$');
     final evidence = raw['evidence_sha256'] as Map;
-    const names = ['screen', 'review', 'model_clearance', 'artwork_clearance'];
+    const baseNames = ['screen', 'review', 'model_clearance', 'artwork_clearance'];
+    const shortlistNames = ['shortlist', 'highres', 'aic'];
+    final names = raw['reviewed_pair_count'] == 29
+        ? [...baseNames, ...shortlistNames] : baseNames;
     if (evidence.length != names.length ||
         names.any((name) =>
             evidence[name] is! String || !sha.hasMatch(evidence[name]))) {
