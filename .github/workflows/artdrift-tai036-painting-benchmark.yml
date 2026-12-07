@@ -13,6 +13,9 @@ on:
       - 'scripts/tai036_review_board.py'
       - 'scripts/tests/test_tai036_review_board.py'
       - 'scripts/tests/test_tai036_thumbnail_triage.py'
+      - 'scripts/tai036_aic_highres_verify.py'
+      - 'scripts/tests/test_tai036_aic_highres_verify.py'
+      - 'research/tai036/TAI036_SHORTLIST_29_RESEARCH_ONLY.json'
       - '.github/workflows/artdrift-tai036-painting-benchmark.yml'
       - 'assets/gallery/catalog.json'
       - 'assets/gallery/thumbs/**'
@@ -33,7 +36,7 @@ jobs:
         with:
           python-version: '3.11'
       - name: Unit check sample identities and metric calculations
-        run: python3 -m unittest scripts.tests.test_tai036_art_image_benchmark scripts.tests.test_tai036_approved_neighbors scripts.tests.test_tai036_review_board scripts.tests.test_tai036_thumbnail_triage
+        run: python3 -m unittest scripts.tests.test_tai036_art_image_benchmark scripts.tests.test_tai036_approved_neighbors scripts.tests.test_tai036_review_board scripts.tests.test_tai036_thumbnail_triage scripts.tests.test_tai036_aic_highres_verify
       - name: Install inference-only dependencies
         run: python3 -m pip install --disable-pip-version-check "mediapipe==0.10.21" "Pillow==11.3.0"
       - name: Real Linux CPU inference on all 72 bundled AIC painting thumbnails
@@ -53,6 +56,12 @@ jobs:
           python3 -m scripts.tai036_review_board \
             --screen research/tai036/TAI036_216_PAIR_METADATA_SCREEN_20261207.csv \
             --output build/tai036-art-e3/review_board.html
+      - name: Official AIC 843px image and rights-metadata verification — 29 sources
+        run: |
+          python3 scripts/tai036_aic_highres_verify.py \
+            --root . \
+            --shortlist research/tai036/TAI036_SHORTLIST_29_RESEARCH_ONLY.json \
+            --output build/tai036-art-e3/aic_29_highres_source_audit.json
       - name: Validate report identity and non-release status
         run: |
           python3 - <<'PY'
@@ -91,6 +100,13 @@ jobs:
                      and 0 <= pair["color_hist_cosine"] <= 1.00001
                      and 0 <= pair["dhash_structure_agreement"] <= 1
                      for pair in pixel["pairs"])
+          hi = json.loads(Path("build/tai036-art-e3/aic_29_highres_source_audit.json").read_text())
+          assert hi["images_verified"] == 29
+          assert hi["relationships_verified"] == 29
+          assert hi["release_ready"] is False
+          assert hi["model_and_derived_rights_approved"] is False
+          assert all(p["is_public_domain"] and p["official_metadata_match"]
+                     for p in hi["source_proofs"].values())
           board = Path("build/tai036-art-e3/review_board.html").read_text()
           assert board.count('<article class="pair"') == 216
           assert board.count('<img loading="lazy"') == 432
@@ -108,5 +124,6 @@ jobs:
             build/tai036-art-e3/review_candidates.csv
             build/tai036-art-e3/pixel_pair_audit.json
             build/tai036-art-e3/review_board.html
+            build/tai036-art-e3/aic_29_highres_source_audit.json
           if-no-files-found: error
           retention-days: 7
