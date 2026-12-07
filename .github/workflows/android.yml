@@ -70,6 +70,10 @@ jobs:
         run: flutter analyze --no-fatal-infos
       - name: Tests
         run: flutter test
+      - name: Test TAI-036 research UI opt-in in isolation (NOT the APK)
+        run: |
+          flutter test --dart-define=ARTDRIFT_ENABLE_TAI036_RESEARCH=true \
+            test/art_similar_research_opt_in_test.dart
       - name: Build optimized Android ARM64 APK (internal test signing)
         run: flutter build apk --release --target-platform android-arm64
       - name: Upload optimized ARM64 APK
