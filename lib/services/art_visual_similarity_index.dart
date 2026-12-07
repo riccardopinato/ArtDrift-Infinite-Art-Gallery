@@ -69,7 +69,7 @@ class ArtVisualSimilarityIndex {
     Artwork source,
     Iterable<Artwork> catalog, {
     int limit = 12,
-    bool Function(Artwork)? imageAvailable,
+    required bool Function(Artwork) imageAvailable,
   }) {
     if (limit <= 0 || limit > 100) {
       throw RangeError.range(limit, 1, 100, 'limit');
@@ -81,7 +81,7 @@ class ArtVisualSimilarityIndex {
     for (final art in catalog) {
       final key = art.catalogKey;
       if (key == source.catalogKey || !seen.add(key) ||
-          !art.displayable || imageAvailable?.call(art) == false) {
+          !art.displayable || !imageAvailable(art)) {
         continue;
       }
       final vector = _vectors[key];
