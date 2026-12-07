@@ -47,9 +47,14 @@ def build_shortlist_index(shortlist, screen_rows, reviews, highres, aic,
             or highres.get("model_and_derived_rights_approved") is not False):
         raise ValueError("No complete lawful 29-image highres source validation")
     if (aic.get("official_records_verified") != 29
-            or aic.get("official_api_record_confirmed") is False
             or aic.get("commercial_derived_index_legal_clearance") is not False
-            or len(aic.get("records", {})) != 29):
+            or not isinstance(aic.get("records"), dict)
+            or len(aic["records"]) != 29
+            or any(
+                record.get("official_api_record_confirmed") is not True
+                or record.get("official_is_public_domain") is not True
+                for record in aic["records"].values()
+            )):
         raise ValueError("AIC rights provenance incomplete")
     high_pairs = {
         (r["source_key"], r["target_key"]): r
