@@ -9,7 +9,6 @@ retrieval certification.
 """
 import argparse
 import hashlib
-import io
 import json
 import math
 import statistics
@@ -98,6 +97,24 @@ def evaluate(originals, variants):
     }
 
 
+def visual_neighbor_candidates(originals, limit=3):
+    """Unverified nearest-neighbor suggestions for human visual review only."""
+    if limit < 1:
+        raise ValueError("Nearest-neighbor limit must be positive")
+    result = {}
+    for key, query in sorted(originals.items()):
+        ranked = sorted(
+            ((candidate, cosine(query, vector))
+             for candidate, vector in originals.items() if candidate != key),
+            key=lambda row: (-row[1], row[0]),
+        )
+        result[key] = [
+            {"catalog_key": candidate, "cosine": round(score, 6)}
+            for candidate, score in ranked[:limit]
+        ]
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
@@ -172,6 +189,7 @@ def main():
         "queries_per_transformation": len(items),
         "results": {name: evaluate(originals, transformed[name])
                     for name in sorted(transformed)},
+        "visual_neighbors_unverified": visual_neighbor_candidates(originals),
         "latency_linux_ms_median": round(statistics.median(latencies_ms), 3),
         "latency_linux_ms_max": round(max(latencies_ms), 3),
         "limitations": [
@@ -186,6 +204,9 @@ def main():
                            encoding="utf-8")
     print(json.dumps({key: value for key, value in report.items()
                       if key not in ("results", "sample_ids")}, sort_keys=True))
+    print("Unverified visual neighbor candidates (sample only):")
+    for key in list(report["visual_neighbors_unverified"])[:8]:
+        print(f"{key}: {report['visual_neighbors_unverified'][key]}")
     for label, metrics in report["results"].items():
         print(f"{label}: Recall@1={metrics['recall_at_1']} "
               f"Recall@5={metrics['recall_at_5']} "
