@@ -183,3 +183,69 @@ certification is implied.
 3. Pick one consumer architecture and measure its true packaged cost.
 4. Only after legal/product/device gates, enable localized UI and
    seek E4/E5 promotion. Keep PR Draft until then.
+
+## All 216 candidate pairs: independent evidence and authorization gates
+
+**Status: 216 METADATA-SCREENED, 0 HUMAN-VISUALLY-APPROVED,
+0 LICENSE/RIGHTS-APPROVED, 0 RELEASED.**
+
+Source-bound research ledger:
+`research/tai036/TAI036_216_PAIR_METADATA_SCREEN_20261207.csv`.
+
+- 216 distinct directed nearest-neighbor pairs from the exact real TAI-036
+  72-painting E3 workflow, three candidates per painting.
+- 20 pairs share the same named artist, 19 have overlapping
+  nontrivial title tokens; 7 satisfy both conditions. Union: **32**
+  have at least one of these documentary signals, **184** have neither.
+- These metadata conditions are *not* pixel inspection, and artistic
+  similarity may legitimately cross both creator and depicted subject.
+  Conversely, the same artist may paint unrelated subjects. Therefore
+  **no pair is automatically marked visually approved**.
+- The independent pixel QA script `scripts/tai036_pixel_pair_audit.py`
+  reads the real, already-bundled 72 WebPs and annotates **all 216**
+  relationships using 64-bin RGB color histogram cosine and grayscale
+  gradient dHash similarity. These descriptive measures are not
+  substitutes for human inspection.
+- Research outputs from the dedicated CI are
+  `report.json`, `review_candidates.csv`,
+  `pixel_pair_audit.json`. All 216 rows remain `HOLD`.
+  No model binary or image bytes are re-uploaded in the artifacts.
+
+**Review protocol** for human/curator adjudication: compare the original
+source and each suggestion visually; record subject/iconography,
+composition, palette, brushwork, misleading-portrait/landscape matches,
+and whether a curator would defend that recommendation. Use
+`STRONG`, `ACCEPTABLE` or `REJECT` per pair, plus the independent
+reviewer name and evidence URL. Every one of the 216 pairs must have
+an explicit review result before an authorized compact index is built.
+Never infer such a decision from cosine, metadata agreement or dHash.
+
+### Compact index builder — present but fail closed
+
+`tools/tai036_build_approved_neighbors.py` accepts four independent
+inputs: immutable 216-pair research screening CSV, human-adjudicated
+216-pair review CSV, separately documented model/derived-index license
+clearance JSON and per-artwork provenance/commercial/derived-rights
+JSON. It rejects missing entries, undocumented approval, changed model
+hash, unreviewed pairs, spoofed scores, missing per-image evidence and
+license HOLD. It emits only approved `sourceKey → [[targetKey,
+quantizedCosine]]` links and SHA-256 fingerprints of all four ledgers.
+
+**No authorized index file has been produced** because no corresponding
+complete human-review and legal-rights ledgers exist. Testing this
+generator with synthetic approvals is NOT source approval.
+
+`ArtApprovedVisualNeighborIndex` is a compact Dart consumer that
+validates this output contract. It is **off by default** behind
+`ARTDRIFT_ENABLE_TAI036_SIMILAR`; no shipped JSON asset or UI trigger
+has been added.
+
+The model checkpoint is pinned. The MediaPipe SDK's Apache-2.0
+repository license is not automatically equivalent to a provenance/
+distribution license for the original externally hosted model weights.
+Do not declare a positive clearance without an explicit pinned
+source-level review. Likewise, AIC's public-domain artwork metadata
+does not by itself clear every bitmap-derived feature for publication.
+
+**Product decision:** keep PR #138 as Draft. Only ART_ONLY files change;
+canvas/GalleryDrift/shared Drift Core are untouched.
