@@ -29,7 +29,7 @@ jobs:
         run: python3 -m unittest scripts.tests.test_tai036_art_image_benchmark
       - name: Install inference-only dependencies
         run: python3 -m pip install --disable-pip-version-check "mediapipe==0.10.21" "Pillow==11.3.0"
-      - name: Real Linux CPU inference on 24 existing AIC painting thumbnails
+      - name: Real Linux CPU inference on all 72 bundled AIC painting thumbnails
         run: |
           python3 scripts/tai036_art_image_benchmark.py \
             --root . \
@@ -46,11 +46,15 @@ jobs:
           assert report["commercial_redistribution_cleared"] is False
           assert report["android_e4_certified"] is False
           assert report["semantic_art_similarity_certified"] is False
-          assert len(report["sample_ids"]) == 24
+          assert len(report["sample_ids"]) == 72
           for cohort in report["results"].values():
-              assert cohort["sample_count"] == 24
+              assert cohort["sample_count"] == 72
               assert 0.0 <= cohort["recall_at_1"] <= 1.0
               assert 0.0 <= cohort["recall_at_5"] <= 1.0
+          proxy = report["artist_proxy_not_ground_truth"]
+          assert proxy["eligible_repeated_artist_queries"] >= 20
+          assert proxy["distinct_eligible_artists"] >= 5
+          assert len(report["visual_neighbors_unverified"]) == 72
           print("TAI036_PAINTING_RESEARCH_REPORT_VALID")
           PY
       - name: Upload metrics only — no photos or model weights
