@@ -71,7 +71,7 @@ void main() {
     })), throwsFormatException);
     final bad = vector(1, 0)..[2] = double.infinity;
     // jsonEncode rejects non-finite numbers before the index is read.
-    expect(() => manifest({'aic:1': bad}), throwsUnsupportedError);
+    expect(() => manifest({'aic:1': bad}), throwsA(isA<JsonUnsupportedObjectError>()));
     expect(() => ArtVisualSimilarityIndex.fromJson(manifest({})),
         throwsFormatException);
   });
