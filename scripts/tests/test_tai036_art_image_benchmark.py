@@ -1,7 +1,9 @@
+import csv
+import tempfile
 import unittest
 from pathlib import Path
 
-from scripts.tai036_art_image_benchmark import (SAMPLE_IDS, evaluate, load_paintings, visual_neighbor_candidates, same_artist_proxy)
+from scripts.tai036_art_image_benchmark import (SAMPLE_IDS, evaluate, load_paintings, visual_neighbor_candidates, same_artist_proxy, write_review_sheet)
 
 
 class TAI036ArtBenchmarkTest(unittest.TestCase):
@@ -64,6 +66,26 @@ class TAI036ArtBenchmarkTest(unittest.TestCase):
         self.assertEqual(result["top2_contains_same_artist_rate"], 1.0)
         self.assertEqual(result["uniform_random_top1_same_artist_baseline"], 0.3333)
         self.assertIn("proxy", result["interpretation"])
+
+    def test_review_sheet_is_metadata_only_and_explicitly_unreviewed(self):
+        candidates = {
+            "aic:1": [{"catalog_key": "aic:2", "cosine": 0.3}],
+            "aic:2": [{"catalog_key": "aic:1", "cosine": 0.3}],
+        }
+        records = [
+            {"id": 1, "title": "Painting A", "artist_title": "Artist A"},
+            {"id": 2, "title": "Painting B", "artist_title": "Artist B"},
+        ]
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / "review.csv"
+            write_review_sheet(output, candidates, records)
+            with output.open(encoding="utf-8", newline="") as stream:
+                rows = list(csv.DictReader(stream))
+        self.assertEqual(len(rows), 2)
+        self.assertTrue(all(row["status"] == "UNREVIEWED" for row in rows))
+        self.assertTrue(all(row["visual_similarity_review"] == ""
+                            and row["reviewer"] == "" for row in rows))
+        self.assertEqual(rows[0]["source_title"], "Painting A")
 
     def test_incomplete_or_too_small_cohort_fails(self):
         with self.assertRaises(ValueError):
