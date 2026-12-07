@@ -9,6 +9,7 @@ on:
       - 'scripts/tests/test_tai036_approved_neighbors.py'
       - 'tools/tai036_build_approved_neighbors.py'
       - 'research/tai036/**'
+      - 'scripts/tai036_pixel_pair_audit.py'
       - '.github/workflows/artdrift-tai036-painting-benchmark.yml'
       - 'assets/gallery/catalog.json'
       - 'assets/gallery/thumbs/**'
@@ -38,6 +39,12 @@ jobs:
             --root . \
             --output build/tai036-art-e3/report.json \
             --review-output build/tai036-art-e3/review_candidates.csv
+      - name: Pixel-check all 216 actual painting candidate pairs
+        run: |
+          python3 -m scripts.tai036_pixel_pair_audit \
+            --root . \
+            --screen research/tai036/TAI036_216_PAIR_METADATA_SCREEN_20261207.csv \
+            --output build/tai036-art-e3/pixel_pair_audit.json
       - name: Validate report identity and non-release status
         run: |
           python3 - <<'PY'
@@ -66,6 +73,16 @@ jobs:
           with Path("build/tai036-art-e3/review_candidates.csv").open(
                   encoding="utf-8", newline="") as stream:
               rows = list(csv.DictReader(stream))
+          pixel = json.loads(Path("build/tai036-art-e3/pixel_pair_audit.json").read_text())
+          assert pixel["pair_count"] == 216
+          assert pixel["source_artwork_count"] == 72
+          assert pixel["all_pairs_release"] == "HOLD"
+          assert len(pixel["pairs"]) == 216
+          assert all(pair["visual_judgment"] == "NOT_VISUALLY_REVIEWED"
+                     and pair["pair_release"] == "HOLD"
+                     and 0 <= pair["color_hist_cosine"] <= 1.00001
+                     and 0 <= pair["dhash_structure_agreement"] <= 1
+                     for pair in pixel["pairs"])
           assert len(rows) == 72 * 3
           assert all(row["status"] == "UNREVIEWED" and not row["reviewer"]
                      and not row["visual_similarity_review"] for row in rows)
@@ -78,5 +95,6 @@ jobs:
           path: |
             build/tai036-art-e3/report.json
             build/tai036-art-e3/review_candidates.csv
+            build/tai036-art-e3/pixel_pair_audit.json
           if-no-files-found: error
           retention-days: 7
