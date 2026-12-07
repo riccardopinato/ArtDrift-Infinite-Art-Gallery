@@ -75,16 +75,16 @@ def main():
     root = args.image_root.resolve(strict=True)
     items = validate_inputs(
         args.model, json.loads(args.manifest.read_text(encoding="utf-8")), root)
-    from mediapipe.tasks.python import vision
-    from mediapipe.tasks.python.core.base_options import BaseOptions
     import mediapipe as mp
 
-    options = vision.ImageEmbedderOptions(
-        base_options=BaseOptions(model_asset_path=str(args.model)),
+    options = mp.tasks.vision.ImageEmbedderOptions(
+        base_options=mp.tasks.BaseOptions(model_asset_path=str(args.model)),
+        running_mode=mp.tasks.vision.RunningMode.IMAGE,
         l2_normalize=True,
+        quantize=False,
     )
     vectors = {}
-    with vision.ImageEmbedder.create_from_options(options) as embedder:
+    with mp.tasks.vision.ImageEmbedder.create_from_options(options) as embedder:
         for key, path in items:
             result = embedder.embed(mp.Image.create_from_file(str(path)))
             if len(result.embeddings) != 1:
