@@ -249,3 +249,60 @@ does not by itself clear every bitmap-derived feature for publication.
 
 **Product decision:** keep PR #138 as Draft. Only ART_ONLY files change;
 canvas/GalleryDrift/shared Drift Core are untouched.
+
+## Image-aware first-pass triage of all 216 pairs (7 December 2026)
+
+A ChatGPT assistant inspected the **actual source-bundled WebP thumbnail
+images for the 72 AIC artworks** using the connected GitHub repository
+files as the image inputs, compared the 216 directional candidates in the
+research CSV, and recorded a provisional **assistant-only, thumbnail-scale**
+qualitative screening:
+
+| Provisional tier | Pairs | Meaning |
+|---|---:|---|
+| `PROMISING` | 29 | Obvious related subject, composition, motif or painterly treatment at small size; prioritize independent curator verification |
+| `POSSIBLE` | 92 | Some link in topic, palette or composition, but uncertain or not persuasive at small size |
+| `EXCLUDE_CANDIDATE` | 95 | Weak/misleading similarity; do not suggest pending independent re-evaluation |
+| TOTAL | 216 | Three ranked candidates for each of 72 source works |
+
+Evidence file:
+`research/tai036/TAI036_216_ASSISTANT_THUMBNAIL_TRIAGE_20261207.csv`.
+It preserves the exact original generated scores/identities and all 216
+rows. Each row has a brief **assistant preliminary** image-based basis,
+while `independent_visual_review=NOT_DONE`,
+`model_license=HOLD`, `artwork_rights=HOLD` and
+`release_decision=HOLD`.
+
+Specific observable examples:
+- Strong: Monet `aic:103139` *Waterloo Bridge, Gray Weather* ↔
+  `aic:20701` *Waterloo Bridge, Sunlight Effect*: same painted bridge
+  motif, atmospheric handling, related series.
+- Strong: Monet `aic:100191` *Stack of Wheat (Thaw, Sunset)* ↔
+  `aic:81545` *Stacks of Wheat (Sunset, Snow Effect)*: same haystack
+  motifs and late-day treatment.
+- Strong: `aic:111623` *A Clump of Trees* ↔ `aic:94127`
+  *Crossing the Ford*: comparable prominent trees and pastoral
+  composition. They are by different artists; validate with larger images.
+- Weak: `aic:111649` *Abraham's Sacrifice of Isaac* →
+  `aic:27992` *A Sunday on La Grande Jatte*: Biblical action and
+  pointillist park composition have no defensible close visual affinity.
+- Weak: `aic:110776` *Théodore Géricault on His Deathbed* →
+  `aic:4749` *Mrs. George Swinton*: deathbed close-up versus a full-
+  length formal portrait.
+
+**Caution:** this screening is made from the small bundled
+thumbnails, not multi-resolution art-historical judgment. It is not
+an independent curator review or legal review, does not certify paint
+attribution/semantic relevance, and **cannot be used as approval input**
+to `tai036_build_approved_neighbors.py`. The latter requires a
+separate reviewed CSV and separately documented rights. None of the
+29 promising suggestions is automatically cleared for distribution.
+
+Next implementation boundary: have a person inspect these 29 first,
+then the 92 ambiguous cases, at larger resolution where lawful.
+Do not promote `PROMISING` to `APPROVE` automatically. The 95
+`EXCLUDE_CANDIDATE` rows remain independently reversible but are
+excluded from the provisional shortlist.
+
+The app consumer remains release-disabled. No generated model weights,
+index assets, user image access or production UI have been added.
