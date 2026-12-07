@@ -10,7 +10,7 @@ void main() {
     title: 'Artwork $id',
     artist: 'Artist',
     date: '1900',
-    imageId: 'test-image-$id',
+    imageId: 'abcdefab-cdef-abcd-1234-abcd1234abcd',
     publicDomain: true,
     artworkType: 'painting',
     bootstrapAsset: 'assets/gallery/thumbs/$id.webp',
