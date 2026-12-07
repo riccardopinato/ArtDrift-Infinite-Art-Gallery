@@ -134,7 +134,7 @@ document.getElementById("export").addEventListener("click",()=>{
    row.image_rights_gate="UNVERIFIED";
    lines.push(columns.map(k=>escapeCsv(row[k])).join(","));
  }
- const blob=new Blob([lines.join("\n")+"\n"],{type:"text/csv;charset=utf-8"});
+ const blob=new Blob([lines.join("\\n")+"\\n"],{type:"text/csv;charset=utf-8"});
  const url=URL.createObjectURL(blob);
  const a=document.createElement("a");
  a.href=url;a.download="tai036_216_human_review_RIGHTS_HOLD.csv";
