@@ -306,3 +306,57 @@ excluded from the provisional shortlist.
 
 The app consumer remains release-disabled. No generated model weights,
 index assets, user image access or production UI have been added.
+
+## Original higher-resolution source and licensing research — 7 Dec 2026
+
+The 29 directional promising links cover **29 distinct AIC catalog items**.
+For each item the research code resolves an original museum `image_id` and
+the official IIIF `/full/843,/0/default.jpg` rendering.
+
+**Primary sources:**
+- AIC API [official documentation](https://api.artic.edu/docs/):
+  recommends `843,` IIIF downloads, use `is_public_domain` to distinguish
+  open-access works, and asks automated consumers to throttle requests to
+  one per second. It expressly defers copyright interpretation to
+  [Image Licensing](https://www.artic.edu/image-licensing) and
+  [Terms](https://www.artic.edu/terms).
+- [Google MediaPipe Image Embedder](https://developers.google.com/edge/mediapipe/solutions/vision/image_embedder)
+  describes use of the MobileNetV3-small checkpoint, not a bespoke
+  redistributable Art Drift weight license.
+- The [LiteRT community-hosted model card](https://huggingface.co/litert-community/MediaPipe-ImageEmbedder-MobileNet-V3-Small)
+  reports an Apache-2.0 string in the TFLite metadata. This is
+  supportive but insufficient alone to certify original binary
+  provenance, attached notices and commercial-derived-index rights.
+
+**Real observed external gate:** GitHub runner
+[run 47728741055](https://github.com/riccardopinato/ArtDrift-Infinite-Art-Gallery/actions/runs/47728741055)
+retrieved the official model and the first official AIC artwork metadata
+record, then hit **HTTP 403 on the first direct high-resolution IIIF
+image request**. This is `BLOCKED_EXTERNAL_SOURCE`, not a passed
+image comparison and not evidence that the AIC image is prohibited
+for all users. Do not mask headers, route through unofficial mirrors
+or claim 29 high-res pairs were inspected.
+
+**Separated verification paths**:
+1. `scripts/tai036_aic_rights_ledger.py` independently checks
+   exact id/title/image UUID/`is_public_domain=true` against AIC's
+   live official API for all **29 distinct images**; exports only
+   documentary JSON of official sources, not a redistribution license.
+2. `scripts/tai036_aic_highres_verify.py` attempts to download
+   each official 843px image in a throttled, rights-scoped research run
+   and, if successful, verifies dimensions, source hash and TAI-036
+   cross-image embedding. **No PASS until 29/29 actually retrieved.**
+   The external-fetch CI step records blocked outcome separately so
+   ordinary Flutter source/build validation can remain separately green.
+3. `scripts/tai036_highres_review_board.py` creates a browsable 29-pair
+   side-by-side 843px comparison sheet linking directly to AIC. Actual
+   image rendering depends on the viewer's legitimate direct access.
+   Nothing in the sheet auto-approves rights or visually reviews pairs.
+
+**Evidence needed to activate feature:** successful and lawful
+image access or legally approved local source images, human review of
+the 29 rendered comparisons, exact model license and notice ledger,
+per-artwork open-access/derived-index rights evidence, an authorized
+compact index and physical Android acceptance. All remain separate
+from E3 source and CI truth. Until these gates, the 29-link research
+shortlist stays non-releasable and the Dart consumer disabled.
