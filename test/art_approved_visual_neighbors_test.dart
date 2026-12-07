@@ -48,6 +48,30 @@ void main() {
         isEmpty, reason: 'Release authorization is off by default');
   });
 
+  test('accepts 29 reviewed pairs only with 216-screen evidence and extra hashes', () {
+    final subset = valid()
+      ..['screened_pair_count'] = 216
+      ..['reviewed_pair_count'] = 29;
+    final proof = Map<String, String>.from(
+        subset['evidence_sha256'] as Map<String, String>);
+    proof.addAll({
+      'shortlist': 'e' * 64,
+      'highres': 'f' * 64,
+      'aic': '0' * 64,
+    });
+    subset['evidence_sha256'] = proof;
+    final parsed = ArtApprovedVisualNeighborIndex.fromJson(jsonEncode(subset));
+    expect(parsed.sourceCount, 1);
+    expect(ArtApprovedVisualNeighborIndex.releaseEnabled, false);
+    subset['screened_pair_count'] = 0;
+    expect(() => ArtApprovedVisualNeighborIndex.fromJson(jsonEncode(subset)),
+        throwsFormatException);
+    subset['screened_pair_count'] = 216;
+    (subset['evidence_sha256'] as Map).remove('highres');
+    expect(() => ArtApprovedVisualNeighborIndex.fromJson(jsonEncode(subset)),
+        throwsFormatException);
+  });
+
   test('rejects spoofed model hash, missing review fingerprints and count',
       () {
     final wrongHash = valid()..['model_sha256'] = 'fake';
