@@ -31,7 +31,9 @@ def load_paintings(root: Path):
         encoding="utf-8"))
     by_id = {int(row["id"]): row for row in records}
     items = []
-    for ident in SAMPLE_IDS:
+    if not set(SAMPLE_IDS).issubset(by_id):
+        raise ValueError('Historical 24 AIC source identities no longer available')
+    for ident in sorted(by_id):
         record = by_id.get(ident)
         if not record or record.get("is_public_domain") is not True:
             raise ValueError(f"AIC item {ident} is absent or not public domain")
@@ -44,6 +46,8 @@ def load_paintings(root: Path):
         if not path.is_relative_to(root.resolve()) or not path.is_file():
             raise ValueError(f"AIC artwork thumbnail unavailable: {ident}")
         items.append((f"aic:{ident}", path))
+    if len(items) != len(records) or len(items) != len(set(key for key, _ in items)):
+        raise ValueError('Cohort must include every unique bundled AIC painting')
     return items
 
 
@@ -101,18 +105,61 @@ def visual_neighbor_candidates(originals, limit=3):
     """Unverified nearest-neighbor suggestions for human visual review only."""
     if limit < 1:
         raise ValueError("Nearest-neighbor limit must be positive")
-    result = {}
-    for key, query in sorted(originals.items()):
-        ranked = sorted(
-            ((candidate, cosine(query, vector))
-             for candidate, vector in originals.items() if candidate != key),
-            key=lambda row: (-row[1], row[0]),
+    return {key: visual_neighbor_candidates_for_key(originals, key, limit)
+            for key in sorted(originals)}
+
+
+def same_artist_proxy(originals, catalog_records, topk=5):
+    """Metadata agreement, NOT human-rated visual similarity or authorship."""
+    by_key = {
+        f"aic:{int(row['id'])}": row.get("artist_title", "").strip()
+        for row in catalog_records
+    }
+    eligible = [
+        key for key in originals
+        if by_key.get(key) and sum(
+            other != key and by_key.get(other) == by_key[key]
+            for other in originals
+        ) > 0
+    ]
+    n = len(originals)
+    if not eligible or n < 3:
+        raise ValueError("No verifiable repeated-artist cohort")
+    top1_hits = 0
+    topk_hits = 0
+    random_top1_baseline = 0.0
+    for key in eligible:
+        matches = visual_neighbor_candidates_for_key(originals, key, topk)
+        top1_hits += int(by_key[matches[0]["catalog_key"]] == by_key[key])
+        topk_hits += int(any(by_key[x["catalog_key"]] == by_key[key]
+                             for x in matches))
+        same_artist_alternatives = sum(
+            other != key and by_key.get(other) == by_key[key]
+            for other in originals
         )
-        result[key] = [
-            {"catalog_key": candidate, "cosine": round(score, 6)}
-            for candidate, score in ranked[:limit]
-        ]
-    return result
+        random_top1_baseline += same_artist_alternatives / (n - 1)
+    return {
+        "eligible_repeated_artist_queries": len(eligible),
+        "distinct_eligible_artists": len({by_key[key] for key in eligible}),
+        "top1_same_artist_rate": round(top1_hits / len(eligible), 4),
+        f"top{topk}_contains_same_artist_rate": round(topk_hits / len(eligible), 4),
+        "uniform_random_top1_same_artist_baseline": round(
+            random_top1_baseline / len(eligible), 4),
+        "interpretation": "Weak artist-metadata proxy; not visual-quality ground truth",
+    }
+
+
+def visual_neighbor_candidates_for_key(originals, key, limit=3):
+    query = originals[key]
+    ranked = sorted(
+        ((candidate, cosine(query, vector))
+         for candidate, vector in originals.items() if candidate != key),
+        key=lambda row: (-row[1], row[0]),
+    )
+    return [
+        {"catalog_key": candidate, "cosine": round(score, 6)}
+        for candidate, score in ranked[:limit]
+    ]
 
 
 def main():
@@ -180,7 +227,7 @@ def main():
         "model_sha256": MODEL_SHA256,
         "model_bytes": MODEL_BYTES,
         "runtime": f"Linux CPU MediaPipe {mp.__version__}",
-        "source": "Existing Art Drift bundled AIC public-domain metadata thumbnails",
+        "source": "All 72 existing Art Drift bundled AIC public-domain metadata thumbnails",
         "research_only": True,
         "commercial_redistribution_cleared": False,
         "android_e4_certified": False,
@@ -190,11 +237,15 @@ def main():
         "results": {name: evaluate(originals, transformed[name])
                     for name in sorted(transformed)},
         "visual_neighbors_unverified": visual_neighbor_candidates(originals),
+        "artist_proxy_not_ground_truth": same_artist_proxy(
+            originals, json.loads((root / "assets/gallery/catalog.json").read_text(
+                encoding="utf-8"))),
         "latency_linux_ms_median": round(statistics.median(latencies_ms), 3),
         "latency_linux_ms_max": round(max(latencies_ms), 3),
         "limitations": [
             "Existing small bundled thumbnails, not full-res paintings",
             "Source identity transformed-image recall, not subjective art similarity",
+            "Same-artist metadata agreement is only a weak proxy for artistic likeness",
             "No Android physical inference, no app index shipped, no user-photo access",
             "No model or derived-index distribution rights approval",
         ],
