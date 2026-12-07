@@ -8,6 +8,7 @@ The benchmark is NOT a redistribution/license decision or a semantic-art
 retrieval certification.
 """
 import argparse
+import csv
 import hashlib
 import json
 import math
@@ -162,10 +163,38 @@ def visual_neighbor_candidates_for_key(originals, key, limit=3):
     ]
 
 
+def write_review_sheet(destination, candidates, catalog_records):
+    """Metadata-only CSV for independent human judgments: never pre-approve."""
+    by_key = {
+        f"aic:{int(row['id'])}": row for row in catalog_records
+    }
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with destination.open("w", newline="", encoding="utf-8") as stream:
+        writer = csv.writer(stream)
+        writer.writerow([
+            "source_key", "source_title", "source_artist",
+            "candidate_key", "candidate_title", "candidate_artist",
+            "candidate_rank", "cosine", "visual_similarity_review",
+            "reviewer", "review_evidence", "status",
+        ])
+        for source_key, neighbors in sorted(candidates.items()):
+            source = by_key[source_key]
+            for rank, neighbor in enumerate(neighbors, 1):
+                candidate = by_key[neighbor["catalog_key"]]
+                writer.writerow([
+                    source_key, source["title"], source["artist_title"],
+                    neighbor["catalog_key"], candidate["title"],
+                    candidate["artist_title"], rank, neighbor["cosine"],
+                    "", "", "", "UNREVIEWED",
+                ])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--review-output", type=Path,
+                        help="Metadata-only UNREVIEWED candidate-pair CSV")
     args = parser.parse_args()
     root = args.root.resolve(strict=True)
     items = load_paintings(root)
@@ -253,6 +282,15 @@ def main():
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n",
                            encoding="utf-8")
+    if args.review_output is not None:
+        if args.review_output.resolve() == args.output.resolve():
+            raise ValueError("Review sheet must not overwrite JSON report")
+        write_review_sheet(
+            args.review_output,
+            report["visual_neighbors_unverified"],
+            json.loads((root / "assets/gallery/catalog.json").read_text(
+                encoding="utf-8")),
+        )
     print(json.dumps({key: value for key, value in report.items()
                       if key not in ("results", "sample_ids")}, sort_keys=True))
     print("Unverified visual neighbor candidates (sample only):")
