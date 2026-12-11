@@ -43,8 +43,13 @@ void main() {
     final first = ArtEditorialCatalog.loadShared();
     final second = ArtEditorialCatalog.loadShared();
     expect(identical(first, second), isTrue);
-    final entries = await first;
-    expect(identical(entries, await ArtEditorialCatalog.loadShared()), isTrue);
+    // Large rootBundle JSON assets decode on an isolate: await outside the
+    // widget test's fake-async zone to avoid a permanent stalled Future.
+    final reused = await tester.runAsync(() async {
+      final entries = await first;
+      return identical(entries, await ArtEditorialCatalog.loadShared());
+    });
+    expect(reused, isTrue);
   });
 
   test('AI-curated source-bound six-locale records are displayed honestly', () {
