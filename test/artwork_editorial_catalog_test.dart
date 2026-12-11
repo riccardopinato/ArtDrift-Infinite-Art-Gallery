@@ -38,6 +38,15 @@ String encodePack(List<Map<String, dynamic>> records) => jsonEncode({
 });
 
 void main() {
+  testWidgets('reopening detail reuses the same approved editorial load',
+      (tester) async {
+    final first = ArtEditorialCatalog.loadShared();
+    final second = ArtEditorialCatalog.loadShared();
+    expect(identical(first, second), isTrue);
+    final entries = await first;
+    expect(identical(entries, await ArtEditorialCatalog.loadShared()), isTrue);
+  });
+
   test('AI-curated source-bound six-locale records are displayed honestly', () {
     final entry = approvedFixture()
       ..['reviewMethod'] = 'AI_SOURCE_BOUND'
