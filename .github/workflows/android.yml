@@ -72,6 +72,40 @@ jobs:
         run: flutter test
       - name: Build optimized Android ARM64 APK (internal test signing)
         run: flutter build apk --release --target-platform android-arm64
+      - name: Checkout pinned Factory DEX inspector (evidence only)
+        uses: actions/checkout@v4
+        with:
+          repository: riccardopinato/App-Factory-Core
+          ref: 0e05783c15be1537b01661ffe9474075190777fc
+          path: .factory-core-p2
+          persist-credentials: false
+      - name: Inspect exact internal APK DEX and checksum (not Play certification)
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/p2-evidence
+          python3 .factory-core-p2/release-kit/v1/product-quality-2027/inspect_artifact.py \
+            build/app/outputs/flutter-apk/app-release.apk --kind app > build/p2-evidence/dex-report.json
+          python3 - <<'PY'
+          import json, os
+          from pathlib import Path
+          p = Path("build/p2-evidence/dex-report.json")
+          report = json.loads(p.read_text(encoding="utf-8"))
+          assert report["authority"] == "SOURCE_ONLY_ESTIMATE_NOT_PLAY_VERIFIED"
+          assert report["compliance_status"] == "NOT_VERIFIED"
+          assert report["artifact_sha256"] and len(report["artifact_sha256"]) == 64
+          report["source_sha"] = os.environ["GITHUB_SHA"]
+          report["build_purpose"] = "INTERNAL_DEBUG_SIGNED_OR_TEST_ONLY"
+          report["store_ready"] = False
+          p.write_text(json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+          print("P2_DEX_REPORT_SOURCE_ONLY", report["source_sha"], report["dex_uncompressed_bytes_local"])
+          PY
+      - name: Upload P2 DEX evidence (internal APK, no Play authority)
+        uses: actions/upload-artifact@v4
+        with:
+          name: ArtDrift-P2-DEX-source-only-${{ github.sha }}
+          path: build/p2-evidence/dex-report.json
+          if-no-files-found: error
       - name: Upload optimized ARM64 APK
         uses: actions/upload-artifact@v4
         with:
