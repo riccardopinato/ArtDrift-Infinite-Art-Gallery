@@ -38,6 +38,15 @@ abstract final class ArtEditorialCatalog {
     r'^(aic|cleveland|met|nga|rijks|smithsonian|walters|yale):[0-9]+$');
   static final _fingerprint = RegExp(r'^[0-9a-f]{64}$');
 
+  // Detail routes are short-lived but the approved editorial packs are static
+  // for the lifetime of this app process. Reuse the same load/parse work
+  // across repeated canvas -> detail -> canvas navigation.
+  // Explicit AssetBundle loads remain independent for tests and tooling.
+  static Future<Map<String, ArtworkEditorialEntry>>? _shared;
+
+  static Future<Map<String, ArtworkEditorialEntry>> loadShared() =>
+      _shared ??= load();
+
   static Future<Map<String, ArtworkEditorialEntry>> load({
     AssetBundle? bundle,
   }) async {

@@ -32,7 +32,7 @@ class _ArtworkDetailState extends State<ArtworkDetail> {
   bool _busy = false;
   bool _contemplation = false;
   late final Future<Map<String, ArtworkEditorialEntry>> _approvedEditorial =
-      ArtEditorialCatalog.load();
+      ArtEditorialCatalog.loadShared();
 
   @override
   void initState() {
