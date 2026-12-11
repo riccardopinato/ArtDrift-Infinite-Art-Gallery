@@ -8,11 +8,11 @@ import 'package:artdrift/museums/museum_catalog.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  test('previous 385 offline thumbnails remain intact and provenance-verified', () async {
+  test('previous 385 offline thumbnails remain intact, excluding additive Walters/Yale', () async {
     final art = await const MuseumCatalog().bundled();
     final pinned = art.where((a) => a.hasBundledPreview &&
-        a.museumSource != 'walters').toList();
-    expect(pinned.length, 385);
+        a.museumSource != 'walters' && a.museumSource != 'yale').toList();
+    expect(pinned.length, 385+fastTrackSmithsonianNewPinnedCount+fastTrackNationalmuseumNewPinnedCount+fastTrackNationalmuseumWave2PinnedCount+fastTrackNationalmuseumWave3PinnedCount+fastTrackNationalmuseumWave4PinnedCount+fastTrackFngNewPinnedCount+fastTrackDetroitNewPinnedCount+fastTrackBelvedereNewPinnedCount+fastTrackWellcomePinnedCount+fastTrackEuMultiPinnedCount+fastTrackMuseum3PinnedCount+fastTrackParisMuseesPinnedCount);
     expect(pinned.map((a) => a.museumSource).toSet(),
       containsAll({'met','cleveland','rijks','nga','smithsonian','getty'}));
     var totalBytes = 0;
@@ -23,10 +23,13 @@ void main() {
       expect(a.museumNativeId, isNotEmpty);
       expect(a.rightsEvidenceUrl,startsWith('https://'));
       final bytes = await rootBundle.load(a.bootstrapAsset);
-      expect(bytes.lengthInBytes, inInclusiveRange(250, 22000));
+      // New source-verified WebPs allow 32 KB while historical previews
+      // retain their stricter 22 KB size ceiling and unchanged SHA/position.
+      expect(bytes.lengthInBytes, inInclusiveRange(
+        250, a.pixelManifestAdditive ? 32000 : 22000));
       totalBytes += bytes.lengthInBytes;
     }
-    expect(totalBytes, lessThan(2600000));
+    expect(totalBytes, lessThan(2600000 + 32000 * fastTrackSmithsonianNewPinnedCount + 32000 * fastTrackNationalmuseumNewPinnedCount + 32000 * fastTrackNationalmuseumWave2PinnedCount + 32000 * fastTrackNationalmuseumWave3PinnedCount + 32000 * fastTrackFngNewPinnedCount + 32000 * fastTrackDetroitNewPinnedCount + 32000 * fastTrackBelvedereNewPinnedCount + 32000 * fastTrackWellcomePinnedCount + 32000 * fastTrackEuMultiPinnedCount + 32000 * fastTrackMuseum3PinnedCount + 32000 * fastTrackParisMuseesPinnedCount));
     final getty = pinned.singleWhere((a) => a.museumSource == 'getty');
     expect(getty.title, 'Irises');
     expect(getty.artist, 'Vincent van Gogh');
@@ -71,7 +74,7 @@ void main() {
     final all=await c.load();
     expect(originals.length,72);
     expect(all.length, originals.length+more.length);
-    expect(all.length, 4500+fastTrackClevelandCount+fastTrackWaltersCount);
+    expect(all.length, 4500+fastTrackClevelandCount+fastTrackWaltersCount+fastTrackYaleCount+fastTrackSmithsonianNetNewCount+fastTrackNationalmuseumNetNewCount+fastTrackNationalmuseumWave2NetNewCount+fastTrackNationalmuseumWave3NetNewCount+fastTrackNationalmuseumWave4NetNewCount+fastTrackFngNetNewCount+fastTrackDetroitNetNewCount+fastTrackBelvedereNetNewCount+fastTrackWellcomeNetNewCount+fastTrackEuMultiNetNewCount+fastTrackMuseum3NetNewCount+fastTrackParisMuseesNetNewCount);
     for (var i=0;i<72;i++) {
       expect(all[i].catalogKey,originals[i].catalogKey);
       expect(all[i].hasBundledPreview,isTrue);

@@ -1,0 +1,69 @@
+name: Art Drift — reconcile all 50 museum source lanes, deduplicate (HOLD)
+on:
+  push:
+    branches:
+      - feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130
+    paths:
+      - .github/workflows/artdrift-50museums-source-reconcile.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: artdrift-museum50-audit-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  reconcile-sources-only:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Confirm 50-source integrity and deduplicated HOLD accounting
+        run: python3 -m unittest discover -s tools -p 'test_artdrift_museum50_source_reconcile.py' -v
+      - name: Require BOTH real 20+30 museum source runs completed successfully
+        run: |
+          set -euo pipefail
+          for run in 46411569717 46412591797; do
+            ok=0
+            for check in $(seq 1 60); do
+              status=$(gh run view "$run" --repo "$GITHUB_REPOSITORY" --json conclusion --jq '.conclusion')
+              if [ "$status" = "success" ]; then ok=1; break; fi
+              if [ -n "$status" ] && [ "$status" != "null" ]; then
+                echo "Museum source run $run failed with $status; do not approve"; exit 1
+              fi
+              sleep 20
+            done
+            test "$ok" = 1 || { echo "Museum source run did not finish"; exit 1; }
+          done
+      - name: Download original source-lane artifacts from both successful jobs
+        run: |
+          gh run download 46411569717 --repo "$GITHUB_REPOSITORY" --dir build/museum20
+          gh run download 46412591797 --repo "$GITHUB_REPOSITORY" --dir build/museum30
+      - name: Reconcile complete museum-by-museum source evidence (not app artwork)
+        run: |
+          python3 tools/artdrift_museum50_source_reconcile.py \
+            --source-root build --out docs/evidence/ARTDRIFT_50_MUSEUMS_SOURCE_HOLD_20261130.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: artdrift-50museums-source-rights-reconciliation
+          path: docs/evidence/ARTDRIFT_50_MUSEUMS_SOURCE_HOLD_20261130.json
+          retention-days: 30
+      - name: Commit auditable museum-source distribution summary into PR only
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/evidence/ARTDRIFT_50_MUSEUMS_SOURCE_HOLD_20261130.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "docs(art): count distinct source-file candidates across 50 museums; all HOLD"
+          git fetch origin "${GITHUB_REF_NAME}"
+          git rebase "origin/${GITHUB_REF_NAME}"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

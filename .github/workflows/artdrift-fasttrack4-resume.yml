@@ -1,0 +1,94 @@
+name: Art Drift Fast Track IA 4.0 — immutable 847 source ledger
+on:
+  pull_request:
+    paths:
+      - 'tools/artdrift_fasttrack4_resume.py'
+      - 'tools/test_artdrift_fasttrack4_resume.py'
+      - 'tools/artdrift_fasttrack4_overlap.py'
+      - 'tools/test_artdrift_fasttrack4_overlap.py'
+      - '.github/workflows/artdrift-fasttrack4-resume.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: artdrift-fasttrack4-reuse-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  full-source-ledger:
+    name: Reuse prior 5 immutable shards, no new Commons API calls
+    if: github.event_name == 'pull_request' && github.head_ref == 'feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate source-only ledger logic locally
+        run: |
+          python3 -m py_compile tools/artdrift_fasttrack4_resume.py
+          python3 -m unittest discover -s tools -p 'test_artdrift_fasttrack4_resume.py' -v
+          python3 -m unittest discover -s tools -p 'test_artdrift_fasttrack4_overlap.py' -v
+      - name: Reuse pinned original Fast Track 3.0 source artifacts
+        uses: actions/download-artifact@v4
+        with:
+          run-id: 46635345428
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          pattern: artdrift-fasttrack3-research-shard-*
+          merge-multiple: true
+          path: build/fasttrack4-immutable
+      - name: Generate ALL 847 unique Commons identifiers as HOLD, split into 100-ID work batches
+        run: |
+          python3 tools/artdrift_fasttrack4_resume.py \
+            --shards build/fasttrack4-immutable \
+            --reference docs/evidence/ARTDRIFT_FASTTRACK3_MASSIVE_YALE_EU_AU_SOURCE_HOLD_20261201.json \
+            --out docs/evidence/ARTDRIFT_FASTTRACK4_FULL_LEDGER_20261201.json
+          python3 - <<'PY'
+          import json
+          p='docs/evidence/ARTDRIFT_FASTTRACK4_FULL_LEDGER_20261201.json'
+          d=json.load(open(p))
+          assert d['distinct_source_ids']==847 and d['source_candidates']==848
+          assert d['museum_lanes']==20 and len(d['review_batches'])==9
+          assert all(len(batch['source_ids']) <= 100 for batch in d['review_batches'])
+          assert d['app_artworks_integrated']==d['new_museums_integrated']==0
+          assert len({x for b in d['review_batches'] for x in b['source_ids']})==847
+          PY
+      - name: Reconcile exact Commons file overlap without claiming new artworks
+        run: |
+          python3 tools/artdrift_fasttrack4_overlap.py \
+            --ledger docs/evidence/ARTDRIFT_FASTTRACK4_FULL_LEDGER_20261201.json \
+            --catalog-dir assets/museums \
+            --gallery assets/gallery/catalog.json \
+            --out docs/evidence/ARTDRIFT_FASTTRACK4_CATALOG_OVERLAP_20261201.json
+      - name: Keep source evidence even if pull-request writes are restricted
+        uses: actions/upload-artifact@v4
+        with:
+          name: artdrift-fasttrack4-full-847-source-hold-ledger
+          path: |
+            docs/evidence/ARTDRIFT_FASTTRACK4_FULL_LEDGER_20261201.json
+            docs/evidence/ARTDRIFT_FASTTRACK4_CATALOG_OVERLAP_20261201.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: Commit only source-HOLD ledger to same cumulative Draft PR
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/evidence/ARTDRIFT_FASTTRACK4_FULL_LEDGER_20261201.json \
+            docs/evidence/ARTDRIFT_FASTTRACK4_CATALOG_OVERLAP_20261201.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "data(art): retain all 847 research IDs in nine immutable rights-HOLD batches"
+          git fetch origin "${GITHUB_HEAD_REF}"
+          git rebase "origin/${GITHUB_HEAD_REF}"
+          git push origin "HEAD:${GITHUB_HEAD_REF}"

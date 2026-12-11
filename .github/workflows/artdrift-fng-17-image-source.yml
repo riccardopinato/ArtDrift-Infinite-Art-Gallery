@@ -1,0 +1,69 @@
+name: Art Drift — Finnish Ateneum and Sinebrychoff genuine CC0 image acquisition
+on:
+  push:
+    branches:
+      - feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130
+    paths:
+      - .github/workflows/artdrift-fng-17-image-source.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  source-image-gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install exact image decoder
+        run: pip install Pillow==11.3.0
+      - name: Unit-test underlying artist copyright and Commons file licensing
+        run: python3 -m unittest discover -s tools -p 'test_artdrift_fng_source_images.py' -v
+      - name: Require 2 original real-museum source lanes PASS
+        run: |
+          conclusion=$(gh run view 46429305107 --repo "$GITHUB_REPOSITORY" --json conclusion --jq .conclusion)
+          test "$conclusion" = "success"
+      - name: Download exact Commons file-ID source image candidates for 2 real museums
+        run: gh run download 46429305107 --repo "$GITHUB_REPOSITORY" --dir build/fng-first-sources
+      - name: Fetch and decode original image bytes with independently checked CC0 file rights
+        run: |
+          python3 -u tools/artdrift_fng_source_images.py \
+            --facts docs/evidence/ARTDRIFT_FNG_2MUSEUMS_FACTS_HOLD_20261130.json \
+            --source-root build/fng-first-sources \
+            --out build/fng-real-image-source
+      - name: Ensure only source-validated actual WebPs enter provisional pack
+        run: |
+          python3 - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          p=Path("build/fng-real-image-source")
+          audit=json.loads((p/"fng_real_image_rights.json").read_text())
+          art=json.loads((p/"fng_verified_paintings.json").read_text())
+          assert len(art)==audit["image_verified_paintings"]
+          assert len({x["source_identity"] for x in art})==len(art)
+          sources={x["source_id"]:x for x in audit["records"]
+                   if x["status"]=="SOURCE_IMAGE_VALIDATED"}
+          for x in art:
+            binary=(p/"thumbs"/("fng_"+str(x["id"])+".webp")).read_bytes()
+            assert 200<=len(binary)<=32000
+            assert binary[:4]==b"RIFF" and binary[8:12]==b"WEBP"
+            assert hashlib.sha256(binary).hexdigest()==sources[x["source_identity"]]["webp_sha256"]
+            assert x["rights_license"] in {"Public Domain","CC0"}
+            assert x["artwork_type_title"]=="Painting"
+          print("FNG_SOURCE_IMAGE_SHA256_VERIFIED",len(art),
+                "MUSEUMS",len(audit["museums_with_verified_paintings"]),
+                "APP_INTEGRATED",0)
+          PY
+      - name: Retain license and image SHA256 audit plus source-bound painting pack
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: artdrift-fng-17-official-archive-commons-real-images
+          path: build/fng-real-image-source/
+          if-no-files-found: warn
+          retention-days: 30

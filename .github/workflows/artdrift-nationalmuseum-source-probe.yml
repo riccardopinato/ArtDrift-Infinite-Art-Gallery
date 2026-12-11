@@ -1,0 +1,33 @@
+name: Art Drift — Nationalmuseum Stockholm official CC0 LIDO paintings probe
+on:
+  push:
+    branches:
+      - feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130
+    paths:
+      - .github/workflows/artdrift-nationalmuseum-source-probe.yml
+      - tools/artdrift_nationalmuseum_source_probe.py
+      - tools/test_artdrift_nationalmuseum_source_probe.py
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  nationalmuseum-source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate museum source SHA, XML parsing and safe tar inspection
+        run: python3 -m unittest discover -s tools -p 'test_artdrift_nationalmuseum_source_probe.py' -v
+      - name: Read 3 true Nationalmuseum LIDO source archives and image link schemas
+        run: |
+          python3 -u tools/artdrift_nationalmuseum_source_probe.py \
+            --out build/nationalmuseum/official_lido_source_audit.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: artdrift-nationalmuseum-stockholm-official-lido-source
+          path: build/nationalmuseum/
+          if-no-files-found: error
+          retention-days: 30

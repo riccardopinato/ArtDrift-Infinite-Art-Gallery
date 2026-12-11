@@ -1,0 +1,61 @@
+name: Art Drift — retain audited FNG crosswalk in cumulative PR (rights HOLD)
+on:
+  push:
+    branches:
+      - feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130
+    paths:
+      - .github/workflows/artdrift-fng-source-artifact-reconcile.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  record-source-rights-evidence:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+      - name: Require immutable accession crosswalk workflow PASS
+        run: |
+          conclusion=$(gh run view 46429714585 --repo "$GITHUB_REPOSITORY" --json conclusion --jq .conclusion)
+          test "$conclusion" = "success"
+      - name: Download original archival source-only evidence
+        run: gh run download 46429714585 --repo "$GITHUB_REPOSITORY" --dir build/fng-audit
+      - name: Validate source-only counts and archive SHA before storing evidence
+        run: |
+          python3 - <<'PY'
+          import json,glob
+          from pathlib import Path
+          paths=glob.glob("build/fng-audit/**/archived_source_hold.json",recursive=True)
+          assert len(paths)==1,paths
+          item=json.loads(Path(paths[0]).read_text())
+          assert item["schema"]=="artdrift.fng.archived_accession_crosswalk.v1"
+          assert item["museum_source_lanes"]==2
+          assert item["file_candidates"]==18
+          assert item["accession_keys_tested"]<=18
+          assert 0<=item["accession_keys_matched"]<=18
+          assert item["app_visible_artworks_added"]==0
+          assert item["image_rights_certified"] is False
+          assert len(item["archived_source_sha256"])==64
+          assert item["archive_commit"]=="8648d3ea559f559366cdefa041f933462ff5103c"
+          dest=Path("docs/evidence/ARTDRIFT_FNG_2MUSEUMS_ARCHIVED_ACCESSION_HOLD_20261130.json")
+          dest.parent.mkdir(parents=True,exist_ok=True)
+          dest.write_text(json.dumps(item,indent=2,ensure_ascii=False)+"\n")
+          print("FNG_ARCHIVED_SOURCE_HOLD",item["accession_keys_matched"],
+                "of",item["file_candidates"],"NOT_APP_ARTWORKS")
+          PY
+      - name: Save audit of both new museums to same single PR
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/evidence/ARTDRIFT_FNG_2MUSEUMS_ARCHIVED_ACCESSION_HOLD_20261130.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "docs(art): persist 17 of 18 FNG accession matches as source-only HOLD"
+          git fetch origin "$GITHUB_REF_NAME"
+          git rebase "origin/$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"

@@ -1,0 +1,48 @@
+name: Art Drift — Finnish two-museum accession metadata crosswalk (rights HOLD)
+on:
+  push:
+    branches:
+      - feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130
+    paths:
+      - .github/workflows/artdrift-fng-archived-crosswalk.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  crosswalk:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Unit tests for strict museum rights HOLD and accession joins
+        run: python3 -m unittest discover -s tools -p 'test_artdrift_fng_archived_crosswalk.py' -v
+      - name: Require actual two-museum source job PASS
+        run: |
+          conclusion=$(gh run view 46429305107 --repo "$GITHUB_REPOSITORY" --json conclusion --jq .conclusion)
+          test "$conclusion" = "success"
+      - name: Retrieve both immutable license/filename evidence artifacts
+        run: gh run download 46429305107 --repo "$GITHUB_REPOSITORY" --dir build/fng-hold
+      - name: Fetch frozen Finnish National Gallery archived CC0 metadata only
+        run: |
+          curl --fail --location --retry 2 --max-time 180 --max-filesize 90000000 \
+            --output build-fng-metadata.json \
+            https://raw.githubusercontent.com/hugovk/finnishnationalgallery/8648d3ea559f559366cdefa041f933462ff5103c/fng-data-dc.json
+      - name: Source-only accession crosswalk, no app images and no publication
+        run: |
+          python3 tools/artdrift_fng_archived_crosswalk.py \
+            --archive build-fng-metadata.json \
+            --source-root build/fng-hold \
+            --out build/fng-crosswalk/archived_source_hold.json
+      - name: Retain audit artifact for source provenance review
+        uses: actions/upload-artifact@v4
+        with:
+          name: artdrift-fng-two-museum-accession-hold-crosswalk
+          path: build/fng-crosswalk/archived_source_hold.json
+          if-no-files-found: error
+          retention-days: 30

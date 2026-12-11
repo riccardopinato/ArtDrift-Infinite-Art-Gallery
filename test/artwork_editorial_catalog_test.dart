@@ -38,6 +38,20 @@ String encodePack(List<Map<String, dynamic>> records) => jsonEncode({
 });
 
 void main() {
+  testWidgets('reopening detail reuses the same approved editorial load',
+      (tester) async {
+    // Large rootBundle JSON assets decode on an isolate: both start the
+    // Future and await it outside the widget test's fake-async zone.
+    final reused = await tester.runAsync(() async {
+      final first = ArtEditorialCatalog.loadShared();
+      final second = ArtEditorialCatalog.loadShared();
+      if (!identical(first, second)) return false;
+      final entries = await first;
+      return identical(entries, await ArtEditorialCatalog.loadShared());
+    });
+    expect(reused, isTrue);
+  });
+
   test('AI-curated source-bound six-locale records are displayed honestly', () {
     final entry = approvedFixture()
       ..['reviewMethod'] = 'AI_SOURCE_BOUND'

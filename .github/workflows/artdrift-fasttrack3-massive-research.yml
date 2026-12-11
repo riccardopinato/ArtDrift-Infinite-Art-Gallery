@@ -1,0 +1,134 @@
+name: Art Drift Fast Track IA 3.0 MASSIVO — 20 Yale/EU/AU source lanes
+on:
+  pull_request:
+    paths:
+      - 'tools/artdrift_fasttrack3_massive_research.py'
+      - 'tools/test_artdrift_fasttrack3_massive_research.py'
+      - '.github/workflows/artdrift-fasttrack3-massive-research.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: artdrift-fasttrack3-massive-research-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  scope:
+    name: Research only on new source code, not data/doc bot commits
+    if: github.event_name == 'pull_request' && github.head_ref == 'feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130'
+    runs-on: ubuntu-24.04
+    outputs:
+      acquire: ${{ steps.diff.outputs.acquire }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+          fetch-depth: 2
+      - id: diff
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git diff-tree --no-commit-id --name-only -r HEAD |
+              grep -Eq '^(tools/artdrift_fasttrack3_massive_research[.]py|[.]github/workflows/artdrift-fasttrack3-massive-research[.]yml)$'; then
+            echo "acquire=true" >> "$GITHUB_OUTPUT"
+            echo FASTTRACK3_20_SOURCE_LANES_CHANGED
+          else
+            echo "acquire=false" >> "$GITHUB_OUTPUT"
+            echo FASTTRACK3_20_LANES_ALREADY_RESEARCHED_NO_DUPLICATE_API
+          fi
+
+  research:
+    name: Four independent museum sources in shard ${{ matrix.shard }}
+    needs: [scope]
+    if: needs.scope.outputs.acquire == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        shard: [0, 1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Validate source-only 20-lane hard stops and global deduplication
+        run: |
+          python3 -m py_compile tools/artdrift_fasttrack3_massive_research.py
+          python3 -m unittest discover -s tools -p 'test_artdrift_fasttrack3_massive_research.py' -v
+      - name: Source up to 400 Commons file hypotheses per shard; NO app publication
+        run: |
+          python3 -u tools/artdrift_fasttrack3_massive_research.py \
+            --shard ${{ matrix.shard }} \
+            --out build/fasttrack3-massive/research_shard_${{ matrix.shard }}.json
+      - name: Preserve independent museum evidence including all copyright HOLD
+        uses: actions/upload-artifact@v4
+        with:
+          name: artdrift-fasttrack3-research-shard-${{ matrix.shard }}
+          path: build/fasttrack3-massive/research_shard_${{ matrix.shard }}.json
+          if-no-files-found: error
+          retention-days: 30
+
+  consolidate:
+    name: Source IDs across 20 independent institutions (HOLD, no new artwork)
+    needs: [scope, research]
+    if: needs.scope.outputs.acquire == 'true' && needs.research.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: artdrift-fasttrack3-research-shard-*
+          merge-multiple: true
+          path: build/fasttrack3-massive
+      - name: Confirm every research candidate remains HOLD, exact global ID counts
+        run: |
+          python3 tools/artdrift_fasttrack3_massive_research.py \
+            --consolidate build/fasttrack3-massive \
+            --summary docs/evidence/ARTDRIFT_FASTTRACK3_MASSIVE_YALE_EU_AU_SOURCE_HOLD_20261201.json
+          python3 -m unittest discover -s tools -p 'test_artdrift_fasttrack3_massive_research.py' -v
+          python3 - <<'PY'
+          import json
+          p='docs/evidence/ARTDRIFT_FASTTRACK3_MASSIVE_YALE_EU_AU_SOURCE_HOLD_20261201.json'
+          d=json.load(open(p))
+          assert d['museum_lanes']==20 and d['max_candidate_ids']==2000
+          assert d['artworks_added_to_app']==0 and d['images_downloaded_to_app']==0
+          assert d['new_museums_integrated']==0 and d['source_only'] is True
+          PY
+      - name: Commit only source-HOLD summary to existing Draft PR
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/evidence/ARTDRIFT_FASTTRACK3_MASSIVE_YALE_EU_AU_SOURCE_HOLD_20261201.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "docs(art): 20 mass-researched Yale EU Australian museum categories (rights HOLD)"
+          git fetch origin "${GITHUB_HEAD_REF}"
+          git rebase "origin/${GITHUB_HEAD_REF}"
+          git push origin "HEAD:${GITHUB_HEAD_REF}"
+      - name: Retain every original source response and individual blocked file
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: artdrift-fasttrack3-massive-20-museum-raw-hold
+          path: |
+            build/fasttrack3-massive/research_shard_*.json
+            docs/evidence/ARTDRIFT_FASTTRACK3_MASSIVE_YALE_EU_AU_SOURCE_HOLD_20261201.json
+          if-no-files-found: warn
+          retention-days: 30

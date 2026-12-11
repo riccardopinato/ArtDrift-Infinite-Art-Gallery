@@ -1,0 +1,100 @@
+name: Art Drift — integrate real Ateneum and Sinebrychoff CC0 paintings in PR 135
+on:
+  push:
+    branches:
+      - feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130
+    paths:
+      - .github/workflows/artdrift-fng-image-import-cumulative.yml
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: artdrift-fng-real-painting-import-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  source-binary-to-app:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 85
+    env:
+      GH_TOKEN: ${{ github.token }}
+      SOURCE_RUN: "46431057194"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install real image decoder, not source metadata conversion
+        run: pip install Pillow==11.3.0
+      - name: Verify Finnish Commons rights and image import invariants offline
+        run: |
+          python3 -m unittest discover -s tools -p 'test_artdrift_fng_source_images.py' -v
+          python3 -m unittest discover -s tools -p 'test_artdrift_fng_integrate.py' -v
+      - name: Confirm independent licensed image download workflow completed PASS
+        run: |
+          conclusion=$(gh run view "$SOURCE_RUN" --repo "$GITHUB_REPOSITORY" --json conclusion --jq .conclusion)
+          test "$conclusion" = "success"
+      - name: Reuse exact original Commons image SHA256 audit and decoded WebPs
+        run: |
+          gh run download "$SOURCE_RUN" --repo "$GITHUB_REPOSITORY" \
+            --name artdrift-fng-17-official-archive-commons-real-images \
+            --dir build/fng-source
+      - name: Add only independently verified new museum painting images
+        run: python3 tools/artdrift_fng_integrate.py --staged build/fng-source --root .
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.50.1'
+          cache: true
+      - name: Verify both galleries, historic palettes, original source IDs and entire test suite
+        run: |
+          flutter pub get
+          (cd packages/drift_core && flutter pub get && flutter analyze --no-fatal-infos && flutter test)
+          flutter analyze --no-fatal-infos
+          flutter test test/fasttrack_fng_catalog_test.dart
+          flutter test
+      - name: Compile physical Web preview from the same real image-backed catalog
+        run: |
+          flutter create --project-name artdrift --org com.riccardopinato --platforms=web .
+          flutter pub get
+          flutter build web --release --base-href /
+      - name: Persist ONLY source-verifiable new Ateneum/Sinebrychoff painting files in PR 135
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! test -f docs/evidence/ARTDRIFT_FNG_SOURCE_IMAGE_RIGHTS_20261130.json; then
+            echo "FNG_NO_LICENSED_IMAGES — fail closed and keep 5206-record baseline"
+            exit 0
+          fi
+          git add \
+            assets/museums/catalog_fasttrack_fng_20261130_001.json \
+            docs/evidence/ARTDRIFT_FNG_SOURCE_IMAGE_RIGHTS_20261130.json \
+            test/support/fasttrack_counts.dart
+          shopt -s nullglob
+          images=(assets/museums/thumbs/fng_*.webp)
+          if [ "${#images[@]}" -gt 0 ]; then
+            git add -- "${images[@]}"
+          fi
+          if git diff --cached --quiet; then
+            echo "FNG_NO_NEW_VERIFIED_PAINTINGS"
+            exit 0
+          fi
+          git commit -m "data(art): 16 rights-verified image-backed paintings from Ateneum and Sinebrychoff"
+          git fetch origin "$GITHUB_REF_NAME"
+          git rebase "origin/$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
+      - name: Keep source-rights image audit evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: artdrift-fng-two-museums-cumulative-app-integration
+          path: |
+            build/fng-source/fng_real_image_rights.json
+            docs/evidence/ARTDRIFT_FNG_SOURCE_IMAGE_RIGHTS_20261130.json
+          if-no-files-found: warn
+          retention-days: 30

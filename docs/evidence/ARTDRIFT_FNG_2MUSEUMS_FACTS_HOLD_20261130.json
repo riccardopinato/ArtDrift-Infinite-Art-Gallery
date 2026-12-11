@@ -1,0 +1,938 @@
+{
+  "schema": "artdrift.fng.archived_factual_objects.v1",
+  "archive_commit": "8648d3ea559f559366cdefa041f933462ff5103c",
+  "distinct_inventory_records": 17,
+  "rows": [
+    {
+      "inventory_number": "A-1993-375",
+      "museum_file_claims": [
+        {
+          "museum_key": "ateneum_helsinki",
+          "commons_file_id": "commons:66317429",
+          "source_accession": "A-1993-375"
+        }
+      ],
+      "archival_object_records": [
+        {
+          "record_index": 19725,
+          "source_fields": {
+            "title": [
+              "Landscape",
+              "Landskap",
+              "Maisema (Keuruu)"
+            ],
+            "creator": [
+              "Lundahl, Amélie"
+            ],
+            "date": [
+              "ajoittamaton",
+              "http://kansallisgalleria.fi/E52.Time-Span_1993_12_06"
+            ],
+            "type": [
+              "artwork",
+              "maalaus"
+            ],
+            "identifier": [
+              "A-1993-375"
+            ]
+          },
+          "original_record_field_names": [
+            "creator",
+            "date",
+            "format",
+            "identifier",
+            "publisher",
+            "relation",
+            "subject",
+            "title",
+            "type"
+          ],
+          "field_type_shapes": {
+            "title": "list",
+            "creator": "list",
+            "date": "list",
+            "type": "list",
+            "identifier": "list"
+          },
+          "id_exactly_verified": true
+        }
+      ],
+      "status": "HOLD_CURRENT_OFFICIAL_OBJECT_AND_ARTWORK_IMAGE_LICENSE"
+    },
+    {
+      "inventory_number": "A-1995-103",
+      "museum_file_claims": [
+        {
+          "museum_key": "ateneum_helsinki",
+          "commons_file_id": "commons:144843565",
+          "source_accession": "A-1995-103"
+        }
+      ],
+      "archival_object_records": [
+        {
+          "record_index": 18302,
+          "source_fields": {
+            "title": [
+              "Venelaituri"
+            ],
+            "creator": [
+              "Thomé, Verner"
+            ],
+            "date": [
+              "1917",
+              "http://kansallisgalleria.fi/E52.Time-Span_1995_08_15"
+            ],
+            "type": [
+              "artwork",
+              "maalaus"
+            ],
+            "identifier": [
+              "A-1995-103"
+            ]
+          },
+          "original_record_field_names": [
+            "creator",
+            "date",
+            "format",
+            "identifier",
+            "publisher",
+            "relation",
+            "title",
+            "type"
+          ],
+          "field_type_shapes": {
+            "title": "list",
+            "creator": "list",
+            "date": "list",
+            "type": "list",
+            "identifier": "list"
+          },
+          "id_exactly_verified": true
+        }
+      ],
+      "status": "HOLD_CURRENT_OFFICIAL_OBJECT_AND_ARTWORK_IMAGE_LICENSE"
+    },
+    {
+      "inventory_number": "A-2013-302",
+      "museum_file_claims": [
+        {
+          "museum_key": "ateneum_helsinki",
+          "commons_file_id": "commons:66315985",
+          "source_accession": "A-2013-302"
+        }
+      ],
+      "archival_object_records": [
+        {
+          "record_index": 36052,
+          "source_fields": {
+            "title": [
+              "Landscape from Gotland (at city wall in Visby)",
+              "Landskap från Gotland (vid stadsmuren i Visby)",
+              "Maisema Gotlannista (Visbyn muureilla)"
+            ],
+            "creator": [
+              "Lundahl, Amélie"
+            ],
+            "date": [
+              "1888",
+              "2013"
+            ],
+            "type": [
+              "artwork",
+              "maalaus"
+            ],
+            "identifier": [
+              "A-2013-302"
+            ]
+          },
+          "original_record_field_names": [
+            "creator",
+            "date",
+            "format",
+            "identifier",
+            "publisher",
+            "relation",
+            "title",
+            "type"
+          ],
+          "field_type_shapes": {
+            "title": "list",
+            "creator": "list",
+            "date": "list",
+            "type": "list",
+            "identifier": "list"
+          },
+          "id_exactly_verified": true
+        }
+      ],
+      "status": "HOLD_CURRENT_OFFICIAL_OBJECT_AND_ARTWORK_IMAGE_LICENSE"
+    },
+    {
+      "inventory_number": "A I 291",
+      "museum_file_claims": [
+        {
+          "museum_key": "sinebrychoff_helsinki",
+          "commons_file_id": "commons:66322414",
+          "source_accession": "A I 291"
+        }
+      ],
+      "archival_object_records": [
+        {
+          "record_index": 7394,
+          "source_fields": {
+            "title": [
+              "Burning Steamship",
+              "Brinnande ångfartyg",
+              "Palava höyrylaiva"
+            ],
+            "creator": [
+              "Larson, Marcus"
+            ],
+            "date": [
+              "1857"
+            ],
+            "type": [
+              "artwork",
+              "maalaus"
+            ],
+            "identifier": [
+              "A I 291"
+            ]
+          },
+          "original_record_field_names": [
+            "creator",
+            "date",
+            "format",
+            "identifier",
+            "publisher",
+            "relation",
+            "title",
+            "type"
+          ],
+          "field_type_shapes": {
+            "title": "list",
+            "creator": "list",
+            "date": "list",
+            "type": "list",
+            "identifier": "list"
+          },
+          "id_exactly_verified": true
+        }
+      ],
+      "status": "HOLD_CURRENT_OFFICIAL_OBJECT_AND_ARTWORK_IMAGE_LICENSE"
+    },
+    {
+      "inventory_number": "A I 457-321",
+      "museum_file_claims": [
+        {
+          "museum_key": "ateneum_helsinki",
+          "commons_file_id": "commons:66324409",
+          "source_accession": "A I 457-321"
+        }
+      ],
+      "archival_object_records": [
+        {
+          "record_index": 32713,
+          "source_fields": {
+            "title": [
+              "Fänrik Stål och studenten, skiss",
+              "Vänrikki Stool ja ylioppilas, luonnos"
+            ],
+            "creator": [
+              "Ekman, Robert Wilhelm"
+            ],
+            "date": [
+              "1852",
+              "http://kansallisgalleria.fi/E52.Time-Span_1873_05_20"
+            ],
+            "type": [
+              "artwork",
+              "maalaus"
+            ],
+            "identifier": [
+              "A I 457:321"
+            ]
+          },
+          "original_record_field_names": [
+            "creator",
+            "date",
+            "format",
+            "identifier",
+            "publisher",
+            "relation",
+            "subject",
+            "title",
+            "type"
+          ],
+          "field_type_shapes": {
+            "title": "list",
+            "creator": "list",
+            "date": "list",
+            "type": "list",
+            "identifier": "list"
+          },
+          "id_exactly_verified": true
+        }
+      ],
+      "status": "HOLD_CURRENT_OFFICIAL_OBJECT_AND_ARTWORK_IMAGE_LICENSE"
+    },
+    {
+      "inventory_number": "A I 603",
+      "museum_file_claims": [
+        {
+          "museum_key": "sinebrychoff_helsinki",
+          "commons_file_id": "commons:66316634",
+          "source_accession": "A I 603"
+        }
+      ],
+      "archival_object_records": [
+        {
+          "record_index": 5714,
+          "source_fields": {
+            "title": [
+              "Vuoristoa ja vesiputous"
+            ],
+            "creator": [
+              "Larson, Marcus"
+            ],
+            "date": [
+              "1851",
+              "http://kansallisgalleria.fi/E52.Time-Span_1896_11_11"
+            ],
+            "type": [
+              "artwork",
+              "maalaus"
+            ],
+            "identifier": [
+              "A I 603"
+            ]
+          },
+          "original_record_field_names": [
+            "creator",
+            "date",
+            "format",
+            "identifier",
+            "publisher",
+            "relation",
+            "title",
+            "type"
+          ],
+          "field_type_shapes": {
+            "title": "list",
+            "creator": "list",
+            "date": "list",
+            "type": "list",
+            "identifier": "list"
+          },
+          "id_exactly_verified": true
+        }
+      ],
+      "status": "HOLD_CURRENT_OFFICIAL_OBJECT_AND_ARTWORK_IMAGE_LICENSE"
+    },
+    {
+      "inventory_number": "A I 638-6",
+      "museum_file_claims": [
+        {
+          "museum_key": "ateneum_helsinki",
+          "commons_file_id": "commons:66322406",
+          "source_accession": "A I 638-6"
+        }
+      ],
+      "archival_object_records": [
+        {
+          "record_index": 7303,
+          "source_fields": {
+            "title": [
+              "Landscape from Matinaho in Ylitornio",
+              "Landskap från Matinaho i Övertorneå",
+              "Maisema Ylä-Tornion Matinahosta"
+            ],
+            "creator": [
+              "Knutson, Johan"
+            ],
+            "date": [
+              "1870-luku",
+              "http://kansallisgalleria.fi/E52.Time-Span_1899_11_13"
+            ],
+            "type": [
+              "artwork",
+              "maalaus"
+            ],
+            "identifier": [
+              "A I 638:6"
+            ]
+          },
+          "original_record_field_names": [
+            "creator",
+            "date",
+            "format",
+            "identifier",
+            "publisher",
+            "relation",
+            "title",
+            "type"
+          ],
+          "field_type_shapes": {
+            "title": "list",
+            "creator": "list",
+            "date": "list",
+            "type": "list",
+            "identifier": "list"
+          },
+          "id_exactly_verified": true
+        }
+      ],
+      "status": "HOLD_CURRENT_OFFICIAL_OBJECT_AND_ARTWORK_IMAGE_LICENSE"
+    },
+    {
+      "inventory_number": "A II 1042",
+      "museum_file_claims": [
+        {
+          "museum_key": "ateneum_helsinki",
+          "commons_file_id": "commons:66314247",
+          "source_accession": "A II 1042"
+        }
+      ],
+      "archival_object_records": [
+        {
+          "record_index": 5025,
+          "source_fields": {
+            "title": [
+              "Landscape from the Surroundings of Göteborg",
+              "Landskap från Göteborgstrakten",
+              "Maisema Göteborgin tienoilta"
+            ],
+            "creator": [
+              "Lindholm, Berndt"
+            ],
+            "date": [
+              "1873",
+              "http://kansallisgalleria.fi/E52.Time-Span_1915_01_12"
+            ],
+            "type": [
+              "artwork",
+              "maalaus"
+            ],
+            "identifier": [
+              "A II 1042"
+            ]
+          },
+          "original_record_field_names": [
+            "creator",
+            "date",
+            "format",
+            "identifier",
+            "publisher",
+            "relation",
+            "subject",
+            "title",
+            "type"
+          ],
+          "field_type_shapes": {
+            "title": "list",
+            "creator": "list",
+            "date": "list",
+            "type": "list",
+            "identifier": "list"
+          },
+          "id_exactly_verified": true
+        }
+      ],
+      "status": "HOLD_CURRENT_OFFICIAL_OBJECT_AND_ARTWORK_IMAGE_LICENSE"
+    },
+    {
+      "inventory_number": "A II 1680",
+      "museum_file_claims": [
+        {
+          "museum_key": "ateneum_helsinki",
+          "commons_file_id": "commons:66315524",
+          "source_accession": "A II 1680"
+        }
+      ],
+      "archival_object_records": [
+        {
+          "record_index": 3646,
+          "source_fields": {
+            "title": [
+              "Little Girl in Front of an Open Chest of Drawers",
+              "Interiör från hemmet på Elfängen, dottern vid en utdragen byrålåda ; Lillan vid byrålådan",
+              "Pienokainen lipaston edessä"
+            ],
+            "creator": [
+              "Arosenius, Ivar"
+            ],
+            "date": [
+              "1907",
+              "http://kansallisgalleria.fi/E52.Time-Span_1926_12_10"
+            ],
+            "type": [
+              "artwork",
+              "maalaus"
+            ],
+            "identifier": [
+              "A II 1680"
+            ]
+          },
+          "original_record_field_names": [
+            "creator",
+            "date",
+            "format",
+            "identifier",
+            "publisher",
+            "relation",
+            "subject",
+            "title",
+            "type"
+          ],
+          "field_type_shapes": {
+            "title": "list",
+            "creator": "list",
+            "date": "list",
+            "type": "list",
+            "identifier": "list"
+          },
+          "id_exactly_verified": true
+        }
+      ],
+      "status": "HOLD_CURRENT_OFFICIAL_OBJECT_AND_ARTWORK_IMAGE_LICENSE"
+    },
+    {
+      "inventory_number": "A II 884",
+      "museum_file_claims": [
+        {
+          "museum_key": "ateneum_helsinki",
+          "commons_file_id": "commons:144842115",
+          "source_accession": "A II 884"
+        }
+      ],
+      "archival_object_records": [
+        {
+          "record_index": 17141,
+          "source_fields": {
+            "title": [
+              "In the Borély Park",
+              "I Borély-parken",
+              "Borélyn puistossa"
+            ],
+            "creator": [
+              "Thomé, Verner"
+            ],
+            "date": [
+              "1909"
+            ],
+            "type": [
+              "artwork",
+              "maalaus"
+            ],
+            "identifier": [
+              "A II 884"
+            ]
+          },
+          "original_record_field_names": [
+            "creator",
+            "date",
+            "format",
+            "identifier",
+            "publisher",
+            "relation",
+            "subject",
+            "title",
+            "type"
+          ],
+          "field_type_shapes": {
+            "title": "list",
+            "creator": "list",
+            "date": "list",
+            "type": "list",
+            "identifier": "list"
+          },
+          "id_exactly_verified": true
+        }
+      ],
+      "status": "HOLD_CURRENT_OFFICIAL_OBJECT_AND_ARTWORK_IMAGE_LICENSE"
+    },
+    {
+      "inventory_number": "A II 896",
+      "museum_file_claims": [
+        {
+          "museum_key": "ateneum_helsinki",
+          "commons_file_id": "commons:80539104",
+          "source_accession": "A II 896"
+        }
+      ],
+      "archival_object_records": [
+        {
+          "record_index": 34016,
+          "source_fields": {
+            "title": [
+              "Ett gammalt sto",
+              "Vanha tamma"
+            ],
+            "creator": [
+              "Kreuger, Nils"
+            ],
+            "date": [
+              "1909",
+              "http://kansallisgalleria.fi/E52.Time-Span_1910_04_20"
+            ],
+            "type": [
+              "artwork",
+              "maalaus"
+            ],
+            "identifier": [
+              "A II 896"
+            ]
+          },
+          "original_record_field_names": [
+            "creator",
+            "date",
+            "format",
+            "identifier",
+            "publisher",
+            "relation",
+            "subject",
+            "title",
+            "type"
+          ],
+          "field_type_shapes": {
+            "title": "list",
+            "creator": "list",
+            "date": "list",
+            "type": "list",
+            "identifier": "list"
+          },
+          "id_exactly_verified": true
+        }
+      ],
+      "status": "HOLD_CURRENT_OFFICIAL_OBJECT_AND_ARTWORK_IMAGE_LICENSE"
+    },
+    {
+      "inventory_number": "A III 2557",
+      "museum_file_claims": [
+        {
+          "museum_key": "sinebrychoff_helsinki",
+          "commons_file_id": "commons:66324555",
+          "source_accession": "A III 2557"
+        }
+      ],
+      "archival_object_records": [
+        {
+          "record_index": 33281,
+          "source_fields": {
+            "title": [
+              "Palava höyrylaiva"
+            ],
+            "creator": [
+              "Larson, Marcus"
+            ],
+            "date": [
+              "ajoittamaton",
+              "http://kansallisgalleria.fi/E52.Time-Span_1945_02_13"
+            ],
+            "type": [
+              "artwork",
+              "maalaus"
+            ],
+            "identifier": [
+              "A III 2557"
+            ]
+          },
+          "original_record_field_names": [
+            "creator",
+            "date",
+            "format",
+            "identifier",
+            "publisher",
+            "relation",
+            "title",
+            "type"
+          ],
+          "field_type_shapes": {
+            "title": "list",
+            "creator": "list",
+            "date": "list",
+            "type": "list",
+            "identifier": "list"
+          },
+          "id_exactly_verified": true
+        }
+      ],
+      "status": "HOLD_CURRENT_OFFICIAL_OBJECT_AND_ARTWORK_IMAGE_LICENSE"
+    },
+    {
+      "inventory_number": "A III 2632",
+      "museum_file_claims": [
+        {
+          "museum_key": "ateneum_helsinki",
+          "commons_file_id": "commons:144843056",
+          "source_accession": "A III 2632"
+        }
+      ],
+      "archival_object_records": [
+        {
+          "record_index": 34031,
+          "source_fields": {
+            "title": [
+              "Park Scene from Paris",
+              "Parkbild från Paris",
+              "Puistokuva Pariisista"
+            ],
+            "creator": [
+              "Thomé, Verner"
+            ],
+            "date": [
+              "1906",
+              "http://kansallisgalleria.fi/E52.Time-Span_joulukuussa_1945"
+            ],
+            "type": [
+              "artwork",
+              "maalaus"
+            ],
+            "identifier": [
+              "A III 2632"
+            ]
+          },
+          "original_record_field_names": [
+            "creator",
+            "date",
+            "format",
+            "identifier",
+            "publisher",
+            "relation",
+            "title",
+            "type"
+          ],
+          "field_type_shapes": {
+            "title": "list",
+            "creator": "list",
+            "date": "list",
+            "type": "list",
+            "identifier": "list"
+          },
+          "id_exactly_verified": true
+        }
+      ],
+      "status": "HOLD_CURRENT_OFFICIAL_OBJECT_AND_ARTWORK_IMAGE_LICENSE"
+    },
+    {
+      "inventory_number": "A IV 2869-35",
+      "museum_file_claims": [
+        {
+          "museum_key": "ateneum_helsinki",
+          "commons_file_id": "commons:144842573",
+          "source_accession": "A IV 2869-35"
+        }
+      ],
+      "archival_object_records": [
+        {
+          "record_index": 3423,
+          "source_fields": {
+            "title": [
+              "Kaksi leikkivää poikaa"
+            ],
+            "creator": [
+              "Thomé, Verner"
+            ],
+            "date": [
+              "n. 1910",
+              "http://kansallisgalleria.fi/E52.Time-Span_1953_09_18"
+            ],
+            "type": [
+              "artwork",
+              "maalaus"
+            ],
+            "identifier": [
+              "A IV 2869:35"
+            ]
+          },
+          "original_record_field_names": [
+            "creator",
+            "date",
+            "format",
+            "identifier",
+            "publisher",
+            "relation",
+            "title",
+            "type"
+          ],
+          "field_type_shapes": {
+            "title": "list",
+            "creator": "list",
+            "date": "list",
+            "type": "list",
+            "identifier": "list"
+          },
+          "id_exactly_verified": true
+        }
+      ],
+      "status": "HOLD_CURRENT_OFFICIAL_OBJECT_AND_ARTWORK_IMAGE_LICENSE"
+    },
+    {
+      "inventory_number": "A IV 3552",
+      "museum_file_claims": [
+        {
+          "museum_key": "sinebrychoff_helsinki",
+          "commons_file_id": "commons:66344224",
+          "source_accession": "A IV 3552"
+        }
+      ],
+      "archival_object_records": [
+        {
+          "record_index": 27927,
+          "source_fields": {
+            "title": [
+              "Naisia puistossa"
+            ],
+            "creator": [
+              "Monticelli, Adolphe"
+            ],
+            "date": [
+              "ajoittamaton",
+              "http://kansallisgalleria.fi/E52.Time-Span_1963_04_04"
+            ],
+            "type": [
+              "artwork",
+              "maalaus"
+            ],
+            "identifier": [
+              "A IV 3552"
+            ]
+          },
+          "original_record_field_names": [
+            "creator",
+            "date",
+            "format",
+            "identifier",
+            "publisher",
+            "relation",
+            "title",
+            "type"
+          ],
+          "field_type_shapes": {
+            "title": "list",
+            "creator": "list",
+            "date": "list",
+            "type": "list",
+            "identifier": "list"
+          },
+          "id_exactly_verified": true
+        }
+      ],
+      "status": "HOLD_CURRENT_OFFICIAL_OBJECT_AND_ARTWORK_IMAGE_LICENSE"
+    },
+    {
+      "inventory_number": "A IV 3897",
+      "museum_file_claims": [
+        {
+          "museum_key": "ateneum_helsinki",
+          "commons_file_id": "commons:66322327",
+          "source_accession": "A IV 3897"
+        }
+      ],
+      "archival_object_records": [
+        {
+          "record_index": 7580,
+          "source_fields": {
+            "title": [
+              "Sittande pojke på stranden",
+              "Rannalla istuva poika"
+            ],
+            "creator": [
+              "Lundahl, Amélie"
+            ],
+            "date": [
+              "1880-luku",
+              "http://kansallisgalleria.fi/E52.Time-Span_1970_09_28"
+            ],
+            "type": [
+              "artwork",
+              "maalaus"
+            ],
+            "identifier": [
+              "A IV 3897"
+            ]
+          },
+          "original_record_field_names": [
+            "creator",
+            "date",
+            "format",
+            "identifier",
+            "publisher",
+            "relation",
+            "subject",
+            "title",
+            "type"
+          ],
+          "field_type_shapes": {
+            "title": "list",
+            "creator": "list",
+            "date": "list",
+            "type": "list",
+            "identifier": "list"
+          },
+          "id_exactly_verified": true
+        }
+      ],
+      "status": "HOLD_CURRENT_OFFICIAL_OBJECT_AND_ARTWORK_IMAGE_LICENSE"
+    },
+    {
+      "inventory_number": "S 118",
+      "museum_file_claims": [
+        {
+          "museum_key": "sinebrychoff_helsinki",
+          "commons_file_id": "commons:66323491",
+          "source_accession": "S 118"
+        }
+      ],
+      "archival_object_records": [
+        {
+          "record_index": 31391,
+          "source_fields": {
+            "title": [
+              "River in Moonlight",
+              "Månsken över floden",
+              "Kuutamo joella"
+            ],
+            "creator": [
+              "Neer, Aert van der"
+            ],
+            "date": [
+              "1640-luku ?",
+              "http://kansallisgalleria.fi/E52.Time-Span_1921_01_21"
+            ],
+            "type": [
+              "artwork",
+              "maalaus"
+            ],
+            "identifier": [
+              "S 118"
+            ]
+          },
+          "original_record_field_names": [
+            "creator",
+            "date",
+            "format",
+            "identifier",
+            "publisher",
+            "relation",
+            "subject",
+            "title",
+            "type"
+          ],
+          "field_type_shapes": {
+            "title": "list",
+            "creator": "list",
+            "date": "list",
+            "type": "list",
+            "identifier": "list"
+          },
+          "id_exactly_verified": true
+        }
+      ],
+      "status": "HOLD_CURRENT_OFFICIAL_OBJECT_AND_ARTWORK_IMAGE_LICENSE"
+    }
+  ],
+  "app_visible_artworks_added": 0,
+  "image_bytes_downloaded": 0,
+  "commercial_release_approved": false
+}

@@ -1,0 +1,163 @@
+name: Art Drift — reconcile Yale 2x1000 artifacts on current cumulative PR head
+# Single-use handoff: the source workers started before a later PR code/test
+# change. Reuse their exact immutable artifacts instead of re-harvesting OAI.
+on:
+  push:
+    branches:
+      - feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130
+    paths:
+      - .github/workflows/artdrift-yale-cumulative-artifact-reconcile.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: read
+
+concurrency:
+  group: artdrift-yale-fast-source-artifact-reconcile-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  reconcile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 115
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Require authorized PR branch (not main or an arbitrary fork)
+        run: test "$GITHUB_REF_NAME" = "feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130"
+      - name: Wait for two real artifacts from GitHub source-run 46406543043
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 110); do
+            names="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/46406543043/artifacts?per_page=100" --jq '.artifacts[].name' || true)"
+            if echo "$names" | grep -Fxq 'artdrift-yale-cohort-1000' &&
+               echo "$names" | grep -Fxq 'artdrift-yale-cohort-2000'; then
+              echo "YALE_TWO_SOURCE_EVIDENCE_PACKS_AVAILABLE"; exit 0
+            fi
+            sleep 30
+          done
+          echo "YALE_SOURCE_PACKS_NOT_AVAILABLE" >&2
+          exit 1
+      - name: Download original cohort artifacts, with source run identity
+        uses: actions/download-artifact@v4
+        with:
+          run-id: 46406543043
+          github-token: ${{ github.token }}
+          pattern: artdrift-yale-cohort-*
+          merge-multiple: false
+          path: build/yale-cohorts
+      - name: Python 3.12 and image codec
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install source image decoder only
+        run: python3 -m pip install 'Pillow>=11,<13'
+      - name: Validate source, source-bound images and anti-overlap tests
+        run: |
+          python3 -m unittest discover -s tools -p 'test_artdrift_fasttrack4_yale_paintings.py' -v
+          python3 -m unittest discover -s tools -p 'test_artdrift_fasttrack4_yale_import.py' -v
+      - name: Import and merge only independently checked official CC0 images
+        run: |
+          set -euo pipefail
+          mkdir -p assets/museums/thumbs docs/evidence
+          for offset in 1000 2000; do
+            file="build/yale-cohorts/artdrift-yale-cohort-${offset}/yale_paintings_100_candidates.json"
+            test -s "$file"
+            python3 -u tools/artdrift_fasttrack4_yale_import.py \
+              --seed "$file" --out build/yale-verified --source-run 46406543043
+            cp build/yale-verified/yale_catalog.json assets/museums/catalog_fasttrack_yale_20261130_001.json
+            cp build/yale-verified/yale_editorial.json assets/gallery/editorial_yale_6lang.json
+            cp build/yale-verified/yale_image_review.json docs/evidence/ARTDRIFT_YALE_SOURCE_IMAGE_RIGHTS_20261130.json
+            cp build/yale-verified/thumbs/yale_*.webp assets/museums/thumbs/
+            echo "YALE_SOURCE_COHORT_IMPORTED ${offset}"
+          done
+      - name: Derive exact catalog fixture from verified immutable source counts
+        run: |
+          python3 - <<'PY'
+          import json,re
+          from pathlib import Path
+          pack=json.loads(Path('assets/museums/catalog_fasttrack_yale_20261130_001.json').read_text())
+          current=len(pack)
+          assert 60<=current<=500
+          path=Path('test/support/fasttrack_counts.dart')
+          old=path.read_text()
+          new,n=re.subn(r'const int fastTrackYaleCount = [0-9]+;',
+                        'const int fastTrackYaleCount = %d;' % current,old)
+          assert n==1, 'Expected exactly one pinned Yale dataset count'
+          path.write_text(new)
+          print('YALE_TOTAL_SOURCE_BACKED_FIXTURE', current, 'verified paintings')
+          PY
+      - name: SHA256, exact-ID and six locale verification
+        run: |
+          python3 - <<'PY'
+          import json,hashlib
+          from pathlib import Path
+          rows=json.loads(Path('assets/museums/catalog_fasttrack_yale_20261130_001.json').read_text())
+          editorial=json.loads(Path('assets/gallery/editorial_yale_6lang.json').read_text())
+          audit=json.loads(Path('docs/evidence/ARTDRIFT_YALE_SOURCE_IMAGE_RIGHTS_20261130.json').read_text())
+          expected={v['source_id']:v for v in audit['records'] if v['status']=='SOURCE_IMAGE_VALIDATED'}
+          assert audit['verified_artworks']==len(rows)==len(editorial['records'])
+          assert audit['verified_images']==len(rows)
+          assert audit['six_locale_texts']==len(rows)*6
+          assert len({r['source_identity'] for r in rows})==len(rows)
+          for row in rows:
+            native=row['museum_native_id']
+            assert row['source_identity']=='yale:'+native
+            assert row['id']==8000000000+int(native)
+            assert row['rights_license']=='CC0'
+            assert row['remote_preview_url'].startswith('https://images.collections.yale.edu/')
+            ev=expected['oai:tms.ycba.yale.edu:'+native]
+            raw=Path(row['bootstrap_asset']).read_bytes()
+            assert 100 < len(raw)<=32000
+            assert raw[:4]==b'RIFF' and raw[8:12]==b'WEBP'
+            assert hashlib.sha256(raw).hexdigest()==ev['webp_sha256']
+          print('YALE_IMPORTED_REAL_IMAGES',len(rows),'LOCALES',len(rows)*6)
+          PY
+      - name: Match the pinned Flutter toolchain
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: '3.50.1'
+          cache: true
+      - name: Resolve only the source and shared engine dependencies
+        run: |
+          flutter pub get
+          (cd packages/drift_core && flutter pub get)
+      - name: Fast targeted catalog tests on complete imported assets
+        run: |
+          flutter test test/fasttrack4_yale_catalog_test.dart
+          flutter test test/museum_catalog_test.dart
+          flutter test test/sisley_commons_approved_test.dart
+      - name: Preserve source-bound legal/image evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: artdrift-yale-cumulative-licensed-image-evidence
+          path: |
+            build/yale-verified/yale_image_review.json
+            build/yale-cohorts/
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Commit all verified Yale artwork records to the existing PR only
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/museums/catalog_fasttrack_yale_20261130_001.json \
+            assets/gallery/editorial_yale_6lang.json \
+            docs/evidence/ARTDRIFT_YALE_SOURCE_IMAGE_RIGHTS_20261130.json \
+            test/support/fasttrack_counts.dart \
+            assets/museums/thumbs/yale_*.webp
+          if git diff --cached --quiet; then
+            echo "YALE_CUMULATIVE_NO_NEW_REAL_IMAGES"
+          else
+            git commit -m "data(art): batch import verified Yale CC0 painting images and 6 locales"
+            # Other updates to the same cumulative PR may occur while the
+            # independent museum download is running. Preserve those commits.
+            git fetch origin "${GITHUB_REF_NAME}"
+            git rebase "origin/${GITHUB_REF_NAME}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi

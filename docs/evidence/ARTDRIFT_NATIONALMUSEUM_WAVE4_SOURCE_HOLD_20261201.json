@@ -1,0 +1,12 @@
+{
+  "schema": "artdrift.nationalmuseum.wave4.hold.v1",
+  "new_artworks": 0,
+  "source_only": true,
+  "previous_works": 228,
+  "source_statuses": {
+    "HOLD_IMAGE_ERROR": 1
+  },
+  "candidate_source_pages": 11,
+  "reason": "No decoded source-image public-domain new artwork",
+  "source_image_audit": "build/nationalmuseum/wave4/nationalmuseum_source_image_audit.json"
+}

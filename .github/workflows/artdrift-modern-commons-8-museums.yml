@@ -1,0 +1,119 @@
+name: Art Drift — modern Commons art in 50 museum discovery lanes (Commons source HOLD)
+on:
+  push:
+    branches:
+      - feature/artdrift-fasttrack4-deep-getty-yale-belvedere-20261130
+    paths:
+      - tools/artdrift_modern_museum_commons_lanes.py
+      - tools/test_artdrift_modern_museum_commons_lanes.py
+      - .github/workflows/artdrift-modern-commons-8-museums.yml
+      - tools/artdrift_modern_museum_batch_report.py
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: artdrift-modern-museums-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  discover-modern-source-only:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        museum:
+          - belvedere_vienna
+          - prado_madrid
+          - louvre_paris
+          - orsay_paris
+          - uffizi_florence
+          - national_gallery_london
+          - mfa_boston
+          - philadelphia_art
+          - detroit_art
+          - national_gallery_ireland
+          - ateneum_helsinki
+          - nordic_national_oslo
+          - kunsthistorisches_vienna
+          - birmingham_museum
+          - kunst_museum_basel
+          - thyssen_madrid
+          - musee_orangerie
+          - dulwich_london
+          - yalemuseum_newhaven
+          - artgallery_ontario
+          - brooklyn_newyork
+          - frick_newyork
+          - norton_simon
+          - lacma_losangeles
+          - national_gallery_canada
+          - national_gallery_australia
+          - national_gallery_victoria
+          - gallery_south_australia
+          - auckland_gallery
+          - tokyo_national_museum
+          - national_western_art_tokyo
+          - national_gallery_singapore
+          - masp_saopaulo
+          - bellas_artes_buenosaires
+          - modern_art_newdelhi
+          - iziko_cape_town
+          - pinacoteca_brera
+          - galleria_borghese
+          - capodimonte_naples
+          - vatican_museums
+          - van_gogh_amsterdam
+          - mauritshuis_hague
+          - boijmans_rotterdam
+          - gemaldegalerie_berlin
+          - dresden_old_masters
+          - kunsthalle_hamburg
+          - staedel_frankfurt
+          - kunsthaus_zurich
+          - fine_arts_brussels
+          - courtauld_london
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Confirm no unverified art can be admitted
+        run: python3 -m unittest discover -s tools -p 'test_artdrift_modern_museum_commons_lanes.py' -v
+      - name: Search Commons modern painting museum-category hypotheses
+        run: |
+          python3 tools/artdrift_modern_museum_commons_lanes.py \
+            --museum "${{ matrix.museum }}" --target 100 \
+            --out "build/modern-leads/${{ matrix.museum }}.json"
+      - name: Preserve source evidence as downloadable artifact, NOT app image data
+        uses: actions/upload-artifact@v4
+        with:
+          name: modern-source-hold-${{ matrix.museum }}
+          path: build/modern-leads/${{ matrix.museum }}.json
+          retention-days: 30
+          if-no-files-found: error
+
+  consolidate-modern-evidence:
+    needs: discover-modern-source-only
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: modern-source-hold-*
+          path: build/all-modern-source-evidence
+          merge-multiple: true
+      - name: Deduplicate and rank source-only museum batches
+        run: |
+          python3 tools/artdrift_modern_museum_batch_report.py \
+            --root build/all-modern-source-evidence \
+            --out build/artdrift-modern-museum50-ranked-hold.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: artdrift-modern-50museums-ranked-hold
+          path: build/artdrift-modern-museum50-ranked-hold.json
+          retention-days: 30
