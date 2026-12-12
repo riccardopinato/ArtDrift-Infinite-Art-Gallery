@@ -98,19 +98,7 @@ jobs:
           fi
           # Confirm exact package ID and the versionCode passed to Flutter.
           badging="$("$SDK_BUILD_TOOLS/aapt" dump badging "$APK")"
-          package_line="${badging%%      - uses: actions/upload-artifact@v4
-        with:
-          name: artdrift-stable-signed-${{ github.sha }}-vc${{ steps.version.outputs.version_code }}
-          path: |
-            build/app/outputs/flutter-apk/app-release.apk
-            build/release-sha256.txt
-            build/release-identity.txt
-          if-no-files-found: error
-      - name: Remove local keystore
-        if: always()
-        shell: bash
-        run: rm -rf .signing
-\n'*}"
+          package_line="${badging%%$'\n'*}"
           if [[ "$package_line" != *"name='com.riccardopinato.artdrift'"* ]]; then
             echo "::error::Signed APK has unexpected application ID"; exit 1
           fi
@@ -123,10 +111,11 @@ jobs:
           echo "SIGNING_IDENTITY_AND_VERSION_VERIFIED"
       - uses: actions/upload-artifact@v4
         with:
-          name: artdrift-stable-signed-${{ github.sha }}
+          name: artdrift-stable-signed-${{ github.sha }}-vc${{ steps.version.outputs.version_code }}
           path: |
             build/app/outputs/flutter-apk/app-release.apk
             build/release-sha256.txt
+            build/release-identity.txt
           if-no-files-found: error
       - name: Remove local keystore
         if: always()
