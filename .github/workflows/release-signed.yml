@@ -18,6 +18,12 @@ jobs:
           channel: stable
           flutter-version: '3.50.1'
           cache: true
+      - name: Reserve monotonic signed versionCode
+        id: version
+        env:
+          GITHUB_RUN_NUMBER: ${{ github.run_number }}
+          GITHUB_RUN_ATTEMPT: ${{ github.run_attempt }}
+        run: python3 scripts/stable_android_version.py
       - name: Require complete stable signing identity
         shell: bash
         env:
@@ -69,10 +75,15 @@ jobs:
           ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
           ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
           ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
-        run: flutter build apk --release --target-platform android-arm64
+          SIGNED_VERSION_CODE: ${{ steps.version.outputs.version_code }}
+        run: |
+          set -euo pipefail
+          test -n "$SIGNED_VERSION_CODE"
+          flutter build apk --release --target-platform android-arm64 --build-number "$SIGNED_VERSION_CODE"
       - name: Verify expected signing certificate and record SHA-256
         env:
           ANDROID_CERT_SHA256: ${{ vars.ANDROID_CERT_SHA256 }}
+          SIGNED_VERSION_CODE: ${{ steps.version.outputs.version_code }}
         shell: bash
         run: |
           set -euo pipefail
@@ -85,8 +96,31 @@ jobs:
           if [[ -z "$actual" || "$actual" != "$expected" ]]; then
             echo "::error::Signing fingerprint mismatch"; exit 1
           fi
+          # Confirm exact package ID and the versionCode passed to Flutter.
+          badging="$("$SDK_BUILD_TOOLS/aapt" dump badging "$APK")"
+          package_line="${badging%%      - uses: actions/upload-artifact@v4
+        with:
+          name: artdrift-stable-signed-${{ github.sha }}-vc${{ steps.version.outputs.version_code }}
+          path: |
+            build/app/outputs/flutter-apk/app-release.apk
+            build/release-sha256.txt
+            build/release-identity.txt
+          if-no-files-found: error
+      - name: Remove local keystore
+        if: always()
+        shell: bash
+        run: rm -rf .signing
+\n'*}"
+          if [[ "$package_line" != *"name='com.riccardopinato.artdrift'"* ]]; then
+            echo "::error::Signed APK has unexpected application ID"; exit 1
+          fi
+          if [[ "$package_line" != *"versionCode='$SIGNED_VERSION_CODE'"* ]]; then
+            echo "::error::Signed APK versionCode mismatch"; exit 1
+          fi
           sha256sum "$APK" > build/release-sha256.txt
-          echo "SIGNING_IDENTITY_VERIFIED"
+          printf 'package=com.riccardopinato.artdrift\nversion_code=%s\ncertificate_sha256=%s\nsource_sha=%s\n' \
+            "$SIGNED_VERSION_CODE" "$actual" "$GITHUB_SHA" > build/release-identity.txt
+          echo "SIGNING_IDENTITY_AND_VERSION_VERIFIED"
       - uses: actions/upload-artifact@v4
         with:
           name: artdrift-stable-signed-${{ github.sha }}
