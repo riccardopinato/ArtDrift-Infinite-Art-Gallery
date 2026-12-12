@@ -16,6 +16,8 @@ jobs:
         uses: actions/checkout@v4
       - name: Validate source-bound image color scores
         run: python3 scripts/validate_visual_palette.py
+      - name: Validate stable-signing versionCode sequencing
+        run: python3 -m unittest discover -s scripts/tests -p 'test_stable_android_version.py'
       - name: Java
         uses: actions/setup-java@v4
         with:
