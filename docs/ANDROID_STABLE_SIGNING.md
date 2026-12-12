@@ -32,5 +32,19 @@ In **Repository variables** crea `ANDROID_CERT_SHA256` con il fingerprint SHA-25
 ## Compilazione manuale
 Apri Actions → **Art Drift — stable signed APK** → Run workflow sulla versione `main`. Il workflow fallisce se secret o fingerprint mancano o se il certificato dell'APK non coincide. L'APK viene distribuito solo come artifact GitHub Actions, non su Google Play.
 
+## Numerazione automatica delle versioni firmate
+
+La pipeline manuale assegna `versionCode = 100000 + (GITHUB_RUN_NUMBER * 1000) + GITHUB_RUN_ATTEMPT`.
+Le successive **nuove esecuzioni** del workflow producono un numero maggiore, anche se `pubspec.yaml` contiene ancora `+9`; la firma resta quella del medesimo keystore. Il workflow rifiuta numeri invalidi, controlla il package `com.riccardopinato.artdrift`, il `versionCode` e la firma dell'APK prima di renderlo scaricabile.
+
+Usa **Run workflow** su `main` per ogni nuovo aggiornamento, non il riavvio di un vecchio run dopo che ne è stato pubblicato uno più recente. Una chiave diversa o un numero di build inferiore impediscono l'aggiornamento in-place.
+
+La lane CI `ArtDrift Android — analyze, test, ARM64 APK` continua a produrre APK **temporanei, non aggiornabili tra run**: non utilizzarli per testare gli aggiornamenti o per una distribuzione continuativa. Scarica invece l'artifact `artdrift-stable-signed-...-vc...` della lane manuale.
+
 ## Verifica aggiornamento
-Aggiornamento possibile solo con `applicationId` uguale, SHA-256 certificato compatibile, `versionCode` maggiore. Testa installazione senza disinstallare dopo aver creato la prima release firmata con questa keystore. Per versioni Play App Signing il certificato del download da Play può differire dalla chiave upload.
+
+Un aggiornamento richiede **lo stesso `applicationId`, un certificato compatibile e un `versionCode` non inferiore a quello installato**. La pipeline aumenta il numero a ogni nuova esecuzione per rendere l'upgrade verificabile. Dopo due build firmate consecutive con **la stessa** keystore, verifica l'installazione sopra la prima usando `adb install -r nome.apk` o il normale installer di Android senza disinstallare, e controlla che i dati locali siano rimasti.
+
+Gli APK debug già distribuiti con certificati temporanei **non sono aggiornabili** con la nuova release key: prima di rimuovere l'app, conserva eventuali dati importanti con un metodo di backup effettivamente supportato. Non è stato verificato un percorso di migrazione/backup in-app. Per versioni Play App Signing il certificato del download da Play può differire dalla chiave upload.
+
+La keystore deve essere generata una sola volta su un PC fidato, recuperata se ne esiste già una e conservata fuori dal repository e da questa chat. La pipeline è pronta ma **non può essere considerata operativa finché i GitHub Secrets non sono stati configurati e una build stabile non ha superato la verifica sul dispositivo**.
