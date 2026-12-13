@@ -10,18 +10,21 @@ import '../services/wallpaper.dart';
 import '../services/artwork_editorial_catalog.dart';
 import '../ui/localization.dart';
 import '../ui/museum_wood_frame.dart';
+import '../services/art_similar_research.dart';
 
 /// Full-screen viewer inspired by the reference interaction, with our own UI,
 /// factual caption and independent open-access catalogue.
 class ArtworkDetail extends StatefulWidget {
   const ArtworkDetail({super.key, required this.artworks,
     required this.initialIndex, required this.isFavorite,
-    required this.onToggleFavorite, this.onArtworkChanged});
+    required this.onToggleFavorite, this.onArtworkChanged,
+    this.onShowSimilar});
   final List<Artwork> artworks;
   final int initialIndex;
   final bool Function(Artwork) isFavorite;
   final Future<void> Function(Artwork) onToggleFavorite;
   final ValueChanged<Artwork>? onArtworkChanged;
+  final ValueChanged<Artwork>? onShowSimilar;
 
   @override
   State<ArtworkDetail> createState() => _ArtworkDetailState();
@@ -136,6 +139,9 @@ class _ArtworkDetailState extends State<ArtworkDetail> {
               : null,
           onWallpaper: _busy || kIsWeb || !current.wallpaperAllowed
               ? null : _setWallpaper,
+          onSimilar: ArtSimilarResearch.enabled && widget.onShowSimilar != null
+              && ArtSimilarResearch.candidateKeys.containsKey(current.catalogKey)
+              ? () => widget.onShowSimilar!(current) : null,
         );
         final painting = GestureDetector(
           behavior: HitTestBehavior.translucent,
@@ -232,13 +238,14 @@ class _Caption extends StatelessWidget {
   const _Caption({required this.artwork, required this.editorial,
     required this.onMuseum,
     required this.onRights, required this.onLicense,
-    required this.onWallpaper});
+    required this.onWallpaper, required this.onSimilar});
   final Artwork artwork;
   final Future<Map<String, ArtworkEditorialEntry>> editorial;
   final VoidCallback onMuseum;
   final VoidCallback? onRights;
   final VoidCallback? onLicense;
   final VoidCallback? onWallpaper;
+  final VoidCallback? onSimilar;
 
   @override
   Widget build(BuildContext context) {
@@ -306,6 +313,19 @@ class _Caption extends StatelessWidget {
                 ? 'Scheda originale su Wikimedia Commons'
                 : 'Scheda originale del museo'),
             style: TextButton.styleFrom(foregroundColor: Colors.white70)),
+          if (onSimilar != null)
+            TextButton.icon(
+              key: const Key('artdrift-similar-research-open'),
+              onPressed: onSimilar,
+              icon: const Icon(Icons.auto_awesome_outlined, size: 17),
+              label: ValueListenableBuilder<String>(
+                valueListenable: ArtDriftLocale.current,
+                builder: (context, _, child) =>
+                    Text(ArtDriftLocale.text('similarResearchButton')),
+              ),
+              style: TextButton.styleFrom(
+                foregroundColor: const Color(0xFFD8BCA2)),
+            ),
           if (onRights != null)
             TextButton.icon(
               key: const Key('artdrift-image-rights-evidence'),
