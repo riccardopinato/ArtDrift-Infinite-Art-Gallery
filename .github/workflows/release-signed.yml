@@ -1,10 +1,16 @@
 name: Art Drift — stable signed APK
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/release-signed.yml'
+      - 'scripts/VerifyApkCertificate.java'
 permissions:
   contents: read
 jobs:
   signed-android:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -109,16 +115,13 @@ jobs:
           APK=build/app/outputs/flutter-apk/app-release.apk
           test -s "$APK"
           SDK_BUILD_TOOLS="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
-          "$SDK_BUILD_TOOLS/apksigner" verify --print-certs "$APK" > build/apk-signer-report.txt
-          actual="$(sed -nE 's/^[[:space:]]*Signer #[0-9]+ certificate SHA-256 digest:[[:space:]]*([[:xdigit:]:]+)[[:space:]]*$/\1/p' build/apk-signer-report.txt | tr -d ':[:space:]' | tr '[:upper:]' '[:lower:]')"
           expected="$(printf '%s' "$ANDROID_CERT_SHA256" | tr -d ':[:space:]' | tr '[:upper:]' '[:lower:]')"
-          if [[ ! "$actual" =~ ^[0-9a-f]{64}$ ]]; then
-            echo '::error::APK certificate report did not contain exactly one valid signer fingerprint'; exit 1
+          test -f "$SDK_BUILD_TOOLS/lib/apksigner.jar"
+          actual="$(java --class-path "$SDK_BUILD_TOOLS/lib/apksigner.jar" scripts/VerifyApkCertificate.java "$APK" "$expected")"
+          if [[ ! "$actual" =~ ^[0-9a-f]{64}$ || "$actual" != "$expected" ]]; then
+            echo "::error::APK certificate verification failed"; exit 1
           fi
-          printf 'Expected public certificate SHA-256: %s\nAPK certificate SHA-256: %s\n' "$expected" "$actual"
-          if [[ "$actual" != "$expected" ]]; then
-            echo '::error::APK signer differs from the verified registered keystore certificate'; exit 1
-          fi
+          printf 'Verified APK certificate SHA-256: %s\n' "$actual"
           # Confirm exact package ID and the versionCode passed to Flutter.
           badging="$("$SDK_BUILD_TOOLS/aapt" dump badging "$APK")"
           package_line="${badging%%$'\n'*}"
