@@ -30,7 +30,9 @@ In **Settings → Secrets and variables → Actions → Repository secrets** cre
 In **Repository variables** crea `ANDROID_CERT_SHA256` con il fingerprint SHA-256 mostrato da `keytool -list -v` (dato pubblico). Imposta ciascuna voce nel repository di questa specifica app; se le chiavi sono diverse, i valori saranno diversi.
 
 ## Compilazione manuale
-Apri Actions → **Art Drift — stable signed APK** → Run workflow sulla versione `main`. Il workflow fallisce se secret o fingerprint mancano o se il certificato dell'APK non coincide. L'APK viene distribuito solo come artifact GitHub Actions, non su Google Play.
+Apri Actions → **Art Drift — stable signed APK** → Run workflow sulla versione `main`. Il workflow fallisce se secret o fingerprint mancano o se il certificato dell'APK non coincide. L'APK viene distribuito solo come artifact GitHub Actions, non su Google Play. La verifica usa direttamente il certificato X.509 restituito da Android apksig dopo la verifica crittografica, senza analizzare il testo della CLI. Richiede esattamente un firmatario e confronta SHA-256 con la variabile già verificata rispetto alla keystore.
+
+Per evitare una nuova attivazione manuale dopo una correzione della pipeline, il workflow si avvia anche su push a `main` che modificano il workflow di firma o `scripts/VerifyApkCertificate.java`. Le normali modifiche dell'app non attivano questa lane; nessun job di firma permanente gira su PR o branch diversi da `main`.
 
 ## Numerazione automatica delle versioni firmate
 
