@@ -74,6 +74,24 @@ jobs:
         run: flutter test
       - name: Build optimized Android ARM64 APK (internal test signing)
         run: flutter build apk --release --target-platform android-arm64
+      - name: Exercise APK certificate verifier with disposable CI signing key
+        shell: bash
+        run: |
+          set -euo pipefail
+          SDK_BUILD_TOOLS="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          keytool -genkeypair -keystore "$tmp/ci.p12" -storetype PKCS12 -alias ci -keyalg RSA -keysize 2048 -validity 2 -dname CN=Disposable-CI -storepass ci-test-only -keypass ci-test-only
+          expected="$(keytool -exportcert -keystore "$tmp/ci.p12" -alias ci -storepass ci-test-only | sha256sum | cut -d ' ' -f 1)"
+          "$SDK_BUILD_TOOLS/apksigner" sign --ks "$tmp/ci.p12" --ks-key-alias ci --ks-pass pass:ci-test-only --key-pass pass:ci-test-only --out "$tmp/ci.apk" build/app/outputs/flutter-apk/app-release.apk
+          actual="$(java --class-path "$SDK_BUILD_TOOLS/lib/apksigner.jar" scripts/VerifyApkCertificate.java "$tmp/ci.apk" "$expected")"
+          test "$actual" = "$expected"
+          wrong="$(printf '%064d' 0)"
+          if java --class-path "$SDK_BUILD_TOOLS/lib/apksigner.jar" scripts/VerifyApkCertificate.java "$tmp/ci.apk" "$wrong" > "$tmp/rejected.log" 2>&1; then
+            echo '::error::Verifier accepted a different certificate'; exit 1
+          fi
+          grep -q 'APK certificate mismatch:' "$tmp/rejected.log"
+          echo 'APK_CERTIFICATE_VERIFIER_POSITIVE_AND_NEGATIVE_PASS'
       - name: Checkout pinned Factory DEX inspector (evidence only)
         uses: actions/checkout@v4
         with:
