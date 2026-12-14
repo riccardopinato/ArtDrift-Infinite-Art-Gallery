@@ -54,6 +54,25 @@ jobs:
           umask 077
           printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > .signing/app.jks
           test -s .signing/app.jks
+      - name: Verify registered keystore certificate before compilation
+        shell: bash
+        env:
+          ANDROID_SIGNING_KEYSTORE_PATH: ${{ github.workspace }}/.signing/app.jks
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_CERT_SHA256: ${{ vars.ANDROID_CERT_SHA256 }}
+        run: |
+          set -euo pipefail
+          expected="$(printf '%s' "$ANDROID_CERT_SHA256" | tr -d ':[:space:]' | tr '[:upper:]' '[:lower:]')"
+          if [[ ! "$expected" =~ ^[0-9a-f]{64}$ ]]; then
+            echo '::error::ANDROID_CERT_SHA256 is not a valid SHA-256 fingerprint'; exit 1
+          fi
+          registered="$(keytool -exportcert -keystore "$ANDROID_SIGNING_KEYSTORE_PATH" -alias "$ANDROID_KEY_ALIAS" -storepass:env ANDROID_KEYSTORE_PASSWORD | sha256sum | cut -d ' ' -f 1)"
+          printf 'Expected public certificate SHA-256: %s\nRegistered keystore certificate SHA-256: %s\n' "$expected" "$registered"
+          if [[ "$registered" != "$expected" ]]; then
+            echo '::error::Registered keystore certificate does not match ANDROID_CERT_SHA256'; exit 1
+          fi
+          echo 'REGISTERED_KEYSTORE_CERTIFICATE_VERIFIED'
       - name: Configure release-only stable signing
         shell: bash
         env:
@@ -91,10 +110,14 @@ jobs:
           test -s "$APK"
           SDK_BUILD_TOOLS="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
           "$SDK_BUILD_TOOLS/apksigner" verify --print-certs "$APK" > build/apk-signer-report.txt
-          actual="$(sed -n 's/.*Signer #1 certificate SHA-256 digest: //p' build/apk-signer-report.txt | head -1 | tr -d ':[:space:]' | tr '[:upper:]' '[:lower:]')"
+          actual="$(sed -nE 's/^[[:space:]]*Signer #[0-9]+ certificate SHA-256 digest:[[:space:]]*([[:xdigit:]:]+)[[:space:]]*$/\1/p' build/apk-signer-report.txt | tr -d ':[:space:]' | tr '[:upper:]' '[:lower:]')"
           expected="$(printf '%s' "$ANDROID_CERT_SHA256" | tr -d ':[:space:]' | tr '[:upper:]' '[:lower:]')"
-          if [[ -z "$actual" || "$actual" != "$expected" ]]; then
-            echo "::error::Signing fingerprint mismatch"; exit 1
+          if [[ ! "$actual" =~ ^[0-9a-f]{64}$ ]]; then
+            echo '::error::APK certificate report did not contain exactly one valid signer fingerprint'; exit 1
+          fi
+          printf 'Expected public certificate SHA-256: %s\nAPK certificate SHA-256: %s\n' "$expected" "$actual"
+          if [[ "$actual" != "$expected" ]]; then
+            echo '::error::APK signer differs from the verified registered keystore certificate'; exit 1
           fi
           # Confirm exact package ID and the versionCode passed to Flutter.
           badging="$("$SDK_BUILD_TOOLS/aapt" dump badging "$APK")"
