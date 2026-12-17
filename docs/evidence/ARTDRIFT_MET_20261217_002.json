@@ -1,0 +1,3387 @@
+{
+  "schemaVersion": 1,
+  "verifiedUTC": "2026-12-17T12:05:46+00:00",
+  "scope": "ART_ONLY",
+  "basis": "2198121260ce865faf90b22e35e80a79cdf62a3b",
+  "policy": "https://www.metmuseum.org/hubs/open-access",
+  "sourceResearchDonor": "https://github.com/riccardopinato/ArtDrift-Infinite-Art-Gallery/pull/122",
+  "previousBatch": "https://github.com/riccardopinato/ArtDrift-Infinite-Art-Gallery/pull/148",
+  "sourceAPI": "https://metmuseum.github.io/",
+  "sourceQueryParameters": {
+    "path": "/public/collection/v1.1/search",
+    "departmentId": 11,
+    "dateBegin": 1750,
+    "dateEnd": 1929,
+    "limit": 200,
+    "offset": 0,
+    "hasImages": true
+  },
+  "sourceQueryTerms": [
+    "portrait",
+    "landscape",
+    "seascape",
+    "still life",
+    "flowers",
+    "garden",
+    "village",
+    "mountains",
+    "river",
+    "interior",
+    "snow",
+    "street",
+    "animal",
+    "boats",
+    "sunset",
+    "religion"
+  ],
+  "sourceQueryIDsSHA256": "b0b0890908ed94e83833fef9aea4ac17da83b6c11b7eee6d5ef44867c753c41e",
+  "catalogueQuality": {
+    "artists": 69,
+    "captions": 600,
+    "tagged": 83,
+    "verifiedPreviewBytes": 11599828,
+    "maxPreviewBytes": 298103
+  },
+  "seed": [
+    "Cleveland API: 600 date/type/CC0-filtered candidate records, no new confirmed candidates; separate branch not touched.",
+    "The Met European Paintings: 16 bounded collection v1.1 search queries; exact official object v1 evidence required."
+  ],
+  "excludedCatalog": 6249,
+  "excludedMetIds": 269,
+  "excludedResearchMetIds": [
+    11105,
+    13183,
+    436880,
+    437344,
+    437430,
+    441104
+  ],
+  "mainCatalogMediaChanged": false,
+  "commercialRelease": false,
+  "humanReviewClaimed": false,
+  "verification": "Official Met CC0 rights flag, matched exact official URLs; complete preview acquired, hashed and decoded; HD URL JPEG header only; dHash64 near-match check within lot.",
+  "scopeLimit": "Source candidate only. Network previews/detail; no collections, homepage, offline or rights certification. NO-GO #31 unchanged.",
+  "rejectionCounts": {
+    "reject metadata URLError": 88,
+    "reject metadata not_pd": 96,
+    "reject metadata qualified attribution": 5,
+    "reject metadata HTTP404": 9,
+    "reject metadata object classification": 37,
+    "reject metadata missing source fact": 10,
+    "reject media URLError": 77,
+    "reject metadata not_painting": 7,
+    "reject metadata monochrome scan": 3,
+    "reject metadata same author title": 4,
+    "reject media dimensions": 1,
+    "reject metadata unresolved artist death": 1
+  },
+  "records": [
+    {
+      "sourceKey": "met:435599",
+      "objectID": 435599,
+      "isPublicDomain": true,
+      "accessionNumber": "87.4.7",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1886,
+      "artistEndDate": "1943",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/435599",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/435599",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/EP603.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/EP603.jpg",
+      "officialTagTerms": [
+        "Boats"
+      ],
+      "catalogSHA256": "3a37e7f1a61c4068578db795c60c7c43fe80d735098e5dc6d340b97a9eadb51e",
+      "captionsSHA256": "a31f660333a09a3f1d5810803df467ae0806b621bff00f00597029536b4b06db",
+      "sourceFingerprint": "f056ce03710c51f8e4e7d81daf97272580fc41e6ca9ef86432f79b4553058c8f",
+      "apiSHA256": "45478cf2d3d3f342823795b7ca44f55fa1d38f30cbc1f2c161ae41d9b9669a08",
+      "previewSHA256": "0e48cc4685d53a20dee0b0474d934f7b759137dd9d774e167add3e6152d8fbac",
+      "previewBytes": 57168,
+      "jpeg": [
+        600,
+        433
+      ],
+      "dHash64": "0717c9e9edc8e990",
+      "originalHeader": {
+        "prefix128sha256": "085e55fad240920ad2407c6bffb7a4874d513085b7d8245acc7ac5be1ea6dcdc",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:435621",
+      "objectID": 435621,
+      "isPublicDomain": true,
+      "accessionNumber": "89.21.1",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1879,
+      "artistEndDate": "1884",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/435621",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/435621",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DP-14201-049.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DP-14201-049.jpg",
+      "officialTagTerms": [
+        "Gardens"
+      ],
+      "catalogSHA256": "2bde74876841d768c84be12e92a5ae91a8c0843fb57925900d1798712c12c69e",
+      "captionsSHA256": "05d00ed6d666ed87a759acde1698d679dddb40a3c4de8230885ce0eea2c1dba1",
+      "sourceFingerprint": "1c7cf402a6a2c0e80db78e723b20274d5e2784bea201da2edba9fa1a76bb9f10",
+      "apiSHA256": "5dfc591df61a10040a417853c7660d031ff1af47d85957001745d84b0ece254a",
+      "previewSHA256": "f1ed331cc7b492262b9fd79c09f9abe12361a6056116fa50bdf78250e0337db2",
+      "previewBytes": 197191,
+      "jpeg": [
+        600,
+        543
+      ],
+      "dHash64": "e8babe2eb4a28684",
+      "originalHeader": {
+        "prefix128sha256": "bdb6bdbd438acbdebb8d2f7bc1fd925462a72e04747b5437d4cb1e17a3a5f3cb",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:435646",
+      "objectID": 435646,
+      "isPublicDomain": true,
+      "accessionNumber": "1991.306",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1760,
+      "artistEndDate": "1780",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/435646",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/435646",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DT4602.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DT4602.jpg",
+      "officialTagTerms": [
+        "Villages"
+      ],
+      "catalogSHA256": "a8f3387f7295c8b0f93ca54257882a48746f2b99471b37370314f26b4ef04d60",
+      "captionsSHA256": "0362ddc0ea85fd42fb1f9e0658c067d6980e31440f807e7f9df7668483d84e47",
+      "sourceFingerprint": "fd3501ad91e5ced20362d48e05e4c0eab468c1b187321b0586432fa5cde1c534",
+      "apiSHA256": "0607b79581383cebd398598b3a810eb2912f43de4cb651e4539ccbcb12c586f4",
+      "previewSHA256": "cc971f101cdee605e7885cb3dc44cd97f553b2b761d212cc9cd7db1c4d696b91",
+      "previewBytes": 83212,
+      "jpeg": [
+        600,
+        370
+      ],
+      "dHash64": "80010e47ca8a81cb",
+      "originalHeader": {
+        "prefix128sha256": "5cfa7c627ae7f80d685fc22ff472168d4dd17f2b48750b21848c54a4ad45c0ed",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:435744",
+      "objectID": 435744,
+      "isPublicDomain": true,
+      "accessionNumber": "66.167",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1765,
+      "artistEndDate": "1770",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/435744",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/435744",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DP123935.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DP123935.jpg",
+      "officialTagTerms": [],
+      "catalogSHA256": "157c9af9816dabac736929b062b62ddac627ea11db58a0a89c1f01287e17bf81",
+      "captionsSHA256": "6ce08a5c8fd3df02c08c3861f2c12b0737ebe123d59af009ac6ed9919473f070",
+      "sourceFingerprint": "8f52f28a97d28dad841ed6f8c054e4fd84cd9825ebc060d1c9b3ecf235a077e0",
+      "apiSHA256": "65e2f4d90701d174c7f721a9a342b8fc10fd7d395b235e12df96433cedc36242",
+      "previewSHA256": "0b3fff16cbdba834697bd71d8f3176774e9e95a16ddee9b696b29890b41e51ed",
+      "previewBytes": 84360,
+      "jpeg": [
+        526,
+        624
+      ],
+      "dHash64": "0f03070f0e4b4f07",
+      "originalHeader": {
+        "prefix128sha256": "9babc74e92c6134e8c71f839ec679747ffe6bfd8c9b8b37200124cf53d25b849",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:435773",
+      "objectID": 435773,
+      "isPublicDomain": true,
+      "accessionNumber": "25.110.66",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1868,
+      "artistEndDate": "1906",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/435773",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/435773",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DT2155.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DT2155.jpg",
+      "officialTagTerms": [
+        "Women"
+      ],
+      "catalogSHA256": "250344a7f4f5eee99517fd29acd282a1a257c0aabaee7f0b6781361fbdd1b609",
+      "captionsSHA256": "75d602a3a597159fefcf589691be996549f9a75ce0c8041f43a6154f37c0aeea",
+      "sourceFingerprint": "c53c90a24838c05de72db9abdf36b99920a5f369dbad08feae8b9ebb58f4219a",
+      "apiSHA256": "45474164e52214162993e2f859894a5b2c56ac29a4b58b73d8ceb32cccdfc8c8",
+      "previewSHA256": "6dcd5ce3f48c2a4e1bbf69b9d504674171972c3fbddbeaba416f86bb3e8d0d2d",
+      "previewBytes": 47224,
+      "jpeg": [
+        599,
+        338
+      ],
+      "dHash64": "0703070332262686",
+      "originalHeader": {
+        "prefix128sha256": "5cfa7c627ae7f80d685fc22ff472168d4dd17f2b48750b21848c54a4ad45c0ed",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:435866",
+      "objectID": 435866,
+      "isPublicDomain": true,
+      "accessionNumber": "61.103",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1879,
+      "artistEndDate": "1906",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/435866",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/435866",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DT1940.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DT1940.jpg",
+      "officialTagTerms": [
+        "Still Life"
+      ],
+      "catalogSHA256": "295559fe5f78d8799792fb0ea5ccd4f7b908f4817902a5491f305cb1dac277cf",
+      "captionsSHA256": "eb7ad8a7548f7cb6d211644d31a742fc8e278d88e5fe2e854a5bf39bae41b6fd",
+      "sourceFingerprint": "e3482846d4fe3cccfde89ab53607f774efafbfeb4ff9100e266372dcb5cf8d99",
+      "apiSHA256": "7b940d81e579658c72736d87866c068e39dbd0f125608afcc8b99685ebeb7161",
+      "previewSHA256": "1a8f77ba9115478fde6e4bf7f8ac986749c58af47b63259d0c0e8e376fee20c8",
+      "previewBytes": 90475,
+      "jpeg": [
+        599,
+        420
+      ],
+      "dHash64": "3765656545486961",
+      "originalHeader": {
+        "prefix128sha256": "5cfa7c627ae7f80d685fc22ff472168d4dd17f2b48750b21848c54a4ad45c0ed",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:435872",
+      "objectID": 435872,
+      "isPublicDomain": true,
+      "accessionNumber": "29.100.67",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1890,
+      "artistEndDate": "1906",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/435872",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/435872",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DT1029.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DT1029.jpg",
+      "officialTagTerms": [],
+      "catalogSHA256": "aa3b80e9d9a810ce6a00da64f06ed7708fbc246c71024e193abd2c7b525a71d4",
+      "captionsSHA256": "547a3019cdc0813c517d0e6a53db4f5cde392209eb27849ee6ee9584e1535e12",
+      "sourceFingerprint": "7c29be03af66fe9b68090475055330702cd8d53039e35b9c8c2c598dc285b662",
+      "apiSHA256": "1674007e14091c504e133e17fd9a80f8e7b4421ac9ae3367ae8918740212be92",
+      "previewSHA256": "24fd3e198f230a8c004fa137a6da01741193434af96fa04b7696a697278af51e",
+      "previewBytes": 238661,
+      "jpeg": [
+        599,
+        438
+      ],
+      "dHash64": "6d49397f275575f5",
+      "originalHeader": {
+        "prefix128sha256": "5cfa7c627ae7f80d685fc22ff472168d4dd17f2b48750b21848c54a4ad45c0ed",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:435882",
+      "objectID": 435882,
+      "isPublicDomain": true,
+      "accessionNumber": "51.112.1",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1895,
+      "artistEndDate": "1906",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/435882",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/435882",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DT47.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DT47.jpg",
+      "officialTagTerms": [
+        "Still Life"
+      ],
+      "catalogSHA256": "68fe5ec3a72661999f8b8509f790ea507c31ec209d452bb602cef6012ba46f34",
+      "captionsSHA256": "d6c8877bb454d915a675e359762db2e0040a785ea555c95c7f92583974bc13a2",
+      "sourceFingerprint": "62f6d6106d30973dca956c1331da4293c1733071a34098978a4fcf934de65513",
+      "apiSHA256": "2d4b55d477a668a8234da1b06a576655fbcc8aeb9c4ab8d53667eb19c441db4c",
+      "previewSHA256": "0b9fba184d463349df09b8c6e7ecfcff89bc1c1db31e526551250fcadf884f0e",
+      "previewBytes": 89191,
+      "jpeg": [
+        600,
+        476
+      ],
+      "dHash64": "3f1e3e3e57ab0b17",
+      "originalHeader": {
+        "prefix128sha256": "5cfa7c627ae7f80d685fc22ff472168d4dd17f2b48750b21848c54a4ad45c0ed",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:435883",
+      "objectID": 435883,
+      "isPublicDomain": true,
+      "accessionNumber": "61.101.3",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1892,
+      "artistEndDate": "1906",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/435883",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/435883",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DP-14936-049.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DP-14936-049.jpg",
+      "officialTagTerms": [
+        "Still Life"
+      ],
+      "catalogSHA256": "a978d1bc162092ad4bb42dd7c2223bd85953e16d833a59c896eb797eb5cb0451",
+      "captionsSHA256": "189f73e3fdcc815589a449ed798b7aa3f4f454927d72c5639ec590aab2f3747a",
+      "sourceFingerprint": "44f93eed7d1f1fefac580e23f43e2c61956aa00e2d0b63a6390f2e03770727cf",
+      "apiSHA256": "d452e2ad61999e12540f6e681ae3a65b13ed381c51edc3f58a826fec204227af",
+      "previewSHA256": "73c7a84e394476da68951c8dedeae4e7ef516d1484b9efc8a444443d2639ca91",
+      "previewBytes": 125836,
+      "jpeg": [
+        599,
+        462
+      ],
+      "dHash64": "7736262b4b0b0723",
+      "originalHeader": {
+        "prefix128sha256": "d4ae4f7801ca0c8f5c3a67a290547f6b694ab0919d7df45285087175c7c6be33",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:435964",
+      "objectID": 435964,
+      "isPublicDomain": true,
+      "accessionNumber": "17.120.212",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1872,
+      "artistEndDate": "1875",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/435964",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/435964",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DP-16064-001.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DP-16064-001.jpg",
+      "officialTagTerms": [
+        "Forests",
+        "Landscapes"
+      ],
+      "catalogSHA256": "c3208484ee335d166f58f6f6b3b4a19a3f937e72465de93be1d2bf649bc115a3",
+      "captionsSHA256": "a3f488df8c5722225dbf5e6a381a70e752ae14b1d67fe6242d1e2b8f727474a9",
+      "sourceFingerprint": "c34c355c5f2cc22179f5de3e5fd4bf79932f78f5c006091ac2fd585041e732b1",
+      "apiSHA256": "584794f24e62accf141f3d5547ad57252e2b0a97c6e63a9000309e73e6c42261",
+      "previewSHA256": "0871ea42c5ba343150727301433f5adf5663bd580e950ca8528f29dc84ec8234",
+      "previewBytes": 110933,
+      "jpeg": [
+        599,
+        429
+      ],
+      "dHash64": "6d6763e1e347c773",
+      "originalHeader": {
+        "prefix128sha256": "6de6bde708c850997f589bef53b596846b8c9ddb8fc4e0a550db4bec3e23e88c",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:435966",
+      "objectID": 435966,
+      "isPublicDomain": true,
+      "accessionNumber": "32.100.136",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1870,
+      "artistEndDate": "1875",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/435966",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/435966",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DP332566.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DP332566.jpg",
+      "officialTagTerms": [
+        "Landscapes",
+        "Boats"
+      ],
+      "catalogSHA256": "8efd27aeffa1a3de35c25a696a327ba9f383a5d85904dde22c9c1ca2fe5aefdf",
+      "captionsSHA256": "fc8a0596666a04259667cffeba349797a41ea38421b97b966e309c082eea285a",
+      "sourceFingerprint": "0c2f9b1ae117800ba5378f09ece03cb81faf60e77ddea58b0914d820219c60c5",
+      "apiSHA256": "412aea59199f9ad5284f4208f1b22466d3357fa9bca26ab5edf40a0c2322cc58",
+      "previewSHA256": "fd101a61414bc80fc9a0a7aea6d613004b21bc19faa0748063e2e23216d92df3",
+      "previewBytes": 78435,
+      "jpeg": [
+        600,
+        441
+      ],
+      "dHash64": "9783c3c1490b4b0d",
+      "originalHeader": {
+        "prefix128sha256": "fe98d801afc158fcd9911c9338fd9cef2f9ee8bd50cb727e7c10cdf5a76a31de",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:435969",
+      "objectID": 435969,
+      "isPublicDomain": true,
+      "accessionNumber": "14.40.811",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1870,
+      "artistEndDate": "1875",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/435969",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/435969",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DP-24153-001.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DP-24153-001.jpg",
+      "officialTagTerms": [
+        "Trees",
+        "Boats"
+      ],
+      "catalogSHA256": "fc6caa0ed3a977673c6085575c3296c03204917b13ec1bfbdfa88754bbed127c",
+      "captionsSHA256": "807472ac999a001749dbaf92a1422d0e54275f8c65b1e3296a88f92f70f94a36",
+      "sourceFingerprint": "f0b7abe1ddee9891a02d2a34b55215e5b23ee1f7577f6032ad247d66d6e685c6",
+      "apiSHA256": "9f7a1576daeb26a1dfa23dc4577dddd91d8e053b071902aa8bbca7b373c2f6d7",
+      "previewSHA256": "2a0c3157a9af3f36b93b60543317bfeff7e7aa8cca8ad98a9358ded63ab1c332",
+      "previewBytes": 123495,
+      "jpeg": [
+        466,
+        625
+      ],
+      "dHash64": "4f3f3f7b791d5f69",
+      "originalHeader": {
+        "prefix128sha256": "b32a1b9426ff12c2b1d4f549e2a6e9ce794847431272f75f294940308a039a94",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:435980",
+      "objectID": 435980,
+      "isPublicDomain": true,
+      "accessionNumber": "29.100.564",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1840,
+      "artistEndDate": "1875",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/435980",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/435980",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DT872.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DT872.jpg",
+      "officialTagTerms": [
+        "Portraits"
+      ],
+      "catalogSHA256": "3691f3c48bf14500263ba937880333ee8bf30e5f1b2c1dabe4266e72789e79a6",
+      "captionsSHA256": "bd20142c0314ec9d7700ce18dbbd343e0699232ee9de34da0750f80deeed9223",
+      "sourceFingerprint": "cf05c7a8def6efd4d1bb2d2e671fa03b61cb779bc1c6697bd5883e0ec6035c29",
+      "apiSHA256": "41f3b443c03c45374c643da98907f04a4a7a44f86ec88557c21347f2d59826c6",
+      "previewSHA256": "72db7cca455d3f33dadce56035acb4192161ccf0718e0a1cedf46a38f1f3d13b",
+      "previewBytes": 62308,
+      "jpeg": [
+        463,
+        625
+      ],
+      "dHash64": "31393961e8e8b155",
+      "originalHeader": {
+        "prefix128sha256": "5cfa7c627ae7f80d685fc22ff472168d4dd17f2b48750b21848c54a4ad45c0ed",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:436005",
+      "objectID": 436005,
+      "isPublicDomain": true,
+      "accessionNumber": "29.100.566",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1869,
+      "artistEndDate": "1877",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/436005",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/436005",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DT1973.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DT1973.jpg",
+      "officialTagTerms": [
+        "Seascapes",
+        "Clouds"
+      ],
+      "catalogSHA256": "bf303ee2bfe0b4e1765ab25cbae1dc02fef56220ed566c64635cfcc85927c96f",
+      "captionsSHA256": "7a363a3ff6854d0129d1a3e7a90722af10934560cf17819a6f93c96762731fd2",
+      "sourceFingerprint": "8240ae20aebb94ed13b59fce4817df2d0a6d206c196dd003cd3718972369228f",
+      "apiSHA256": "719e1d8da242c1ac1469cbc6d9e54d26ea6c56b8191a4d39b9383999028c6674",
+      "previewSHA256": "0e88957ab1b738cde293d468eb690c2c2ecd9ceefa2b9d2e0c586a5d53125193",
+      "previewBytes": 95308,
+      "jpeg": [
+        599,
+        489
+      ],
+      "dHash64": "438b851513134d05",
+      "originalHeader": {
+        "prefix128sha256": "5cfa7c627ae7f80d685fc22ff472168d4dd17f2b48750b21848c54a4ad45c0ed",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:436012",
+      "objectID": 436012,
+      "isPublicDomain": true,
+      "accessionNumber": "99.11.3",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1865,
+      "artistEndDate": "1877",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/436012",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/436012",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DP-14936-031.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DP-14936-031.jpg",
+      "officialTagTerms": [
+        "Seascapes",
+        "Boats"
+      ],
+      "catalogSHA256": "8fbfcce8d1630b7e2ace9709af239bde80eb9316629cf285d38a9d86241c0a80",
+      "captionsSHA256": "b21d65ad14f836d4dd0933aa4febba8b74b2c7c6b01d06586f15deb94db442fe",
+      "sourceFingerprint": "36e4414dbacb6e19e466fc11644909cd9506159bfa5a503c69df82736898e836",
+      "apiSHA256": "caef8d5808ce81e6dea0697e9c60e82161d0829cf8d2a7efd2997b2c04982c26",
+      "previewSHA256": "386e2d586f9635e83a4d9e81c0314972d1b55259780fcbb3a78e0eecf6862873",
+      "previewBytes": 96846,
+      "jpeg": [
+        600,
+        450
+      ],
+      "dHash64": "03256d3d4d591135",
+      "originalHeader": {
+        "prefix128sha256": "359d905403d7b0787189e50ed3eedb54f416dba9607d2adc08a2354f9f0352ba",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:436020",
+      "objectID": 436020,
+      "isPublicDomain": true,
+      "accessionNumber": "22.16.14",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1877,
+      "artistEndDate": "1877",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/436020",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/436020",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DP302935.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DP302935.jpg",
+      "officialTagTerms": [
+        "Rivers",
+        "Landscapes"
+      ],
+      "catalogSHA256": "3a8e0f398da80c589e950b1d34e2949b79e27c4a02a8660a17583a3eedf155e4",
+      "captionsSHA256": "2a7acc5abfe335ff9c202c3f8dcbc4edde623f2c2696031dd099bf6c21a70a4a",
+      "sourceFingerprint": "6e8872d1f06d0c5e0e45e4171f0674b825e5cf8ab4db4c48f86ada55e8aac70f",
+      "apiSHA256": "9764ebdd52d75c03ff510002dff33acb42b1e700277b199e333dab32769aed61",
+      "previewSHA256": "9b3f3aa40162478f05746e7d97c43a60088dd22446aa6601d9d08b46da946503",
+      "previewBytes": 88132,
+      "jpeg": [
+        600,
+        490
+      ],
+      "dHash64": "19312e4c0c16392a",
+      "originalHeader": {
+        "prefix128sha256": "642c171eaed466e9b724859b5bc78256f4d9fc13f563ebe907514e5cde22271f",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:436022",
+      "objectID": 436022,
+      "isPublicDomain": true,
+      "accessionNumber": "29.100.58",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1862,
+      "artistEndDate": "1877",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/436022",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/436022",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DP124050.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DP124050.jpg",
+      "officialTagTerms": [],
+      "catalogSHA256": "4de2d6737bc7a74492558d315b6e4c170c2c226b3dcac1a86c0f218bad447d71",
+      "captionsSHA256": "218b9fe2c0f11c65636ec7b6cbfbf68a9ab7b054b6e172ac8a20e222f0b01bbb",
+      "sourceFingerprint": "fc34ba6000b8ebd0e9c922b807eaccdfb41e97d49e5afe497d695e981e233ccb",
+      "apiSHA256": "2ff5b7b28bbb2fcedba60241adbe920106def3edf9b371fd8ef6fe96f5085c07",
+      "previewSHA256": "732b4ae25b2f080e20c269ce320cf86e68dcd11674101772d3b875cfa97f4fcb",
+      "previewBytes": 67320,
+      "jpeg": [
+        388,
+        625
+      ],
+      "dHash64": "b186cc8ccccc8c3c",
+      "originalHeader": {
+        "prefix128sha256": "8ea3f67f13be83b601e744e3d4b414dc612b87e66aed23e3736874967ab82f1b",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:436085",
+      "objectID": 436085,
+      "isPublicDomain": true,
+      "accessionNumber": "25.110.3",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1873,
+      "artistEndDate": "1878",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/436085",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/436085",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DT2145.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DT2145.jpg",
+      "officialTagTerms": [
+        "Landscapes"
+      ],
+      "catalogSHA256": "29c33ff4ae585de0ed4d1fdcee443ff0afc4b81327800305df9d3c51633a616c",
+      "captionsSHA256": "f79d6c825deaf7daca541fef38232ec5cad252cbf6fcaaff4b2597a259577268",
+      "sourceFingerprint": "f5114c193a42e9001fcbecb1558fda23f34edf84d4d03a513c0217240ac5f73f",
+      "apiSHA256": "31e09cf1df726b22606c62bdc29bd8c1210d3b62b918c0eaa83c2cbefa8f3465",
+      "previewSHA256": "da20c355e7f9461505f0ecb4da67bdc44d8609e49dcb40f4c6d91e4f5014330f",
+      "previewBytes": 96792,
+      "jpeg": [
+        599,
+        416
+      ],
+      "dHash64": "611165c6ce0e8c98",
+      "originalHeader": {
+        "prefix128sha256": "5cfa7c627ae7f80d685fc22ff472168d4dd17f2b48750b21848c54a4ad45c0ed",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:436089",
+      "objectID": 436089,
+      "isPublicDomain": true,
+      "accessionNumber": "11.45.3",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1857,
+      "artistEndDate": "1878",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/436089",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/436089",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DT332111.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DT332111.jpg",
+      "officialTagTerms": [],
+      "catalogSHA256": "58f123dd2532cc37fa1ebd824565429151a9ac7322d4963f0c613654dc54467f",
+      "captionsSHA256": "08211225780decf06387b735cb5d2e28c3d82a7423604d12f61808de02c66341",
+      "sourceFingerprint": "d9053bbd733d26f62cd2e89986be96694777e9dd142e47d2acbad8a76702a44a",
+      "apiSHA256": "e4b06b80cd2fa9e9333b94190adb1845d2f75bc329c22329b1acf1963a1823aa",
+      "previewSHA256": "7ffd02557c2bb94bdd2f6ff8ae9cd2db8a575c1d38e9a9eb7a5791332c43569a",
+      "previewBytes": 65941,
+      "jpeg": [
+        599,
+        372
+      ],
+      "dHash64": "0d5373b1b804c2c3",
+      "originalHeader": {
+        "prefix128sha256": "3ae8d83a575332a13db9b8fcd95d8c2ff55dbf98c9ca7f129217175c89f924ea",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:436116",
+      "objectID": 436116,
+      "isPublicDomain": true,
+      "accessionNumber": "87.15.93",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1860,
+      "artistEndDate": "1860",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/436116",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/436116",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DT202029.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DT202029.jpg",
+      "officialTagTerms": [
+        "Horses"
+      ],
+      "catalogSHA256": "16f09dce41677ad44c8d3e2ed2b310d1f1772410072b2633fca0aa8a7d963012",
+      "captionsSHA256": "4919fd0c9cb02ee14811936d8a4422b6aedf63a75c1745d17bd84c12d7d0c2a3",
+      "sourceFingerprint": "f7e94dd166a4c6dfde8556717f9b0da15e5ab652edc639d3657e5f278e198783",
+      "apiSHA256": "b5b4ab1a4b046053f7643fe5985dc7c2e224f7d09498572a789841cfcc9d81f5",
+      "previewSHA256": "c65164f4e55bf483f839a710dbf33fe6e91d09b95f52ce1132457a55551a39ce",
+      "previewBytes": 98581,
+      "jpeg": [
+        600,
+        484
+      ],
+      "dHash64": "535707161d4c071f",
+      "originalHeader": {
+        "prefix128sha256": "5cfa7c627ae7f80d685fc22ff472168d4dd17f2b48750b21848c54a4ad45c0ed",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:436122",
+      "objectID": 436122,
+      "isPublicDomain": true,
+      "accessionNumber": "29.100.44",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1866,
+      "artistEndDate": "1917",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/436122",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/436122",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DP-25461-001.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DP-25461-001.jpg",
+      "officialTagTerms": [
+        "Portraits"
+      ],
+      "catalogSHA256": "786a9d1f048f976f59e98ea08c0d230e66327cfcef500e900cd982316df4ce9c",
+      "captionsSHA256": "5b4fb3653b1199d5d4e88d52a3f0966c1b5148907916752efaa9cc4cd80ea1b5",
+      "sourceFingerprint": "42557092f64de4573aeb340cb03d12e9c238b6d9fcd1a3a1a841d4189f88e676",
+      "apiSHA256": "037eda5d66d6024a3f82cc53650f8c9b9799554daea96d3b7347af33ac678ae9",
+      "previewSHA256": "46b8de8a720023cfea3323d27da37991c0c46803ed703c786e093c311561e4ef",
+      "previewBytes": 94048,
+      "jpeg": [
+        476,
+        624
+      ],
+      "dHash64": "9615213960362e4c",
+      "originalHeader": {
+        "prefix128sha256": "4f13db4bba17408d49ebd8c33d6d5ad2605fff15ced5f4e8e5cf2a6425b65031",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:436153",
+      "objectID": 436153,
+      "isPublicDomain": true,
+      "accessionNumber": "29.100.183",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1890,
+      "artistEndDate": "1917",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/436153",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/436153",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DT297552.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DT297552.jpg",
+      "officialTagTerms": [
+        "Portraits",
+        "Women"
+      ],
+      "catalogSHA256": "7b0a4fb99e62c4e76aa28cb43ca42dc7e255472af11a43d4448970c0bde102c7",
+      "captionsSHA256": "356b8c8797894acf2cb593a48b42c24203e1806f5d059dee63be1f25bc345c0f",
+      "sourceFingerprint": "c0ef81f6f15de570768a2b28505fd81fd510aa2aeb46dd03c19bc6fc884cdb4f",
+      "apiSHA256": "9dd515311135b663ec1ca528837eeaeacf7b1a4c04930fe111515668dbfa1c14",
+      "previewSHA256": "bc87b40695f015f34c28247ada716b44b5fc01d904adfb8af706e0250ecdf178",
+      "previewBytes": 118256,
+      "jpeg": [
+        514,
+        624
+      ],
+      "dHash64": "71f058523613264f",
+      "originalHeader": {
+        "prefix128sha256": "475ce48774c4d431f898cf466f431cf7f26749a010169e58fa4ae6675512d9a5",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:436162",
+      "objectID": 436162,
+      "isPublicDomain": true,
+      "accessionNumber": "29.100.43",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1870,
+      "artistEndDate": "1917",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/436162",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/436162",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DP-25463-001.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DP-25463-001.jpg",
+      "officialTagTerms": [
+        "Interiors",
+        "Women"
+      ],
+      "catalogSHA256": "da1850e2dd116db8341aa0553d9179be56daff0bc6617e16de8cdbed538bc8fc",
+      "captionsSHA256": "7769092b4420f1ae6a849e127f41a51c3b977b296d3a1a9d42bcb26f256bd16d",
+      "sourceFingerprint": "c751acc3d6bb351bc38c10adcdb0fe711194d2ff8d1af4dc268ccb3c3c064b92",
+      "apiSHA256": "c9273eec595e3bd2c4759c5d91c5ebcb6fa9409494925ef05b2066a55af5a47a",
+      "previewSHA256": "ffda34ad6e58517c6477f5d24b2cd55e222d5d7ccd55dc9408d6feda3b83d213",
+      "previewBytes": 83226,
+      "jpeg": [
+        599,
+        427
+      ],
+      "dHash64": "03030d052765707f",
+      "originalHeader": {
+        "prefix128sha256": "814db7887d51371c023cbb60de8455cb16cd0cdaca6df5e9fe3954cb95c297c2",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:436175",
+      "objectID": 436175,
+      "isPublicDomain": true,
+      "accessionNumber": "67.187.60",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1849,
+      "artistEndDate": "1863",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/436175",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/436175",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DP-14347-001.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DP-14347-001.jpg",
+      "officialTagTerms": [
+        "Flowers",
+        "Still Life"
+      ],
+      "catalogSHA256": "75b4bc7fd7518a8e8202a03eb32964b1b073554e78bb21e8b3ade06b83a90f1e",
+      "captionsSHA256": "4f1536fe824f63670cad419705374be4a4d0d0305d8bdda805d5247b08953626",
+      "sourceFingerprint": "f4cc2e17eded54018bd651a5554a34892825ae91e5c6a455c1ea43a4ed7daf94",
+      "apiSHA256": "59607f1ca2d0b1402f1969458bbb085646d147a7a026a6813e6d9fe46471dd0a",
+      "previewSHA256": "b9287fcb6e7b1504a4b5f69cdc6872adb3136405a9de3c12ab8f0556ebbb2936",
+      "previewBytes": 136152,
+      "jpeg": [
+        600,
+        453
+      ],
+      "dHash64": "31e1c74fd38b1595",
+      "originalHeader": {
+        "prefix128sha256": "7525797d56088aa5c08f90b907de2579b2945de09046f416ac6117574a153a13",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:436180",
+      "objectID": 436180,
+      "isPublicDomain": true,
+      "accessionNumber": "1989.328",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1835,
+      "artistEndDate": "1863",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/436180",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/436180",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DP-14345-001.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DP-14345-001.jpg",
+      "officialTagTerms": [],
+      "catalogSHA256": "596d6e149806c1e6a21b3a599299743347a32b0b9eaefc716d3b9cd7ece4254c",
+      "captionsSHA256": "2d4508bf90be6675357c3faf806d3c52e107f6e117cc644a3cfa9150614e7f9e",
+      "sourceFingerprint": "121b0fd472af9149e550d56ebd8c200b3b5a4cbe11135b1232ae5a0e73fc9088",
+      "apiSHA256": "de03586951171505a13a14e6d602b1e6bc81c35940004ea8ce65454a12dbf2ed",
+      "previewSHA256": "65a5cf6507f0a63e283bac7e920d275cb12d686107fd975ed1f23ee3a2d00c9d",
+      "previewBytes": 91283,
+      "jpeg": [
+        600,
+        467
+      ],
+      "dHash64": "676d13539a8f0f19",
+      "originalHeader": {
+        "prefix128sha256": "13dc9dc0cf36c23beca4934a2fd6b85def4f791d88c8f9824d608e40ba4de536",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:436207",
+      "objectID": 436207,
+      "isPublicDomain": true,
+      "accessionNumber": "28.113",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1863,
+      "artistEndDate": "1883",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/436207",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/436207",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DP318275.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DP318275.jpg",
+      "officialTagTerms": [
+        "Interiors",
+        "Women"
+      ],
+      "catalogSHA256": "f41d0a5b9a0f10502913c81cc06f794ab628027250e842d5bd894165f2d9c796",
+      "captionsSHA256": "a5d9494eb209529a38e7c4ba609c7b5cfccd39affaa478ae47d15d5803adb288",
+      "sourceFingerprint": "79fa88d424d230949e8d896cdd22744bd7f69b9a1f4d4f83a91fa680e48d96cf",
+      "apiSHA256": "08525b9a5e9eca722bf7a68592aaa51306d1bc88a2f7c55f18cbc97db0220775",
+      "previewSHA256": "b0cb422e61c4d76eb2424b6d893c5b7087dd5048f8c172814e5cd29c3741f7db",
+      "previewBytes": 94036,
+      "jpeg": [
+        498,
+        625
+      ],
+      "dHash64": "1f0e17376717230b",
+      "originalHeader": {
+        "prefix128sha256": "dfc593fa6c3fa568299ab8729d2ab685fd8d001aaa003570762857ec2a662651",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:436297",
+      "objectID": 436297,
+      "isPublicDomain": true,
+      "accessionNumber": "1995.91",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1904,
+      "artistEndDate": "1904",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/436297",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/436297",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DT1979.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DT1979.jpg",
+      "officialTagTerms": [],
+      "catalogSHA256": "a10360b913c0268221df3e3b791dc4f02e8d90bd51090d8b6a0d91925b0481f6",
+      "captionsSHA256": "7bbffa9ec772be32a2e78276746f18366fed11afb79c919ea2a89a07bdddea0d",
+      "sourceFingerprint": "f8584bf445e60a9c9ec31765a13833088324f0eab804ba6c18a6dcf7d77035a7",
+      "apiSHA256": "9b9327fe72bd804b4d3d093de960ad98e798f045bdef5ab37ea275220c3dd955",
+      "previewSHA256": "9c588cc24af6f3e19f25b6c799952caa4e20de39ae6dd1193fb96c48020c4fdf",
+      "previewBytes": 298103,
+      "jpeg": [
+        497,
+        625
+      ],
+      "dHash64": "11990c0e0f9991b3",
+      "originalHeader": {
+        "prefix128sha256": "5cfa7c627ae7f80d685fc22ff472168d4dd17f2b48750b21848c54a4ad45c0ed",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:436322",
+      "objectID": 436322,
+      "isPublicDomain": true,
+      "accessionNumber": "49.7.49",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1773,
+      "artistEndDate": "1806",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/436322",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/436322",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DP-1014-001.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DP-1014-001.jpg",
+      "officialTagTerms": [
+        "Women",
+        "Dogs"
+      ],
+      "catalogSHA256": "7ac5907c39c4049c0a1f526d5ed3c132df939042538d8b08045aadf47547b670",
+      "captionsSHA256": "ce813e288974d42c48c6330decdadd23a1df78eb4dd375c3141c0790813c76f3",
+      "sourceFingerprint": "8084ca5afb79b38ce8d3bda4a3730eb64f68233e5af787724e1b35c0076426dd",
+      "apiSHA256": "03e28920b05cca357fb7aaf67052c155f6a9df94597b502b390a29cd7a47a88f",
+      "previewSHA256": "c2292c4f022dd15e21f0b38c642921bf6f3593c765ef50aac5c98d64eb8f05f1",
+      "previewBytes": 150897,
+      "jpeg": [
+        505,
+        625
+      ],
+      "dHash64": "6f2d3b1846e3c284",
+      "originalHeader": {
+        "prefix128sha256": "73510b94543e426d260e7791b8afa4f3453c304fd63f97e350ef1e9d604214b1",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:436324",
+      "objectID": 436324,
+      "isPublicDomain": true,
+      "accessionNumber": "49.7.51",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1780,
+      "artistEndDate": "1806",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/436324",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/436324",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DP-1016-001.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DP-1016-001.jpg",
+      "officialTagTerms": [
+        "Gardens",
+        "Landscapes"
+      ],
+      "catalogSHA256": "30c3b3a2c6945ee803f540d6ba0585a3da22767910eed77465389589f0b7e5ba",
+      "captionsSHA256": "0d6ca8aa6f931f6370d2e6d8bbf7466c2d20308d1d6eeed51c3c78b9b368454c",
+      "sourceFingerprint": "68be3ccfa3713d01c06de28d66a826a5eb1e892f4171d34c0791267405aeb772",
+      "apiSHA256": "c62a973c6884d1c2fe32e38724178457854cc71acf53ab7cf09afb1effe8237b",
+      "previewSHA256": "bb3728fed7905f8b928542c243eb0ff657d7198c78254181c2dd63adf9ad10ef",
+      "previewBytes": 121485,
+      "jpeg": [
+        468,
+        624
+      ],
+      "dHash64": "43c78ad884dc1d37",
+      "originalHeader": {
+        "prefix128sha256": "e6806f1c6340565b7ebe1fdc5ee8275f03203d85e291a4d8e97af9de99d5d683",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:436455",
+      "objectID": 436455,
+      "isPublicDomain": true,
+      "accessionNumber": "1989.183",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1818,
+      "artistEndDate": "1824",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/436455",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/436455",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DT2138.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DT2138.jpg",
+      "officialTagTerms": [
+        "Rivers",
+        "Landscapes"
+      ],
+      "catalogSHA256": "6879a286a1c8549c81b84586c20f1c1dd4f6a2cecb8a6a16ab0e6b11ca450e84",
+      "captionsSHA256": "db48ff04d55d775d5cb34c6846b4b6153d0e3517061591eecd01a031e00ab816",
+      "sourceFingerprint": "d98b0860710b5ef8e4b6fb7ea385ee6debcfdb6679a366caceb50e540853580d",
+      "apiSHA256": "091bc03f0b6a186bf4c5e7efc015df81f3da9ed4a51b1fdae3963b3e2460d764",
+      "previewSHA256": "246347582782f36bf689de05fdf3a16ba0eab41757762c4875b03cab0299f5ba",
+      "previewBytes": 112294,
+      "jpeg": [
+        547,
+        624
+      ],
+      "dHash64": "ce2f3135269c9c46",
+      "originalHeader": {
+        "prefix128sha256": "5cfa7c627ae7f80d685fc22ff472168d4dd17f2b48750b21848c54a4ad45c0ed",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:436482",
+      "objectID": 436482,
+      "isPublicDomain": true,
+      "accessionNumber": "87.15.130",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1874,
+      "artistEndDate": "1904",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/436482",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/436482",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DT1971.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DT1971.jpg",
+      "officialTagTerms": [
+        "Interiors"
+      ],
+      "catalogSHA256": "656e42cf45d690df728258ec3319819bec3c12483fd74061dad49de529c7cb51",
+      "captionsSHA256": "f6800eea4b3301630a3b62bbf89bd129e44812854bcce9e4500d718ab7675e67",
+      "sourceFingerprint": "dfb35743acf6ddf2500065e697163d4cd5f985f979ca3c61a883222a6d8dcd3f",
+      "apiSHA256": "2d752559c855369ecf91eec4d86a113c5a85858ec74796cafda052dd63df9ffe",
+      "previewSHA256": "b4941ccf76ff17700b1d5f8cb9f58ad1b1767241c5c5887a3bbf9f594d369649",
+      "previewBytes": 126970,
+      "jpeg": [
+        528,
+        624
+      ],
+      "dHash64": "71715b49e55a0991",
+      "originalHeader": {
+        "prefix128sha256": "5cfa7c627ae7f80d685fc22ff472168d4dd17f2b48750b21848c54a4ad45c0ed",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:436524",
+      "objectID": 436524,
+      "isPublicDomain": true,
+      "accessionNumber": "49.41",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1887,
+      "artistEndDate": "1890",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/436524",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/436524",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DP-41223-001.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DP-41223-001.jpg",
+      "officialTagTerms": [
+        "Still Life"
+      ],
+      "catalogSHA256": "32a938d69ec8cc589411fa9106458aa0148d4de7b33ab0dd3625029534dd5fb9",
+      "captionsSHA256": "405aed456a51942d3f39a8c27f67884751ee2f4ac4728c1c8c01a5cb4314ac5e",
+      "sourceFingerprint": "351ec91a5a316c4912e8c028ec04c38b7ed9d45367a241f90860d864339769f5",
+      "apiSHA256": "e969670bc2df2f7b61e771c160413397d2b9f2a041a5b315fe73037fabd94a5d",
+      "previewSHA256": "e84f82f453c52151d3a28ef22a22faeefdd5dda51f656c4b089c4b88dab8b508",
+      "previewBytes": 208766,
+      "jpeg": [
+        599,
+        423
+      ],
+      "dHash64": "395833236b0c89c1",
+      "originalHeader": {
+        "prefix128sha256": "0eaba2824f156f4d36d9c75fa93a0421b94230c2aeb7c62e83ca4be89eeccbbd",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:436525",
+      "objectID": 436525,
+      "isPublicDomain": true,
+      "accessionNumber": "1993.400.4",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1890,
+      "artistEndDate": "1890",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/436525",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/436525",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DT7098.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DT7098.jpg",
+      "officialTagTerms": [
+        "Flowers",
+        "Still Life"
+      ],
+      "catalogSHA256": "bb2c55adb8fe5a2b7cdf374dffb34ed8c3f6f6897d6aab73c7dee611d7246279",
+      "captionsSHA256": "f45d8bb5aa70966ee1dc2a507ea82c0fb90edcdee99245128acb538dbc8bae73",
+      "sourceFingerprint": "1e0d718b8b89888bf1b55a5c85220b3bc4eaaa42b1c32e9eba43740a86128c4d",
+      "apiSHA256": "a6271332fd5ac98f8e0c7914faccf81013a4de79b89f1f34798b28bb8f7f488e",
+      "previewSHA256": "64b92c085fe7059c023bf330cb8ca5ef85956f6d63a05ddf826b80b86bf5b7c7",
+      "previewBytes": 179379,
+      "jpeg": [
+        520,
+        624
+      ],
+      "dHash64": "131f2f1b0b1f0d67",
+      "originalHeader": {
+        "prefix128sha256": "5cfa7c627ae7f80d685fc22ff472168d4dd17f2b48750b21848c54a4ad45c0ed",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:436533",
+      "objectID": 436533,
+      "isPublicDomain": true,
+      "accessionNumber": "1992.374",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1888,
+      "artistEndDate": "1890",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/436533",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/436533",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DT1947.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DT1947.jpg",
+      "officialTagTerms": [
+        "Still Life"
+      ],
+      "catalogSHA256": "ade300c4dd41594fb563fc15be131e5687a47df2a6e2320258792f02eaa48967",
+      "captionsSHA256": "bb307e71f3a0a20e646bfe30d9f94f06af121d425145352fb6c077526263ed2c",
+      "sourceFingerprint": "b22631c94365dd2ceec2454fdcafe97eb22b0f7679af76f2b29c480740efafec",
+      "apiSHA256": "ac153ea7ccd33014ef901bffc4bf9896c9dd9145151b1ffa9f8295f99578bc4b",
+      "previewSHA256": "670ede1be6b7dc145812b2ea1e8a36ead09b475a813be0442e0101a67b42ea02",
+      "previewBytes": 155612,
+      "jpeg": [
+        599,
+        501
+      ],
+      "dHash64": "176f6773e9e0e54d",
+      "originalHeader": {
+        "prefix128sha256": "5cfa7c627ae7f80d685fc22ff472168d4dd17f2b48750b21848c54a4ad45c0ed",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:436542",
+      "objectID": 436542,
+      "isPublicDomain": true,
+      "accessionNumber": "55.145.1",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1804,
+      "artistEndDate": "1828",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/436542",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/436542",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DP-28010-001.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DP-28010-001.jpg",
+      "officialTagTerms": [
+        "Portraits"
+      ],
+      "catalogSHA256": "82e3f5196b695e7248074d63aecdf770e69d682df1c284127a6f294e1d27a6fc",
+      "captionsSHA256": "43bd48860ae2f450a78608ce282d7a13f947d49b7e78be030b90c5fd167752ed",
+      "sourceFingerprint": "bb19496b9e9b3adebc34bcd88494a5d29c347492102ede6f161354736821b3b4",
+      "apiSHA256": "452a0127264f4fc750049f3e0e8da32d6923317bff6eb0de7f17a83a3d64ac84",
+      "previewSHA256": "6fbd5417d7d5f39cde84bc85a3ad889f7fe985c9a53c5aaed77ff87bda5c2e79",
+      "previewBytes": 71347,
+      "jpeg": [
+        505,
+        625
+      ],
+      "dHash64": "714d4c4d58701d1d",
+      "originalHeader": {
+        "prefix128sha256": "3f6a0094dbace4c4a15bc944395b0ad6cb889070620b78e86f7d7c61fcad62e6",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:436810",
+      "objectID": 436810,
+      "isPublicDomain": true,
+      "accessionNumber": "25.110.188",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1782,
+      "artistEndDate": "1807",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/436810",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/436810",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DP169393.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DP169393.jpg",
+      "officialTagTerms": [
+        "Women"
+      ],
+      "catalogSHA256": "f558b4a9c016879e807f1b424a9a3e290d09c58e7abd6d03579996a2f04d8bdd",
+      "captionsSHA256": "a015cf4b29a4f06df6cbd516c292be947cb924e5f14ac9cbd3226b260ee88faa",
+      "sourceFingerprint": "b49465af7a87cac5f66088151593a592ed1e32fe57398815adaaeffad94e22f9",
+      "apiSHA256": "867688718c26dbfb9c3759202fccf5ed9881b9227d75d5222a5239ab124a329c",
+      "previewSHA256": "ca5b0934c1d05c85242078f93c52da25fdaec47679123757df584b145f36ff56",
+      "previewBytes": 64723,
+      "jpeg": [
+        599,
+        440
+      ],
+      "dHash64": "7ffded6929292704",
+      "originalHeader": {
+        "prefix128sha256": "5cfa7c627ae7f80d685fc22ff472168d4dd17f2b48750b21848c54a4ad45c0ed",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:436833",
+      "objectID": 436833,
+      "isPublicDomain": true,
+      "accessionNumber": "1974.100",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1908,
+      "artistEndDate": "1910",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/436833",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/436833",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DT2557.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DT2557.jpg",
+      "officialTagTerms": [
+        "Rivers",
+        "Landscapes"
+      ],
+      "catalogSHA256": "9969fb681e696021e149c721518e50644035bfeaf636a7d869cd479ea9c393d5",
+      "captionsSHA256": "871ee4a069f7c00e8785a0cd9d31cea54ad2024cb4ff740c737b7288b6aa822b",
+      "sourceFingerprint": "daaacf5c1ade609b61de4f5019e0838cf1e337162b8a5d1d295e9712097f3ccb",
+      "apiSHA256": "ea72e2925b934701c755f9783e40121c19cb79ad374acbb10ad6414c8821c1cc",
+      "previewSHA256": "418db017d3a419ab1a0c5701f5b8c99956a655aca4d237ad272142cf9c5a69a5",
+      "previewBytes": 38177,
+      "jpeg": [
+        600,
+        435
+      ],
+      "dHash64": "073361696c0d0d17",
+      "originalHeader": {
+        "prefix128sha256": "5cfa7c627ae7f80d685fc22ff472168d4dd17f2b48750b21848c54a4ad45c0ed",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:436863",
+      "objectID": 436863,
+      "isPublicDomain": true,
+      "accessionNumber": "1974.159",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1865,
+      "artistEndDate": "1879",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/436863",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/436863",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DT10724.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DT10724.jpg",
+      "officialTagTerms": [
+        "Landscapes"
+      ],
+      "catalogSHA256": "5be42316ff73cf52a95235a17f99e2ff8973945d409ddcb50948b82841d104a2",
+      "captionsSHA256": "a697ad67df33c06e64ef03498f8fc19410694b2048ed32ed46ceb3ff89fe5687",
+      "sourceFingerprint": "32031f5f6422751e3984f079a06baf3b18d566614349d03c1658b279e252e753",
+      "apiSHA256": "020f4a04e353e2c51c4bbfa2a2999d823b304fd54a87323c457f29b1a2ccff8b",
+      "previewSHA256": "f36fca135ea0558d467426f9e75fecbac94ca5e82851928c97b57275a9f5431b",
+      "previewBytes": 73045,
+      "jpeg": [
+        599,
+        374
+      ],
+      "dHash64": "0b0f2d0307191341",
+      "originalHeader": {
+        "prefix128sha256": "5cfa7c627ae7f80d685fc22ff472168d4dd17f2b48750b21848c54a4ad45c0ed",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:436866",
+      "objectID": 436866,
+      "isPublicDomain": true,
+      "accessionNumber": "87.15.111",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1878,
+      "artistEndDate": "1912",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/436866",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/436866",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DT209324.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DT209324.jpg",
+      "officialTagTerms": [
+        "Women"
+      ],
+      "catalogSHA256": "cc30c7dede66390a42926b89a16b56e0f2c70733004110a005f1f9315b524b7a",
+      "captionsSHA256": "8d85c6917b4e11090f9864aaea10f5724982cb82793bc5b0e224330a98062004",
+      "sourceFingerprint": "d0b253e584726992af9332b959449627574fbc308b55248a504220414dabcad3",
+      "apiSHA256": "b065b1122f5a8be1c0e50c3a37cab52541af66dbed1c80ab27d66a747d9f3042",
+      "previewSHA256": "41ca722fd6803211b31d26487da994d377435d3e83d53e59fa2bf816264c6fda",
+      "previewBytes": 58366,
+      "jpeg": [
+        351,
+        624
+      ],
+      "dHash64": "48d87878e1e078f8",
+      "originalHeader": {
+        "prefix128sha256": "5cfa7c627ae7f80d685fc22ff472168d4dd17f2b48750b21848c54a4ad45c0ed",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:436870",
+      "objectID": 436870,
+      "isPublicDomain": true,
+      "accessionNumber": "87.15.90",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1872,
+      "artistEndDate": "1884",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/436870",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/436870",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DP-23546-001.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DP-23546-001.jpg",
+      "officialTagTerms": [],
+      "catalogSHA256": "90ac2fec7d61503df0b8946ad0f19b6ef555e0b4572fa717ab8bea5537b7163f",
+      "captionsSHA256": "b218ef6b15684dbc9f883512199f360807c8d7d3a5747b2d8133134368b60d82",
+      "sourceFingerprint": "971245c0ddb42582069e222016e541f49f24d932ae5a39ba1c6e6e21c20a6bcc",
+      "apiSHA256": "7628a174a44181cd5b2b4c0281f4162a7df9b10a7d2f88dda4e64408920e28bc",
+      "previewSHA256": "1a45568352cda98f41270c9b12b94db18f8e5dfbb5a840536b86444ef36b6abb",
+      "previewBytes": 96758,
+      "jpeg": [
+        600,
+        426
+      ],
+      "dHash64": "1f0e0e4f4d262627",
+      "originalHeader": {
+        "prefix128sha256": "975e60d2d6374f7ce83c111f6854d0e819dbcb1a5887c1ab26b651e03e2d82fb",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:436875",
+      "objectID": 436875,
+      "isPublicDomain": true,
+      "accessionNumber": "57.103",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1789,
+      "artistEndDate": "1820",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/436875",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/436875",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DP320098.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DP320098.jpg",
+      "officialTagTerms": [
+        "Interiors",
+        "Women"
+      ],
+      "catalogSHA256": "a076e32405bc77af80852de270ed9c6339fb838e37636b4998108dd1ce9e1509",
+      "captionsSHA256": "152098d030fa31682f4f4e4d6483a0fa12327b8da4ba6f26c7658a23128767e2",
+      "sourceFingerprint": "57ca6b581a233cdd0bb9b2df81487c1b354fc7b7804236f3500d511430859021",
+      "apiSHA256": "dad43e3a0821312022a33548d162aa6f3de76913d0bbbd24d796d5f273e5bb46",
+      "previewSHA256": "352ff3b409b9c9877fcd43f47b4970129beebbc203b8795f9c8ca03f22a744a2",
+      "previewBytes": 64769,
+      "jpeg": [
+        485,
+        624
+      ],
+      "dHash64": "01050d9d090b4b63",
+      "originalHeader": {
+        "prefix128sha256": "6edf4a34a6ac440452b6238acce8094bbd9521846293bf4c3eb023c8a6c5e5a2",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:436947",
+      "objectID": 436947,
+      "isPublicDomain": true,
+      "accessionNumber": "29.100.115",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1874,
+      "artistEndDate": "1883",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/436947",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/436947",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DP-25466-001.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DP-25466-001.jpg",
+      "officialTagTerms": [
+        "Women",
+        "Boats"
+      ],
+      "catalogSHA256": "5c71c8e927ed2707717134f5cb870347c3a5df16fa0057cab248e3b07623ef5b",
+      "captionsSHA256": "3bafc51a4f9126673a03aae18b3f6c40049b12906f61b72664b5e423544d26d7",
+      "sourceFingerprint": "f4d6075c0d1724719de19c131558e16795123a216d9645fb87c3557189d2a8a6",
+      "apiSHA256": "8c500e7b004628b5c2425b2934dc58a6d37e3d6a34883adc55fabdb8a4580af0",
+      "previewSHA256": "eb3ef8e65748596a08b28ae89c4ef778c38293c0e9b27d6ba72193129c067dd5",
+      "previewBytes": 124959,
+      "jpeg": [
+        599,
+        457
+      ],
+      "dHash64": "7f775b199c161607",
+      "originalHeader": {
+        "prefix128sha256": "b50e7c3cbb42e0526f7881b275e0b2d3f3eb94c00bbdca37582d86dce92e7542",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:436961",
+      "objectID": 436961,
+      "isPublicDomain": true,
+      "accessionNumber": "1976.201.16",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1865,
+      "artistEndDate": "1883",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/436961",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/436961",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DP123836.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DP123836.jpg",
+      "officialTagTerms": [
+        "Still Life"
+      ],
+      "catalogSHA256": "8bf13820f6fb4674ed4eb36bad4c7764d6d44b5906b6ae54bb6d230cd27d358f",
+      "captionsSHA256": "4ab1d3bc0e24607171579df47bb1c1569df76e6ef8eabe7b6168b2cbc717b7f9",
+      "sourceFingerprint": "a37bf615bdd90ecb967e8940096f9e4d4eefd97ada8b3b8c6d65eba30b07a822",
+      "apiSHA256": "d168dda330b7b8b52cdeca9a7edb2c75fe93a7b16622d25973e9e38f919eaddf",
+      "previewSHA256": "2f3985ece05523e6b4778d2b7462ca3ba89a7e1442ff30f8553e4549e261fef7",
+      "previewBytes": 60720,
+      "jpeg": [
+        392,
+        624
+      ],
+      "dHash64": "7637a5254f8e8ece",
+      "originalHeader": {
+        "prefix128sha256": "6820b1cca2a6ec18a72ccf20cc9b353fd1ec457780547080477ad84d31edc993",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:437053",
+      "objectID": 437053,
+      "isPublicDomain": true,
+      "accessionNumber": "1982.60.39",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1772,
+      "artistEndDate": "1780",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/437053",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/437053",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DT1570.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DT1570.jpg",
+      "officialTagTerms": [
+        "Still Life"
+      ],
+      "catalogSHA256": "4670e17733933ea2037615e47093f5d595466b53ed1e05d083cb4bec8efd786c",
+      "captionsSHA256": "97a8e2827d57b5966369469c699994b2ff2275481bb8e5bc24e2316ab5b9530c",
+      "sourceFingerprint": "d33cf19be2b39c49eca09dad2c63a0f0d5ea1f93598dd64d1d7f09fb7e29b2d2",
+      "apiSHA256": "0c7077858a83e88c1f525224d8898e8e7f03ad75d32d8e68a76c19850826374a",
+      "previewSHA256": "e8717cbe5036187b7c314d07733a4158220c5dd4f4b70467e885c873d1faf0cf",
+      "previewBytes": 89019,
+      "jpeg": [
+        599,
+        413
+      ],
+      "dHash64": "9cd9f7e563a72b9b",
+      "originalHeader": {
+        "prefix128sha256": "5cfa7c627ae7f80d685fc22ff472168d4dd17f2b48750b21848c54a4ad45c0ed",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:437078",
+      "objectID": 437078,
+      "isPublicDomain": true,
+      "accessionNumber": "1994.376",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1818,
+      "artistEndDate": "1822",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/437078",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/437078",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DP-23366-001.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DP-23366-001.jpg",
+      "officialTagTerms": [],
+      "catalogSHA256": "6fc51b2bf1760f05ac9ce78e58bca329716db7ae064333667a14a473f858461b",
+      "captionsSHA256": "ba3e75fa7a55f6ef53767c07836e3e74db8edef2d25b94d5b8b009885d81a060",
+      "sourceFingerprint": "efa1f2f7956bfa92e4a4c58d750c3ada7bd8107ac24d45dbe45d46a7b69a0d8d",
+      "apiSHA256": "93d3e25fd1cd9d2b95b0a9bc574dccd0b62d3da5aad1b7796da51c0c0e543ffc",
+      "previewSHA256": "34dd0d12602d9443c81735a9cd547acd451bdc371cad9d2cb817db9082a39b06",
+      "previewBytes": 131954,
+      "jpeg": [
+        600,
+        446
+      ],
+      "dHash64": "4f0e0d2517460f91",
+      "originalHeader": {
+        "prefix128sha256": "81442ad627ff7c9399bd6715be47521a6d3b7917930433b9959a6c05a9604224",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:437094",
+      "objectID": 437094,
+      "isPublicDomain": true,
+      "accessionNumber": "17.120.209",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1873,
+      "artistEndDate": "1875",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/437094",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/437094",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DT1982.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DT1982.jpg",
+      "officialTagTerms": [
+        "Landscapes"
+      ],
+      "catalogSHA256": "e62167e92779da681b31eb07e5d65ffe0c94a6854466d4d24a73b7d043436441",
+      "captionsSHA256": "c3b22269e770031e9afeee98158136dbf4246ae754cd8d7c97d857a3bfaeffbe",
+      "sourceFingerprint": "d9b46c0f575a492a5c1dff296487a73d9c19588fde2fc4eceebcbb593cd5fec6",
+      "apiSHA256": "d0af5235a557e2663aba513f17d282899380fcce20c026bc7f22e75fea359043",
+      "previewSHA256": "94f349d7962f0472d0f8318af881c6426f12321966e97892894951f4519cc0d8",
+      "previewBytes": 98487,
+      "jpeg": [
+        600,
+        489
+      ],
+      "dHash64": "3939389e8e07011d",
+      "originalHeader": {
+        "prefix128sha256": "5cfa7c627ae7f80d685fc22ff472168d4dd17f2b48750b21848c54a4ad45c0ed",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:437235",
+      "objectID": 437235,
+      "isPublicDomain": true,
+      "accessionNumber": "71.57",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1753,
+      "artistEndDate": "1755",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/437235",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/437235",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DP356142.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DP356142.jpg",
+      "officialTagTerms": [
+        "Landscapes"
+      ],
+      "catalogSHA256": "1c0e64789798a68f4a9c826478d70955fa7c3ca41c8e92e7d59b6e9e7bec2fe8",
+      "captionsSHA256": "b140b88408a157e723f2c47eeea90b2cfb9619739fb31b6837965889959b79b3",
+      "sourceFingerprint": "b571d982d7593903ef0eff5d132854bc5a8ce87ce6f40118341e57d033ab157b",
+      "apiSHA256": "1128bf98647994b00918f89545c0416f78f2f955835f25cde1807e0bd04627e4",
+      "previewSHA256": "fe96a2d4ad0e8054b5f3b93c886c61fb614ea27b1f2ea1ededf74d9fd209301a",
+      "previewBytes": 83838,
+      "jpeg": [
+        599,
+        481
+      ],
+      "dHash64": "131243238189175b",
+      "originalHeader": {
+        "prefix128sha256": "4795f7e4431a1ca175d7e28b6187227147c3eacc256a41fd9fccc0d3742f4bbf",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:437244",
+      "objectID": 437244,
+      "isPublicDomain": true,
+      "accessionNumber": "52.63.1",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1757,
+      "artistEndDate": "1765",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/437244",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/437244",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DT1418.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DT1418.jpg",
+      "officialTagTerms": [
+        "Interiors"
+      ],
+      "catalogSHA256": "488b2403807c239e78673d879c21b8a6e40329cd2d75cbb5613c315779937d91",
+      "captionsSHA256": "ba35b40c477bd4e0e4bdaa7eb959b1d2a582be65eb3aade6cc530cea734d7117",
+      "sourceFingerprint": "7d5d940551257832f1b46e5d80f782244bea70b86141330a968ab96b7641de20",
+      "apiSHA256": "9f1c4e732725d23393728cbeecd62c0449b09f2b63595aeb64baa8b9c8535ed8",
+      "previewSHA256": "8d2605e669f8f8e3ab3fd4547525b91eadacdfa6c9a563706226057cc35a6721",
+      "previewBytes": 99909,
+      "jpeg": [
+        599,
+        463
+      ],
+      "dHash64": "03cf4c9e1d1b3287",
+      "originalHeader": {
+        "prefix128sha256": "5cfa7c627ae7f80d685fc22ff472168d4dd17f2b48750b21848c54a4ad45c0ed",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:437302",
+      "objectID": 437302,
+      "isPublicDomain": true,
+      "accessionNumber": "1979.135.16",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1876,
+      "artistEndDate": "1903",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/437302",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/437302",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DP-21954-001.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DP-21954-001.jpg",
+      "officialTagTerms": [
+        "Rivers",
+        "Boats"
+      ],
+      "catalogSHA256": "b0c3945c9696f2b2211af0b3739d632b97c5c66e3fb0a3eb31a8f53f348b53cf",
+      "captionsSHA256": "5861aec816e97c4ab25a485253a00937f252a5c75f64f89960a8bfd2d05933c0",
+      "sourceFingerprint": "3301ca0011f9e75bdc5a2f56d7316423cfeaa4e545f1ec9aba5acb5ddf09f17c",
+      "apiSHA256": "cf62e627414509bc151e50cf5a59f5f35d690e5e7d5aa0369841646d3832dbb1",
+      "previewSHA256": "70c61e34916a0f3565f1b14d793c447cfc3b56c68d3b53d837ef33c1d9baef29",
+      "previewBytes": 161000,
+      "jpeg": [
+        599,
+        497
+      ],
+      "dHash64": "01231166c794597b",
+      "originalHeader": {
+        "prefix128sha256": "ee419aff9c0503e46c96e6b570909fe6c4179e234ee45781eb9d4abb04ed5b30",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:437303",
+      "objectID": 437303,
+      "isPublicDomain": true,
+      "accessionNumber": "56.184.1",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1880,
+      "artistEndDate": "1903",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/437303",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/437303",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DP-21955-001.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DP-21955-001.jpg",
+      "officialTagTerms": [
+        "Portraits",
+        "Women"
+      ],
+      "catalogSHA256": "4b4519a9bad9c95a02cfb387aa5854da981c08b410d83723024171c431e7343e",
+      "captionsSHA256": "849cd8a3e850a145ab963e4a8a1e72b15b6018fee2d1a65adb5d241fde92b78d",
+      "sourceFingerprint": "ab58d99852e76c80326f6fd6bfd4dafb46b70179cba2de59b09d95c9920d84ee",
+      "apiSHA256": "ff21d99045f10877fd93d20bb79f3f81f4b44a9b8c7c29552e41c84dd1b542cf",
+      "previewSHA256": "9927805d526c4cb883a64cf13959e3382b16b1d2c94177df770dd834ca5857d5",
+      "previewBytes": 171898,
+      "jpeg": [
+        510,
+        624
+      ],
+      "dHash64": "180c2426172d3d18",
+      "originalHeader": {
+        "prefix128sha256": "b41b8a253e81658733af46518f15ee402539a94f332317e810e70018191684e0",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:437307",
+      "objectID": 437307,
+      "isPublicDomain": true,
+      "accessionNumber": "67.187.93",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1895,
+      "artistEndDate": "1903",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/437307",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/437307",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DT1866.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DT1866.jpg",
+      "officialTagTerms": [
+        "Gardens",
+        "Landscapes"
+      ],
+      "catalogSHA256": "eee83c5cca85f44ec7d223225524c8fe0bbcac79ccc3f812e14b3bd19e0d954f",
+      "captionsSHA256": "e47c5f7bfc9fba9d2f8558e7a6d9996a0c9e9c98dbf2a8cc8ebf806131accc64",
+      "sourceFingerprint": "3032f95dc9d089398bbf73eb137b553199d16ec9032b401cab1ce54e7dce3a4c",
+      "apiSHA256": "fcd60e8c5d1629db2838cc411ebea8ae9ea8900dfa695c84df94feee6a78ca41",
+      "previewSHA256": "a9d18e70abc47529d9e75108677fa57d06fce095a64e89ad900d3ff02a458638",
+      "previewBytes": 171354,
+      "jpeg": [
+        445,
+        624
+      ],
+      "dHash64": "71381696c6160103",
+      "originalHeader": {
+        "prefix128sha256": "5cfa7c627ae7f80d685fc22ff472168d4dd17f2b48750b21848c54a4ad45c0ed",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:437308",
+      "objectID": 437308,
+      "isPublicDomain": true,
+      "accessionNumber": "1980.21.1",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1896,
+      "artistEndDate": "1903",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/437308",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/437308",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DT1863.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DT1863.jpg",
+      "officialTagTerms": [
+        "Bridges",
+        "Rivers"
+      ],
+      "catalogSHA256": "f879bae56699765ab69196c5e3c66a0fc9af07a749991d1b651f3e4c40347cff",
+      "captionsSHA256": "556b1df0e8f6c7d63493e9e2037b72130d1747d9ef20e5f24bd0bce8f35ec8c8",
+      "sourceFingerprint": "1d1d80c364bc57ddffef18dd8cfd39e005bcf1f00c0f87f11bebd954552b5c96",
+      "apiSHA256": "2cf508a79f363e3c1c78440f671303a2e76c50ce89b2ea5835af11f3a89126da",
+      "previewSHA256": "f1922fba205301800b6e2c9b54bc892bf8b86f8386607844f37a880303c2f04a",
+      "previewBytes": 130378,
+      "jpeg": [
+        599,
+        502
+      ],
+      "dHash64": "1c070f07290b8393",
+      "originalHeader": {
+        "prefix128sha256": "5cfa7c627ae7f80d685fc22ff472168d4dd17f2b48750b21848c54a4ad45c0ed",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:437311",
+      "objectID": 437311,
+      "isPublicDomain": true,
+      "accessionNumber": "60.5",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1898,
+      "artistEndDate": "1903",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/437311",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/437311",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DT1139.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DT1139.jpg",
+      "officialTagTerms": [],
+      "catalogSHA256": "c6ecd6720036bfbcd2a76ea76a08ece137a187f8f26fc6670108b72ebda1df31",
+      "captionsSHA256": "eee9cdb58ae86ffd6e1bb28ca3930610c18a018a67edb7dc81fd18405be75217",
+      "sourceFingerprint": "5510933e160bd4115951cee0976c28b5916a766bca44ba6447912a2e0e1bf5a1",
+      "apiSHA256": "84224c7fb4df180c032d3b5cdd920d99dd9c6147a8830dc73e50bb7b8e84909d",
+      "previewSHA256": "45d4e40bd8d0b4b85902118549f68656e58e0b5394f22a3bf105f7a70fd3da5f",
+      "previewBytes": 162289,
+      "jpeg": [
+        505,
+        624
+      ],
+      "dHash64": "26262d8b6971e14d",
+      "originalHeader": {
+        "prefix128sha256": "5cfa7c627ae7f80d685fc22ff472168d4dd17f2b48750b21848c54a4ad45c0ed",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:437382",
+      "objectID": 437382,
+      "isPublicDomain": true,
+      "accessionNumber": "59.16.3",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1911,
+      "artistEndDate": "1916",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/437382",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/437382",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DT2159.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DT2159.jpg",
+      "officialTagTerms": [
+        "Flowers"
+      ],
+      "catalogSHA256": "c77c331b3c867e8cae9681f71b04e625812bbd4c6ccebe9a09bf47bcef4c496f",
+      "captionsSHA256": "d9016f44c5585bf4b00b53861ef73d6db53acf3397442d174d80fe10053b7195",
+      "sourceFingerprint": "e311349b87f2c0dde27d39215d4ddfa9bcebba7cde4662a88e2ed42d3e9864c0",
+      "apiSHA256": "65116adcf505eef0dcb3a20f7869c835cb93722a1a52f7c2118d4f12ed4ac336",
+      "previewSHA256": "2608554981dfcbccecf6e76798459b90f36bc55d65ce0939bcde79fb99c245d4",
+      "previewBytes": 97353,
+      "jpeg": [
+        465,
+        624
+      ],
+      "dHash64": "151953d0706949e9",
+      "originalHeader": {
+        "prefix128sha256": "5cfa7c627ae7f80d685fc22ff472168d4dd17f2b48750b21848c54a4ad45c0ed",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:437427",
+      "objectID": 437427,
+      "isPublicDomain": true,
+      "accessionNumber": "56.135.8",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1881,
+      "artistEndDate": "1919",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/437427",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/437427",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DT1878.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DT1878.jpg",
+      "officialTagTerms": [
+        "Mountains",
+        "Boats"
+      ],
+      "catalogSHA256": "b9c433341bd58e0d72ffbac36d9c82c75a6ab49839d327065361588325845174",
+      "captionsSHA256": "5ad9a41bb605ace37bc6bd490236ac47be6b545d6b61843df98dc6aa7ec8ea1c",
+      "sourceFingerprint": "a8ae4945150e376fa2f8820ee825f286f7f35e93443dbfd69f3b5ef0a32496ff",
+      "apiSHA256": "0cd3ee203751c5db094eb4bbeb1444cc94922b7efadafe582b71ec56252984f8",
+      "previewSHA256": "532a82121a1d7a69df0f7007382a718b524a480ad00875395766c18a8c0aadf3",
+      "previewBytes": 84305,
+      "jpeg": [
+        599,
+        436
+      ],
+      "dHash64": "71717d250383618b",
+      "originalHeader": {
+        "prefix128sha256": "5cfa7c627ae7f80d685fc22ff472168d4dd17f2b48750b21848c54a4ad45c0ed",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:437451",
+      "objectID": 437451,
+      "isPublicDomain": true,
+      "accessionNumber": "54.192",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1786,
+      "artistEndDate": "1792",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/437451",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/437451",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DP162171.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DP162171.jpg",
+      "officialTagTerms": [
+        "Portraits"
+      ],
+      "catalogSHA256": "37d5e3cfd0dcbeca9ac9dd49560671ae13c80da47eefc6f9dc3b108eebf127c5",
+      "captionsSHA256": "1a87a2ecb8c8a8ca85226e3685fad8cc2a0a202085359ecc1869eea044ac2e92",
+      "sourceFingerprint": "b844436debc8c8dfdcc1f24d24dd496837417ed31cd4341052e5502b39af7bfc",
+      "apiSHA256": "42317fbcfa5c0e30a87e23dd0b23fcca37cd15fe9211fafc50e7a933f1109c07",
+      "previewSHA256": "daef895c8a184da1086b89b711a049e01a43267d6201bc810589a5e9bea31993",
+      "previewBytes": 60269,
+      "jpeg": [
+        436,
+        624
+      ],
+      "dHash64": "dc66ff7036b6b080",
+      "originalHeader": {
+        "prefix128sha256": "6ff411f369b8cc1ff1d2e2d2814a7d15931712bc975ca52cb9cd6f747f027a1d",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:437460",
+      "objectID": 437460,
+      "isPublicDomain": true,
+      "accessionNumber": "87.15.57",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1879,
+      "artistEndDate": "1908",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/437460",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/437460",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DP267029.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DP267029.jpg",
+      "officialTagTerms": [
+        "Boats"
+      ],
+      "catalogSHA256": "22fa25c7c823dc6c5c7aff6f00c8d4259a7989095f8c153e7c4fd93dc1e7c73f",
+      "captionsSHA256": "67bbdf3461a41d5941f8dee9c9010539794f358fcb42b90f8b75786b4d1e324c",
+      "sourceFingerprint": "17eb7615f01d5aef5a2f34beafdb504f8f9064c1d3b6b9d4c16a4c37d3f2c3be",
+      "apiSHA256": "e2ca618fc6be946c79b25d1c28a2b2fd7f6d2d617a2427aaba24b0a497709f8e",
+      "previewSHA256": "5a720f0eca401d52990701099517a253f9a2ba4fb2577acb285febaa04fa0871",
+      "previewBytes": 269089,
+      "jpeg": [
+        599,
+        451
+      ],
+      "dHash64": "c14389094b6e2ea7",
+      "originalHeader": {
+        "prefix128sha256": "5cfa7c627ae7f80d685fc22ff472168d4dd17f2b48750b21848c54a4ad45c0ed",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:437462",
+      "objectID": 437462,
+      "isPublicDomain": true,
+      "accessionNumber": "81.1.666",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1871,
+      "artistEndDate": "1908",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/437462",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/437462",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DP267027.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DP267027.jpg",
+      "officialTagTerms": [
+        "Gardens"
+      ],
+      "catalogSHA256": "6601c07456d20d73270a1ee0d5ca52662ddf79a1e8a63dba6294e1dd46d27098",
+      "captionsSHA256": "9b228e0f6a7c5fca1c1f3cdb295677dcf6209f9d1142a17c9b262e1770e8c70e",
+      "sourceFingerprint": "2680b9dbb6eb58ea983a01cf3d4f38b8932bb2e5043b67a5a15ea2b7f93ff755",
+      "apiSHA256": "55878205d18d5b6b9cc548e4c41d8fb8eb846f593ed3c965f64e9440fff6049c",
+      "previewSHA256": "260374da8ef5121e6ebb92075b6d604f96f1fc673da27fac85d02b73032f51b1",
+      "previewBytes": 226375,
+      "jpeg": [
+        402,
+        624
+      ],
+      "dHash64": "734743c3c1a0cc01",
+      "originalHeader": {
+        "prefix128sha256": "5cfa7c627ae7f80d685fc22ff472168d4dd17f2b48750b21848c54a4ad45c0ed",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:437512",
+      "objectID": 437512,
+      "isPublicDomain": true,
+      "accessionNumber": "39.15",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1913,
+      "artistEndDate": "1910",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/437512",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/437512",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DT232877.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DT232877.jpg",
+      "officialTagTerms": [
+        "Forests"
+      ],
+      "catalogSHA256": "a60d3de16dc0790eb1cf59b22d5e996bf5ca8ffc1f0ff73da6eeee419be9db64",
+      "captionsSHA256": "664abef1a7062576752f972a819fabd5ff7b34371e485b926d4bbbae44b60587",
+      "sourceFingerprint": "e97ea443198bd73a2a926fd88772ce9301ee2966aba29cf7db8d3bde93adb0db",
+      "apiSHA256": "e5ad3e946502d9c601aa89a8410a23232e8d76c68628cfb2250347a5e3daac57",
+      "previewSHA256": "d7df6ba89adf27c24d3c102369db0230881561440d21e31663fa5bc07e03219a",
+      "previewBytes": 130634,
+      "jpeg": [
+        523,
+        624
+      ],
+      "dHash64": "516526323170343a",
+      "originalHeader": {
+        "prefix128sha256": "5cfa7c627ae7f80d685fc22ff472168d4dd17f2b48750b21848c54a4ad45c0ed",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:437513",
+      "objectID": 437513,
+      "isPublicDomain": true,
+      "accessionNumber": "1982.320",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1879,
+      "artistEndDate": "1887",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/437513",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/437513",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DT2130.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DT2130.jpg",
+      "officialTagTerms": [
+        "Still Life"
+      ],
+      "catalogSHA256": "bcdedb20f4fe91a2d3358ab54aa1c874bd7c8e680704faa4e3991b8b55f3ffae",
+      "captionsSHA256": "26d256457b01e66fcb8a70f67f61955ba5a2066fae547904266ef3961601298e",
+      "sourceFingerprint": "b426c3c68dc360d56211be745ad0382656f68913b2cf6ea70942e0ab5726f820",
+      "apiSHA256": "8a8d009a05a550e65d9324eaf9d1c5b91ff314202fcd52ca34a11e9bdf6b4f69",
+      "previewSHA256": "a1fe2bb89007ee0cc19a6ab756559c3f6b415fabd38d5b6151f25c3ff6c2063c",
+      "previewBytes": 80598,
+      "jpeg": [
+        599,
+        481
+      ],
+      "dHash64": "888ac1cdcc0c5d6f",
+      "originalHeader": {
+        "prefix128sha256": "5cfa7c627ae7f80d685fc22ff472168d4dd17f2b48750b21848c54a4ad45c0ed",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:437631",
+      "objectID": 437631,
+      "isPublicDomain": true,
+      "accessionNumber": "1972.145.4",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1871,
+      "artistEndDate": "1897",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/437631",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/437631",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DP-23542-001.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DP-23542-001.jpg",
+      "officialTagTerms": [
+        "Rivers",
+        "Boats"
+      ],
+      "catalogSHA256": "4c34febd0dfb1ee14233ffae559bae99da60dcbfdf882cea52ddf7c06965eadf",
+      "captionsSHA256": "7584c32cd6d105e8bc5d4495634909c91c063651b4765e99ebdbf875fd6b5db7",
+      "sourceFingerprint": "86a293e6b30692a399636a492c2bf39cae6d8ecdece45d479bbefe6126dc90cf",
+      "apiSHA256": "cc9912d7839e95c97826eae0833f9dbf3cd2ae33b185b0702171a8b4c67288d0",
+      "previewSHA256": "66f73b600a8291260befe0f195a1588ce944bf26e5890eed92752161b2b99c8a",
+      "previewBytes": 71574,
+      "jpeg": [
+        599,
+        367
+      ],
+      "dHash64": "276f6f0f07188e1c",
+      "originalHeader": {
+        "prefix128sha256": "4a8de379e990bdf1179e5901bf8df63b7a2aa3d7150a9325821c91f517f076f5",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:437684",
+      "objectID": 437684,
+      "isPublicDomain": true,
+      "accessionNumber": "1976.201.18",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1885,
+      "artistEndDate": "1899",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/437684",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/437684",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DP323408.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DP323408.jpg",
+      "officialTagTerms": [
+        "Forests"
+      ],
+      "catalogSHA256": "17bc0d11e50fadfa6815fccd7b78d3831f528f494b3bd50b4c06aa2b5c8b54f1",
+      "captionsSHA256": "cf64b41857b7a281cc3f296e2549be16ba4ca83d4a4ba203436178dbc92245d7",
+      "sourceFingerprint": "68309865c6a4d3bfd351a3f08534c68970eb1225e410eb3d5c05125151491eaf",
+      "apiSHA256": "0e3337fc28da279ea61de1f8743a5b1108d3a9f2504c87d9ba1a948be74f9b24",
+      "previewSHA256": "8eff922d646474deb0a7dd7bdd7632421dda0afd5f79431290b6e67c869bdbc1",
+      "previewBytes": 153512,
+      "jpeg": [
+        599,
+        489
+      ],
+      "dHash64": "617170745c2d7a1b",
+      "originalHeader": {
+        "prefix128sha256": "0e36347db07174aaeb9f93965a73b01dbd6f16187880dcf433f9e2bee20df7dc",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:437686",
+      "objectID": 437686,
+      "isPublicDomain": true,
+      "accessionNumber": "1992.366",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1891,
+      "artistEndDate": "1899",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/437686",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/437686",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DP-33708-001.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DP-33708-001.jpg",
+      "officialTagTerms": [
+        "Snow"
+      ],
+      "catalogSHA256": "3f6fcd64aeff70e6f6b2f61f35eb84e3002e4d109aac533e071387f67e18690a",
+      "captionsSHA256": "856dc7c8514e3bb24d65c6234e95363cb6d341151bc17aa14d08cd1997c0dcd5",
+      "sourceFingerprint": "2291169ea5face0fdae9425faaf8a271f31d887f9bb7304a03fbff494c87e2c3",
+      "apiSHA256": "08faa2b9eb02e18902b7c5fc7a96376d2f167880c3ba7dea37cc255698f3084d",
+      "previewSHA256": "fd59b7f0761575cc0df4e77f304b7863c021e5b64772470eb132899e6b50bced",
+      "previewBytes": 130941,
+      "jpeg": [
+        600,
+        497
+      ],
+      "dHash64": "25090f070b45193d",
+      "originalHeader": {
+        "prefix128sha256": "272904001938ae9695c3a96ed2e6272660a59295535a791c1e02a8bc70509589",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:437764",
+      "objectID": 437764,
+      "isPublicDomain": true,
+      "accessionNumber": "1980.468",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1768,
+      "artistEndDate": "1806",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/437764",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/437764",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DP164858.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DP164858.jpg",
+      "officialTagTerms": [
+        "Dogs",
+        "Horses"
+      ],
+      "catalogSHA256": "53c94cea66225cf2d67e5503e4b7c19e43ecd1febee8ffc5ef6ff308f0b14e1b",
+      "captionsSHA256": "3f3eba3a83f0d99a9c936136a3edd394933be6494cc1c4074898d0427e1bf44a",
+      "sourceFingerprint": "fa28fa696cf8ecc110bbeb710dadeb8598ba29e304a875ac273eee83bf34e3df",
+      "apiSHA256": "85b4a50d20f01e08f08536003a127dada83c5f98ddc1ec8b290f96fc1dce62bb",
+      "previewSHA256": "e55be9cc3613c777054021bb85b27885f757949f4238981f010a0e1f52a41bc3",
+      "previewBytes": 244219,
+      "jpeg": [
+        599,
+        482
+      ],
+      "dHash64": "87a383878787173f",
+      "originalHeader": {
+        "prefix128sha256": "5cfa7c627ae7f80d685fc22ff472168d4dd17f2b48750b21848c54a4ad45c0ed",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:437846",
+      "objectID": 437846,
+      "isPublicDomain": true,
+      "accessionNumber": "17.120.220",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1860,
+      "artistEndDate": "1865",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/437846",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/437846",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DP-47651-001.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DP-47651-001.jpg",
+      "officialTagTerms": [
+        "Women",
+        "Dogs"
+      ],
+      "catalogSHA256": "d0f602927d39129b1edbe00cd7ea513c6703b89d59c01d01346b1e47294045ca",
+      "captionsSHA256": "df1ad791523f78aca0d26d32a737fd06efad8821cda73dbffc425fe5a527afc0",
+      "sourceFingerprint": "0b82a529c140c44a3a338d6819941b3ccac464d69c84573c5e99f7d764829cf6",
+      "apiSHA256": "903052795c707801c082ba7b024d6a757621e82c482d875bbf0720a18d586caa",
+      "previewSHA256": "8b0378ddf6c45e0a9f76a6a870c1a8cfba8ae473d7322839e62e351994c9dd77",
+      "previewBytes": 98549,
+      "jpeg": [
+        506,
+        624
+      ],
+      "dHash64": "464e4f0f13310717",
+      "originalHeader": {
+        "prefix128sha256": "17c430499b548cd3ac7330054fd1f304359ed6029de96fe8daac3b0ede25dbae",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:437848",
+      "objectID": 437848,
+      "isPublicDomain": true,
+      "accessionNumber": "16.15",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1910,
+      "artistEndDate": "1917",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/437848",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/437848",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DP355176.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DP355176.jpg",
+      "officialTagTerms": [
+        "Flowers",
+        "Forests"
+      ],
+      "catalogSHA256": "fb5d9d09b2afa4ac5d89ddbe1564f69109f5cf930c202658fba085085d6fde8e",
+      "captionsSHA256": "4dacb2ded91e96c356aa05f31c812aee4abcb34bf9fa9c7976cbf97ea16c2bae",
+      "sourceFingerprint": "6a772cd752661edac3862564289de1ef5e5e5b19d7abaaae8b78db712250cc96",
+      "apiSHA256": "b4adc6e14cbb06f83889e0e8067a31263006a819ce4e59c6fff1b9f6cb0f8a8e",
+      "previewSHA256": "c55600a8d08dd0a90d79036f202d4c0a2837852d397124714ac9df33c8af1e05",
+      "previewBytes": 111974,
+      "jpeg": [
+        509,
+        624
+      ],
+      "dHash64": "3775e0c0c1b0c004",
+      "originalHeader": {
+        "prefix128sha256": "6f5afd6324708ae3532ab2c589cc80415430a420777e95c1c4f9d1e42cfbf707",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:437854",
+      "objectID": 437854,
+      "isPublicDomain": true,
+      "accessionNumber": "96.29",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1850,
+      "artistEndDate": "1851",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/437854",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/437854",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DP-13360-001.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DP-13360-001.jpg",
+      "officialTagTerms": [
+        "Seascapes",
+        "Boats"
+      ],
+      "catalogSHA256": "2a8f6e2bebe448c5f9bb4736a89972ce2ed283dc6c5c7d9faf233de0d4c70753",
+      "captionsSHA256": "2b177cdc38c45ba6c1782444a15bee9ae71e40a145e2edde4cec030fb864c7d4",
+      "sourceFingerprint": "935b737e546e03d17e05f711807f4151b279bf67620be8b3c2aa1a1f4d75f548",
+      "apiSHA256": "fbddd0ee7dd6d6760629ef1ad703d11ffa5661fd3ead66a44924d9af9d166a03",
+      "previewSHA256": "a66d679a68ce68b0919bd20183830f6aaaabdf86ebbc4671fed08647774a3ada",
+      "previewBytes": 100713,
+      "jpeg": [
+        599,
+        449
+      ],
+      "dHash64": "1d1b273115d3c387",
+      "originalHeader": {
+        "prefix128sha256": "77d4562f8837619ddc34b223e674e2308578a016346c74c584e96c46c1d8da2c",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:437860",
+      "objectID": 437860,
+      "isPublicDomain": true,
+      "accessionNumber": "17.120.203",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1894,
+      "artistEndDate": "1911",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/437860",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/437860",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DP-20645-001.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DP-20645-001.jpg",
+      "officialTagTerms": [
+        "Women"
+      ],
+      "catalogSHA256": "1af5f2c68bd5683cb5b6e4ebd21e7afe634c316871db4800dfb8462d9767aa3c",
+      "captionsSHA256": "549fc8210e2b0594295518b7ae8d32fbb6e67956248168395edf75ecc11611d8",
+      "sourceFingerprint": "70febadf0b19eea0ef7ed832f07881200d162c0f2ea76aa2c58df5cda2a15808",
+      "apiSHA256": "9aaaf70807c917e46c8998444e30c62d135a306f68f66debe1a6fe305a10912d",
+      "previewSHA256": "54db2fbc4315bc20083d2e8e75f91ace2bc312518156b82883d6f1e57d64ce78",
+      "previewBytes": 120937,
+      "jpeg": [
+        599,
+        476
+      ],
+      "dHash64": "6f597979d9993037",
+      "originalHeader": {
+        "prefix128sha256": "fa729037671736ba9f289256dd4cb9b2936fde3e878f65f1bdc95f650ef53e3b",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:437954",
+      "objectID": 437954,
+      "isPublicDomain": true,
+      "accessionNumber": "1986.264.6",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1775,
+      "artistEndDate": "1797",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/437954",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/437954",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DP169653.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DP169653.jpg",
+      "officialTagTerms": [
+        "Portraits",
+        "Women"
+      ],
+      "catalogSHA256": "8ca588add9a2f070701a0c1a5cad675ef92513e40a2e7164229bc25550294bdb",
+      "captionsSHA256": "5dfd799adb7d5ca19e67fd3a0178fb1dcf28fec05ddad70465f80f5faecf346b",
+      "sourceFingerprint": "faab724d1cedd62987bbc7e32f965bb3b00024dd0fbe7a25a00e6baa1d9cb014",
+      "apiSHA256": "13259265c762e92ac768de1b4d705e368d0dce874d339f371feb1462ecdfc0fe",
+      "previewSHA256": "18764bbcf74c1915a2cd101460ae56b4193e85768cbbbb5abb871078e39c5f58",
+      "previewBytes": 78599,
+      "jpeg": [
+        504,
+        625
+      ],
+      "dHash64": "f0f2cbceae6b2783",
+      "originalHeader": {
+        "prefix128sha256": "5cfa7c627ae7f80d685fc22ff472168d4dd17f2b48750b21848c54a4ad45c0ed",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:437973",
+      "objectID": 437973,
+      "isPublicDomain": true,
+      "accessionNumber": "1996.181",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1820,
+      "artistEndDate": "1849",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/437973",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/437973",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DP-23367-001.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DP-23367-001.jpg",
+      "officialTagTerms": [
+        "Bridges"
+      ],
+      "catalogSHA256": "4ff5855fb1bc613fcf240a33e955b6d601d59ecc79e168cbbb3c09201faeffc8",
+      "captionsSHA256": "040671d3fd9a7cd067a274428fbf45c99845e5e16d038cf2ce0c308bb7e60078",
+      "sourceFingerprint": "50b7473c37944f64bc956f5e26ce0c844a48f99f83f56b45472cb6441684ecd8",
+      "apiSHA256": "215e199611e958ef8bfdba2af2a8a95be2aea719d2d7a18d0dd5bac2dae714f4",
+      "previewSHA256": "829624cfdc2fa0dc03a50d06cefa7ee332fb3f7d97741524464caeb5f955d26c",
+      "previewBytes": 131577,
+      "jpeg": [
+        470,
+        625
+      ],
+      "dHash64": "07074c8c8cccc885",
+      "originalHeader": {
+        "prefix128sha256": "4712f2560fa8c86ce8a86e87e483ecd58f32dd4341be7e43aafb51243ce8b742",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:437974",
+      "objectID": 437974,
+      "isPublicDomain": true,
+      "accessionNumber": "1996.285",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1851,
+      "artistEndDate": "1856",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/437974",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/437974",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DT1038.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DT1038.jpg",
+      "officialTagTerms": [
+        "Women"
+      ],
+      "catalogSHA256": "05e2e53de22f85bbe7e96ef56a2566e4dbc19968bc5d542e762c32a3f8e0d312",
+      "captionsSHA256": "3a248401da6976111a20d5e5f46cf612f571c60268cccaceeba3df3cb9443d29",
+      "sourceFingerprint": "bb9004e86b84c537c745f010fd6f3460f8b9ee9d0b89efd75af8bac81663a6e3",
+      "apiSHA256": "c9e7fc9f15a48fa91322b409a2582384fca2df6c7945cca55ab42ab2af90d8dd",
+      "previewSHA256": "dfe71eabded2269a9789bc2579e34d91771b9706ff122eee89c6c9d6b47dfea3",
+      "previewBytes": 105994,
+      "jpeg": [
+        517,
+        625
+      ],
+      "dHash64": "fc707afbaeac9e9e",
+      "originalHeader": {
+        "prefix128sha256": "5cfa7c627ae7f80d685fc22ff472168d4dd17f2b48750b21848c54a4ad45c0ed",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:437975",
+      "objectID": 437975,
+      "isPublicDomain": true,
+      "accessionNumber": "87.15.23",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1853,
+      "artistEndDate": "1910",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/437975",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/437975",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DP-34962-001.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DP-34962-001.jpg",
+      "officialTagTerms": [
+        "Landscapes",
+        "Boats"
+      ],
+      "catalogSHA256": "ebd441a944880a1ef898f904823b95033398b694129ed1366182199ed1ece14d",
+      "captionsSHA256": "01487e3a47bf1a8bc81f48428a1c14447c904769be12bab777c2fce5c124d364",
+      "sourceFingerprint": "45ba93efe0db7ebca79c75fda7d45f8b1758c1c11ee62533482c25c1c78c9f90",
+      "apiSHA256": "c63eac6f1e639768c343b3b6df9b70764903019a6ff34e9867247c35345afc3c",
+      "previewSHA256": "04bac9a2d7aa332fcaec3186350a74ef03bb02081a2a2758336eff24674d265e",
+      "previewBytes": 78455,
+      "jpeg": [
+        599,
+        465
+      ],
+      "dHash64": "1707070d3f656f1d",
+      "originalHeader": {
+        "prefix128sha256": "a422f85d0dae20d7a23d15c4566bd6ee484138cefd16f387b772707f514254f1",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:438010",
+      "objectID": 438010,
+      "isPublicDomain": true,
+      "accessionNumber": "2002.62.2",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1876,
+      "artistEndDate": "1919",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/438010",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/438010",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DT1874.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DT1874.jpg",
+      "officialTagTerms": [
+        "Gardens",
+        "Portraits"
+      ],
+      "catalogSHA256": "e684e1bfa794824185862a51992a810bd8fa49537fd363b40ae7bb1d34eb79c6",
+      "captionsSHA256": "a6f67c0423a10a9582a46e839db5991ca6800f55300e14a8802b3d1d2a7b05be",
+      "sourceFingerprint": "ad36815af93695114300c00f639d316800429c1432116af5c4a27a53b1a24beb",
+      "apiSHA256": "ac13a62fd0d0a39758a1d8dc6437229763174fa676e1ce7502eadbc245925c27",
+      "previewSHA256": "1767a361a58f2cbb5e41ae7e3ce5cfc1922b3f5151b7c369fc19773f80ffece9",
+      "previewBytes": 180497,
+      "jpeg": [
+        515,
+        624
+      ],
+      "dHash64": "cecd0d271f2b4387",
+      "originalHeader": {
+        "prefix128sha256": "5cfa7c627ae7f80d685fc22ff472168d4dd17f2b48750b21848c54a4ad45c0ed",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:438024",
+      "objectID": 438024,
+      "isPublicDomain": true,
+      "accessionNumber": "1997.117.5",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1768,
+      "artistEndDate": "1793",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/438024",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/438024",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DP162310.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DP162310.jpg",
+      "officialTagTerms": [
+        "Interiors",
+        "Women"
+      ],
+      "catalogSHA256": "1109f15d774cabd27998a78e9570478373a9200aefa41e885c8747196bfc2153",
+      "captionsSHA256": "57866254298da8a6317ec79d8a7f0232dc727cee48b46c5da0eef9e935127ff0",
+      "sourceFingerprint": "757899339a773b5cac854c9c7caa3544b1216f2b29a946e882263ae53d26146d",
+      "apiSHA256": "08a7f0f02773d81998eadd8acf0176e241ba8dc57914a3c5239815244e9cbb25",
+      "previewSHA256": "c8171bc21820b4324b97787efb94334ac719ffe46301c7b7747358f2edd087cb",
+      "previewBytes": 67331,
+      "jpeg": [
+        599,
+        398
+      ],
+      "dHash64": "01030310b333360e",
+      "originalHeader": {
+        "prefix128sha256": "5cfa7c627ae7f80d685fc22ff472168d4dd17f2b48750b21848c54a4ad45c0ed",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:438128",
+      "objectID": 438128,
+      "isPublicDomain": true,
+      "accessionNumber": "2019.141.19",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1770,
+      "artistEndDate": "1770",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/438128",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/438128",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/CT_41570.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/CT_41570.jpg",
+      "officialTagTerms": [
+        "Mountains",
+        "Trees"
+      ],
+      "catalogSHA256": "724a67d17b4e30b84d20eae6990f0c335888521cd3056019e195f93846b4629a",
+      "captionsSHA256": "d89f2bb4dd071a80174f1e0104752e4fdee645a91f35382bef330728a18fa934",
+      "sourceFingerprint": "6406657b70fe379db7011dbc83bacebcef074437831d75f1b811bf39f6cf6355",
+      "apiSHA256": "3c7260abc5c17db392cd5d48495fdc1f5a1db4b9fa3a9654ec13597bc3af1887",
+      "previewSHA256": "0c228805f54e5a967a67df5f8d6bb8910c97724447868cf96558d3ba3dd8bb51",
+      "previewBytes": 142016,
+      "jpeg": [
+        444,
+        624
+      ],
+      "dHash64": "7563263e1e1e1533",
+      "originalHeader": {
+        "prefix128sha256": "e022dda820902a03dbecc0829848366de1cb88a3b47baac4f1f80b45183889dd",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:438144",
+      "objectID": 438144,
+      "isPublicDomain": true,
+      "accessionNumber": "1999.442",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1864,
+      "artistEndDate": "1883",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/438144",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/438144",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DP-25464-001.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DP-25464-001.jpg",
+      "officialTagTerms": [
+        "Boats"
+      ],
+      "catalogSHA256": "9add7186e85dd1262790bac03a70408ccf7545099875b338ca222b81cdb1b844",
+      "captionsSHA256": "626e38cd3eebd1555f6ab025496036c29374bd0a8967af0fe7de2d858de54a7f",
+      "sourceFingerprint": "8a1b8244ea66b7762d0df866e67beff2302deb1229177890b094c52b8098dfc6",
+      "apiSHA256": "523c120fcd27500eed75271509f769fd103ac508df332eedb343915d5feb93e0",
+      "previewSHA256": "2645d8ce4bf59ae6e852dd91ff3caac373f1d637d40d7d813333ca09499b86ac",
+      "previewBytes": 110123,
+      "jpeg": [
+        599,
+        489
+      ],
+      "dHash64": "3656661e6c6d135d",
+      "originalHeader": {
+        "prefix128sha256": "fc9e9fd1cea83c929151138107731e6c95e13efec85387abb27a8dc0ff54d7f3",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:438159",
+      "objectID": 438159,
+      "isPublicDomain": true,
+      "accessionNumber": "2019.167.1",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1824,
+      "artistEndDate": "1857",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/438159",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/438159",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DP155336.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DP155336.jpg",
+      "officialTagTerms": [
+        "Mountains"
+      ],
+      "catalogSHA256": "9b34794745b7777381e3942978de0b5847c74c035f640f0fd4946a389e9e80bf",
+      "captionsSHA256": "4d53ffa669d42b65c75573b21acfff8cc5ae6a65c8862eac8e624d6c2c878809",
+      "sourceFingerprint": "8089349af4f9f959bda3829d6888253a65b118f697b80e00519e9b68a1c549c8",
+      "apiSHA256": "ce8518efcd7d2a58283b4ea37e1ace45f2a2b717b6abfa86e542ea879fe8a17a",
+      "previewSHA256": "9c8f6205181951be4e6be92ae04bfbdc2907d949c56cb31b7c5b975c3df7deef",
+      "previewBytes": 65396,
+      "jpeg": [
+        599,
+        403
+      ],
+      "dHash64": "01030113132d1808",
+      "originalHeader": {
+        "prefix128sha256": "5cfa7c627ae7f80d685fc22ff472168d4dd17f2b48750b21848c54a4ad45c0ed",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:438551",
+      "objectID": 438551,
+      "isPublicDomain": true,
+      "accessionNumber": "2003.20.2",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1865,
+      "artistEndDate": "1898",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/438551",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/438551",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DT1031.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DT1031.jpg",
+      "officialTagTerms": [
+        "Women"
+      ],
+      "catalogSHA256": "cb9392fe1155056bbf37864c08ea3dbe75d077657c77ab23fe8a9ef80e1bad05",
+      "captionsSHA256": "2d03f13a03d4418123adaf2097d3e865bc3c670806390de4f07310e5972db0a2",
+      "sourceFingerprint": "0363c9e6c829ecbe7ed47c0419a770860e9d48e3e1b7092f2d1eb5da3ec505b2",
+      "apiSHA256": "1cd1a7b2abd35469a5e4fc1923a8169c34fdb3027ec9cdcc56d0bda5ea69af87",
+      "previewSHA256": "f3723658a69891fabcfe3272d12f383bf1d221170bc7bf81970ce25698878fc7",
+      "previewBytes": 55326,
+      "jpeg": [
+        599,
+        372
+      ],
+      "dHash64": "6d6b0f0f0fcd8c0d",
+      "originalHeader": {
+        "prefix128sha256": "5cfa7c627ae7f80d685fc22ff472168d4dd17f2b48750b21848c54a4ad45c0ed",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:438590",
+      "objectID": 438590,
+      "isPublicDomain": true,
+      "accessionNumber": "2002.291",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1841,
+      "artistEndDate": "1856",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/438590",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/438590",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DP-25138-001.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DP-25138-001.jpg",
+      "officialTagTerms": [
+        "Portraits",
+        "Women"
+      ],
+      "catalogSHA256": "028373f85a83b84d078cd3d3095658fba1af0c6962fdc7db61a7861c73387651",
+      "captionsSHA256": "3e040fd50a7288e6047603f701ec62a888724e9971084a78eb7c8a6a36bb20de",
+      "sourceFingerprint": "2d7c7efc1a726c429d01845678b1c0073d4799276f45aa958f1768668c5cdc2c",
+      "apiSHA256": "112004e9e15772aa30d958023aa91f2baea191ac4be0a68fffef149db1fa675f",
+      "previewSHA256": "80b61043ed1220cdcd8420523995129c01010253355829714447a599e3d3d63d",
+      "previewBytes": 108588,
+      "jpeg": [
+        468,
+        624
+      ],
+      "dHash64": "4d4d4d0d0717171f",
+      "originalHeader": {
+        "prefix128sha256": "bbfea31902582aebb9eee762eff34d0ee95a27176fa484ae264a9bd0af2d82d4",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:438640",
+      "objectID": 438640,
+      "isPublicDomain": true,
+      "accessionNumber": "2003.42.22",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1797,
+      "artistEndDate": "1813",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/438640",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/438640",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DP169450.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DP169450.jpg",
+      "officialTagTerms": [
+        "Mountains",
+        "Landscapes"
+      ],
+      "catalogSHA256": "f48fd2a64ec573eded2b0706466651fe24be37b6e82ef0244ccee5e1be4ad851",
+      "captionsSHA256": "bef5ec539899cb97e0942ca8ffb4806311652b484f595a0f7c26d6653d23c81a",
+      "sourceFingerprint": "d722858e7cfab16f7ccc195b74121f68608d6d9015b8fb1d50f7249833908cca",
+      "apiSHA256": "cf45fe6eb49f91bf2f74f13cfbba6b666d779c2fae216090ad02093dcc1cf11c",
+      "previewSHA256": "554cf7f0a1288a167bd5dd332c8a654ec805dcca5034393d6719059c93ffbc62",
+      "previewBytes": 195320,
+      "jpeg": [
+        599,
+        403
+      ],
+      "dHash64": "5b17b69761e1bb82",
+      "originalHeader": {
+        "prefix128sha256": "5cfa7c627ae7f80d685fc22ff472168d4dd17f2b48750b21848c54a4ad45c0ed",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:438661",
+      "objectID": 438661,
+      "isPublicDomain": true,
+      "accessionNumber": "2003.42.38",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1840,
+      "artistEndDate": "1882",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/438661",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/438661",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DP103071.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DP103071.jpg",
+      "officialTagTerms": [],
+      "catalogSHA256": "467b5279e4300422cb3e762898dbfc45e9e816a80a7086fa6003c819f339a05e",
+      "captionsSHA256": "5d60ebcb106f81199f72ef6db1e7b06b5f5fbd6ef15a9034e086143ad415a3a1",
+      "sourceFingerprint": "958cec1b7de3cfb02df8f46ddead0e3b8e5a009a752ed7dfcfd82a30fa5b18b0",
+      "apiSHA256": "124c3633b26fe27d6f73c7b46e3f75fd5746137201ec971be5e8a06ee5c1a429",
+      "previewSHA256": "b3a6b3f2904e23e2e84352aca828255caa30a9a6a8bdadba868cae21aa2bc703",
+      "previewBytes": 250564,
+      "jpeg": [
+        464,
+        624
+      ],
+      "dHash64": "e6861e39713190c9",
+      "originalHeader": {
+        "prefix128sha256": "5cfa7c627ae7f80d685fc22ff472168d4dd17f2b48750b21848c54a4ad45c0ed",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:438814",
+      "objectID": 438814,
+      "isPublicDomain": true,
+      "accessionNumber": "03.30",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1846,
+      "artistEndDate": "1863",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/438814",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/438814",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DP-14344-001.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DP-14344-001.jpg",
+      "officialTagTerms": [
+        "Women",
+        "Horses"
+      ],
+      "catalogSHA256": "08eb145c27d01b80240e1b2b63f518f6a46dac8d57926023ca76096a4016cace",
+      "captionsSHA256": "c85d8ec33ace1ef0aa416239a41b6b22a2af4b5006b0a7c0f84b7c20ec2135aa",
+      "sourceFingerprint": "7e24b8228c73f51e861c59668b71fb51d7598d8714acfd8de4eae35abf77e509",
+      "apiSHA256": "094fa33720a4026ec8cd0f36c20f696428186cc7b6365db32a3787f2416bd031",
+      "previewSHA256": "f99181e5a893cc15468de89e2bce4f2f01bcee0b65b050409d4caca86b8fd681",
+      "previewBytes": 114408,
+      "jpeg": [
+        509,
+        624
+      ],
+      "dHash64": "f0f8ecd8d93970e8",
+      "originalHeader": {
+        "prefix128sha256": "55a72e2bf1064db06573fa70474dc2e387bf616c1db27548798e418f43f51de7",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:438816",
+      "objectID": 438816,
+      "isPublicDomain": true,
+      "accessionNumber": "11.4",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1867,
+      "artistEndDate": "1867",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/438816",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/438816",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DP-31520-001.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DP-31520-001.jpg",
+      "officialTagTerms": [
+        "Forests"
+      ],
+      "catalogSHA256": "1ff39a2f39556c6ecb08de6e0d51dcff15300d52f3d756fa30b71bb6984b08ae",
+      "captionsSHA256": "100662ad081be57d40b5b7db400a424112a921974cd707790b744faa19b64bd2",
+      "sourceFingerprint": "9aef0befd111fd14c2f85abfc80c26f421530afaf9f4f5a6276228dfd648ca47",
+      "apiSHA256": "84a5b2891773c2a7d1cea38290f867c1926a16431ee1a4eaa99cc9bc433b4e10",
+      "previewSHA256": "5e1b7af75e52d7e9bfa5019fb8b93fe0b56d18c194c9ab6278faae13b8420962",
+      "previewBytes": 93812,
+      "jpeg": [
+        599,
+        375
+      ],
+      "dHash64": "272703030b494951",
+      "originalHeader": {
+        "prefix128sha256": "5e75449edbf260025f45521b078a229f2db563c7e7af1c6f10ffeb97d69f9a83",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:438822",
+      "objectID": 438822,
+      "isPublicDomain": true,
+      "accessionNumber": "51.112.5",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1912,
+      "artistEndDate": "1910",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/438822",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/438822",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DT50.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DT50.jpg",
+      "officialTagTerms": [
+        "Forests"
+      ],
+      "catalogSHA256": "1ae3b226a0423d32ac820d406796d1f031434e248ce4bdc46c45e1a95d85818c",
+      "captionsSHA256": "7c590b358b7adf570f840186c9c0ab13c783b4b11c33a43568f82f46cb508e5b",
+      "sourceFingerprint": "6cf6270e1f2388501563f21d2acd61289b3f8266eb97b556bc7e68d2bf6c9123",
+      "apiSHA256": "a87ad7fd13f28913b8e7eff87a02a68c155356bf9b7bbf09b96fafa606069a6e",
+      "previewSHA256": "f11d5971b361ebc38d9f11cfb8bae581be8b98b7071784e0303a094e6a79d1ec",
+      "previewBytes": 83772,
+      "jpeg": [
+        599,
+        422
+      ],
+      "dHash64": "0b0a0b7a7a5a1d0d",
+      "originalHeader": {
+        "prefix128sha256": "5cfa7c627ae7f80d685fc22ff472168d4dd17f2b48750b21848c54a4ad45c0ed",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:438947",
+      "objectID": 438947,
+      "isPublicDomain": true,
+      "accessionNumber": "2007.164.1",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1829,
+      "artistEndDate": "1869",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/438947",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/438947",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DP-34303-001.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DP-34303-001.jpg",
+      "officialTagTerms": [],
+      "catalogSHA256": "73d045b35b1b33290cc2b05fb8b9e1951863a3230835fce6370d58ac468933d9",
+      "captionsSHA256": "2926206863354e92e5e3b5d56de07eac67a896f09974bfdea43164221d6cdf00",
+      "sourceFingerprint": "8e6c454baecb27d4b3d349f0479b4e84cee4dd8c2486fb55f1ef6b2cdb772095",
+      "apiSHA256": "29cf37c1befde4ef8c57032d46dbf76cf622f128d9d482841d8aea8d3fd1c986",
+      "previewSHA256": "a5e8c5adba98613f50f0c64878f1b8495ab4c686b22b40a147e822564cc2c57a",
+      "previewBytes": 151744,
+      "jpeg": [
+        478,
+        624
+      ],
+      "dHash64": "0d0901056963611f",
+      "originalHeader": {
+        "prefix128sha256": "cb3a381e0afbd242f05350663a34e3be4fa82c76f9c470c46cbfb478d719937a",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:438954",
+      "objectID": 438954,
+      "isPublicDomain": true,
+      "accessionNumber": "2007.164.2",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1830,
+      "artistEndDate": "1857",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/438954",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/438954",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DP-34304-001.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DP-34304-001.jpg",
+      "officialTagTerms": [
+        "Children",
+        "Women"
+      ],
+      "catalogSHA256": "c2bb6406b23435cd13fbce0149b9ae4a9418a3196a081b51ec95a4bb9f02e5b5",
+      "captionsSHA256": "250151bb4c2f11c49bde288c6a0c6fed5fd7725f250ca08cda32412942334fa7",
+      "sourceFingerprint": "06795801e3db34b44a1dd95e89a0a694d391725cda7ce253cec0814d757430ce",
+      "apiSHA256": "ced61b10f5d58e9cdf45f45640d59abe4ef138324a1a75812316ee4a07e83ac8",
+      "previewSHA256": "b73f6c3b80519bff77413164ace2a78a211fc8af605f79d159bd79ffdbb69fb9",
+      "previewBytes": 82075,
+      "jpeg": [
+        599,
+        464
+      ],
+      "dHash64": "1818211d59090ddc",
+      "originalHeader": {
+        "prefix128sha256": "3fee590aaf75f40ef1791f7b3f3950604f3c28726dd59809ec3f1ae4fd52e708",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:439065",
+      "objectID": 439065,
+      "isPublicDomain": true,
+      "accessionNumber": "2007.70",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1836,
+      "artistEndDate": "1877",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/439065",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/439065",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DP152116.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DP152116.jpg",
+      "officialTagTerms": [
+        "Interiors",
+        "Children"
+      ],
+      "catalogSHA256": "085d11bbe3449e746096bfc5941f071235b638a1fff05569420a2299ca22a7f6",
+      "captionsSHA256": "040a72c626c1189b949965da1848256611b5a57737e31fe94f0fdd2fa0e4d40b",
+      "sourceFingerprint": "5a393b5f48ad3acc130da764f05391e51cb57853f190a3af1115d1f625e80495",
+      "apiSHA256": "b6ee552286647b244a7df7ffaca29049629a9a9ac8b3f91bdcde1a67f4e8fb51",
+      "previewSHA256": "b9d1c9962181cbc5054d41bdc1b4ba504e1ab4ad23f6e9d801d16c805db0d0e8",
+      "previewBytes": 168563,
+      "jpeg": [
+        522,
+        625
+      ],
+      "dHash64": "11373e6c4c4df9fb",
+      "originalHeader": {
+        "prefix128sha256": "5cfa7c627ae7f80d685fc22ff472168d4dd17f2b48750b21848c54a4ad45c0ed",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:439122",
+      "objectID": 439122,
+      "isPublicDomain": true,
+      "accessionNumber": "2007.192",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1833,
+      "artistEndDate": "1869",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/439122",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/439122",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DP-34306-001.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DP-34306-001.jpg",
+      "officialTagTerms": [],
+      "catalogSHA256": "a7fb357bb4d5249df99bbaa07c411ed3deb14411442586bbbf0738c723330fe3",
+      "captionsSHA256": "46b13577dda3e94bbcea3b409ae56abe3464fec699946fd2fec4283fddd9f41c",
+      "sourceFingerprint": "628fb6d117b14d27f05592bc719d76bc4e1d3171696038bc7b78757e71d80d46",
+      "apiSHA256": "774d69589e3ce6966d283e6a17672edad6630e7d907cdf5fec298ce30ea202ba",
+      "previewSHA256": "26c5a9cd9a3c805b8536db005464a7c58fa6775ec456230898973d0616136298",
+      "previewBytes": 104626,
+      "jpeg": [
+        494,
+        625
+      ],
+      "dHash64": "516d4d4d0d4d5561",
+      "originalHeader": {
+        "prefix128sha256": "c82055bf9219340f8d691a792b575fb73b86f2de67712f5d22666d5506e01969",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:439337",
+      "objectID": 439337,
+      "isPublicDomain": true,
+      "accessionNumber": "2014.435.3",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1810,
+      "artistEndDate": "1863",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/439337",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/439337",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DP331536.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DP331536.jpg",
+      "officialTagTerms": [
+        "Portraits"
+      ],
+      "catalogSHA256": "c42e7f835f14fb029e54d0819e68fdf56fa4126ba4d9586011b395906a064bd9",
+      "captionsSHA256": "da1f1cabd3ad544b12d1dcea0e5d7c83929f5002c8b63a4ba374fdba5588f27d",
+      "sourceFingerprint": "0c76b0eda990896c5985fcc51eb7872fb7edee2ba2bcdb03711996e6a350a696",
+      "apiSHA256": "c9af9085808936de1eac918f1f929cb84f99fe10429e275feac4b39b534a0041",
+      "previewSHA256": "fed8f3a788db9a83540c290a2a26011088104e2f1063617abe60a2809b5f74e9",
+      "previewBytes": 71759,
+      "jpeg": [
+        520,
+        625
+      ],
+      "dHash64": "9e1e1e9e3e7d7959",
+      "originalHeader": {
+        "prefix128sha256": "4414ae1b4d98de9d93a05861ccc29e1cb597628477010809cc4f2a652795f619",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:439346",
+      "objectID": 439346,
+      "isPublicDomain": true,
+      "accessionNumber": "2008.6",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1825,
+      "artistEndDate": "1822",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/439346",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/439346",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DP-34307-001.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DP-34307-001.jpg",
+      "officialTagTerms": [
+        "Forests",
+        "Landscapes"
+      ],
+      "catalogSHA256": "29ad8d70c4490e5ae8ae7f15169103426b70c6c42fe931a949797578dab7fff7",
+      "captionsSHA256": "c074016a5129e6d88f9f1471823ed676b92f827340502ec9bc56281f491db711",
+      "sourceFingerprint": "838a5dd8f1ee009e2b5a3988b89a2d93702bef66a828edecb7c78f9af59697bb",
+      "apiSHA256": "ab13247adccf42e1ca7f8d38f80ba8f647bdfc67d03cde0c614cb842e2cc13da",
+      "previewSHA256": "7c1fd24c9fed24ea84d26905c46e7cd499ca74f54346e883a26e0347416fbab6",
+      "previewBytes": 139433,
+      "jpeg": [
+        599,
+        464
+      ],
+      "dHash64": "00010103070f0783",
+      "originalHeader": {
+        "prefix128sha256": "a3b8b7ba8c891ce36e72167f48c27340046748cf313439ac9b031e0662fbbd47",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:439844",
+      "objectID": 439844,
+      "isPublicDomain": true,
+      "accessionNumber": "2008.420",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1824,
+      "artistEndDate": "1839",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/439844",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/439844",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DP224123.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DP224123.jpg",
+      "officialTagTerms": [
+        "Animals",
+        "Women"
+      ],
+      "catalogSHA256": "7c29708e20f6d41533d35e4aeaed069c3f0632c043e9a52e8d5aa8876bc0a4dd",
+      "captionsSHA256": "3a4e54090874cbf1e0646c88e73b305715c7bce925d8f1e46ca96d5aa693d004",
+      "sourceFingerprint": "4c7fd06a59562318013b155d15b88a3c0e0a1d5cd26529d94d6a37a595aceeb6",
+      "apiSHA256": "96f28311021e58b9f36ed408521dbb42e46b77dac07d2082dce7cc0d718d8c3a",
+      "previewSHA256": "e2e57a47736226b7478867b4b680c0cd0f3f58166295d19624e93b42dcec1257",
+      "previewBytes": 107520,
+      "jpeg": [
+        555,
+        624
+      ],
+      "dHash64": "d1311e572ed1690b",
+      "originalHeader": {
+        "prefix128sha256": "5cfa7c627ae7f80d685fc22ff472168d4dd17f2b48750b21848c54a4ad45c0ed",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:441115",
+      "objectID": 441115,
+      "isPublicDomain": true,
+      "accessionNumber": "2010.445",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1776,
+      "artistEndDate": "1779",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/441115",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/441115",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DP240926.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DP240926.jpg",
+      "officialTagTerms": [],
+      "catalogSHA256": "e8c2539bc2af348340a8b7bcbb7e01f1118fb55ea93ea5f4bdab1e924a106ee8",
+      "captionsSHA256": "1089f817b576ffa549a868bc474fc46474a1849f5c5f9e1e8149163ab6fa7fc7",
+      "sourceFingerprint": "64824b1b0345dba4d17e17889db439c7d39884cd05c0b890ec75f6b634d9fd2f",
+      "apiSHA256": "e342a6ce4a94479222cbe309e017ad167aca3d37851b7befe95f44c07bc66b00",
+      "previewSHA256": "4de767f4157b78c3beb94c0b047bf15133e7bd12aa428224d34340d29063739b",
+      "previewBytes": 37073,
+      "jpeg": [
+        455,
+        625
+      ],
+      "dHash64": "858d0f191db69381",
+      "originalHeader": {
+        "prefix128sha256": "5cfa7c627ae7f80d685fc22ff472168d4dd17f2b48750b21848c54a4ad45c0ed",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:441226",
+      "objectID": 441226,
+      "isPublicDomain": true,
+      "accessionNumber": "2011.5",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1825,
+      "artistEndDate": "1824",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/441226",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/441226",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DP259537.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DP259537.jpg",
+      "officialTagTerms": [],
+      "catalogSHA256": "2ba92c81feb7a340a7b6b512a3f35ecb5f6c50a6018b324c019f18bcd2677e35",
+      "captionsSHA256": "d1d9cb9de680868e979e1c658fc3191550d17159d5748e1686269e1b896cc751",
+      "sourceFingerprint": "dda08959e4f0432515be317baca1e13bfe6256dfbf8c4938122180cc1284fc97",
+      "apiSHA256": "1c4ab448179875f982141036f7a1b7c6dcadd3e04ffabed7fabfaa94a5c5dfc5",
+      "previewSHA256": "1a4b4a6edbe1bdd5f3631ee6f637bff109078b46e5d7213fd225616c13917190",
+      "previewBytes": 206734,
+      "jpeg": [
+        600,
+        498
+      ],
+      "dHash64": "1c12520d55f18307",
+      "originalHeader": {
+        "prefix128sha256": "5cfa7c627ae7f80d685fc22ff472168d4dd17f2b48750b21848c54a4ad45c0ed",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:441351",
+      "objectID": 441351,
+      "isPublicDomain": true,
+      "accessionNumber": "2017.202.6",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1872,
+      "artistEndDate": "1919",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/441351",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/441351",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DP-14274-005.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DP-14274-005.jpg",
+      "officialTagTerms": [
+        "Interiors"
+      ],
+      "catalogSHA256": "e0f320f3e2f02fa289131c773e33aa0d1622e83839ab77aa3c258842706a3bdf",
+      "captionsSHA256": "258a61c67785e315e558718d625b81320dc432c117b3c0207c764b7da868cccb",
+      "sourceFingerprint": "526575b569f141eeef305dfce3f64f66aed390e3ecaa6ee056cd2c743393ebc2",
+      "apiSHA256": "bcf0132e1c37abd8edb3ff825d718cdbde4043208f47c96da677de6f2217eb87",
+      "previewSHA256": "7a7bd056f451bb26603be981872a46d0fe87b6deae11651fedfd265604e2e2f1",
+      "previewBytes": 187811,
+      "jpeg": [
+        588,
+        624
+      ],
+      "dHash64": "69696929092d0111",
+      "originalHeader": {
+        "prefix128sha256": "58043da46ca26a4dda45c96fce4fe820d87161efb9ef3a6500929da3d1ea149a",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:441768",
+      "objectID": 441768,
+      "isPublicDomain": true,
+      "accessionNumber": "2012.25",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1815,
+      "artistEndDate": "1853",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/441768",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/441768",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DP268211.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DP268211.jpg",
+      "officialTagTerms": [],
+      "catalogSHA256": "344acb797f89749e318bcb091b27338d692ac24cb375a87d962746ca8052f835",
+      "captionsSHA256": "30ae5cc53862a14ad424ec4ca458bbdf8cb0e80da1a3dbb9bb7ed7ca48478243",
+      "sourceFingerprint": "cf597b5ff25e907a03358ea1539e827d31bdeb2e7aa8914cb7a81262053c500b",
+      "apiSHA256": "b69fd3dbf84372cfb3e3a070b1c1c2b165b7798bbf1e651157a3b01860a782f1",
+      "previewSHA256": "68b3b1a8769cf2d4d2f306f6bcd4d634b088f5c02a77e15abcc688a4109bc25b",
+      "previewBytes": 88454,
+      "jpeg": [
+        599,
+        442
+      ],
+      "dHash64": "3f3b230b19597722",
+      "originalHeader": {
+        "prefix128sha256": "5cfa7c627ae7f80d685fc22ff472168d4dd17f2b48750b21848c54a4ad45c0ed",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:441969",
+      "objectID": 441969,
+      "isPublicDomain": true,
+      "accessionNumber": "2012.348",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1808,
+      "artistEndDate": "1837",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/441969",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/441969",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DP277234.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DP277234.jpg",
+      "officialTagTerms": [
+        "Portraits"
+      ],
+      "catalogSHA256": "dd355a4f5f96163c316ada65fd89d2708ed7a815cee5a1143021108db0a3027f",
+      "captionsSHA256": "900fbd68b8ee2e8f1c6b2fd049cf797dd51b9e921bea1a0847d96c23d7eb8567",
+      "sourceFingerprint": "854dd786a9b2af080a824368eb499c3cca1937fd9fcb7037ca05b45b93d9c16e",
+      "apiSHA256": "9ee86148e7db4bf86a321692c0f1d0f059f1222f8944c80cad88f46d63f927d8",
+      "previewSHA256": "8a126168cd8db01b176a478e1230012292ee257c99308aefaff7d1aad4ab944b",
+      "previewBytes": 47102,
+      "jpeg": [
+        427,
+        624
+      ],
+      "dHash64": "e0db5b6f53def4fe",
+      "originalHeader": {
+        "prefix128sha256": "5cfa7c627ae7f80d685fc22ff472168d4dd17f2b48750b21848c54a4ad45c0ed",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:678013",
+      "objectID": 678013,
+      "isPublicDomain": true,
+      "accessionNumber": "2015.438",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1870,
+      "artistEndDate": "1875",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/678013",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/678013",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DP348637.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DP348637.jpg",
+      "officialTagTerms": [],
+      "catalogSHA256": "7a3351807b5ff4d6960e5e2a10f7e82d83e55ec2f4adb5d9ffef96ebeb2569cb",
+      "captionsSHA256": "829f89e9b64d41eb8cd952412f6dbc0c8832b61f8763121c2d9bda914b9c26ac",
+      "sourceFingerprint": "1fcb9ba02e9ce5f401f924dac4580187a7cb4d468de3e28768a86e6a01fe4a5c",
+      "apiSHA256": "e1d034ad832f7475ad238e57e1a172d4336e7d3c4ec7b4da0f4ab9c7602cfc69",
+      "previewSHA256": "c4b7f30808e6f82515ad6ff7d40058b2803701b610632576155ad3b40e231061",
+      "previewBytes": 102757,
+      "jpeg": [
+        600,
+        469
+      ],
+      "dHash64": "4c4896cfd0de0c84",
+      "originalHeader": {
+        "prefix128sha256": "9d613245becf08bbe67842f5bcceb0583a92c75be66f1d6e16891145cbfa313c",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:817504",
+      "objectID": 817504,
+      "isPublicDomain": true,
+      "accessionNumber": "2019.21",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1810,
+      "artistEndDate": "1845",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/817504",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/817504",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DP-16594-001.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DP-16594-001.jpg",
+      "officialTagTerms": [],
+      "catalogSHA256": "5da6c0d0465a2ec0e80cf6c7549085298209d2edd059f3a9e6061c1953b6d289",
+      "captionsSHA256": "3af15b88f646fdd81b03f30699108852480cebbf0be5f0224a2617a8ddf3f431",
+      "sourceFingerprint": "47e8af46ccd6adf0667ca4e80b54a56dee256be334efa461133b24a67c3e827c",
+      "apiSHA256": "75357ff565bbb297fcb3af29baf16c7fe7dc2d518011e062e7c5a8a5ff9ecb67",
+      "previewSHA256": "1510a952729ddc79d55c9d3343dcba8c18da6170615e44a7e482f2f74629a2cc",
+      "previewBytes": 85808,
+      "jpeg": [
+        510,
+        624
+      ],
+      "dHash64": "27264e4c0c8d0c01",
+      "originalHeader": {
+        "prefix128sha256": "c751456ecc78247a4ea447e2fffa90ca5cb7f441911459281e8ede8ac9904c3f",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:839044",
+      "objectID": 839044,
+      "isPublicDomain": true,
+      "accessionNumber": "2020.84.2",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1839,
+      "artistEndDate": "1842",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/839044",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/839044",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DP-19487-001.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DP-19487-001.jpg",
+      "officialTagTerms": [
+        "Mountains",
+        "Landscapes"
+      ],
+      "catalogSHA256": "03e26d2886d7440a51fce4d7aa56c7357460998ac803c44ceac0198b2d396e1a",
+      "captionsSHA256": "1a41a90429d12cb60f0d49c982d53465a1fa5b35dbef2a89f75f2571062cb62e",
+      "sourceFingerprint": "c1746dd7ebfe77786fc300118a44fc5c9f3f2595d3d69e034984bc500b0396e5",
+      "apiSHA256": "36820dc72ed516463d983b396b9527788a12c9622cd16e0b8fd948f3c1bc22ad",
+      "previewSHA256": "9c5668152ded47b01f2844b9bef98e0958e0ae0e13f4989fb65c52a246cf448a",
+      "previewBytes": 116451,
+      "jpeg": [
+        599,
+        394
+      ],
+      "dHash64": "03070f1f1d991939",
+      "originalHeader": {
+        "prefix128sha256": "2b2f858abad15b4e24b09099da9405dbe9aa9f6c6acdf3bc3aa42637dd98d7c3",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    },
+    {
+      "sourceKey": "met:839045",
+      "objectID": 839045,
+      "isPublicDomain": true,
+      "accessionNumber": "2020.84.3",
+      "rightsAndReproduction": "",
+      "objectName": "Painting",
+      "objectEndDate": 1879,
+      "artistEndDate": "1925",
+      "apiURL": "https://collectionapi.metmuseum.org/public/collection/v1/objects/839045",
+      "objectURL": "https://www.metmuseum.org/art/collection/search/839045",
+      "primaryImageSmall": "https://images.metmuseum.org/CRDImages/ep/web-large/DP-19488-001.jpg",
+      "primaryImage": "https://images.metmuseum.org/CRDImages/ep/original/DP-19488-001.jpg",
+      "officialTagTerms": [
+        "Interiors",
+        "Women"
+      ],
+      "catalogSHA256": "04d15323137f120844da02588fb32336b5b59ab9f6056acea5569cad8fbb3dea",
+      "captionsSHA256": "2cb2c52f16accd79c425a2d7fbc473bc483f2441e86491c5c21c74e8ce7d431a",
+      "sourceFingerprint": "71e5d3dfa3f16563affb5222deddfa3d8a17ee73a1224673a7616ac86cf03468",
+      "apiSHA256": "b8c8e0feb49e9183300d456b1d58b9f21d55b8635920cc48ab714729716354ec",
+      "previewSHA256": "2868820f17ecb9009d697d9ae96c9d5e4bbb381dfb40d4bcca11b01b5543c035",
+      "previewBytes": 138192,
+      "jpeg": [
+        478,
+        625
+      ],
+      "dHash64": "869b7b1b130c60c1",
+      "originalHeader": {
+        "prefix128sha256": "cf96fe94142617af2628f2ecbd5e08a3beb8c3f97b03854dd50cbae7131dd669",
+        "http": 206,
+        "mime": "image/jpeg"
+      }
+    }
+  ]
+}

@@ -103,5 +103,104 @@ class TestMetPack(unittest.TestCase):
                                     for term in work['subject_terms']))
 
 
+class TestMetWave2(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.asset = ROOT / 'assets/museums/catalog_fasttrack_met_20261217_002.json'
+        cls.text = ROOT / 'assets/gallery/editorial_met_20261217_002_6lang.json'
+        cls.trace_path = 'docs/evidence/ARTDRIFT_MET_20261217_002.json'
+        cls.catalogue = read(cls.asset)
+        cls.captions = read(cls.text)
+        cls.receipt = read(ROOT / cls.trace_path)
+
+    def test_wave_remains_source_bound_and_disjoint(self):
+        old = [row for path in [ROOT / 'assets/gallery/catalog.json',
+                               *(ROOT / 'assets/museums').glob('catalog*.json')]
+               if path != self.asset for row in read(path)]
+        source_ids = {str(row.get('museum_native_id') or row['id']) for row in old
+                      if row.get('museum_source') == 'met'}
+        source_ids.update(map(str, self.receipt['excludedResearchMetIds']))
+        artwork_ids = {row['id'] for row in old if row.get('museum_source') == 'met'}
+        media = {row.get(k) for row in old for k in ('remote_preview_url', 'remote_full_url')}
+        images = {x['previewSHA256'] for x in read(ROOT / TRACE)['records']}
+        previous_dhash = set()
+        self.assertEqual(self.receipt['basis'], '2198121260ce865faf90b22e35e80a79cdf62a3b')
+        self.assertFalse(self.receipt['commercialRelease'])
+        self.assertFalse(self.receipt['humanReviewClaimed'])
+        self.assertFalse(self.receipt['mainCatalogMediaChanged'])
+        self.assertEqual(len(self.catalogue), 100)
+        self.assertEqual(len(self.receipt['records']), len(self.catalogue))
+        self.assertLess(self.asset.stat().st_size + self.text.stat().st_size, 440_000)
+        for artwork, proof in zip(self.catalogue, self.receipt['records']):
+            identifier = proof['objectID']
+            native = str(identifier)
+            self.assertNotIn(native, source_ids)
+            source_ids.add(native)
+            self.assertNotIn(artwork['id'], artwork_ids)
+            artwork_ids.add(artwork['id'])
+            self.assertEqual(artwork['id'], 10000000 + identifier)
+            self.assertEqual(artwork['museum_native_id'], native)
+            self.assertEqual(artwork['source_identity'], f'met:{native}')
+            self.assertEqual(proof['sourceKey'], artwork['source_identity'])
+            self.assertEqual(proof['catalogSHA256'], digest(artwork))
+            self.assertEqual(proof['objectName'], 'Painting')
+            self.assertTrue(proof['isPublicDomain'])
+            self.assertFalse(proof['rightsAndReproduction'])
+            self.assertLessEqual(int(proof['artistEndDate']), 1950)
+            self.assertTrue(1750 <= proof['objectEndDate'] <= 1929)
+            self.assertEqual(artwork['rights_license'], 'CC0')
+            self.assertTrue(artwork['source_provenance_verified'])
+            self.assertTrue(artwork['pixel_manifest_additive'])
+            self.assertFalse(artwork['commercially_approved'])
+            self.assertFalse(artwork['worldwide_distribution_reviewed'])
+            self.assertFalse(artwork.get('bootstrap_asset'))
+            self.assertEqual(artwork['rights_review_reference'], self.trace_path)
+            for field, proof_field in [('remote_preview_url', 'primaryImageSmall'),
+                                       ('remote_full_url', 'primaryImage')]:
+                self.assertEqual(artwork[field], proof[proof_field])
+                self.assertNotIn(artwork[field], media)
+                media.add(artwork[field])
+            self.assertEqual(artwork['rights_evidence_url'], proof['apiURL'])
+            self.assertEqual(artwork['remote_museum_url'], proof['objectURL'])
+            self.assertEqual([artwork['thumbnail']['width'],
+                              artwork['thumbnail']['height']], proof['jpeg'])
+            self.assertGreaterEqual(min(proof['jpeg']), 280)
+            self.assertLessEqual(max(proof['jpeg']), 1250)
+            self.assertGreater(proof['previewBytes'], 0)
+            self.assertLessEqual(proof['previewBytes'], 1_500_000)
+            self.assertEqual(proof['originalHeader']['mime'], 'image/jpeg')
+            self.assertIn(proof['originalHeader']['http'], [200, 206])
+            for fingerprint in [proof['apiSHA256'], proof['previewSHA256'],
+                                proof['originalHeader']['prefix128sha256']]:
+                self.assertRegex(fingerprint, r'^[0-9a-f]{64}$')
+            self.assertNotIn(proof['previewSHA256'], images)
+            images.add(proof['previewSHA256'])
+            dhash = int(proof['dHash64'], 16)
+            self.assertTrue(all((dhash ^ old).bit_count() >= 7 for old in previous_dhash))
+            previous_dhash.add(dhash)
+
+    def test_every_artwork_has_six_linked_captions(self):
+        self.assertEqual(self.captions['reviewMode'], 'CURATED_AI')
+        self.assertEqual(len(self.captions['records']), len(self.catalogue))
+        self.assertEqual(len({a['sourceKey'] for a in self.captions['records']}), len(self.catalogue))
+        for art, item, proof in zip(self.catalogue, self.captions['records'], self.receipt['records']):
+            expected = {'artist': art['artist_title'], 'date': art['date_display'],
+                        'medium': art['medium_display'], 'title': art['title'],
+                        'museum': art['museum_name']}
+            self.assertEqual(item['sourceKey'], art['source_identity'])
+            self.assertEqual(item['sourceFacts'], expected)
+            self.assertEqual(item['sourceFingerprint'], digest(expected))
+            self.assertEqual(proof['sourceFingerprint'], item['sourceFingerprint'])
+            self.assertEqual(proof['captionsSHA256'], digest(item))
+            self.assertEqual(item['reviewEvidence'], self.trace_path)
+            self.assertEqual(set(item['locales']), {'it','en','fr','es','de','pt'})
+            self.assertEqual(len({v['detail'] for v in item['locales'].values()}), 6)
+            for pair in item['locales'].values():
+                self.assertIn(expected['title'], pair['short'])
+                self.assertIn(expected['artist'], pair['short'])
+                self.assertIn(expected['date'], pair['detail'])
+                self.assertIn('Metropolitan Museum of Art', pair['detail'])
+
+
 if __name__ == '__main__':
     unittest.main()

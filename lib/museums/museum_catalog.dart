@@ -10,10 +10,16 @@ class MuseumCatalog {
   const MuseumCatalog();
 
   static const metPack = 'assets/museums/catalog_fasttrack_met_20261217_001.json';
+  static const metWave2Pack =
+      'assets/museums/catalog_fasttrack_met_20261217_002.json';
+  static const _sourceBoundMetPacks = {
+    metPack: 'docs/evidence/ARTDRIFT_MET_20261217_001.json',
+    metWave2Pack: 'docs/evidence/ARTDRIFT_MET_20261217_002.json',
+  };
 
   // Additional Met works participate in search and detail, not in the
   // offline image index. Validate the specific record, not only the provider.
-  static bool _validMetRecord(Artwork art) {
+  static bool _validMetRecord(Artwork art, String evidence) {
     final native = int.tryParse(art.museumNativeId);
     return native != null &&
         native > 0 &&
@@ -22,6 +28,7 @@ class MuseumCatalog {
         art.sourceIdentity == 'met:$native' &&
         art.pixelManifestAdditive &&
         art.provenanceVerified &&
+        art.rightsReviewReference == evidence &&
         art.imageAttribution.isNotEmpty &&
         art.rightsLicense == 'CC0' &&
         art.imageLicenseUrl == 'https://creativecommons.org/publicdomain/zero/1.0/' &&
@@ -69,7 +76,7 @@ class MuseumCatalog {
       'assets/museums/catalog_curated_commons.json',
       // Official NGA image records: only visible with explicit release flag.
       'assets/museums/catalog_nga_openaccess_20261127.json',
-      metPack,
+      ..._sourceBoundMetPacks.keys,
     ]) {
       final isPreviewPack = file.endsWith('/catalog.json') ||
           file.contains('/catalog_fasttrack_walters_') ||
@@ -89,7 +96,9 @@ class MuseumCatalog {
         for (final item in decoded) {
           if (item is! Map<String, dynamic>) continue;
           final artwork = Artwork.fromJson(item);
-          if (file == metPack && !_validMetRecord(artwork)) continue;
+          final metEvidence = _sourceBoundMetPacks[file];
+          if (metEvidence != null &&
+              !_validMetRecord(artwork, metEvidence)) continue;
           if (!artwork.displayable ||
               artwork.museumName.trim().isEmpty ||
               artwork.museumNativeId.trim().isEmpty ||
