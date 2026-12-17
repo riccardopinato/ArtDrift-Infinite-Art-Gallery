@@ -1,0 +1,17 @@
+name: Art Drift Research — NGA candidate IIIF image delivery QA
+on:
+  pull_request:
+    paths:
+      - 'data/research/fasttrack2/nga_modern_candidates_20261129.json'
+      - 'tools/fasttrack2_nga_live_iiif_qa.py'
+      - '.github/workflows/fasttrack2-nga-image-qa.yml'
+permissions:
+  contents: read
+jobs:
+  verify-source-images:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch genuine NGA Open Access Web and HD JPEG headers
+        run: python3 tools/fasttrack2_nga_live_iiif_qa.py

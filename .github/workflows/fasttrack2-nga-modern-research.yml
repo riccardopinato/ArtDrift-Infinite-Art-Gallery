@@ -1,0 +1,21 @@
+name: Art Drift Research — NGA 1850+ open-access paintings
+on:
+  pull_request:
+    paths:
+      - 'tools/fasttrack2_nga_modern_research.py'
+      - '.github/workflows/fasttrack2-nga-modern-research.yml'
+permissions:
+  contents: read
+jobs:
+  source-discovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - name: Join NGA published images and painting data; exclude fair-use
+        run: python3 tools/fasttrack2_nga_modern_research.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ArtDrift-NGA-Modern-OpenAccess-Candidates
+          path: data/research/fasttrack2/nga_modern_candidates_20261129.json
+          if-no-files-found: error
