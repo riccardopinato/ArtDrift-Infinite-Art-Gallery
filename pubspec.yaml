@@ -29,6 +29,8 @@ flutter:
     - assets/gallery/editorial_approved.json
     - assets/gallery/editorial_walters_6lang.json
     - assets/gallery/editorial_yale_6lang.json
+    - assets/gallery/editorial_met_20261217_6lang.json
+    - assets/museums/catalog_fasttrack_met_20261217_001.json
     - assets/doppleganger.json
     - assets/gallery/thumbs/
     - assets/museums/catalog.json

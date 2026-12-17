@@ -1,3 +1,4 @@
+import 'support/fasttrack_counts.dart';
 import 'dart:convert';
 
 import 'package:flutter/services.dart';
@@ -14,7 +15,7 @@ void main() {
     final approved = await ArtEditorialCatalog.load();
     final yaleRows = jsonDecode(await rootBundle.loadString(
         'assets/museums/catalog_fasttrack_yale_20261130_001.json')) as List;
-    expect(approved.length, 200 + yaleRows.length);
+    expect(approved.length, 200 + fastTrackMetNetNewCount + yaleRows.length);
     final raw = jsonDecode(await rootBundle.loadString(
         'assets/museums/catalog_fasttrack_walters_20261130_001.json')) as List;
     expect(raw.length, 100);

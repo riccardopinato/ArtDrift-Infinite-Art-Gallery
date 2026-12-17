@@ -33,6 +33,7 @@ abstract final class ArtEditorialCatalog {
   static const assetPath = 'assets/gallery/editorial_approved.json';
   static const waltersAssetPath = 'assets/gallery/editorial_walters_6lang.json';
   static const yaleAssetPath = 'assets/gallery/editorial_yale_6lang.json';
+  static const metAssetPath = 'assets/gallery/editorial_met_20261217_6lang.json';
   static const locales = <String>{'it', 'en', 'fr', 'es', 'de', 'pt'};
   static final _sourceKey = RegExp(
     r'^(aic|cleveland|met|nga|rijks|smithsonian|walters|yale):[0-9]+$');
@@ -54,7 +55,9 @@ abstract final class ArtEditorialCatalog {
     final result = <String, ArtworkEditorialEntry>{};
     // An optional pack fails closed without deleting other reviewed captions.
     // The second pack cannot overwrite an identical already-approved key.
-    for (final path in <String>[assetPath, waltersAssetPath, yaleAssetPath]) {
+    for (final path in <String>[
+      assetPath, waltersAssetPath, yaleAssetPath, metAssetPath,
+    ]) {
       try {
         final approved = parse(await source.loadString(path));
         if (approved.keys.any(result.containsKey)) continue;
