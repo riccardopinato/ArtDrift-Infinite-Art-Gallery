@@ -49,3 +49,6 @@ const int fastTrackMuseum3PinnedCount = 10;
 /// Source IDs are always distinct from the original three waves (228 works).
 const int fastTrackNationalmuseumWave4NetNewCount = 99;
 const int fastTrackNationalmuseumWave4PinnedCount = 99;
+
+/// The Met: remote-only CC0 paintings, not additional downloaded assets.
+const int fastTrackMetNetNewCount = 100;

@@ -9,6 +9,30 @@ import '../models/artwork.dart';
 class MuseumCatalog {
   const MuseumCatalog();
 
+  static const metPack = 'assets/museums/catalog_fasttrack_met_20261217_001.json';
+
+  // Additional Met works participate in search and detail, not in the
+  // offline image index. Validate the specific record, not only the provider.
+  static bool _validMetRecord(Artwork art) {
+    final native = int.tryParse(art.museumNativeId);
+    return native != null &&
+        native > 0 &&
+        art.museumSource == 'met' &&
+        art.id == 10000000 + native &&
+        art.sourceIdentity == 'met:$native' &&
+        art.pixelManifestAdditive &&
+        art.provenanceVerified &&
+        art.imageAttribution.isNotEmpty &&
+        art.rightsLicense == 'CC0' &&
+        art.imageLicenseUrl == 'https://creativecommons.org/publicdomain/zero/1.0/' &&
+        art.rightsEvidenceUrl ==
+            'https://collectionapi.metmuseum.org/public/collection/v1/objects/$native' &&
+        art.remoteMuseumUrl ==
+            'https://www.metmuseum.org/art/collection/search/$native' &&
+        art.remotePreviewUrl.startsWith('https://images.metmuseum.org/CRDImages/') &&
+        art.remoteFullUrl.startsWith('https://images.metmuseum.org/CRDImages/');
+  }
+
   Future<List<Artwork>> bundled({AssetBundle? bundle}) async {
     final source = bundle ?? rootBundle;
     final unique = <String, Artwork>{};
@@ -45,6 +69,7 @@ class MuseumCatalog {
       'assets/museums/catalog_curated_commons.json',
       // Official NGA image records: only visible with explicit release flag.
       'assets/museums/catalog_nga_openaccess_20261127.json',
+      metPack,
     ]) {
       final isPreviewPack = file.endsWith('/catalog.json') ||
           file.contains('/catalog_fasttrack_walters_') ||
@@ -64,6 +89,7 @@ class MuseumCatalog {
         for (final item in decoded) {
           if (item is! Map<String, dynamic>) continue;
           final artwork = Artwork.fromJson(item);
+          if (file == metPack && !_validMetRecord(artwork)) continue;
           if (!artwork.displayable ||
               artwork.museumName.trim().isEmpty ||
               artwork.museumNativeId.trim().isEmpty ||

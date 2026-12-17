@@ -1,3 +1,4 @@
+import 'support/fasttrack_counts.dart';
 import 'dart:convert';
 
 import 'package:flutter/services.dart';
@@ -63,7 +64,7 @@ void main() {
       () async {
     final pack = await ArtEditorialCatalog.load();
     final raw = jsonDecode(await rootBundle.loadString(catalog)) as List;
-    expect(pack.length, 200 + raw.length);
+    expect(pack.length, 200 + fastTrackMetNetNewCount + raw.length);
     for (final item in raw) {
       final artwork = Artwork.fromJson((item as Map).cast<String, dynamic>());
       final entry = pack[artwork.sourceIdentity];
