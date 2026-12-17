@@ -1,0 +1,24 @@
+name: Art Drift Research — MET 1850+ CC0 paintings
+on:
+  pull_request:
+    paths:
+      - 'tools/fasttrack2_met_modern_research.py'
+      - 'data/research/fasttrack2/met_modern_candidates_20261129.json'
+      - '.github/workflows/fasttrack2-met-modern-research.yml'
+permissions:
+  contents: read
+jobs:
+  source-discovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@v4
+      - name: Acquire real 1850+ paintings from official MET API (read-only)
+        run: python3 tools/fasttrack2_met_modern_research.py --collect
+      - name: Validate rights, source identity and original photo URLs
+        run: python3 tools/fasttrack2_met_modern_research.py --verify
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ArtDrift-MET-Modern-CC0-Candidates
+          path: data/research/fasttrack2/met_modern_candidates_20261129.json
+          if-no-files-found: error
