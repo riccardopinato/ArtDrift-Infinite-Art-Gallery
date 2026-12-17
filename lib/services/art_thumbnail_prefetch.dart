@@ -59,11 +59,16 @@ class ArtThumbnailPrefetch {
     final key = bundledPreview
         ? 'asset:$localAsset'
         : 'url:${localUrl ?? art.imageUrl(width: 400)}';
-    final now = DateTime.now();
     final until = _cooldownUntil[key];
-    if (_inFlight.contains(key) ||
-        (until != null && now.isBefore(until)) ||
-        _waiting.length >= maxQueued) return Future.value();
+    if (until != null && DateTime.now().isBefore(until)) return Future.value();
+
+    // A replacement canvas can request the same key before the old queue drains.
+    if (_inFlight.contains(key) || _waiting.length >= maxQueued) {
+      _waiting.removeWhere(_discardIfUnmounted);
+      if (_inFlight.contains(key) || _waiting.length >= maxQueued) {
+        return Future.value();
+      }
+    }
 
     final request = _WarmArt(key, context, art, bundledPreview,
         highDetail);
@@ -73,22 +78,30 @@ class ArtThumbnailPrefetch {
     return request.completer.future;
   }
 
+  // A queued request that never reached the loader is not a failed download.
+  bool _discardIfUnmounted(_WarmArt request) {
+    if (request.context.mounted) return false;
+    _inFlight.remove(request.key);
+    request.completer.complete();
+    return true;
+  }
+
   void _pump() {
     while (_active < maxConcurrent && _waiting.isNotEmpty) {
+      final request = _waiting.removeFirst();
+      if (_discardIfUnmounted(request)) continue;
       _active++;
-      unawaited(_resolve(_waiting.removeFirst()));
+      unawaited(_resolve(request));
     }
   }
 
   Future<void> _resolve(_WarmArt request) async {
     var success = false;
     try {
-      if (request.context.mounted) {
-        success = await _warmer(
-          request.context, request.art, request.bundledPreview,
-          request.highDetail,
-        ).timeout(const Duration(seconds: 8), onTimeout: () => false);
-      }
+      success = await _warmer(
+        request.context, request.art, request.bundledPreview,
+        request.highDetail,
+      ).timeout(const Duration(seconds: 8), onTimeout: () => false);
     } catch (_) {
       success = false;
     } finally {

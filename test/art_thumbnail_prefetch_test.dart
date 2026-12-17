@@ -77,6 +77,66 @@ void main() {
     await prefetcher.warm(context, remoteArt(5), 1);
     expect(started, 1);
   });
+  for (final drainFirst in [true, false]) {
+    testWidgets(
+      'a replacement canvas can warm a discarded key '
+      '${drainFirst ? "after" : "before"} the old queue drains',
+      (tester) async {
+        final gate = Completer<bool>();
+        final started = <int>[];
+        final prefetcher = ArtThumbnailPrefetch.testing(
+          warmer: (context, artwork, bundled, highDetail) {
+            started.add(artwork.id);
+            return gate.future;
+          },
+        );
+
+        const first = ValueKey('first');
+        const next = ValueKey('next');
+        await tester.pumpWidget(const SizedBox(key: first));
+        final oldContext = tester.element(find.byKey(first));
+        final oldRequests = <Future<void>>[
+          for (var i = 1; i <= ArtThumbnailPrefetch.maxConcurrent; i++)
+            prefetcher.warm(oldContext, remoteArt(i), 1),
+          prefetcher.warm(oldContext, remoteArt(77), 1),
+        ];
+        expect(prefetcher.queuedCount, 1);
+        await tester.pumpWidget(const SizedBox(key: next));
+        expect(oldContext.mounted, isFalse);
+        final newContext = tester.element(find.byKey(next));
+
+        if (drainFirst) {
+          gate.complete(true);
+          await Future.wait(oldRequests);
+          expect(started, isNot(contains(77)));
+        }
+        final retry = prefetcher.warm(newContext, remoteArt(77), 1);
+        if (!drainFirst) gate.complete(true);
+        await Future.wait([...oldRequests, retry]);
+
+        expect(started.where((id) => id == 77), hasLength(1));
+        expect(prefetcher.activeCount, 0);
+        expect(prefetcher.queuedCount, 0);
+      },
+    );
+  }
+
+  testWidgets('an attempted failure still backs off on a new canvas',
+      (tester) async {
+    var attempts = 0;
+    final prefetcher = ArtThumbnailPrefetch.testing(
+      warmer: (_, artwork, bundled, highDetail) async {
+        attempts++;
+        return false;
+      },
+    );
+    for (final key in [const ValueKey('first'), const ValueKey('next')]) {
+      await tester.pumpWidget(SizedBox(key: key));
+      await prefetcher.warm(tester.element(find.byKey(key)), remoteArt(77), 1);
+    }
+    expect(attempts, 1);
+  });
+
   testWidgets('prefetch switches to the actual high-detail source at zoom',
       (tester) async {
     final seen = <String>[];
