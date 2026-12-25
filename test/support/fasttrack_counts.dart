@@ -51,4 +51,7 @@ const int fastTrackNationalmuseumWave4NetNewCount = 99;
 const int fastTrackNationalmuseumWave4PinnedCount = 99;
 
 /// The Met: remote-only CC0 paintings, not additional downloaded assets.
-const int fastTrackMetNetNewCount = 100;
+const int fastTrackMetWave1Count = 100;
+const int fastTrackMetWave2Count = 100;
+const int fastTrackMetNetNewCount =
+    fastTrackMetWave1Count + fastTrackMetWave2Count;
