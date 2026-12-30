@@ -11,10 +11,22 @@ abstract final class ArtDriftLocale {
     'es': 'Español', 'de': 'Deutsch', 'pt': 'Português',
   };
 
-  static Future<void> initialize() async {
-    final prefs = await SharedPreferences.getInstance();
-    final code = prefs.getString('artdrift.locale') ?? 'it';
-    current.value = codes.contains(code) ? code : 'it';
+  static Future<void> initialize({
+    Future<SharedPreferences> Function()? readPreferences,
+  }) async {
+    // Optional presentation metadata must not prevent the gallery starting.
+    // Malformed storage remains untouched; only an explicit choice may replace it.
+    var code = 'it';
+    try {
+      final prefs =
+          await (readPreferences ?? SharedPreferences.getInstance)();
+      final stored = prefs.get('artdrift.locale');
+      if (stored is String && codes.contains(stored)) code = stored;
+    } catch (_) {
+      // Preserve the last known UI language (Italian on a fresh startup).
+      return;
+    }
+    current.value = code;
   }
 
   static Future<void> select(String code) async {
