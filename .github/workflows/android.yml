@@ -126,9 +126,42 @@ jobs:
           name: ArtDrift-P2-DEX-source-only-${{ github.sha }}
           path: build/p2-evidence/dex-report.json
           if-no-files-found: error
-      - name: Upload optimized ARM64 APK
+      - name: Record actual internal ARM64 APK evidence (metadata only)
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK=build/app/outputs/flutter-apk/app-release.apk
+          test -s "$APK"
+          mkdir -p build/internal-qa-evidence
+          SDK_BUILD_TOOLS="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
+          test -x "$SDK_BUILD_TOOLS/apksigner"
+          status=APK_SIGNATURE_NOT_VERIFIED
+          if "$SDK_BUILD_TOOLS/apksigner" verify --verbose --print-certs "$APK" > build/internal-qa-evidence/signer-report.txt 2>&1; then
+            status=APK_SIGNATURE_VALID_NO_EXPECTED_KEY_MATCH
+          else
+            echo "::warning::Actual CI APK signature not verified; no installability or stable identity claim"
+          fi
+          sha="$(sha256sum "$APK" | cut -d ' ' -f 1)"
+          bytes="$(stat -c%s "$APK")"
+          source="$(git rev-parse HEAD)"
+          python3 - "$sha" "$bytes" "$source" "$status" <<'PY'
+          import json, sys
+          from pathlib import Path
+          sha, size, source, status = sys.argv[1:]
+          dex = json.loads(Path("build/p2-evidence/dex-report.json").read_text())
+          assert dex["artifact_sha256"] == sha and dex["source_sha"] == source
+          Path("build/internal-qa-evidence/apk-metadata.json").write_text(json.dumps({
+              "source_sha": source, "artifact_sha256": sha,
+              "artifact_bytes": int(size), "actual_signature_verification": status,
+              "authority": "CI_EVIDENCE_ONLY_NOT_PLAY_VERIFIED",
+              "binary_delivery": "NOT_DISTRIBUTED",
+          }, indent=2, sort_keys=True) + "\n")
+          PY
+      - name: Upload internal ARM64 APK metadata only
         uses: actions/upload-artifact@v4
         with:
-          name: ArtDrift-Android-ARM64-internal-${{ github.sha }}
-          path: build/app/outputs/flutter-apk/app-release.apk
+          name: ArtDrift-Android-ARM64-internal-metadata-${{ github.sha }}
+          path: |
+            build/internal-qa-evidence/apk-metadata.json
+            build/internal-qa-evidence/signer-report.txt
           if-no-files-found: error
