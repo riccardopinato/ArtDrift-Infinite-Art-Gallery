@@ -48,9 +48,21 @@ jobs:
           PY
       - name: Build web preview
         run: flutter build web --release --base-href /
-      - name: Upload immutable web build
+      - name: Record immutable web build provenance (metadata only)
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -s build/web/index.html
+          mkdir -p build/web-evidence
+          bundle_sha="$(find build/web -type f -print0 | LC_ALL=C sort -z | xargs -0 sha256sum | sha256sum | cut -d ' ' -f 1)"
+          bytes="$(find build/web -type f -printf '%s\n' | awk '{s+=$1} END {printf "%.0f",s}')"
+          files="$(find build/web -type f -printf . | wc -c)"
+          source="$(git rev-parse HEAD)"
+          printf '{"source_sha":"%s","web_bundle_sha256":"%s","web_bytes":%s,"file_count":%s,"hash_method":"SORTED_PATH_SHA256SUM_SHA256","binary_delivery":"NOT_DISTRIBUTED"}\n' \
+            "$source" "$bundle_sha" "$bytes" "$files" > build/web-evidence/web-metadata.json
+      - name: Upload immutable web build metadata only
         uses: actions/upload-artifact@v4
         with:
-          name: ArtDrift-Web-preview-${{ github.sha }}
-          path: build/web/
+          name: ArtDrift-Web-preview-metadata-${{ github.sha }}
+          path: build/web-evidence/web-metadata.json
           if-no-files-found: error

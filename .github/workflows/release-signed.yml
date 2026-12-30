@@ -1,11 +1,6 @@
 name: Art Drift — stable signed APK
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/release-signed.yml'
-      - 'scripts/VerifyApkCertificate.java'
 permissions:
   contents: read
 jobs:
@@ -132,14 +127,16 @@ jobs:
             echo "::error::Signed APK versionCode mismatch"; exit 1
           fi
           sha256sum "$APK" > build/release-sha256.txt
-          printf 'package=com.riccardopinato.artdrift\nversion_code=%s\ncertificate_sha256=%s\nsource_sha=%s\n' \
-            "$SIGNED_VERSION_CODE" "$actual" "$GITHUB_SHA" > build/release-identity.txt
+          source_sha="$(git rev-parse HEAD)"
+          test "$source_sha" = "$GITHUB_SHA"
+          printf 'package=com.riccardopinato.artdrift\nversion_code=%s\ncertificate_sha256=%s\nsource_sha=%s\napk_bytes=%s\nbinary_delivery=NOT_DISTRIBUTED\n' \
+            "$SIGNED_VERSION_CODE" "$actual" "$source_sha" "$(stat -c%s "$APK")" > build/release-identity.txt
           echo "SIGNING_IDENTITY_AND_VERSION_VERIFIED"
-      - uses: actions/upload-artifact@v4
+      - name: Upload stable signing verification metadata only
+        uses: actions/upload-artifact@v4
         with:
-          name: artdrift-stable-signed-${{ github.sha }}-vc${{ steps.version.outputs.version_code }}
+          name: artdrift-stable-signing-evidence-${{ github.sha }}-vc${{ steps.version.outputs.version_code }}
           path: |
-            build/app/outputs/flutter-apk/app-release.apk
             build/release-sha256.txt
             build/release-identity.txt
           if-no-files-found: error
