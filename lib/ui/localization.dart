@@ -42,6 +42,9 @@ abstract final class ArtDriftLocale {
 
   static const Map<String, Map<String, String>> _messages = {
     'it': {
+      'similarResearchTitle': 'Opere simili · ricerca',
+      'similarResearchNotice': 'Selezione sperimentale: abbinamenti non certificati.',
+      'similarResearchButton': 'Opere simili · sperimentale',
       'doppleQuestion': 'Chi ti ricorda questo ritratto?',
       'dopplePortrait': 'Ritratto da osservare',
       'doppleReveal': 'Mostra la risposta',
@@ -105,6 +108,9 @@ abstract final class ArtDriftLocale {
       'emptyQuery': 'Scrivi almeno una lettera per iniziare.',
     },
     'en': {
+      'similarResearchTitle': 'Similar artworks · research',
+      'similarResearchNotice': 'Experimental matches; not independently approved.',
+      'similarResearchButton': 'Similar artworks · experimental',
       'doppleQuestion': 'Who does this portrait remind you of?',
       'dopplePortrait': 'Portrait to examine',
       'doppleReveal': 'Reveal the answer',
@@ -167,6 +173,9 @@ abstract final class ArtDriftLocale {
       'emptyQuery': 'Enter a letter to begin.',
     },
     'fr': {
+      'similarResearchTitle': 'Œuvres similaires · recherche',
+      'similarResearchNotice': 'Sélection expérimentale : rapprochements non certifiés.',
+      'similarResearchButton': 'Œuvres similaires · expérimental',
       'doppleQuestion': 'À qui ce portrait vous fait-il penser ?',
       'dopplePortrait': 'Portrait à observer',
       'doppleReveal': 'Voir la réponse',
@@ -229,6 +238,9 @@ abstract final class ArtDriftLocale {
       'emptyQuery': 'Saisissez une lettre pour commencer.',
     },
     'es': {
+      'similarResearchTitle': 'Obras similares · investigación',
+      'similarResearchNotice': 'Selección experimental: asociaciones no certificadas.',
+      'similarResearchButton': 'Obras similares · experimental',
       'doppleQuestion': '¿A quién te recuerda este retrato?',
       'dopplePortrait': 'Retrato para observar',
       'doppleReveal': 'Ver la respuesta',
@@ -291,6 +303,9 @@ abstract final class ArtDriftLocale {
       'emptyQuery': 'Escribe una letra para empezar.',
     },
     'de': {
+      'similarResearchTitle': 'Ähnliche Kunstwerke · Forschung',
+      'similarResearchNotice': 'Experimentelle Vorschläge, noch nicht unabhängig geprüft.',
+      'similarResearchButton': 'Ähnliche Kunstwerke · Experiment',
       'doppleQuestion': 'An wen erinnert dich dieses Porträt?',
       'dopplePortrait': 'Porträt zum Betrachten',
       'doppleReveal': 'Antwort zeigen',
@@ -353,6 +368,9 @@ abstract final class ArtDriftLocale {
       'emptyQuery': 'Einen Buchstaben eingeben.',
     },
     'pt': {
+      'similarResearchTitle': 'Obras semelhantes · pesquisa',
+      'similarResearchNotice': 'Seleção experimental: correspondências não certificadas.',
+      'similarResearchButton': 'Obras semelhantes · experimental',
       'doppleQuestion': 'De quem se lembra ao ver este retrato?',
       'dopplePortrait': 'Retrato para observar',
       'doppleReveal': 'Ver a resposta',
