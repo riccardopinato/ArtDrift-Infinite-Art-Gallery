@@ -1,0 +1,20 @@
+name: Art Drift Research — SMK Denmark modern painting sources
+on:
+  pull_request:
+    paths:
+      - 'tools/fasttrack2_smk_modern_research.py'
+      - '.github/workflows/fasttrack2-smk-modern-research.yml'
+permissions:
+  contents: read
+jobs:
+  source-discovery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/fasttrack2_smk_modern_research.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ArtDrift-SMK-Denmark-Modern-OpenAccess-Probe
+          path: data/research/fasttrack2/smk_modern_candidates_20261129.json
+          if-no-files-found: error
