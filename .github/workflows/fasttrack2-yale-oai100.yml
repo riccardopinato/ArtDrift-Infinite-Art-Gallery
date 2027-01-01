@@ -1,0 +1,49 @@
+name: Art Drift Yale — 100 actual OAI identifiers and source-image rights probe
+# Use Yale's current IIIF Consortium-documented valid-TLS manifest host.
+
+on:
+  push:
+    branches:
+      - research/fasttrack2-yale-modern-20261129
+    paths:
+      - .github/workflows/fasttrack2-yale-oai100.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  yale-oai:
+    name: Yale OAI-PMH identifiers and real IIIF manifest rights
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch Yale original identifiers and a real manifest
+        run: |
+          python3 -u tools/fasttrack2_yale_real_oai100.py --out build/yale
+      - name: Verify genuine source fields and fail-closed rights
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          x=json.loads(Path('build/yale/yale_oai_iiif_candidate100.json').read_text())
+          assert x['artworks_added_to_canvas']==0
+          assert x['image_media_rights_certified']==0
+          assert x['unique_identifiers']==len(x['identifiers'])<=100
+          for p in x['oai']:
+            if p.get('http_status')==200:
+              assert len(p['sha256'])==64
+          print("YALE_REAL_OAI_PROVENANCE_PASS",len(x['identifiers']))
+          PY
+      - name: Preserve source data, without importing unverified photos
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: artdrift-yale-100-original-oai-identifiers
+          path: build/yale/
+          if-no-files-found: warn
+          retention-days: 30

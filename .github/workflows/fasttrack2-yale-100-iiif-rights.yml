@@ -1,0 +1,60 @@
+name: Art Drift Yale — actual 100 IIIF images and two-layer rights audit
+
+on:
+  push:
+    branches:
+      - research/fasttrack2-yale-modern-20261129
+    paths:
+      - .github/workflows/fasttrack2-yale-100-iiif-rights.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  media-source:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 16
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Fetch exact 100 real source IDs from previous successful OAI run
+        uses: actions/download-artifact@v4
+        with:
+          name: artdrift-yale-100-original-oai-identifiers
+          run-id: 46398200046
+          github-token: ${{ github.token }}
+          path: build/yale-oai
+      - name: Inspect 100 actual current Yale IIIF manifests, metadata and media rights
+        run: |
+          python3 -u tools/fasttrack2_yale_manifest100_source_gate.py \
+            --input build/yale-oai/yale_oai_iiif_candidate100.json \
+            --out build/yale-100-source-rights.json
+      - name: Verify all 100 exact native identities and zero unlicensed admission
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          x=json.loads(Path('build/yale-100-source-rights.json').read_text())
+          assert x['source_native_count']==len(x['records'])==100
+          assert x['new_artworks_integrated']==0
+          assert len(set(q['native_id'] for q in x['records']))==100
+          good=[q for q in x['records'] if q['status']=='MEDIA_RIGHTS_READY_FOR_PIXEL_QA']
+          assert len(good)==x['media_eligible_for_pixel_review']
+          for q in good:
+            assert q['source']['http_status']==200 and len(q['source']['sha256'])==64
+            assert q['manifest_rights']=='https://creativecommons.org/publicdomain/zero/1.0/'
+            assert q['image_explicit_cc0_count']>=1
+          print('YALE_100_RIGHTS_SOURCE_GATE_PASS',len(good))
+          PY
+      - name: Retain every real manifest result including blocked sources
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: artdrift-yale-100-media-rights-evidence
+          path: build/yale-100-source-rights.json
+          if-no-files-found: warn
+          retention-days: 30
