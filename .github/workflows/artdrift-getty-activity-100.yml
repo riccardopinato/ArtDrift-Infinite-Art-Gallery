@@ -1,0 +1,53 @@
+name: Art Drift Getty Open Content — official ActivityStream 100-source acquisition
+# Visit the official last ActivityStream page, avoiding obsolete 2020 authority events.
+
+on:
+  push:
+    branches:
+      - feature/artdrift-getty-activitystream-openaccess-20261130
+    paths:
+      - .github/workflows/artdrift-getty-activity-100.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  source-batch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Acquire up to 100 real Getty museum source IDs and object records
+        run: |
+          python3 -u tools/artdrift_getty_activitystream_batch.py \
+            --pages 5 --max-objects 100 --out build/getty-activity
+      - name: Verify real URLs, provider evidence and media permissions fail-closed
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p=Path('build/getty-activity/getty_activity_source_evidence.json')
+          d=json.loads(p.read_text())
+          assert d['provider']=='getty'
+          assert d['integrated_on_main']==0
+          assert d['paintings_with_media_cc0_images_approved']==0
+          assert len(d['records'])<=100
+          assert len({x['url'] for x in d['records']})==len(d['records'])
+          for x in d['records']:
+            assert x['url'].startswith('https://data.getty.edu/museum/collection/object/')
+            if x.get('source'):
+              assert len(x['source']['sha256'])==64
+          print('GETTY_METADATA_ONLY_CORRECTLY_HELD', len(d['records']))
+          PY
+      - name: Archive actual up-to-100 Getty object records and rights evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: artdrift-getty-linkedart-100-source-candidates
+          path: build/getty-activity/
+          if-no-files-found: warn
+          retention-days: 30
