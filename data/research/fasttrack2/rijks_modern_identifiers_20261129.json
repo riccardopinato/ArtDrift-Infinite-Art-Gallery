@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "museum": "Rijksmuseum Netherlands",
+  "source": "https://data.rijksmuseum.nl/docs/search",
+  "status": "RESEARCH_ONLY",
+  "candidates": 12,
+  "rights_clearance_per_image_done": false,
+  "no_auto_publish": true,
+  "lanes": [
+    {
+      "query": "painting",
+      "found": 6,
+      "valid_source_identifiers": 6
+    },
+    {
+      "query": "landscape",
+      "found": 2,
+      "valid_source_identifiers": 2
+    },
+    {
+      "query": "portrait",
+      "found": 5,
+      "valid_source_identifiers": 5
+    },
+    {
+      "query": "flower",
+      "found": 0,
+      "valid_source_identifiers": 0
+    },
+    {
+      "query": "modern",
+      "found": 4,
+      "valid_source_identifiers": 4
+    }
+  ],
+  "identifiers": [
+    "https://id.rijksmuseum.nl/200105971",
+    "https://id.rijksmuseum.nl/20015888",
+    "https://id.rijksmuseum.nl/20020971",
+    "https://id.rijksmuseum.nl/20026774",
+    "https://id.rijksmuseum.nl/20028519",
+    "https://id.rijksmuseum.nl/20028673",
+    "https://id.rijksmuseum.nl/200475283",
+    "https://id.rijksmuseum.nl/200498861",
+    "https://id.rijksmuseum.nl/20068694",
+    "https://id.rijksmuseum.nl/200752943",
+    "https://id.rijksmuseum.nl/20075909",
+    "https://id.rijksmuseum.nl/200815187"
+  ]
+}
