@@ -23,22 +23,40 @@ class Favorites {
     } else {
       keys.addAll(v2);
     }
-    final raw = prefs.getString(snapshotsKey);
-    if (raw == null) return;
+    // The snapshots are optional cache data. Typed getters throw on a
+    // wrong stored preference type; this must not block gallery startup.
+    final raw = prefs.get(snapshotsKey);
+    if (raw is! String) return;
+    final Object? decoded;
     try {
-      final decoded = jsonDecode(raw);
-      if (decoded is! Map) return;
-      for (final entry in decoded.entries) {
-        if (entry.key is! String || entry.value is! Map) continue;
-        final art = Artwork.fromJson(Map<String, dynamic>.from(entry.value as Map));
-        if (art.catalogKey == entry.key && keys.contains(entry.key)) {
-          _snapshots[entry.key as String] = art;
-        }
-      }
+      decoded = jsonDecode(raw);
     } on FormatException {
-      // Invalid optional snapshots do not discard saved keys.
-    } on TypeError {
-      // Ignore invalid metadata; retain recoverable local catalog favorites.
+      return; // Keep saved keys and the original optional cache unchanged.
+    }
+    if (decoded is! Map) return;
+    for (final entry in decoded.entries) {
+      final key = entry.key;
+      final value = entry.value;
+      if (key is! String || !keys.contains(key) || value is! Map) continue;
+      try {
+        final row = Map<String, dynamic>.from(value);
+        // JSON exponent overflow can yield a non-finite number. The
+        // Artwork model calls toInt() for ID and thumbnail dimensions;
+        // reject only that malformed cache row rather than abort later rows.
+        final thumb = row['thumbnail'];
+        final numbers = <Object?>[
+          row['id'],
+          if (thumb is Map) thumb['width'],
+          if (thumb is Map) thumb['height'],
+        ];
+        if (numbers.any((number) => number is num && !number.isFinite)) continue;
+        final art = Artwork.fromJson(row);
+        if (art.catalogKey == key) _snapshots[key] = art;
+      } on FormatException {
+        // Skip the malformed row, not subsequent valid favorites.
+      } on TypeError {
+        // Skip incompatible metadata; recoverable keys stay selected.
+      }
     }
   }
 
